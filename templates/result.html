@@ -30,6 +30,13 @@
 
   <h2>Details</h2>
   <table class="details">
+    {% if objekt.inputs.anzahl_einheiten %}<tr><td>Anzahl Einheiten</td><td>{{ objekt.inputs.anzahl_einheiten|int }}</td></tr>{% endif %}
+    {% if objekt.inputs.etage %}<tr><td>Geschoss / Etage</td><td>{{ objekt.inputs.etage }}</td></tr>{% endif %}
+    {% if objekt.inputs.restnutzungsdauer %}<tr><td>Restnutzungsdauer</td><td>{{ objekt.inputs.restnutzungsdauer|int }} Jahre</td></tr>{% endif %}
+    {% if objekt.inputs.bodenrichtwert %}<tr><td>Bodenrichtwert</td><td>{{ "%.0f"|format(objekt.inputs.bodenrichtwert) }} €/m²</td></tr>{% endif %}
+    {% if objekt.inputs.baujahr_modernisierung %}<tr><td>Modernisierung</td><td>{{ objekt.inputs.baujahr_modernisierung }}</td></tr>{% endif %}
+    {% if objekt.inputs.liegenschaftszins_pct %}<tr><td>Liegenschaftszins</td><td>{{ objekt.inputs.liegenschaftszins_pct }} %</td></tr>{% endif %}
+    {% if objekt.inputs.bewertungsverfahren %}<tr><td>Wertermittlungsverfahren</td><td>{{ objekt.inputs.bewertungsverfahren }}</td></tr>{% endif %}
     <tr><td>Kaufpreis</td><td>{{ "%.2f"|format(objekt.inputs.kaufpreis) }} €</td></tr>
     <tr><td>Kaufnebenkosten ({{ objekt.ergebnisse.kaufnebenkosten_pct }} %)</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaufnebenkosten) }} €</td></tr>
     <tr><td>Gesamtkaufpreis</td><td>{{ "%.2f"|format(objekt.ergebnisse.gesamtkaufpreis) }} €</td></tr>

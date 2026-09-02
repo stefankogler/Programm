@@ -37,6 +37,27 @@
       <label>{{ field_labels.grundstuecksflaeche }}
         <input type="text" name="grundstuecksflaeche" value="{{ extracted.grundstuecksflaeche or '' }}">
       </label>
+      <label>{{ field_labels.anzahl_einheiten }}
+        <input type="text" name="anzahl_einheiten" value="{{ extracted.anzahl_einheiten or '' }}">
+      </label>
+      <label>{{ field_labels.etage }}
+        <input type="text" name="etage" value="{{ extracted.etage or '' }}">
+      </label>
+      <label>{{ field_labels.bewertungsverfahren }}
+        <input type="text" name="bewertungsverfahren" value="{{ extracted.bewertungsverfahren or '' }}">
+      </label>
+      <label>{{ field_labels.restnutzungsdauer }}
+        <input type="text" name="restnutzungsdauer" value="{{ extracted.restnutzungsdauer or '' }}">
+      </label>
+      <label>{{ field_labels.bodenrichtwert }}
+        <input type="text" name="bodenrichtwert" value="{{ extracted.bodenrichtwert or '' }}">
+      </label>
+      <label>{{ field_labels.baujahr_modernisierung }}
+        <input type="number" name="baujahr_modernisierung" value="{{ extracted.baujahr_modernisierung or '' }}">
+      </label>
+      <label>{{ field_labels.liegenschaftszins_pct }}
+        <input type="text" name="liegenschaftszins_pct" value="{{ extracted.liegenschaftszins_pct or '' }}">
+      </label>
     </fieldset>
 
     <fieldset>
@@ -56,6 +77,11 @@
       <legend>Kaufnebenkosten</legend>
       <label>Grunderwerbsteuer (%)
         <input type="text" name="grunderwerbsteuer_pct" value="{{ financing.grunderwerbsteuer_pct }}">
+        {% if grunderwerbsteuer_auto %}
+          <small class="field-note">automatisch erkannt: {{ extracted.bundesland }}</small>
+        {% else %}
+          <small class="field-note">Bundesland nicht erkannt, bitte prüfen</small>
+        {% endif %}
       </label>
       <label>Notar &amp; Grundbuch (%)
         <input type="text" name="notar_grundbuch_pct" value="{{ financing.notar_grundbuch_pct }}">

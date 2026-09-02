@@ -20,6 +20,13 @@ FIELD_LABELS = {
     "jahresnettokaltmiete": "Jahresnettokaltmiete (€)",
     "bewirtschaftungskosten": "Bewirtschaftungskosten p.a. (€)",
     "adresse": "Adresse / Lage",
+    "anzahl_einheiten": "Anzahl Einheiten",
+    "etage": "Geschoss / Etage",
+    "restnutzungsdauer": "Restnutzungsdauer (Jahre)",
+    "bodenrichtwert": "Bodenrichtwert (€/m²)",
+    "baujahr_modernisierung": "Jahr Modernisierung/Sanierung",
+    "liegenschaftszins_pct": "Liegenschaftszins (%)",
+    "bewertungsverfahren": "Wertermittlungsverfahren",
 }
 
 FINANCING_DEFAULTS = {
@@ -56,12 +63,18 @@ def upload():
         flash(f"PDF konnte nicht gelesen werden: {exc}")
         return redirect(url_for("index"))
 
+    financing = dict(FINANCING_DEFAULTS)
+    grunderwerbsteuer_auto = extracted.get("grunderwerbsteuer_pct") is not None
+    if grunderwerbsteuer_auto:
+        financing["grunderwerbsteuer_pct"] = extracted["grunderwerbsteuer_pct"]
+
     return render_template(
         "review.html",
         dateiname=uploaded_file.filename,
         extracted=extracted,
         field_labels=FIELD_LABELS,
-        financing=FINANCING_DEFAULTS,
+        financing=financing,
+        grunderwerbsteuer_auto=grunderwerbsteuer_auto,
         text_found=bool(text.strip()),
     )
 
@@ -91,6 +104,13 @@ def do_calculate():
         "jahresnettokaltmiete": jahresnettokaltmiete,
         "bewirtschaftungskosten": _to_float(form.get("bewirtschaftungskosten")) or 0,
         "adresse": form.get("adresse") or None,
+        "anzahl_einheiten": _to_float(form.get("anzahl_einheiten")),
+        "etage": form.get("etage") or None,
+        "restnutzungsdauer": _to_float(form.get("restnutzungsdauer")),
+        "bodenrichtwert": _to_float(form.get("bodenrichtwert")),
+        "baujahr_modernisierung": int(form["baujahr_modernisierung"]) if form.get("baujahr_modernisierung") else None,
+        "liegenschaftszins_pct": _to_float(form.get("liegenschaftszins_pct")),
+        "bewertungsverfahren": form.get("bewertungsverfahren") or None,
         "grunderwerbsteuer_pct": _to_float(form.get("grunderwerbsteuer_pct")) or 0,
         "notar_grundbuch_pct": _to_float(form.get("notar_grundbuch_pct")) or 0,
         "makler_pct": _to_float(form.get("makler_pct")) or 0,

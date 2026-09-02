@@ -148,6 +148,11 @@ button:hover, .link-button:hover { background: var(--primary-dark); }
   color: var(--text);
 }
 
+.field-note {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
