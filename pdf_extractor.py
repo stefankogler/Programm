@@ -12,51 +12,58 @@ import pdfplumber
 
 # Reihenfolge der Labels ist relevant: zuerst die spezifischsten Begriffe.
 LABELS = {
+    # \b (Wortgrenze) am Ende verhindert Treffer innerhalb zusammengesetzter
+    # Wörter, z.B. "verkehrswert" in "VERKEHRSWERTGUTACHTEN".
     "kaufpreis": [
-        r"verkehrswert", r"marktwert", r"beleihungswert", r"kaufpreis",
+        r"verkehrswert\b", r"marktwert\b", r"beleihungswert\b", r"kaufpreis\b",
     ],
     "wohnflaeche": [
-        r"wohnfl[aä]che", r"wohn-\s*und\s*nutzfl[aä]che",
+        r"wohnfl[aä]che\b", r"wohn-\s*und\s*nutzfl[aä]che\b",
     ],
     "grundstuecksflaeche": [
-        r"grundst[uü]cksfl[aä]che", r"grundst[uü]cksgr[oö][ßs]e",
+        r"grundst[uü]cksfl[aä]che\b", r"grundst[uü]cksgr[oö][ßs]e\b",
     ],
     "baujahr": [
-        r"baujahr",
+        r"baujahr\b",
     ],
     "zimmer": [
-        r"zimmeranzahl", r"anzahl der zimmer", r"zimmer",
+        r"zimmeranzahl\b", r"anzahl der zimmer\b", r"zimmer\b",
     ],
     "jahresnettokaltmiete": [
-        r"jahresnettokaltmiete", r"jahresrohertrag", r"nettokaltmiete\s*\(?jahr",
+        r"jahresnettokaltmiete\b", r"jahresrohertrag\b", r"nettokaltmiete\s*\(?jahr\b",
     ],
     "kaltmiete_monat": [
-        r"monatliche\s*nettokaltmiete", r"kaltmiete\s*(?:pro|je|/)\s*monat",
-        r"nettokaltmiete",
+        r"monatliche\s*nettokaltmiete\b", r"kaltmiete\s*(?:pro|je|/)\s*monat\b",
+        r"nettokaltmiete\b",
     ],
     "bewirtschaftungskosten": [
-        r"bewirtschaftungskosten",
+        r"bewirtschaftungskosten\b",
+    ],
+    "betriebskosten_monat": [
+        r"betriebskosten\s*(?:pro|je|/)\s*monat\b", r"monatliche[nr]?\s*betriebskosten\b",
+        r"betriebskostenvorschreibung\b", r"wohnbeitrag\b", r"hausgeld\b",
+        r"betriebskosten(?:akonto)?\b",
     ],
     "anzahl_einheiten": [
-        r"anzahl der wohneinheiten", r"anzahl.{0,10}einheiten", r"wohneinheiten",
+        r"anzahl der wohneinheiten\b", r"anzahl.{0,10}einheiten\b", r"wohneinheiten\b",
     ],
     "restnutzungsdauer": [
-        r"restnutzungsdauer",
+        r"restnutzungsdauer\b",
     ],
     "bodenrichtwert": [
-        r"bodenrichtwert",
+        r"bodenrichtwert\b",
     ],
     "baujahr_modernisierung": [
-        r"modernisiert", r"kernsanier(?:t|ung)", r"letzte\s*modernisierung",
+        r"modernisiert\b", r"kernsanier(?:t|ung)\b", r"letzte\s*modernisierung\b",
     ],
     "liegenschaftszins": [
-        r"liegenschaftszins(?:satz)?",
+        r"liegenschaftszins(?:satz)?\b",
     ],
     "etage": [
-        r"lage der wohnung im geb[aä]ude", r"geschoss(?:lage)?", r"etage",
+        r"lage der wohnung im geb[aä]ude\b", r"geschoss(?:lage)?\b", r"etage\b",
     ],
     "bewertungsverfahren": [
-        r"wertermittlungsverfahren", r"bewertungsverfahren",
+        r"wertermittlungsverfahren\b", r"bewertungsverfahren\b",
     ],
 }
 
@@ -170,6 +177,11 @@ def extract_fields(text: str) -> dict:
     if not raw:
         raw = _find_near_label(text, LABELS["bewirtschaftungskosten"], NUMBER_ONLY_RE)
     result["bewirtschaftungskosten"] = parse_german_number(raw)
+
+    raw = _find_near_label(text, LABELS["betriebskosten_monat"], CURRENCY_RE)
+    if not raw:
+        raw = _find_near_label(text, LABELS["betriebskosten_monat"], NUMBER_ONLY_RE)
+    result["betriebskosten_monat"] = parse_german_number(raw)
 
     result["adresse"] = extract_address(text)
 

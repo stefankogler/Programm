@@ -30,6 +30,11 @@ KOSTENSTEIGERUNG_PCT_DEFAULT = 2.0
 MIETSTEIGERUNG_PCT_DEFAULT = 3.0
 WERTSTEIGERUNG_PCT_DEFAULT = 3.0
 
+# Instandsetzungsaufwand bei Wohngebäuden ist in Österreich zwingend auf
+# 15 Jahre zu verteilen (§ 28 Abs. 2 EStG) - Standardwert für das einfache
+# Sanierungskosten-Feld.
+SANIERUNG_AFA_JAHRE_DEFAULT = 15
+
 
 # ---------------------------------------------------------------------------
 # Kaufnebenkosten
@@ -110,11 +115,10 @@ def berechne_afa_basis_gebaeude(kaufpreis: float, kaufnebenkosten_ohne_pfandrech
 # Miete
 # ---------------------------------------------------------------------------
 
-def berechne_nettokaltmiete(kaltmiete_pro_qm: float, wohnflaeche_qm: float,
-                             stellplatz_miete: float, anzahl_stellplaetze: int,
-                             sonstige_miete: float) -> float:
+def berechne_nettokaltmiete(kaltmiete_monat: float, stellplatz_miete: float,
+                             anzahl_stellplaetze: int, sonstige_miete: float) -> float:
     return round(
-        kaltmiete_pro_qm * wohnflaeche_qm
+        kaltmiete_monat
         + stellplatz_miete * anzahl_stellplaetze
         + sonstige_miete,
         2,
@@ -156,17 +160,28 @@ def berechne_bewirtschaftungskosten(
 
 # ---------------------------------------------------------------------------
 # Finanzierung: bis zu 4 Darlehenstranchen, klassisches Annuitätendarlehen
+# mit fester Laufzeit (statt fest vorgegebener Anfangstilgung) - die Annuität
+# wird so berechnet, dass das Darlehen nach genau `laufzeit_jahre` Jahren
+# vollständig getilgt ist (Standard-Rentenbarwert-Formel).
 # ---------------------------------------------------------------------------
 
-def darlehen_annuitaet_jahr(summe: float, zins_pct: float, tilgung_pct: float) -> float:
-    return summe * (zins_pct + tilgung_pct) / 100
+LAUFZEIT_JAHRE_DEFAULT = 25
 
 
-def darlehen_amortisation(summe: float, zins_pct: float, tilgung_pct: float, jahre: int):
+def darlehen_annuitaet_jahr(summe: float, zins_pct: float, laufzeit_jahre: int) -> float:
+    zins_rate = zins_pct / 100
+    if laufzeit_jahre <= 0:
+        return summe
+    if zins_rate == 0:
+        return summe / laufzeit_jahre
+    return summe * zins_rate / (1 - (1 + zins_rate) ** (-laufzeit_jahre))
+
+
+def darlehen_amortisation(summe: float, zins_pct: float, laufzeit_jahre: int, jahre: int):
     """Simuliert ein Annuitätendarlehen über `jahre` volle Jahre (Index 0 =
-    Kaufjahr). Gibt für jedes Jahr {opening, zinsen, tilgung, closing} zurück.
-    Sobald die Restschuld 0 erreicht, ist das Darlehen getilgt (Volltilgung)."""
-    annuitaet = darlehen_annuitaet_jahr(summe, zins_pct, tilgung_pct)
+    Kaufjahr), das nach `laufzeit_jahre` Jahren vollständig getilgt ist.
+    Gibt für jedes Jahr {opening, zinsen, tilgung, closing} zurück."""
+    annuitaet = darlehen_annuitaet_jahr(summe, zins_pct, laufzeit_jahre)
     zins_rate = zins_pct / 100
     balance = summe
     verlauf = []
@@ -196,7 +211,7 @@ def darlehen_amortisation(summe: float, zins_pct: float, tilgung_pct: float, jah
 
 
 def berechne_finanzierung(darlehen_liste: list, jahre: int):
-    """darlehen_liste: Liste aktiver Darlehen [{summe, zins_pct, tilgung_pct}].
+    """darlehen_liste: Liste aktiver Darlehen [{summe, zins_pct, laufzeit_jahre}].
     Gibt kombinierten Jahresverlauf (Summe über alle Tranchen) sowie
     Kennzahlen je Tranche zurück."""
     aktive = [d for d in darlehen_liste if d.get("summe", 0) > 0]
@@ -207,13 +222,17 @@ def berechne_finanzierung(darlehen_liste: list, jahre: int):
 
     for d in aktive:
         verlauf, volltilgung_idx = darlehen_amortisation(
-            d["summe"], d["zins_pct"], d["tilgung_pct"], jahre
+            d["summe"], d["zins_pct"], d["laufzeit_jahre"], jahre
         )
+        annuitaet_jahr = darlehen_annuitaet_jahr(d["summe"], d["zins_pct"], d["laufzeit_jahre"])
+        # anfängliche Tilgungsrate im ersten Jahr, nur zur Information (kein Eingabewert mehr)
+        tilgung_jahr1_pct = (annuitaet_jahr - d["summe"] * d["zins_pct"] / 100) / d["summe"] * 100
         tranchen.append({
             "summe": d["summe"],
             "zins_pct": d["zins_pct"],
-            "tilgung_pct": d["tilgung_pct"],
-            "annuitaet_jahr": round(darlehen_annuitaet_jahr(d["summe"], d["zins_pct"], d["tilgung_pct"]), 2),
+            "laufzeit_jahre": d["laufzeit_jahre"],
+            "tilgung_jahr1_pct": round(tilgung_jahr1_pct, 2),
+            "annuitaet_jahr": round(annuitaet_jahr, 2),
             "volltilgung_jahr_index": volltilgung_idx,
         })
         for i in range(jahre):
@@ -224,10 +243,12 @@ def berechne_finanzierung(darlehen_liste: list, jahre: int):
 
     if summe_gesamt > 0:
         zins_gewichtet = sum(d["summe"] * d["zins_pct"] for d in aktive) / summe_gesamt
-        tilgung_gewichtet = sum(d["summe"] * d["tilgung_pct"] for d in aktive) / summe_gesamt
+        tilgung_gewichtet = sum(t["summe"] * t["tilgung_jahr1_pct"] for t in tranchen) / summe_gesamt
+        laufzeit_gewichtet = sum(d["summe"] * d["laufzeit_jahre"] for d in aktive) / summe_gesamt
     else:
         zins_gewichtet = 0.0
         tilgung_gewichtet = 0.0
+        laufzeit_gewichtet = 0.0
 
     annuitaet_jahr_gesamt = sum(t["annuitaet_jahr"] for t in tranchen)
 
@@ -235,6 +256,7 @@ def berechne_finanzierung(darlehen_liste: list, jahre: int):
         "darlehenssumme": round(summe_gesamt, 2),
         "zins_gewichtet_pct": round(zins_gewichtet, 2),
         "tilgung_gewichtet_pct": round(tilgung_gewichtet, 2),
+        "laufzeit_gewichtet_jahre": round(laufzeit_gewichtet, 1),
         "annuitaet_jahr": round(annuitaet_jahr_gesamt, 2),
         "annuitaet_monat": round(annuitaet_jahr_gesamt / 12, 2),
         "tranchen": tranchen,
@@ -317,7 +339,7 @@ def berechne(inputs: dict, verlauf_jahre: int = 30) -> dict:
     jahr_index_zukunft = max(betrachtungsjahr - kaufjahr, 0)
 
     darlehen_liste = [
-        {"summe": d["summe"], "zins_pct": d["zins_pct"], "tilgung_pct": d["tilgung_pct"]}
+        {"summe": d["summe"], "zins_pct": d["zins_pct"], "laufzeit_jahre": d["laufzeit_jahre"]}
         for d in inputs["darlehen"] if d.get("summe", 0) > 0
     ]
     darlehenssumme = sum(d["summe"] for d in darlehen_liste)
@@ -334,7 +356,7 @@ def berechne(inputs: dict, verlauf_jahre: int = 30) -> dict:
     afa_jahr_gesamt = afa_gebaeude_jahr + investitionen["afa_pro_jahr"]
 
     nettokaltmiete_monat = berechne_nettokaltmiete(
-        inputs["miete"]["kaltmiete_pro_qm"], wohnflaeche,
+        inputs["miete"]["kaltmiete_monat"],
         inputs["miete"]["stellplatz_miete"], inputs["objekt"]["stellplaetze"],
         inputs["miete"]["sonstige_miete"],
     )
@@ -405,6 +427,7 @@ def berechne(inputs: dict, verlauf_jahre: int = 30) -> dict:
             "darlehenssumme": fin["darlehenssumme"],
             "zins_gewichtet_pct": fin["zins_gewichtet_pct"],
             "tilgung_gewichtet_pct": fin["tilgung_gewichtet_pct"],
+            "laufzeit_gewichtet_jahre": fin["laufzeit_gewichtet_jahre"],
             "annuitaet_jahr": fin["annuitaet_jahr"],
             "annuitaet_monat": fin["annuitaet_monat"],
             "tranchen": fin["tranchen"],

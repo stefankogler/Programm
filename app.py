@@ -40,6 +40,8 @@ DEFAULTS = {
     "prognose_kostensteigerung_pct": calculations.KOSTENSTEIGERUNG_PCT_DEFAULT,
     "prognose_mietsteigerung_pct": calculations.MIETSTEIGERUNG_PCT_DEFAULT,
     "prognose_wertsteigerung_pct": calculations.WERTSTEIGERUNG_PCT_DEFAULT,
+    "darlehen_laufzeit_jahre": calculations.LAUFZEIT_JAHRE_DEFAULT,
+    "sanierungskosten_jahre": calculations.SANIERUNG_AFA_JAHRE_DEFAULT,
 }
 
 
@@ -51,16 +53,6 @@ def _float(form, key, default=0.0):
         return float(str(val).replace(",", "."))
     except ValueError:
         return default
-
-
-def _float_or_none(form, key):
-    val = form.get(key)
-    if val in (None, ""):
-        return None
-    try:
-        return float(str(val).replace(",", "."))
-    except ValueError:
-        return None
 
 
 def _int(form, key, default=0):
@@ -103,7 +95,17 @@ def form_to_inputs(form) -> dict:
         darlehen.append({
             "summe": summe,
             "zins_pct": _float(form, f"darlehen{i}_zins_pct", 0),
-            "tilgung_pct": _float(form, f"darlehen{i}_tilgung_pct", 0),
+            "laufzeit_jahre": _int(form, f"darlehen{i}_laufzeit_jahre", calculations.LAUFZEIT_JAHRE_DEFAULT),
+        })
+
+    sanierungskosten = _float(form, "sanierungskosten", 0)
+    if sanierungskosten > 0:
+        investitionen.append({
+            "name": "Sanierungskosten",
+            "kosten": sanierungskosten,
+            "steuerlich": "jahre",
+            "jahre": _int(form, "sanierungskosten_jahre", calculations.SANIERUNG_AFA_JAHRE_DEFAULT),
+            "wertsteigernd": False,
         })
 
     inputs = {
@@ -126,7 +128,7 @@ def form_to_inputs(form) -> dict:
         },
         "investitionen": investitionen,
         "miete": {
-            "kaltmiete_pro_qm": _float(form, "miete_kaltmiete_pro_qm", 0),
+            "kaltmiete_monat": _float(form, "miete_kaltmiete_monat", 0),
             "stellplatz_miete": _float(form, "miete_stellplatz_miete", 0),
             "sonstige_miete": _float(form, "miete_sonstige_miete", 0),
         },
@@ -211,17 +213,22 @@ def upload():
         flash(f"PDF konnte nicht gelesen werden: {exc}")
         return redirect(url_for("index"))
 
-    kaltmiete_pro_qm = None
-    if extracted.get("jahresnettokaltmiete") and extracted.get("wohnflaeche"):
-        kaltmiete_pro_qm = round(
-            extracted["jahresnettokaltmiete"] / 12 / extracted["wohnflaeche"], 2
-        )
+    kaltmiete_monat = None
+    if extracted.get("jahresnettokaltmiete"):
+        kaltmiete_monat = round(extracted["jahresnettokaltmiete"] / 12, 2)
+
+    betriebskosten_monat = extracted.get("betriebskosten_monat")
+    betriebskosten_erkannt = betriebskosten_monat is not None
+    if betriebskosten_monat is None and extracted.get("bewirtschaftungskosten"):
+        betriebskosten_monat = round(extracted["bewirtschaftungskosten"] / 12, 2)
 
     return render_template(
         "review.html",
         dateiname=uploaded_file.filename,
         extracted=extracted,
-        kaltmiete_pro_qm=kaltmiete_pro_qm,
+        kaltmiete_monat=kaltmiete_monat,
+        betriebskosten_monat=betriebskosten_monat,
+        betriebskosten_erkannt=betriebskosten_erkannt,
         defaults=DEFAULTS,
         text_found=bool(text.strip()),
         airbnb_monate=list(zip(airbnb.MONATE, airbnb.abgeleitete_auslastung_wien())),

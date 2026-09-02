@@ -89,12 +89,21 @@
         </label>
       </div>
       {% endfor %}
+      <div class="repeat-row">
+        <label>Sanierungskosten (optional, €)
+          <input type="text" name="sanierungskosten" placeholder="0">
+        </label>
+        <label>Abschreibung über Jahre
+          <input type="number" name="sanierungskosten_jahre" value="{{ defaults.sanierungskosten_jahre }}">
+          <small class="field-note">Instandsetzung bei Wohngebäuden: gesetzlich 15 Jahre</small>
+        </label>
+      </div>
     </fieldset>
 
     <fieldset>
       <legend>Miete pro Monat</legend>
-      <label>Kaltmiete pro m² (€)
-        <input type="text" name="miete_kaltmiete_pro_qm" value="{{ kaltmiete_pro_qm or '' }}">
+      <label>Kaltmiete pro Monat (€) *
+        <input type="text" name="miete_kaltmiete_monat" value="{{ kaltmiete_monat or '' }}" required>
       </label>
       <label>Miete je Stellplatz (€)
         <input type="text" name="miete_stellplatz_miete" value="0">
@@ -131,7 +140,12 @@
     <fieldset>
       <legend>Bewirtschaftungskosten pro Monat</legend>
       <label>Betriebskosten insgesamt (€)
-        <input type="text" name="bk_betriebskosten_gesamt_monat" value="{{ extracted.bewirtschaftungskosten and (extracted.bewirtschaftungskosten / 12)|round(2) or '' }}">
+        <input type="text" name="bk_betriebskosten_gesamt_monat" value="{{ betriebskosten_monat or '' }}">
+        {% if betriebskosten_erkannt %}
+          <small class="field-note">automatisch aus dem Gutachten erkannt</small>
+        {% elif betriebskosten_monat %}
+          <small class="field-note">aus Jahreswert im Gutachten hochgerechnet (/12) - bitte prüfen</small>
+        {% endif %}
       </label>
       <label>davon Reparaturrücklage (€)
         <input type="text" name="bk_reparaturruecklage_monat" value="0">
@@ -161,11 +175,13 @@
         <label>Zinssatz (%)
           <input type="text" name="darlehen{{ i }}_zins_pct" value="3.5">
         </label>
-        <label>Anfängliche Tilgung (%)
-          <input type="text" name="darlehen{{ i }}_tilgung_pct" value="3.0">
+        <label>Laufzeit (Jahre)
+          <input type="number" name="darlehen{{ i }}_laufzeit_jahre" value="{{ defaults.darlehen_laufzeit_jahre }}">
         </label>
       </div>
       {% endfor %}
+      <p class="hint">Die Annuität (monatliche Rate) wird so berechnet, dass das Darlehen nach genau
+        der angegebenen Laufzeit vollständig getilgt ist.</p>
     </fieldset>
 
     <fieldset>

@@ -76,7 +76,8 @@
     <tr><td>Darlehenssumme</td><td>{{ (e.finanzierung.darlehenssumme)|eur }} €</td></tr>
     <tr><td>Darlehenssumme % Kaufpreis</td><td>{{ e.finanzierung.finanzierungsquote_pct }} %</td></tr>
     <tr><td>Zinssatz gewichtet</td><td>{{ e.finanzierung.zins_gewichtet_pct }} %</td></tr>
-    <tr><td>Anfängliche Tilgung gewichtet</td><td>{{ e.finanzierung.tilgung_gewichtet_pct }} %</td></tr>
+    <tr><td>Laufzeit gewichtet</td><td>{{ e.finanzierung.laufzeit_gewichtet_jahre }} Jahre</td></tr>
+    <tr><td>Anfängliche Tilgung im 1. Jahr (gewichtet)</td><td>{{ e.finanzierung.tilgung_gewichtet_pct }} %</td></tr>
     <tr><td>Annuität pro Monat</td><td>{{ (e.finanzierung.annuitaet_monat)|eur }} €</td></tr>
     {% for t in e.finanzierung.tranchen %}
     <tr><td>Darlehen {{ loop.index }}: Volltilgung</td><td>{{ i.objekt.kaufjahr + t.volltilgung_jahr_index if t.volltilgung_jahr_index is not none else "> 30 Jahre" }}</td></tr>

@@ -20,11 +20,16 @@ Registrierung.
 ## Module
 
 - **Cockpit**: Objekt, Kaufpreis & Kaufnebenkosten (Makler, Notar,
-  Grundbucheintragungsgebühr, Grunderwerbsteuer pauschal 3,5 %,
-  Pfandrechtseintragungsgebühr), Miete, Steuern (AfA), Rücklagen,
-  Bewirtschaftungskosten, Finanzierung (bis zu 4 Darlehenstranchen),
-  Kennzahlen heute/Zukunft, Profi-Kennzahlen (Vermögenszuwachs,
-  Beleihungsreserve, Kontostand, Break-Even).
+  Grundbucheintragungsgebühr, Grunderwerbsteuer pauschal 3,5 % vom
+  Kaufpreis, Pfandrechtseintragungsgebühr auf die Darlehenssumme),
+  optionales Sanierungskosten-Feld (Abschreibung gesetzlich über 15
+  Jahre), Miete direkt als Betrag pro Monat, Steuern (AfA), Rücklagen,
+  Bewirtschaftungskosten (Betriebskosten werden beim PDF-Upload
+  automatisch erkannt), Finanzierung (bis zu 4 Darlehenstranchen, je mit
+  Zinssatz und Laufzeit - Standard 25 Jahre; die Annuität wird so
+  berechnet, dass das Darlehen nach genau dieser Laufzeit vollständig
+  getilgt ist), Kennzahlen heute/Zukunft, Profi-Kennzahlen
+  (Vermögenszuwachs, Beleihungsreserve, Kontostand, Break-Even).
 - **Kennzahlen im Verlauf**: Tabelle und Diagramm über mehrere Jahre
   (Wert, Restschuld, Cashflow, Kontostand).
 - **Bankgespräch**: druckfreundliche Zusammenfassung für die Bank.
