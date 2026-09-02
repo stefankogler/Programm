@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}PDF-Gutachten hochladen{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Gutachten hochladen</h1>
+  <p class="hint">
+    Lade das PDF-Gutachten der Immobilie hoch. Kaufpreis, Wohnfläche, Miete usw.
+    werden automatisch herausgesucht und im nächsten Schritt zur Kontrolle
+    angezeigt &ndash; dort kannst du alles korrigieren, bevor gerechnet wird.
+  </p>
+  <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="dropform">
+    <input type="file" name="pdf" accept="application/pdf" required>
+    <button type="submit">PDF analysieren</button>
+  </form>
+</div>
+{% endblock %}

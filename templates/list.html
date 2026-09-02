@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Gespeicherte Objekte{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Gespeicherte Objekte</h1>
+  {% if not objekte %}
+    <p class="hint">Noch keine Objekte berechnet. <a href="{{ url_for('index') }}">Jetzt ein Gutachten hochladen</a>.</p>
+  {% else %}
+  <table class="objekt-list">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Kaufpreis</th>
+        <th>Bruttorendite</th>
+        <th>Nettorendite</th>
+        <th>Cashflow / Monat</th>
+        <th>Erstellt am</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in objekte %}
+      <tr>
+        <td><a href="{{ url_for('view_objekt', objekt_id=o.id) }}">{{ o.name }}</a></td>
+        <td>{{ "%.0f"|format(o.inputs.kaufpreis) }} €</td>
+        <td>{{ "%.2f"|format(o.ergebnisse.bruttomietrendite_pct) if o.ergebnisse.bruttomietrendite_pct is not none else "–" }} %</td>
+        <td>{{ "%.2f"|format(o.ergebnisse.nettomietrendite_pct) if o.ergebnisse.nettomietrendite_pct is not none else "–" }} %</td>
+        <td class="{{ 'kpi-negative' if o.ergebnisse.cashflow_monat < 0 else 'kpi-positive' }}">{{ "%.2f"|format(o.ergebnisse.cashflow_monat) }} €</td>
+        <td>{{ o.erstellt_am }}</td>
+        <td>
+          <form action="{{ url_for('delete_objekt', objekt_id=o.id) }}" method="post" onsubmit="return confirm('Objekt wirklich löschen?');">
+            <button type="submit" class="link-button">löschen</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</div>
+{% endblock %}

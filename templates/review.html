@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Werte prüfen{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Erkannte Werte prüfen</h1>
+  <p class="hint">
+    Aus <strong>{{ dateiname }}</strong> automatisch herausgelesen. Gutachten sind
+    unterschiedlich aufgebaut &ndash; bitte alle Werte kontrollieren und wo nötig
+    korrigieren, bevor du weitergehst.
+    {% if not text_found %}
+      <br><strong>Hinweis:</strong> Aus dem PDF konnte kein Text extrahiert werden
+      (vermutlich ein eingescanntes Dokument ohne Texterkennung). Bitte alle Werte
+      manuell eintragen.
+    {% endif %}
+  </p>
+
+  <form action="{{ url_for('do_calculate') }}" method="post" class="grid-form">
+    <input type="hidden" name="dateiname" value="{{ dateiname }}">
+
+    <fieldset>
+      <legend>Objekt</legend>
+      <label>Name / Bezeichnung
+        <input type="text" name="name" value="{{ extracted.adresse or '' }}" placeholder="z. B. Musterstraße 1, 12345 Musterstadt">
+      </label>
+      <label>{{ field_labels.adresse }}
+        <input type="text" name="adresse" value="{{ extracted.adresse or '' }}">
+      </label>
+      <label>{{ field_labels.baujahr }}
+        <input type="number" name="baujahr" value="{{ extracted.baujahr or '' }}">
+      </label>
+      <label>{{ field_labels.zimmer }}
+        <input type="text" name="zimmer" value="{{ extracted.zimmer or '' }}">
+      </label>
+      <label>{{ field_labels.wohnflaeche }}
+        <input type="text" name="wohnflaeche" value="{{ extracted.wohnflaeche or '' }}">
+      </label>
+      <label>{{ field_labels.grundstuecksflaeche }}
+        <input type="text" name="grundstuecksflaeche" value="{{ extracted.grundstuecksflaeche or '' }}">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Kaufpreis &amp; Miete</legend>
+      <label>{{ field_labels.kaufpreis }} *
+        <input type="text" name="kaufpreis" value="{{ extracted.kaufpreis or '' }}" required>
+      </label>
+      <label>{{ field_labels.jahresnettokaltmiete }} *
+        <input type="text" name="jahresnettokaltmiete" value="{{ extracted.jahresnettokaltmiete or '' }}" required>
+      </label>
+      <label>{{ field_labels.bewirtschaftungskosten }}
+        <input type="text" name="bewirtschaftungskosten" value="{{ extracted.bewirtschaftungskosten or '' }}">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Kaufnebenkosten</legend>
+      <label>Grunderwerbsteuer (%)
+        <input type="text" name="grunderwerbsteuer_pct" value="{{ financing.grunderwerbsteuer_pct }}">
+      </label>
+      <label>Notar &amp; Grundbuch (%)
+        <input type="text" name="notar_grundbuch_pct" value="{{ financing.notar_grundbuch_pct }}">
+      </label>
+      <label>Makler (%)
+        <input type="text" name="makler_pct" value="{{ financing.makler_pct }}">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Finanzierung</legend>
+      <label>Eigenkapital (€)
+        <input type="text" name="eigenkapital" value="{{ financing.eigenkapital }}">
+      </label>
+      <label>Zinssatz (% p.a.)
+        <input type="text" name="zinssatz_pct" value="{{ financing.zinssatz_pct }}">
+      </label>
+      <label>Anfängliche Tilgung (% p.a.)
+        <input type="text" name="tilgungssatz_pct" value="{{ financing.tilgungssatz_pct }}">
+      </label>
+      <label>Hausgeld nicht umlagefähig (€/Monat)
+        <input type="text" name="hausgeld_nicht_umlagefaehig_monat" value="{{ financing.hausgeld_nicht_umlagefaehig_monat }}">
+      </label>
+      <label>Instandhaltungsrücklage (€/m²/Jahr)
+        <input type="text" name="instandhaltungsruecklage_qm_jahr" value="{{ financing.instandhaltungsruecklage_qm_jahr }}">
+      </label>
+    </fieldset>
+
+    <button type="submit">Kennzahlen berechnen</button>
+  </form>
+</div>
+{% endblock %}

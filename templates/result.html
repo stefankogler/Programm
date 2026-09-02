@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Ergebnis: {{ objekt.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ objekt.name }}</h1>
+  <p class="hint">
+    Gespeichert am {{ objekt.erstellt_am }}
+    {% if objekt.dateiname %} &middot; Quelle: {{ objekt.dateiname }}{% endif %}
+  </p>
+
+  <h2>Kennzahlen</h2>
+  <div class="kpi-grid">
+    <div class="kpi">
+      <span class="kpi-value">{{ "%.2f"|format(objekt.ergebnisse.bruttomietrendite_pct) if objekt.ergebnisse.bruttomietrendite_pct is not none else "–" }} %</span>
+      <span class="kpi-label">Bruttomietrendite</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-value">{{ "%.2f"|format(objekt.ergebnisse.nettomietrendite_pct) if objekt.ergebnisse.nettomietrendite_pct is not none else "–" }} %</span>
+      <span class="kpi-label">Nettomietrendite</span>
+    </div>
+    <div class="kpi">
+      <span class="kpi-value">{{ objekt.ergebnisse.kaufpreisfaktor if objekt.ergebnisse.kaufpreisfaktor is not none else "–" }}</span>
+      <span class="kpi-label">Kaufpreisfaktor</span>
+    </div>
+    <div class="kpi {{ 'kpi-negative' if objekt.ergebnisse.cashflow_monat < 0 else 'kpi-positive' }}">
+      <span class="kpi-value">{{ "%.2f"|format(objekt.ergebnisse.cashflow_monat) }} €</span>
+      <span class="kpi-label">Cashflow / Monat</span>
+    </div>
+  </div>
+
+  <h2>Details</h2>
+  <table class="details">
+    <tr><td>Kaufpreis</td><td>{{ "%.2f"|format(objekt.inputs.kaufpreis) }} €</td></tr>
+    <tr><td>Kaufnebenkosten ({{ objekt.ergebnisse.kaufnebenkosten_pct }} %)</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaufnebenkosten) }} €</td></tr>
+    <tr><td>Gesamtkaufpreis</td><td>{{ "%.2f"|format(objekt.ergebnisse.gesamtkaufpreis) }} €</td></tr>
+    <tr><td>Kaufpreis pro m²</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaufpreis_pro_qm) if objekt.ergebnisse.kaufpreis_pro_qm is not none else "–" }} €</td></tr>
+    <tr><td>Jahresnettokaltmiete</td><td>{{ "%.2f"|format(objekt.inputs.jahresnettokaltmiete) }} €</td></tr>
+    <tr><td>Kaltmiete / Monat</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaltmiete_monat) }} €</td></tr>
+    <tr><td>Bewirtschaftungskosten p.a.</td><td>{{ "%.2f"|format(objekt.inputs.bewirtschaftungskosten) }} €</td></tr>
+    <tr><td>Darlehen</td><td>{{ "%.2f"|format(objekt.ergebnisse.darlehen) }} €</td></tr>
+    <tr><td>Annuität / Monat (Zins+Tilgung)</td><td>{{ "%.2f"|format(objekt.ergebnisse.annuitaet_monat) }} €</td></tr>
+    <tr><td>Instandhaltungsrücklage / Monat</td><td>{{ "%.2f"|format(objekt.ergebnisse.instandhaltungsruecklage_monat) }} €</td></tr>
+    <tr><td>Hausgeld nicht umlagefähig / Monat</td><td>{{ "%.2f"|format(objekt.inputs.hausgeld_nicht_umlagefaehig_monat) }} €</td></tr>
+    <tr><td><strong>Cashflow / Jahr</strong></td><td><strong>{{ "%.2f"|format(objekt.ergebnisse.cashflow_jahr) }} €</strong></td></tr>
+    <tr><td>Eigenkapital</td><td>{{ "%.2f"|format(objekt.inputs.eigenkapital) }} €</td></tr>
+    <tr><td>Eigenkapitalrendite (Cash-on-Cash)</td><td>{{ "%.2f"|format(objekt.ergebnisse.eigenkapitalrendite_pct) if objekt.ergebnisse.eigenkapitalrendite_pct is not none else "–" }} %</td></tr>
+  </table>
+
+  <p class="actions">
+    <a href="{{ url_for('index') }}">Weiteres Gutachten hochladen</a>
+    &middot;
+    <a href="{{ url_for('list_objekte') }}">Alle Objekte ansehen</a>
+  </p>
+</div>
+{% endblock %}
