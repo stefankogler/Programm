@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Sanierungsplaner: {{ objekt.name }}{% endblock %}
+{% block content %}
+{% set e = objekt.ergebnisse %}
+{% set i = objekt.inputs %}
+<div class="card">
+  <h1>{{ objekt.name }}</h1>
+  <div class="tabs">
+    <a href="{{ url_for('view_objekt', objekt_id=objekt.id) }}">Cockpit</a>
+    <a href="{{ url_for('objekt_verlauf', objekt_id=objekt.id) }}">Kennzahlen im Verlauf</a>
+    <a href="{{ url_for('objekt_bankgespraech', objekt_id=objekt.id) }}">Bankgespräch</a>
+    <a href="{{ url_for('objekt_sanierung', objekt_id=objekt.id) }}" class="active">Sanierungsplaner</a>
+    {% if i.airbnb.aktiv %}<a href="{{ url_for('objekt_airbnb', objekt_id=objekt.id) }}">Kurzzeitvermietung</a>{% endif %}
+  </div>
+
+  <h2 class="section-title">Erfasste Investitionen</h2>
+  {% if i.investitionen %}
+  <table class="objekt-list">
+    <thead>
+      <tr><th>Bezeichnung</th><th>Kosten</th><th>Steuerliche Behandlung</th><th>Wertsteigernd</th></tr>
+    </thead>
+    <tbody>
+      {% for inv in i.investitionen %}
+      <tr>
+        <td>{{ inv.name }}</td>
+        <td>{{ (inv.kosten)|eur }} €</td>
+        <td>
+          {% if inv.steuerlich == "sofort" %}Sofort abzugsfähig
+          {% elif inv.steuerlich == "jahre" %}Abschreibung über {{ inv.jahre }} Jahre ({{ (inv.kosten / inv.jahre)|eur }} €/Jahr)
+          {% else %}Ignoriert (kein Steuereffekt){% endif %}
+        </td>
+        <td>{{ "ja" if inv.wertsteigernd else "nein" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="hint">Keine Investitionen erfasst.</p>
+  {% endif %}
+
+  <h2 class="section-title">Auswirkung</h2>
+  <table class="details">
+    <tr><td>Investitionskosten gesamt</td><td>{{ (e.investitionen.kosten_gesamt)|eur }} €</td></tr>
+    <tr><td>davon sofort abzugsfähig (Cashflow-Effekt im Kaufjahr)</td><td>{{ (e.investitionen.sofort_abzugsfaehig_gesamt)|eur }} €</td></tr>
+    <tr><td>Zusätzliche Abschreibung p.a.</td><td>{{ (e.investitionen.afa_pro_jahr)|eur }} €</td></tr>
+    <tr><td>Gesamt-Abschreibung p.a. (Gebäude + Investitionen)</td><td>{{ (e.afa_jahr_gesamt)|eur }} €</td></tr>
+    <tr><td>davon wertsteigernd (erhöht Kaufpreis-Basis für Wertsteigerung)</td><td>{{ (e.investitionen.wertsteigernd_gesamt)|eur }} €</td></tr>
+    <tr><td>Wertbasis heute (Kaufpreis + wertsteigernde Investitionen)</td><td>{{ (e.wert_heute)|eur }} €</td></tr>
+    <tr><td>Gesamtinvestitionskosten (Kaufpreis + Nebenkosten + Investitionen)</td><td>{{ (e.gesamtinvestitionskosten)|eur }} €</td></tr>
+  </table>
+
+  <p class="hint" style="margin-top:1.5rem;">
+    Investitionen mit "Sofort abzugsfähig" mindern rechnerisch den Cashflow im Kaufjahr
+    (Erhaltungsaufwand), Investitionen mit "Abschreibung über Jahre" erhöhen stattdessen die
+    jährliche AfA über den gewählten Zeitraum (Herstellungsaufwand). "Ignoriert" wirkt sich
+    steuerlich gar nicht aus.
+  </p>
+
+  <p class="actions">
+    <a href="{{ url_for('index') }}">Neues Objekt anlegen, um Investitionen zu bearbeiten</a>
+  </p>
+</div>
+{% endblock %}

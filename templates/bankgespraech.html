@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Bankgespräch: {{ objekt.name }}{% endblock %}
+{% block content %}
+{% set e = objekt.ergebnisse %}
+{% set i = objekt.inputs %}
+<div class="card">
+  <h1>Unterlage für das Bankgespräch</h1>
+  <div class="tabs">
+    <a href="{{ url_for('view_objekt', objekt_id=objekt.id) }}">Cockpit</a>
+    <a href="{{ url_for('objekt_verlauf', objekt_id=objekt.id) }}">Kennzahlen im Verlauf</a>
+    <a href="{{ url_for('objekt_bankgespraech', objekt_id=objekt.id) }}" class="active">Bankgespräch</a>
+    <a href="{{ url_for('objekt_sanierung', objekt_id=objekt.id) }}">Sanierungsplaner</a>
+    {% if i.airbnb.aktiv %}<a href="{{ url_for('objekt_airbnb', objekt_id=objekt.id) }}">Kurzzeitvermietung</a>{% endif %}
+  </div>
+
+  <h2 class="section-title">Objekt</h2>
+  <table class="details">
+    <tr><td>Objekt</td><td>{{ objekt.name }}</td></tr>
+    <tr><td>Adresse</td><td>{{ i.objekt.adresse or "-" }}</td></tr>
+    <tr><td>Wohnfläche</td><td>{{ i.objekt.wohnflaeche_qm }} m²</td></tr>
+    <tr><td>Kaufjahr</td><td>{{ i.objekt.kaufjahr }}</td></tr>
+  </table>
+
+  <h2 class="section-title">Investition &amp; Finanzierungsbedarf</h2>
+  <table class="details">
+    <tr><td>Kaufpreis</td><td>{{ (i.kaufpreis)|eur }} €</td></tr>
+    <tr><td>Kaufnebenkosten</td><td>{{ (e.kaufnebenkosten.summe)|eur }} €</td></tr>
+    {% if e.investitionen.kosten_gesamt %}
+    <tr><td>Investitionen</td><td>{{ (e.investitionen.kosten_gesamt)|eur }} €</td></tr>
+    {% endif %}
+    <tr><td><strong>Gesamtinvestitionskosten</strong></td><td><strong>{{ (e.gesamtinvestitionskosten)|eur }} €</strong></td></tr>
+    <tr><td>Eigenkapital</td><td>{{ (e.finanzierung.eigenkapital)|eur }} €</td></tr>
+    <tr><td><strong>Beantragte Darlehenssumme</strong></td><td><strong>{{ (e.finanzierung.darlehenssumme)|eur }} €</strong></td></tr>
+    <tr><td>Beleihungsauslauf (Darlehen % Kaufpreis)</td><td>{{ e.finanzierung.finanzierungsquote_pct }} %</td></tr>
+  </table>
+
+  <h2 class="section-title">Tragfähigkeit</h2>
+  <table class="details">
+    <tr><td>Nettokaltmiete p.a.</td><td>{{ (e.kennzahlen_heute.nettokaltmiete_jahr)|eur }} €</td></tr>
+    <tr><td>Bruttomietrendite</td><td>{{ e.kennzahlen_heute.bruttomietrendite_pct }} %</td></tr>
+    <tr><td>Nettomietrendite</td><td>{{ e.kennzahlen_heute.nettomietrendite_pct }} %</td></tr>
+    <tr><td>Annuität (Zins &amp; Tilgung) pro Monat</td><td>{{ (e.finanzierung.annuitaet_monat)|eur }} €</td></tr>
+    <tr><td>Cashflow nach Steuern pro Monat (heute)</td><td>{{ (e.kennzahlen_heute.cashflow_nach_steuern_monat)|eur }} €</td></tr>
+    <tr><td>Eigenkapitalrendite p.a.</td><td>{{ e.kennzahlen_heute.eigenkapitalrendite_mit_wertsteigerung_pct }} %</td></tr>
+    <tr><td>Beleihungsreserve in {{ e.betrachtungsjahr }}</td><td>{{ (e.profi.beleihungsreserve_zukunft)|eur }} €</td></tr>
+  </table>
+
+  <p class="hint" style="margin-top:1.5rem;">Keine Gewähr für die Richtigkeit der Angaben. Ersetzt keine
+    fundierte Rechts-, Steuer- oder Finanzberatung.</p>
+
+  <p class="actions"><a href="javascript:window.print()">Drucken / als PDF speichern</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% if chart %}
+<div class="chart-wrap">
+  <svg viewBox="0 0 {{ chart.width }} {{ chart.height }}" class="chart-svg">
+    {% for t in chart.y_ticks %}
+    <line x1="{{ chart.padding }}" y1="{{ t.y }}" x2="{{ chart.width - chart.padding }}" y2="{{ t.y }}" class="chart-gridline" />
+    <text x="4" y="{{ t.y + 4 }}" class="chart-axis-label">{{ t.label }}</text>
+    {% endfor %}
+    {% for t in chart.x_ticks %}
+    <text x="{{ t.x }}" y="{{ chart.height - chart.padding + 16 }}" class="chart-axis-label" text-anchor="middle">{{ t.label }}</text>
+    {% endfor %}
+    {% for l in chart.linien %}
+    <polyline points="{{ l.points }}" fill="none" stroke="{{ l.farbe }}" stroke-width="2.5" />
+    {% endfor %}
+  </svg>
+  <div class="chart-legend">
+    {% for l in chart.linien %}
+    <span class="chart-legend-item"><span class="chart-legend-swatch" style="background:{{ l.farbe }};"></span>{{ l.label }}</span>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

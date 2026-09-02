@@ -1,62 +1,100 @@
 {% extends "base.html" %}
-{% block title %}Ergebnis: {{ objekt.name }}{% endblock %}
+{% block title %}Cockpit: {{ objekt.name }}{% endblock %}
 {% block content %}
+{% set e = objekt.ergebnisse %}
+{% set i = objekt.inputs %}
 <div class="card">
   <h1>{{ objekt.name }}</h1>
   <p class="hint">
-    Gespeichert am {{ objekt.erstellt_am }}
+    Kaufjahr {{ i.objekt.kaufjahr }} &middot; {{ i.objekt.wohnflaeche_qm }} m²
     {% if objekt.dateiname %} &middot; Quelle: {{ objekt.dateiname }}{% endif %}
   </p>
 
-  <h2>Kennzahlen</h2>
-  <div class="kpi-grid">
-    <div class="kpi">
-      <span class="kpi-value">{{ "%.2f"|format(objekt.ergebnisse.bruttomietrendite_pct) if objekt.ergebnisse.bruttomietrendite_pct is not none else "–" }} %</span>
-      <span class="kpi-label">Bruttomietrendite</span>
-    </div>
-    <div class="kpi">
-      <span class="kpi-value">{{ "%.2f"|format(objekt.ergebnisse.nettomietrendite_pct) if objekt.ergebnisse.nettomietrendite_pct is not none else "–" }} %</span>
-      <span class="kpi-label">Nettomietrendite</span>
-    </div>
-    <div class="kpi">
-      <span class="kpi-value">{{ objekt.ergebnisse.kaufpreisfaktor if objekt.ergebnisse.kaufpreisfaktor is not none else "–" }}</span>
-      <span class="kpi-label">Kaufpreisfaktor</span>
-    </div>
-    <div class="kpi {{ 'kpi-negative' if objekt.ergebnisse.cashflow_monat < 0 else 'kpi-positive' }}">
-      <span class="kpi-value">{{ "%.2f"|format(objekt.ergebnisse.cashflow_monat) }} €</span>
-      <span class="kpi-label">Cashflow / Monat</span>
-    </div>
+  <div class="tabs">
+    <a href="{{ url_for('view_objekt', objekt_id=objekt.id) }}" class="active">Cockpit</a>
+    <a href="{{ url_for('objekt_verlauf', objekt_id=objekt.id) }}">Kennzahlen im Verlauf</a>
+    <a href="{{ url_for('objekt_bankgespraech', objekt_id=objekt.id) }}">Bankgespräch</a>
+    <a href="{{ url_for('objekt_sanierung', objekt_id=objekt.id) }}">Sanierungsplaner</a>
+    {% if i.airbnb.aktiv %}<a href="{{ url_for('objekt_airbnb', objekt_id=objekt.id) }}">Kurzzeitvermietung</a>{% endif %}
   </div>
 
-  <h2>Details</h2>
+  <h2 class="section-title">Kennzahlen heute</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-value">{{ e.kennzahlen_heute.bruttomietrendite_pct }} %</span><span class="kpi-label">Bruttomietrendite</span></div>
+    <div class="kpi"><span class="kpi-value">{{ e.kennzahlen_heute.nettomietrendite_pct }} %</span><span class="kpi-label">Nettomietrendite</span></div>
+    <div class="kpi"><span class="kpi-value">{{ e.kennzahlen_heute.kaufpreisfaktor }}</span><span class="kpi-label">Kaufpreisfaktor</span></div>
+    <div class="kpi {{ 'kpi-negative' if e.kennzahlen_heute.cashflow_nach_steuern_monat < 0 else 'kpi-positive' }}">
+      <span class="kpi-value">{{ (e.kennzahlen_heute.cashflow_nach_steuern_monat)|eur }} €</span>
+      <span class="kpi-label">Cashflow nach Steuern / Monat</span>
+    </div>
+    <div class="kpi"><span class="kpi-value">{{ e.kennzahlen_heute.eigenkapitalrendite_mit_wertsteigerung_pct }} %</span><span class="kpi-label">Eigenkapitalrendite p.a.</span></div>
+  </div>
+
+  <h2 class="section-title">Kennzahlen in der Zukunft (Hochrechnung {{ e.betrachtungsjahr }}, {{ e.jahre_nach_kauf }} Jahre nach Kauf)</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-value">{{ (e.kennzahlen_zukunft.nettokaltmiete_jahr)|eur }} €</span><span class="kpi-label">Nettokaltmiete p.a.</span></div>
+    <div class="kpi"><span class="kpi-value">{{ (e.profi.wert_zukunft)|eur }} €</span><span class="kpi-label">Wert der Immobilie</span></div>
+    <div class="kpi {{ 'kpi-negative' if e.kennzahlen_zukunft.cashflow_nach_steuern_monat < 0 else 'kpi-positive' }}">
+      <span class="kpi-value">{{ (e.kennzahlen_zukunft.cashflow_nach_steuern_monat)|eur }} €</span>
+      <span class="kpi-label">Cashflow nach Steuern / Monat</span>
+    </div>
+    <div class="kpi"><span class="kpi-value">{{ e.kennzahlen_zukunft.eigenkapitalrendite_mit_wertsteigerung_pct }} %</span><span class="kpi-label">Eigenkapitalrendite p.a.</span></div>
+  </div>
+
+  <h2 class="section-title">Profi-Kennzahlen</h2>
   <table class="details">
-    {% if objekt.inputs.anzahl_einheiten %}<tr><td>Anzahl Einheiten</td><td>{{ objekt.inputs.anzahl_einheiten|int }}</td></tr>{% endif %}
-    {% if objekt.inputs.etage %}<tr><td>Geschoss / Etage</td><td>{{ objekt.inputs.etage }}</td></tr>{% endif %}
-    {% if objekt.inputs.restnutzungsdauer %}<tr><td>Restnutzungsdauer</td><td>{{ objekt.inputs.restnutzungsdauer|int }} Jahre</td></tr>{% endif %}
-    {% if objekt.inputs.bodenrichtwert %}<tr><td>Bodenrichtwert</td><td>{{ "%.0f"|format(objekt.inputs.bodenrichtwert) }} €/m²</td></tr>{% endif %}
-    {% if objekt.inputs.baujahr_modernisierung %}<tr><td>Modernisierung</td><td>{{ objekt.inputs.baujahr_modernisierung }}</td></tr>{% endif %}
-    {% if objekt.inputs.liegenschaftszins_pct %}<tr><td>Liegenschaftszins</td><td>{{ objekt.inputs.liegenschaftszins_pct }} %</td></tr>{% endif %}
-    {% if objekt.inputs.bewertungsverfahren %}<tr><td>Wertermittlungsverfahren</td><td>{{ objekt.inputs.bewertungsverfahren }}</td></tr>{% endif %}
-    <tr><td>Kaufpreis</td><td>{{ "%.2f"|format(objekt.inputs.kaufpreis) }} €</td></tr>
-    <tr><td>Kaufnebenkosten ({{ objekt.ergebnisse.kaufnebenkosten_pct }} %)</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaufnebenkosten) }} €</td></tr>
-    <tr><td>Gesamtkaufpreis</td><td>{{ "%.2f"|format(objekt.ergebnisse.gesamtkaufpreis) }} €</td></tr>
-    <tr><td>Kaufpreis pro m²</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaufpreis_pro_qm) if objekt.ergebnisse.kaufpreis_pro_qm is not none else "–" }} €</td></tr>
-    <tr><td>Jahresnettokaltmiete</td><td>{{ "%.2f"|format(objekt.inputs.jahresnettokaltmiete) }} €</td></tr>
-    <tr><td>Kaltmiete / Monat</td><td>{{ "%.2f"|format(objekt.ergebnisse.kaltmiete_monat) }} €</td></tr>
-    <tr><td>Bewirtschaftungskosten p.a.</td><td>{{ "%.2f"|format(objekt.inputs.bewirtschaftungskosten) }} €</td></tr>
-    <tr><td>Darlehen</td><td>{{ "%.2f"|format(objekt.ergebnisse.darlehen) }} €</td></tr>
-    <tr><td>Annuität / Monat (Zins+Tilgung)</td><td>{{ "%.2f"|format(objekt.ergebnisse.annuitaet_monat) }} €</td></tr>
-    <tr><td>Instandhaltungsrücklage / Monat</td><td>{{ "%.2f"|format(objekt.ergebnisse.instandhaltungsruecklage_monat) }} €</td></tr>
-    <tr><td>Hausgeld nicht umlagefähig / Monat</td><td>{{ "%.2f"|format(objekt.inputs.hausgeld_nicht_umlagefaehig_monat) }} €</td></tr>
-    <tr><td><strong>Cashflow / Jahr</strong></td><td><strong>{{ "%.2f"|format(objekt.ergebnisse.cashflow_jahr) }} €</strong></td></tr>
-    <tr><td>Eigenkapital</td><td>{{ "%.2f"|format(objekt.inputs.eigenkapital) }} €</td></tr>
-    <tr><td>Eigenkapitalrendite (Cash-on-Cash)</td><td>{{ "%.2f"|format(objekt.ergebnisse.eigenkapitalrendite_pct) if objekt.ergebnisse.eigenkapitalrendite_pct is not none else "–" }} %</td></tr>
+    <tr><td>Vermögenszuwachs bis {{ e.betrachtungsjahr }}</td><td class="{{ 'kpi-negative' if e.profi.vermoegenszuwachs_zukunft < 0 else 'kpi-positive' }}">{{ (e.profi.vermoegenszuwachs_zukunft)|eur }} €</td></tr>
+    <tr><td>Beleihungsreserve {{ e.betrachtungsjahr }}</td><td>{{ (e.profi.beleihungsreserve_zukunft)|eur }} €</td></tr>
+    <tr><td>Kontostand {{ e.betrachtungsjahr }} (kumulierter Cashflow − Eigenkapital)</td><td>{{ (e.profi.kontostand_zukunft)|eur }} €</td></tr>
+    <tr><td>Cashflow nach Steuern erstmals positiv</td><td>{{ e.break_even.cashflow_nach_steuern_erstmals_positiv_jahr }}</td></tr>
+    <tr><td>Kumulierter Cashflow inkl. Eigenkapital erstmals positiv</td><td>{{ e.break_even.kumulierter_cashflow_inkl_ek_erstmals_positiv_jahr or "später" }}</td></tr>
+    <tr>
+      <td>Zinsänderungsrisiko: Zinssatz für Cashflow = 0
+        <small class="field-note">Näherung, siehe Hinweis unten</small>
+      </td>
+      <td>{{ e.profi.zinsaenderungsrisiko.zinssatz_pct }} %</td>
+    </tr>
   </table>
 
+  <h2 class="section-title">Kaufnebenkosten &amp; Investition</h2>
+  <table class="details">
+    <tr><td>Kaufpreis</td><td>{{ (i.kaufpreis)|eur }} €</td></tr>
+    <tr><td>Kaufnebenkosten gesamt</td><td>{{ (e.kaufnebenkosten.summe)|eur }} €</td></tr>
+    <tr><td>&nbsp;&nbsp;davon Makler / Notar / Grundbuch / GrESt / Pfandrecht</td>
+        <td>{{ (e.kaufnebenkosten.makler)|eur }} / {{ (e.kaufnebenkosten.notar)|eur }} / {{ (e.kaufnebenkosten.grundbuch)|eur }} / {{ (e.kaufnebenkosten.grunderwerbsteuer)|eur }} / {{ (e.kaufnebenkosten.pfandrecht)|eur }} €</td></tr>
+    {% if e.investitionen.kosten_gesamt %}
+    <tr><td>Investitionen (Sanierung etc.)</td><td>{{ (e.investitionen.kosten_gesamt)|eur }} €</td></tr>
+    {% endif %}
+    <tr><td><strong>Gesamtinvestitionskosten</strong></td><td><strong>{{ (e.gesamtinvestitionskosten)|eur }} €</strong></td></tr>
+    <tr><td>AfA-Basis Gebäude</td><td>{{ (e.afa_basis_gebaeude)|eur }} €</td></tr>
+    <tr><td>Abschreibung (AfA) p.a. gesamt</td><td>{{ (e.afa_jahr_gesamt)|eur }} €</td></tr>
+  </table>
+
+  <h2 class="section-title">Finanzierung</h2>
+  <table class="details">
+    <tr><td>Eigenkapital</td><td>{{ (e.finanzierung.eigenkapital)|eur }} €</td></tr>
+    <tr><td>Darlehenssumme</td><td>{{ (e.finanzierung.darlehenssumme)|eur }} €</td></tr>
+    <tr><td>Darlehenssumme % Kaufpreis</td><td>{{ e.finanzierung.finanzierungsquote_pct }} %</td></tr>
+    <tr><td>Zinssatz gewichtet</td><td>{{ e.finanzierung.zins_gewichtet_pct }} %</td></tr>
+    <tr><td>Anfängliche Tilgung gewichtet</td><td>{{ e.finanzierung.tilgung_gewichtet_pct }} %</td></tr>
+    <tr><td>Annuität pro Monat</td><td>{{ (e.finanzierung.annuitaet_monat)|eur }} €</td></tr>
+    {% for t in e.finanzierung.tranchen %}
+    <tr><td>Darlehen {{ loop.index }}: Volltilgung</td><td>{{ i.objekt.kaufjahr + t.volltilgung_jahr_index if t.volltilgung_jahr_index is not none else "> 30 Jahre" }}</td></tr>
+    {% endfor %}
+  </table>
+
+  <p class="hint" style="margin-top:1.5rem;">
+    Hinweis: Alle Formeln wurden anhand der bereitgestellten Vorlage nachgebaut und mit einem
+    Beispielobjekt auf den Euro genau gegengeprüft. Einzige Ausnahme: "Zinsänderungsrisiko" -
+    dafür ließ sich aus dem kopierten Vorlagentext keine widerspruchsfreie Formel rekonstruieren,
+    hier wird eine plausible Ersatzrechnung verwendet (Zinssatz, bei dem der operative Cashflow
+    vor Steuern auf 0 sinkt).
+  </p>
+
   <p class="actions">
-    <a href="{{ url_for('index') }}">Weiteres Gutachten hochladen</a>
+    <a href="{{ url_for('index') }}">Weiteres Objekt anlegen</a>
     &middot;
-    <a href="{{ url_for('list_objekte') }}">Alle Objekte ansehen</a>
+    <a href="{{ url_for('list_objekte') }}">Alle Objekte</a>
   </p>
 </div>
 {% endblock %}

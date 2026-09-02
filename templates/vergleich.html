@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Szenarien-Vergleich{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Szenarien-Vergleich</h1>
+
+  {% if not objekte %}
+  <p class="hint">Noch keine Objekte gespeichert. <a href="{{ url_for('index') }}">Jetzt ein Objekt anlegen</a>.</p>
+  {% else %}
+  <form method="get" class="dropform" style="flex-wrap:wrap;">
+    {% for o in objekte %}
+    <label class="checkbox-label">
+      <input type="checkbox" name="ids" value="{{ o.id }}" {{ "checked" if o in ausgewaehlt }}
+        onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()"> {{ o.name }}
+    </label>
+    {% endfor %}
+  </form>
+
+  {% if ausgewaehlt %}
+  <div style="overflow-x:auto; margin-top:1.5rem;">
+  <table class="verlauf">
+    <tr>
+      <th>Kennzahl</th>
+      {% for o in ausgewaehlt %}<th>{{ o.name }}</th>{% endfor %}
+    </tr>
+    <tr><td>Kaufpreis</td>{% for o in ausgewaehlt %}<td>{{ (o.inputs.kaufpreis)|eur }} €</td>{% endfor %}</tr>
+    <tr><td>Gesamtinvestitionskosten</td>{% for o in ausgewaehlt %}<td>{{ (o.ergebnisse.gesamtinvestitionskosten)|eur }} €</td>{% endfor %}</tr>
+    <tr><td>Eigenkapital</td>{% for o in ausgewaehlt %}<td>{{ (o.ergebnisse.finanzierung.eigenkapital)|eur }} €</td>{% endfor %}</tr>
+    <tr><td>Bruttomietrendite</td>{% for o in ausgewaehlt %}<td>{{ o.ergebnisse.kennzahlen_heute.bruttomietrendite_pct }} %</td>{% endfor %}</tr>
+    <tr><td>Nettomietrendite</td>{% for o in ausgewaehlt %}<td>{{ o.ergebnisse.kennzahlen_heute.nettomietrendite_pct }} %</td>{% endfor %}</tr>
+    <tr><td>Kaufpreisfaktor</td>{% for o in ausgewaehlt %}<td>{{ o.ergebnisse.kennzahlen_heute.kaufpreisfaktor }}</td>{% endfor %}</tr>
+    <tr><td>Cashflow n. Steuern / Monat (heute)</td>{% for o in ausgewaehlt %}<td class="{{ 'kpi-negative' if o.ergebnisse.kennzahlen_heute.cashflow_nach_steuern_monat < 0 else 'kpi-positive' }}">{{ (o.ergebnisse.kennzahlen_heute.cashflow_nach_steuern_monat)|eur }} €</td>{% endfor %}</tr>
+    <tr><td>Eigenkapitalrendite p.a.</td>{% for o in ausgewaehlt %}<td>{{ o.ergebnisse.kennzahlen_heute.eigenkapitalrendite_mit_wertsteigerung_pct }} %</td>{% endfor %}</tr>
+    <tr><td>Vermögenszuwachs bis {{ ausgewaehlt[0].ergebnisse.betrachtungsjahr }}</td>{% for o in ausgewaehlt %}<td>{{ (o.ergebnisse.profi.vermoegenszuwachs_zukunft)|eur }} €</td>{% endfor %}</tr>
+    <tr><td>Beleihungsreserve {{ ausgewaehlt[0].ergebnisse.betrachtungsjahr }}</td>{% for o in ausgewaehlt %}<td>{{ (o.ergebnisse.profi.beleihungsreserve_zukunft)|eur }} €</td>{% endfor %}</tr>
+    <tr><td>Kum. Cashflow inkl. EK erstmals positiv</td>{% for o in ausgewaehlt %}<td>{{ o.ergebnisse.break_even.kumulierter_cashflow_inkl_ek_erstmals_positiv_jahr or "später" }}</td>{% endfor %}</tr>
+  </table>
+  </div>
+  {% else %}
+  <p class="hint">Objekte oben auswählen, um sie zu vergleichen.</p>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

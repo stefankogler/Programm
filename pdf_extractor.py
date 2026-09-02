@@ -10,8 +10,6 @@ import re
 
 import pdfplumber
 
-import grunderwerbsteuer
-
 # Reihenfolge der Labels ist relevant: zuerst die spezifischsten Begriffe.
 LABELS = {
     "kaufpreis": [
@@ -135,11 +133,6 @@ def extract_address(text: str):
     return None
 
 
-def extract_plz(text: str):
-    match = PLZ_ORT_RE.search(text)
-    return match.group(1) if match else None
-
-
 def extract_fields(text: str) -> dict:
     result = {}
 
@@ -199,16 +192,5 @@ def extract_fields(text: str) -> dict:
 
     result["etage"] = _find_text_near_label(text, LABELS["etage"])
     result["bewertungsverfahren"] = _find_text_near_label(text, LABELS["bewertungsverfahren"])
-
-    # Grunderwerbsteuer automatisch anhand der im Gutachten gefundenen PLZ
-    # vorschlagen (Näherung, siehe grunderwerbsteuer.py) - der Nutzer kann
-    # den Wert im Formular jederzeit überschreiben.
-    plz = extract_plz(text)
-    zuordnung = grunderwerbsteuer.grunderwerbsteuer_fuer_plz(plz) if plz else None
-    if zuordnung:
-        result["bundesland"], result["grunderwerbsteuer_pct"] = zuordnung
-    else:
-        result["bundesland"] = None
-        result["grunderwerbsteuer_pct"] = None
 
     return result

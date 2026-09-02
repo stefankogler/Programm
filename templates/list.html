@@ -4,7 +4,7 @@
 <div class="card">
   <h1>Gespeicherte Objekte</h1>
   {% if not objekte %}
-    <p class="hint">Noch keine Objekte berechnet. <a href="{{ url_for('index') }}">Jetzt ein Gutachten hochladen</a>.</p>
+    <p class="hint">Noch keine Objekte berechnet. <a href="{{ url_for('index') }}">Jetzt ein Objekt anlegen</a>.</p>
   {% else %}
   <table class="objekt-list">
     <thead>
@@ -13,7 +13,7 @@
         <th>Kaufpreis</th>
         <th>Bruttorendite</th>
         <th>Nettorendite</th>
-        <th>Cashflow / Monat</th>
+        <th>Cashflow n. Steuern / Monat</th>
         <th>Erstellt am</th>
         <th></th>
       </tr>
@@ -22,10 +22,10 @@
       {% for o in objekte %}
       <tr>
         <td><a href="{{ url_for('view_objekt', objekt_id=o.id) }}">{{ o.name }}</a></td>
-        <td>{{ "%.0f"|format(o.inputs.kaufpreis) }} €</td>
-        <td>{{ "%.2f"|format(o.ergebnisse.bruttomietrendite_pct) if o.ergebnisse.bruttomietrendite_pct is not none else "–" }} %</td>
-        <td>{{ "%.2f"|format(o.ergebnisse.nettomietrendite_pct) if o.ergebnisse.nettomietrendite_pct is not none else "–" }} %</td>
-        <td class="{{ 'kpi-negative' if o.ergebnisse.cashflow_monat < 0 else 'kpi-positive' }}">{{ "%.2f"|format(o.ergebnisse.cashflow_monat) }} €</td>
+        <td>{{ (o.inputs.kaufpreis)|eur }} €</td>
+        <td>{{ o.ergebnisse.kennzahlen_heute.bruttomietrendite_pct }} %</td>
+        <td>{{ o.ergebnisse.kennzahlen_heute.nettomietrendite_pct }} %</td>
+        <td class="{{ 'kpi-negative' if o.ergebnisse.kennzahlen_heute.cashflow_nach_steuern_monat < 0 else 'kpi-positive' }}">{{ (o.ergebnisse.kennzahlen_heute.cashflow_nach_steuern_monat)|eur }} €</td>
         <td>{{ o.erstellt_am }}</td>
         <td>
           <form action="{{ url_for('delete_objekt', objekt_id=o.id) }}" method="post" onsubmit="return confirm('Objekt wirklich löschen?');">

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Kennzahlen im Verlauf: {{ objekt.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ objekt.name }}</h1>
+  <div class="tabs">
+    <a href="{{ url_for('view_objekt', objekt_id=objekt.id) }}">Cockpit</a>
+    <a href="{{ url_for('objekt_verlauf', objekt_id=objekt.id) }}" class="active">Kennzahlen im Verlauf</a>
+    <a href="{{ url_for('objekt_bankgespraech', objekt_id=objekt.id) }}">Bankgespräch</a>
+    <a href="{{ url_for('objekt_sanierung', objekt_id=objekt.id) }}">Sanierungsplaner</a>
+    {% if objekt.inputs.airbnb.aktiv %}<a href="{{ url_for('objekt_airbnb', objekt_id=objekt.id) }}">Kurzzeitvermietung</a>{% endif %}
+  </div>
+
+  <h2 class="section-title">Wert der Immobilie vs. Restschuld</h2>
+  {% set chart = wert_chart %}
+  {% include "_chart.html" %}
+
+  <h2 class="section-title">Kumulierter Cashflow und Kontostand</h2>
+  {% set chart = cashflow_chart %}
+  {% include "_chart.html" %}
+
+  <h2 class="section-title">Tabelle</h2>
+  <div style="overflow-x:auto;">
+  <table class="verlauf">
+    <tr>
+      <th>Jahr</th><th>Nettokaltmiete p.a.</th><th>Cashflow n. Steuern p.a.</th>
+      <th>Kum. Cashflow</th><th>Restschuld</th><th>Wert Immobilie</th>
+      <th>Beleihungsreserve</th><th>Kontostand</th>
+    </tr>
+    {% for z in verlauf %}
+    <tr>
+      <td>{{ z.jahr }}</td>
+      <td>{{ (z.nettokaltmiete_jahr)|eur }} €</td>
+      <td>{{ (z.cashflow_nach_steuern_jahr)|eur }} €</td>
+      <td>{{ (z.kumulierter_cashflow)|eur }} €</td>
+      <td>{{ (z.restschuld)|eur }} €</td>
+      <td>{{ (z.wert_immobilie)|eur }} €</td>
+      <td>{{ (z.beleihungsreserve)|eur }} €</td>
+      <td>{{ (z.kontostand)|eur }} €</td>
+    </tr>
+    {% endfor %}
+  </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Kurzzeitvermietung: {{ objekt.name }}{% endblock %}
+{% block content %}
+{% set e = objekt.ergebnisse %}
+{% set a = e.airbnb %}
+<div class="card">
+  <h1>{{ objekt.name }} - Kurzzeitvermietung</h1>
+  <div class="tabs">
+    <a href="{{ url_for('view_objekt', objekt_id=objekt.id) }}">Cockpit</a>
+    <a href="{{ url_for('objekt_verlauf', objekt_id=objekt.id) }}">Kennzahlen im Verlauf</a>
+    <a href="{{ url_for('objekt_bankgespraech', objekt_id=objekt.id) }}">Bankgespräch</a>
+    <a href="{{ url_for('objekt_sanierung', objekt_id=objekt.id) }}">Sanierungsplaner</a>
+    <a href="{{ url_for('objekt_airbnb', objekt_id=objekt.id) }}" class="active">Kurzzeitvermietung</a>
+  </div>
+
+  <h2 class="section-title">Vergleich Langzeit vs. Kurzzeit</h2>
+  <table class="details">
+    <tr><td></td><td>Langzeit</td><td>Kurzzeit</td><td>Differenz</td></tr>
+    <tr><td>Erlös pro Monat</td><td>{{ (a.vergleich.langzeit.erloes_monat)|eur }} €</td><td>{{ (a.vergleich.kurzzeit.erloes_monat)|eur }} €</td><td>{{ (a.vergleich.kurzzeit.erloes_monat - a.vergleich.langzeit.erloes_monat)|eur }} €</td></tr>
+    <tr><td>Bewirtschaftungskosten pro Monat</td><td>{{ (a.vergleich.langzeit.kosten_monat)|eur }} €</td><td>{{ (a.vergleich.kurzzeit.kosten_monat)|eur }} €</td><td>-</td></tr>
+    <tr><td>Ergebnis vor Finanzierung / Monat</td><td>{{ (a.vergleich.langzeit.ergebnis_monat)|eur }} €</td><td>{{ (a.vergleich.kurzzeit.ergebnis_monat)|eur }} €</td><td>{{ (a.vergleich.differenz_ergebnis_monat)|eur }} €</td></tr>
+    <tr><td>Bruttorendite auf Gesamtinvestition</td><td>{{ a.vergleich.langzeit.bruttorendite_pct }} %</td><td>{{ a.vergleich.kurzzeit.bruttorendite_pct }} %</td><td>-</td></tr>
+    <tr><td>Nettorendite auf Gesamtinvestition</td><td>{{ a.vergleich.langzeit.nettorendite_pct }} %</td><td>{{ a.vergleich.kurzzeit.nettorendite_pct }} %</td><td>-</td></tr>
+  </table>
+
+  <h2 class="section-title">Kurzzeitvermietung - Monatswerte</h2>
+  <div style="overflow-x:auto;">
+  <table class="verlauf">
+    <tr>
+      <th>Monat</th><th>Verfügb. Nächte</th><th>Belegte Nächte</th><th>Beherbergungserlös</th>
+      <th>Buchungen</th><th>Reinigungserlöse</th><th>Gesamterlös</th><th>Betriebskosten</th><th>Ergebnis</th>
+    </tr>
+    {% for m in a.jahr.monate %}
+    <tr>
+      <td>{{ m.monat }}</td>
+      <td>{{ m.verfuegbare_naechte }}</td>
+      <td>{{ m.belegte_naechte }}</td>
+      <td>{{ (m.beherbergungserloes)|eur }} €</td>
+      <td>{{ m.anzahl_buchungen }}</td>
+      <td>{{ (m.reinigungserloese)|eur }} €</td>
+      <td>{{ (m.gesamterloes)|eur }} €</td>
+      <td>{{ (m.summe_betriebskosten)|eur }} €</td>
+      <td>{{ (m.betriebsergebnis)|eur }} €</td>
+    </tr>
+    {% endfor %}
+    <tr>
+      <td><strong>Jahr</strong></td><td></td><td></td><td></td><td></td><td></td>
+      <td><strong>{{ (a.jahr.gesamterloes_jahr)|eur }} €</strong></td>
+      <td><strong>{{ (a.jahr.betriebskosten_jahr)|eur }} €</strong></td>
+      <td><strong>{{ (a.jahr.betriebsergebnis_jahr)|eur }} €</strong></td>
+    </tr>
+  </table>
+  </div>
+
+  <h2 class="section-title">Steuerliche Hinweise Österreich (Kleinunternehmerregelung)</h2>
+  <table class="details">
+    <tr><td>Steuerpflichtiger Umsatz p.a.</td><td>{{ (a.steuerhinweis.umsatz_jahr)|eur }} €</td></tr>
+    <tr><td>USt-Kleinunternehmergrenze (brutto)</td><td>{{ a.steuerhinweis.kleinunternehmergrenze }} €</td></tr>
+    <tr><td>Toleranzgrenze (+10 %)</td><td>{{ (a.steuerhinweis.toleranzgrenze)|eur }} €</td></tr>
+    <tr><td>Kleinunternehmerregelung anwendbar</td><td>{{ "ja" if a.steuerhinweis.kleinunternehmerregelung_anwendbar else "nein - USt-Pflicht prüfen" }}</td></tr>
+  </table>
+  <p class="hint">
+    Kleinunternehmerregelung: keine USt auf die Beherbergungsleistung, dafür kein Vorsteuerabzug.
+    Beherbergung unterliegt regulär 10 % USt (nicht 20 %). Kurzzeitvermietung mit Zusatzleistungen
+    (Reinigung, Wäsche, Check-in) gilt in Österreich regelmäßig als gewerbliche Beherbergung, nicht
+    als Vermietung: Gewerbeschein, SVS-Pflicht, ggf. Kommunalsteuer, Gebäude-AfA dann 2,5 % statt
+    1,5 % p.a. Mehrere Bundesländer beschränken die touristische Kurzzeitvermietung von Wohnraum
+    (z. B. Wien, Salzburg, Tirol) - Flächenwidmung und Landesrecht prüfen. Keine Gewähr, ersetzt
+    keine Rechts-/Steuerberatung.
+  </p>
+</div>
+{% endblock %}

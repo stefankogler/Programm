@@ -1,116 +1,261 @@
 {% extends "base.html" %}
-{% block title %}Werte prüfen{% endblock %}
+{% block title %}Cockpit-Eingabe{% endblock %}
 {% block content %}
 <div class="card">
-  <h1>Erkannte Werte prüfen</h1>
+  <h1>Objekt-Cockpit</h1>
   <p class="hint">
-    Aus <strong>{{ dateiname }}</strong> automatisch herausgelesen. Gutachten sind
-    unterschiedlich aufgebaut &ndash; bitte alle Werte kontrollieren und wo nötig
-    korrigieren, bevor du weitergehst.
+    Aus <strong>{{ dateiname }}</strong> automatisch herausgelesen, wo möglich.
+    Gutachten sind unterschiedlich aufgebaut - bitte alle Werte kontrollieren.
     {% if not text_found %}
       <br><strong>Hinweis:</strong> Aus dem PDF konnte kein Text extrahiert werden
-      (vermutlich ein eingescanntes Dokument ohne Texterkennung). Bitte alle Werte
-      manuell eintragen.
+      (vermutlich ein eingescanntes Dokument). Bitte alle Werte manuell eintragen.
     {% endif %}
   </p>
 
-  <form action="{{ url_for('do_calculate') }}" method="post" class="grid-form">
+  <form action="{{ url_for('berechnen') }}" method="post" class="grid-form">
     <input type="hidden" name="dateiname" value="{{ dateiname }}">
 
     <fieldset>
-      <legend>Objekt</legend>
+      <legend>Objekt und Kaufdatum</legend>
       <label>Name / Bezeichnung
-        <input type="text" name="name" value="{{ extracted.adresse or '' }}" placeholder="z. B. Musterstraße 1, 12345 Musterstadt">
+        <input type="text" name="name" value="{{ extracted.adresse or '' }}">
       </label>
-      <label>{{ field_labels.adresse }}
-        <input type="text" name="adresse" value="{{ extracted.adresse or '' }}">
+      <label>Adresse / Lage
+        <input type="text" name="objekt_adresse" value="{{ extracted.adresse or '' }}">
       </label>
-      <label>{{ field_labels.baujahr }}
-        <input type="number" name="baujahr" value="{{ extracted.baujahr or '' }}">
+      <label>Kürzel
+        <input type="text" name="objekt_kuerzel">
       </label>
-      <label>{{ field_labels.zimmer }}
-        <input type="text" name="zimmer" value="{{ extracted.zimmer or '' }}">
+      <label>Kaufjahr *
+        <input type="number" name="objekt_kaufjahr" value="2026" required>
       </label>
-      <label>{{ field_labels.wohnflaeche }}
-        <input type="text" name="wohnflaeche" value="{{ extracted.wohnflaeche or '' }}">
+      <label>Wohnfläche (m²) *
+        <input type="text" name="objekt_wohnflaeche_qm" value="{{ extracted.wohnflaeche or '' }}" required>
       </label>
-      <label>{{ field_labels.grundstuecksflaeche }}
-        <input type="text" name="grundstuecksflaeche" value="{{ extracted.grundstuecksflaeche or '' }}">
-      </label>
-      <label>{{ field_labels.anzahl_einheiten }}
-        <input type="text" name="anzahl_einheiten" value="{{ extracted.anzahl_einheiten or '' }}">
-      </label>
-      <label>{{ field_labels.etage }}
-        <input type="text" name="etage" value="{{ extracted.etage or '' }}">
-      </label>
-      <label>{{ field_labels.bewertungsverfahren }}
-        <input type="text" name="bewertungsverfahren" value="{{ extracted.bewertungsverfahren or '' }}">
-      </label>
-      <label>{{ field_labels.restnutzungsdauer }}
-        <input type="text" name="restnutzungsdauer" value="{{ extracted.restnutzungsdauer or '' }}">
-      </label>
-      <label>{{ field_labels.bodenrichtwert }}
-        <input type="text" name="bodenrichtwert" value="{{ extracted.bodenrichtwert or '' }}">
-      </label>
-      <label>{{ field_labels.baujahr_modernisierung }}
-        <input type="number" name="baujahr_modernisierung" value="{{ extracted.baujahr_modernisierung or '' }}">
-      </label>
-      <label>{{ field_labels.liegenschaftszins_pct }}
-        <input type="text" name="liegenschaftszins_pct" value="{{ extracted.liegenschaftszins_pct or '' }}">
+      <label>Stellplätze
+        <input type="number" name="objekt_stellplaetze" value="0">
       </label>
     </fieldset>
 
     <fieldset>
-      <legend>Kaufpreis &amp; Miete</legend>
-      <label>{{ field_labels.kaufpreis }} *
+      <legend>Kaufpreis und Kaufnebenkosten (Österreich)</legend>
+      <label>Kaufpreis (€) *
         <input type="text" name="kaufpreis" value="{{ extracted.kaufpreis or '' }}" required>
       </label>
-      <label>{{ field_labels.jahresnettokaltmiete }} *
-        <input type="text" name="jahresnettokaltmiete" value="{{ extracted.jahresnettokaltmiete or '' }}" required>
-      </label>
-      <label>{{ field_labels.bewirtschaftungskosten }}
-        <input type="text" name="bewirtschaftungskosten" value="{{ extracted.bewirtschaftungskosten or '' }}">
-      </label>
-    </fieldset>
-
-    <fieldset>
-      <legend>Kaufnebenkosten</legend>
-      <label>Grunderwerbsteuer (%)
-        <input type="text" name="grunderwerbsteuer_pct" value="{{ financing.grunderwerbsteuer_pct }}">
-        {% if grunderwerbsteuer_auto %}
-          <small class="field-note">automatisch erkannt: {{ extracted.bundesland }}</small>
-        {% else %}
-          <small class="field-note">Bundesland nicht erkannt, bitte prüfen</small>
-        {% endif %}
-      </label>
-      <label>Notar &amp; Grundbuch (%)
-        <input type="text" name="notar_grundbuch_pct" value="{{ financing.notar_grundbuch_pct }}">
-      </label>
       <label>Makler (%)
-        <input type="text" name="makler_pct" value="{{ financing.makler_pct }}">
+        <input type="text" name="nk_makler_pct" value="{{ defaults.nk_makler_pct }}">
+      </label>
+      <label>Notar (%)
+        <input type="text" name="nk_notar_pct" value="{{ defaults.nk_notar_pct }}">
+      </label>
+      <label>Grundbucheintragungsgeb. (%)
+        <input type="text" name="nk_grundbuch_pct" value="{{ defaults.nk_grundbuch_pct }}">
+      </label>
+      <label>Grunderwerbsteuer (%)
+        <input type="text" name="nk_grunderwerbsteuer_pct" value="{{ defaults.nk_grunderwerbsteuer_pct }}">
+        <small class="field-note">Österreich: pauschal 3,5 %</small>
+      </label>
+      <label>Sonstige (%)
+        <input type="text" name="nk_sonstige_pct" value="{{ defaults.nk_sonstige_pct }}">
+      </label>
+      <label>Pfandrechtseintragungsgeb. (%)
+        <input type="text" name="nk_pfandrecht_pct" value="{{ defaults.nk_pfandrecht_pct }}">
+        <small class="field-note">bezieht sich auf die Darlehenssumme, nicht den Kaufpreis</small>
       </label>
     </fieldset>
 
     <fieldset>
-      <legend>Finanzierung</legend>
+      <legend>Anfängliche Investitionen / Sanierungsplaner (bis zu 4 Positionen)</legend>
+      {% for i in range(1, 5) %}
+      <div class="repeat-row">
+        <label>Bezeichnung {{ i }}
+          <input type="text" name="inv{{ i }}_name" placeholder="z. B. Sanierung">
+        </label>
+        <label>Kosten (€)
+          <input type="text" name="inv{{ i }}_kosten">
+        </label>
+        <label>Steuerliche Behandlung
+          <select name="inv{{ i }}_steuerlich">
+            <option value="ignorieren">Ignorieren</option>
+            <option value="sofort">Sofort abzugsfähig</option>
+            <option value="jahre">Abschreibung über Jahre</option>
+          </select>
+        </label>
+        <label>Abschreibungsdauer (Jahre)
+          <input type="number" name="inv{{ i }}_jahre" value="1">
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" name="inv{{ i }}_wertsteigernd"> wertsteigernd
+        </label>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Miete pro Monat</legend>
+      <label>Kaltmiete pro m² (€)
+        <input type="text" name="miete_kaltmiete_pro_qm" value="{{ kaltmiete_pro_qm or '' }}">
+      </label>
+      <label>Miete je Stellplatz (€)
+        <input type="text" name="miete_stellplatz_miete" value="0">
+      </label>
+      <label>Sonstige Miete (€)
+        <input type="text" name="miete_sonstige_miete" value="0">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Steuern</legend>
+      <label>AfA-Satz (%)
+        <input type="text" name="steuern_afa_satz_pct" value="{{ defaults.steuern_afa_satz_pct }}">
+        <small class="field-note">1,5 % Wohnraum, 2,5 % gewerbliche Kurzzeitvermietung</small>
+      </label>
+      <label>Anteil Gebäude am Kaufpreis (%)
+        <input type="text" name="steuern_anteil_gebaeude_pct" value="{{ defaults.steuern_anteil_gebaeude_pct }}">
+      </label>
+      <label>Persönlicher Grenzsteuersatz (%)
+        <input type="text" name="steuern_grenzsteuersatz_pct" value="{{ defaults.steuern_grenzsteuersatz_pct }}">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rücklagen</legend>
+      <label>Kalkulatorischer Mietausfall (%)
+        <input type="text" name="ruecklagen_mietausfall_pct" value="{{ defaults.ruecklagen_mietausfall_pct }}">
+      </label>
+      <label>Eigene Instandhaltungsrücklage (€/m²/Jahr)
+        <input type="text" name="ruecklagen_eigene_instandhaltung_pro_qm_jahr" value="{{ defaults.ruecklagen_eigene_instandhaltung_pro_qm_jahr }}">
+      </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bewirtschaftungskosten pro Monat</legend>
+      <label>Betriebskosten insgesamt (€)
+        <input type="text" name="bk_betriebskosten_gesamt_monat" value="{{ extracted.bewirtschaftungskosten and (extracted.bewirtschaftungskosten / 12)|round(2) or '' }}">
+      </label>
+      <label>davon Reparaturrücklage (€)
+        <input type="text" name="bk_reparaturruecklage_monat" value="0">
+      </label>
+      {% for i in range(1, 5) %}
+      <label>Sonstige umlegbare Kosten {{ i }} (€)
+        <input type="text" name="sonst_uml{{ i }}_betrag" value="0">
+      </label>
+      {% endfor %}
+      {% for i in range(1, 5) %}
+      <label>Sonstige nicht umlegbare Kosten {{ i }} (€)
+        <input type="text" name="sonst_nichtuml{{ i }}_betrag" value="0">
+      </label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Finanzierung (bis zu 4 Darlehen)</legend>
       <label>Eigenkapital (€)
-        <input type="text" name="eigenkapital" value="{{ financing.eigenkapital }}">
+        <input type="text" name="eigenkapital" value="0">
       </label>
-      <label>Zinssatz (% p.a.)
-        <input type="text" name="zinssatz_pct" value="{{ financing.zinssatz_pct }}">
+      {% for i in range(1, 5) %}
+      <div class="repeat-row">
+        <label>Darlehen {{ i }} Summe (€)
+          <input type="text" name="darlehen{{ i }}_summe" value="{{ '0' if i > 1 else '' }}">
+        </label>
+        <label>Zinssatz (%)
+          <input type="text" name="darlehen{{ i }}_zins_pct" value="3.5">
+        </label>
+        <label>Anfängliche Tilgung (%)
+          <input type="text" name="darlehen{{ i }}_tilgung_pct" value="3.0">
+        </label>
+      </div>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Prognose</legend>
+      <label>Kostensteigerung p.a. (%)
+        <input type="text" name="prognose_kostensteigerung_pct" value="{{ defaults.prognose_kostensteigerung_pct }}">
       </label>
-      <label>Anfängliche Tilgung (% p.a.)
-        <input type="text" name="tilgungssatz_pct" value="{{ financing.tilgungssatz_pct }}">
+      <label>Mietsteigerung p.a. (%)
+        <input type="text" name="prognose_mietsteigerung_pct" value="{{ defaults.prognose_mietsteigerung_pct }}">
       </label>
-      <label>Hausgeld nicht umlagefähig (€/Monat)
-        <input type="text" name="hausgeld_nicht_umlagefaehig_monat" value="{{ financing.hausgeld_nicht_umlagefaehig_monat }}">
+      <label>Wertsteigerung p.a. (%)
+        <input type="text" name="prognose_wertsteigerung_pct" value="{{ defaults.prognose_wertsteigerung_pct }}">
       </label>
-      <label>Instandhaltungsrücklage (€/m²/Jahr)
-        <input type="text" name="instandhaltungsruecklage_qm_jahr" value="{{ financing.instandhaltungsruecklage_qm_jahr }}">
+      <label>Hochrechnung für das Jahr
+        <input type="number" name="prognose_betrachtungsjahr" value="2029">
       </label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Kurzzeitvermietung / Airbnb (optional, nur Eigentum)</legend>
+      <label class="checkbox-label">
+        <input type="checkbox" name="airbnb_aktiv" id="airbnb_aktiv"> Vergleichsrechnung aktivieren
+      </label>
+      <div id="airbnb-block" class="airbnb-block">
+        <label>Ø Aufenthaltsdauer (Nächte)
+          <input type="text" name="airbnb_aufenthaltsdauer_naechte" value="3">
+        </label>
+        <label>Reinigungspauschale (Erlös, €)
+          <input type="text" name="airbnb_reinigungspauschale_erloes" value="80">
+        </label>
+        <label>Ortstaxe pro Nacht/Person (€)
+          <input type="text" name="airbnb_ortstaxe_pro_nacht_person" value="2">
+        </label>
+        <label>Ø Personen pro Buchung
+          <input type="text" name="airbnb_personen_pro_buchung" value="2">
+        </label>
+        <label>Plattformgebühr (% vom Erlös)
+          <input type="text" name="airbnb_plattformgebuehr_pct" value="3">
+        </label>
+        <label>Reinigungskosten je Wechsel (€)
+          <input type="text" name="airbnb_reinigungskosten_je_wechsel" value="80">
+        </label>
+        <label>Wäsche/Verbrauchsmaterial je Buchung (€)
+          <input type="text" name="airbnb_waesche_je_buchung" value="40">
+        </label>
+        <label>Verwaltung/Co-Host (% vom Erlös)
+          <input type="text" name="airbnb_verwaltung_pct" value="0">
+        </label>
+        <label>Strom/Gas/Wasser pro Monat (€)
+          <input type="text" name="airbnb_strom_monat" value="100">
+        </label>
+        <label>Internet/TV/Streaming pro Monat (€)
+          <input type="text" name="airbnb_internet_monat" value="35">
+        </label>
+        <label>Versicherung/Gewerbe pro Monat (€)
+          <input type="text" name="airbnb_versicherung_monat" value="25">
+        </label>
+        <label>Software/Channel Manager pro Monat (€)
+          <input type="text" name="airbnb_software_monat" value="0">
+        </label>
+        <label>Sonstige Kosten pro Monat (€)
+          <input type="text" name="airbnb_sonstige_monat" value="0">
+        </label>
+
+        <div class="airbnb-monate">
+          <p class="hint">Auslastung je Monat (Standardwerte: abgeleitet aus Wiener Hotel-Auslastung
+            2025 × 85 % Kurzzeit-Niveau) - bei Bedarf anpassen. Sperrtage und Nachtpreis ebenfalls je Monat.</p>
+          <table>
+            <tr>
+              <th>Monat</th><th>Sperrtage</th><th>Auslastung %</th><th>Ø Nachtpreis €</th>
+            </tr>
+            {% for monat, auslastung in airbnb_monate %}
+            <tr>
+              <td>{{ monat }}</td>
+              <td><input type="text" name="airbnb_sperrtage_{{ loop.index }}" value="0" class="small-input"></td>
+              <td><input type="text" name="airbnb_auslastung_{{ loop.index }}" value="{{ auslastung }}" class="small-input"></td>
+              <td><input type="text" name="airbnb_nachtpreis_{{ loop.index }}" value="100" class="small-input"></td>
+            </tr>
+            {% endfor %}
+          </table>
+        </div>
+      </div>
     </fieldset>
 
     <button type="submit">Kennzahlen berechnen</button>
   </form>
 </div>
+<script>
+  document.getElementById('airbnb_aktiv').addEventListener('change', function () {
+    document.getElementById('airbnb-block').classList.toggle('active', this.checked);
+  });
+</script>
 {% endblock %}
