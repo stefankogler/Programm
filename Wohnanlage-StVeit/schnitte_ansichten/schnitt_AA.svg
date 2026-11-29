@@ -139,12 +139,6 @@
 <rect x="441.0" y="444.4" width="3.5" height="31.0" fill="#2e8b57" stroke="#222" stroke-width="0.8" />
 <rect x="465.5" y="444.4" width="3.5" height="31.0" fill="#2e8b57" stroke="#222" stroke-width="0.8" />
 <circle cx="455.0" cy="436.4" r="5.0" fill="#f1c27d" stroke="#222" stroke-width="0.8"/>
-<rect x="556.5" y="318.5" width="7.5" height="45.5" fill="#2c3e50" stroke="#222" stroke-width="0.8" />
-<rect x="566.0" y="318.5" width="7.5" height="45.5" fill="#2c3e50" stroke="#222" stroke-width="0.8" />
-<rect x="554.5" y="287.5" width="21.0" height="31.0" fill="#3b78c4" stroke="#222" stroke-width="0.8" />
-<rect x="551.0" y="289.5" width="3.5" height="31.0" fill="#3b78c4" stroke="#222" stroke-width="0.8" />
-<rect x="575.5" y="289.5" width="3.5" height="31.0" fill="#3b78c4" stroke="#222" stroke-width="0.8" />
-<circle cx="565.0" cy="281.5" r="5.0" fill="#f1c27d" stroke="#222" stroke-width="0.8"/>
 <rect x="451.5" y="642.7" width="7.5" height="31.2" fill="#34495e" stroke="#222" stroke-width="0.8" />
 <rect x="461.0" y="642.7" width="7.5" height="31.2" fill="#34495e" stroke="#222" stroke-width="0.8" />
 <rect x="449.5" y="624.9" width="21.0" height="17.8" fill="#e0a030" stroke="#222" stroke-width="0.8" />
@@ -160,11 +154,11 @@
 <line x1="320.0" y1="567.4" x2="440.0" y2="535.9" stroke="#000" stroke-width="0.8"/>
 <circle cx="440.0" cy="535.9" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
 <text x="316.0" y="571.4" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Kragplatte STB 20 cm</text>
-<text x="565.5" y="244.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Dachterrasse Penthouse</text>
-<text x="565.5" y="261.5" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Belag +6,168 · Gefälle 2 %</text>
-<line x1="545.5" y1="291.5" x2="618.0" y2="365.5" stroke="#000" stroke-width="0.8"/>
+<text x="612.5" y="241.5" font-size="13" text-anchor="end" font-weight="bold" fill="#000">Dachterrasse Penthouse</text>
+<text x="612.5" y="256.5" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Belag +6,168 · Gefälle 2 %</text>
+<line x1="589.5" y1="311.5" x2="618.0" y2="365.5" stroke="#000" stroke-width="0.8"/>
 <circle cx="618.0" cy="365.5" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="541.5" y="295.5" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Entwässerungsrinne</text>
+<text x="585.5" y="315.5" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Entwässerungsrinne</text>
 <text x="900.0" y="163.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">Flachdach (Gründach) +9,45 · Attika H 0,50 / d 0,25</text>
 <line x1="45.0" y1="175.0" x2="275.0" y2="175.0" stroke="#000" stroke-width="1.2"/>
 <polygon points="286.0,170.0 296.0,170.0 291.0,178.0" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round"/>

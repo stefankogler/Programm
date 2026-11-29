@@ -51,7 +51,7 @@
    "bauteil": "Geschossdecke (über EG, über OG1; Terrassen-/Dachdecke gleiche Rohdecke)",
    "dicke_cm": 28.0,
    "tragend": true,
-   "aufbau": "Stahlbeton 28 cm; Fußbodenaufbau darüber 20 cm (Parkett, Heizestrich, Trittschall, Dämmung, Ausgleich); Deckenputz 1 cm; fertige Decke gesamt 49 cm",
+   "aufbau": "Stahlbeton 28 cm; Fußbodenaufbau darüber 20 cm (Parkett, Heizestrich, Trittschall, Dämmung, Ausgleich; OKRD = OKFF − 0,20); Deckenputz 1 cm; fertige Decke gesamt 49 cm; U = 0,38 (Wärmestrom nach oben)",
    "tragschicht_cm": 28.0,
    "quelle": "geruest.json decke, tragwerk.json, aufbauten.json (GD)",
    "lage": "alle Geschosse",
@@ -62,9 +62,9 @@
    "bauteil": "Bodenplatte",
    "dicke_cm": 40.0,
    "tragend": true,
-   "aufbau": "WU-Stahlbeton 40 cm (Tragwerk-Empfehlung Plattengründung); darüber Fußbodenaufbau ca. 16 cm, darunter XPS 14 + Magerbeton 10 + Kies 20",
+   "aufbau": "WU-Stahlbeton 40 cm (Tragwerk-Empfehlung Plattengründung); darüber Fußbodenaufbau 16 cm (Parkett 1,5 + Estrich 6,5 + Trittschall 3 + Dämmung 5; OKRD −0,16), darunter XPS 14 + Magerbeton 10 + Kies 20; U = 0,16 (ohne Erdreich)",
    "tragschicht_cm": 40.0,
-   "quelle": "tragwerk.json gruendung/decken.bodenplatte (40 cm); aufbauten.json BP rechnet noch mit 30 cm",
+   "quelle": "tragwerk.json gruendung/decken.bodenplatte (40 cm); aufbauten.json BP: 40 cm (nachgeführt 2026-11-29, Höhensystem v2)",
    "lage": "unter EG",
    "skripte": "IFC 0,40 · Schnitte BODENPL 0,40 · Tragwerk 0,40"
   },
@@ -75,8 +75,8 @@
    "tragend": true,
    "aufbau": "Rohdecke 28 + Dachaufbau 34,8 (Begrünung 10, Drän 3, Abdichtung 1,3, Gefälledämmung ø 20, Dampfsperre 0,5) + Deckenputz 1; Attika H 0,50 / d 0,25 (Annahme)",
    "tragschicht_cm": 28.0,
-   "quelle": "aufbauten.json (FD): Gesamt 638 mm; Aufbau über Rohdecke 348 mm ≈ 0,35 m",
-   "lage": "Dach PH; Terrassendach (TD) 53,3 cm: Rohdecke 28 + Aufbau 24,3 + Putz 1",
+   "quelle": "aufbauten.json (FD): Gesamt 638 mm; Aufbau über Rohdecke 348 mm ≈ 0,35 m; TD/BA: aufbauten.json v2 (aufbauten/aufbauten.md)",
+   "lage": "Dach PH; Terrassendach (TD, v2) 45,8 cm an der Tür: Rohdecke 28 + Aufbau 16,8 + Putz 1 (Belag-OK 3,2 cm unter OKFF PH, PIR λ 0,022 [A], U 0,16, dünnste Stelle 0,19); Balkon OG1 (BA): Kragplatte 20, Belagaufbau 17, Isokorb K [A]",
    "skripte": "Schnitte/Ansichten: Dachaufbau 0,35 (vorher 0,60) · IFC: nur Rohdecke 0,28 (Aufbau nicht modelliert)"
   }
  ],
@@ -91,25 +91,25 @@
    "punkt": "Bodenplatte",
    "vorher": "Schnitt 30 cm · IFC 28 cm · aufbauten.json 30 cm · Tragwerk 40 cm",
    "nachher": "40 cm (Tragwerk-Empfehlung)",
-   "aenderung": "gen_ansichten.py BODENPL 0,40; build_ifc.py T_BP 0,40; aufbauten.json NICHT geändert (offen)"
+   "aenderung": "gen_ansichten.py BODENPL 0,40; build_ifc.py T_BP 0,40; aufbauten.json am 2026-11-29 nachgeführt (BP 40 cm, Fußbodenaufbau 16 cm)"
   },
   {
    "punkt": "Dach",
    "vorher": "Schnitt/Ansichten Dachaufbau 0,60 m (Gebäudehöhe 9,50) · aufbauten.json FD 34,8 cm über Rohdecke",
-   "nachher": "Dachaufbau 0,35 m; Gebäudehöhe 9,15 m, mit Attika 9,65 m",
+   "nachher": "Dachaufbau 0,35 m; Gebäudehöhe seit Höhensystem v2 9,45 m, mit Attika 9,95 m (Geschosshöhe 3,10)",
    "aenderung": "gen_ansichten.py DACH_OK"
   },
   {
    "punkt": "Fußbodenaufbau",
    "vorher": "Schnitt 0,10 m · aufbauten.json GD 0,20 m · IFC keiner",
-   "nachher": "0,20 m (OKRD = OKFF − 0,20), lichte Höhe 2,52 m",
+   "nachher": "0,20 m (OKRD = OKFF − 0,20), lichte Höhe seit v2 2,61 m (EG: Fußbodenaufbau 0,16)",
    "aenderung": "gen_ansichten.py AUF 0,20; IFC bleibt Rohbau (OKFF = OK Rohdecke)"
   },
   {
    "punkt": "Wohnungstrenn-/Stiegenhauswand",
    "vorher": "aufbauten.json WTW/STW: STB 22 cm · Tragwerk/IFC 25 cm",
    "nachher": "25 cm STB verbindlich",
-   "aenderung": "keine Änderung an aufbauten.json (außerhalb des Auftrags) – offener Punkt"
+   "aenderung": "aufbauten.json am 2026-11-29 nachgeführt (WTW 34 cm, STW 37 cm)"
   },
   {
    "punkt": "Außenwand",
@@ -119,10 +119,10 @@
   }
  ],
  "offene_punkte": [
-  "aufbauten.json/aufbauten.md nachziehen: WTW/STW Stahlbeton 22 → 25 cm (Gesamtdicke 31 → 34 bzw. 34 → 37 cm), Bodenplatte WU-Beton 30 → 40 cm (BP-Aufbau 70 → 80 cm), U-Werte neu rechnen. Bis dahin gilt diese Tabelle.",
+  "Erledigt 2026-11-29: aufbauten/aufbauten.json/aufbauten.md auf Wandtypen und Höhensystem v2 nachgeführt (WTW 34 cm, STW 37 cm, BP 80 cm, GD 49 cm, TD neu 45,8 cm, Balkon BA neu), U-Werte neu gerechnet (AW 0,21, WTW 0,58, STW 0,32, GD 0,38, FD 0,18, TD 0,16 / dünnste Stelle 0,19, BP 0,16).",
   "Nichttragende Innenwand 11,5 cm ist Annahme (Ziegel oder Trockenbau); Schallschutz zwischen Zimmern/Bad nach OIB-RL 5 nicht nachgewiesen.",
-  "Lichte Raumhöhe 2,52 m (3,00 − 0,20 Fußboden − 0,28 Decke) liegt knapp über dem Mindestmaß 2,50 m (zu prüfen, Deckenputz −1 cm = 2,51 m); mit 30-cm-Decke (Tragwerk-Option) 2,50 m.",
-  "Terrassendach: Aufbau 24,3 cm über Rohdecke → Terrassenbelag ca. 4 cm über OKFF PH (Schwelle, barrierefreier Anschluss prüfen). Schnitt zeichnet Terrassenaufbau vereinfacht mit 0,20 m.",
+  "Lichte Raumhöhe 2,61 m (3,10 − 0,20 Fußboden − 0,28 Decke − 0,01 Putz, Höhensystem v2); EG mit Fußbodenaufbau 0,16 auf OKRD −0,16.",
+  "Terrassendach: Aufbau 16,8 cm über Rohdecke, Belag-OK 3,2 cm unter OKFF PH (Absatz zur Schwelle, barrierefreier Anschluss/Abdichtungsanschluss zu prüfen); Belag-/Gefällegeometrie offen (siehe aufbauten/aufbauten.md, Abschnitt Terrasse).",
   "Dachaufbau und Attika sind im IFC nicht modelliert (nur Rohdecke 28 cm); Bodenplatte im IFC ohne Überstand 0,5 m und ohne lokale Liftgrube.",
   "Tragwerk-Ausbaulast g2 = 3,2 kN/m² (Wohnen) bzw. 2,5 kN/m² (Dach) ist mit den Aufbauten (GD, FD inkl. Gründach) abzugleichen."
  ]

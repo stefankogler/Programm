@@ -459,7 +459,7 @@ open(os.path.join(HERE, 'detail_wtw_aw.svg'), 'w', encoding='utf-8').write(f.ren
 # 8. BODENPLATTE / WAND (weiße Wanne) -------------------------------------------------------------------
 f = Fig('bodenplatte', 980, 800, 'Detail Bodenplatte/Wand-Anschluss (weiße Wanne, Fugenband)',
         'Schnitt, Außen links. Bezug OKFF EG = ±0,00; OKRD Platte −0,16; WU-Platte 40 (UK −0,56).',
-        'Maßstab ca. 1:30. WU-Konzept (Beanspruchungsklasse, Rissbreite, Fugenabdichtung) nach ÖBV-Richtlinie Weiße Wannen/ÖNORM B 4710-1: zu prüfen; Baugrund/Grundwasser offen.')
+        'Maßstab ca. 1:30. WU-Konzept (Beanspruchungsklasse, Rissbreite, Fugen) nach ÖBV-Richtlinie Weiße Wannen: zu prüfen; Baugrund/Grundwasser offen.')
 p = Panel(f, 215, 370, 3.2); figs.append((f, 640))
 p.r(-35, 0, 0, -100, 'erde', stroke=None)
 p.r(-35, -100, 130, -80, 'kies'); p.r(0, -80, 130, -70, 'mager'); p.r(0, -70, 130, -56, 'xps')

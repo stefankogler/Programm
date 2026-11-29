@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2540" height="1119" viewBox="0 0 2540 1119" font-family="Arial, Helvetica, 'DejaVu Sans', sans-serif"><defs><pattern id="erd" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#9a9a9a" stroke-width="1"/></pattern><pattern id="kies" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#777"/><circle cx="6" cy="6" r="1.1" fill="#777"/></pattern><pattern id="xps" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#777" stroke-width="0.8"/><line x1="0" y1="0" x2="8" y2="0" stroke="#777" stroke-width="0.8"/></pattern><pattern id="pir" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#888" stroke-width="0.8"/></pattern><pattern id="dach" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="0.9" fill="#666"/></pattern><pattern id="glas" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#fff" stroke-width="2.5" opacity=".7"/></pattern><clipPath id="c1"><rect x="1564.5" y="150.0" width="500.0" height="240.0"/></clipPath></defs><rect width="2540" height="1119" fill="#fff"/><text x="40.0" y="48.0" font-size="30" text-anchor="start" font-weight="bold" fill="#000">Schnitt C–C – Nord–Süd durch die Dachterrasse des Penthouse (Rinne, Schwelle)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2650" height="1119" viewBox="0 0 2650 1119" font-family="Arial, Helvetica, 'DejaVu Sans', sans-serif"><defs><pattern id="erd" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" stroke="#9a9a9a" stroke-width="1"/></pattern><pattern id="kies" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#777"/><circle cx="6" cy="6" r="1.1" fill="#777"/></pattern><pattern id="xps" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#777" stroke-width="0.8"/><line x1="0" y1="0" x2="8" y2="0" stroke="#777" stroke-width="0.8"/></pattern><pattern id="pir" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#888" stroke-width="0.8"/></pattern><pattern id="dach" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="0.9" fill="#666"/></pattern><pattern id="glas" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#fff" stroke-width="2.5" opacity=".7"/></pattern><clipPath id="c1"><rect x="1674.5" y="150.0" width="500.0" height="240.0"/></clipPath></defs><rect width="2650" height="1119" fill="#fff"/><text x="40.0" y="48.0" font-size="30" text-anchor="start" font-weight="bold" fill="#000">Schnitt C–C – Nord–Süd durch die Dachterrasse des Penthouse (Rinne, Schwelle)</text>
 <text x="40.0" y="76.0" font-size="14.5" text-anchor="start" font-weight="normal" fill="#333">Mehrparteienhaus St. Veit an der Glan · Entwurf v2 · Quelle raumliste.json · Maße in m · Höhen bezogen auf OKFF EG ±0,00 · Maßstab 1:100 bei Ausdruck mit 127 dpi (1 m = 10 mm), Maßstabsleiste maßgebend</text>
-<text x="1239.5" y="103.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">NORD</text>
-<text x="350.0" y="103.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">SÜD</text>
+<text x="1239.5" y="103.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">SÜD</text>
+<text x="350.0" y="103.0" font-size="20" text-anchor="middle" font-weight="bold" fill="#000">NORD</text>
 <text x="794.8" y="103.0" font-size="13.5" text-anchor="middle" font-weight="normal" fill="#444">Schnittebene x = 5,00 m · Blickrichtung Ost</text>
 <rect x="300.0" y="672.4" width="989.5" height="80.0" fill="url(#erd)" stroke="none" stroke-width="1" />
 <line x1="1289.5" y1="672.4" x2="1179.5" y2="672.4" stroke="#000" stroke-width="2.2"/>
@@ -92,12 +92,6 @@
 <rect x="969.0" y="364.0" width="5.0" height="1.0" fill="#000" stroke="none" stroke-width="1" />
 <line x1="1076.5" y1="364.0" x2="1076.5" y2="314.0" stroke="#000" stroke-width="2.4"/>
 <rect x="1074.5" y="314.0" width="3.5" height="1.5" fill="#000" stroke="none" stroke-width="1" />
-<rect x="1021.0" y="318.5" width="7.5" height="45.5" fill="#2c3e50" stroke="#222" stroke-width="0.8" />
-<rect x="1030.5" y="318.5" width="7.5" height="45.5" fill="#2c3e50" stroke="#222" stroke-width="0.8" />
-<rect x="1019.0" y="287.5" width="21.0" height="31.0" fill="#3b78c4" stroke="#222" stroke-width="0.8" />
-<rect x="1015.5" y="289.5" width="3.5" height="31.0" fill="#3b78c4" stroke="#222" stroke-width="0.8" />
-<rect x="1040.0" y="289.5" width="3.5" height="31.0" fill="#3b78c4" stroke="#222" stroke-width="0.8" />
-<circle cx="1029.5" cy="281.5" r="5.0" fill="#f1c27d" stroke="#222" stroke-width="0.8"/>
 <rect x="1126.0" y="473.4" width="7.5" height="45.5" fill="#5b4a3a" stroke="#222" stroke-width="0.8" />
 <rect x="1135.5" y="473.4" width="7.5" height="45.5" fill="#5b4a3a" stroke="#222" stroke-width="0.8" />
 <rect x="1124.0" y="442.4" width="21.0" height="31.0" fill="#2e8b57" stroke="#222" stroke-width="0.8" />
@@ -125,11 +119,11 @@
 <line x1="1269.5" y1="567.4" x2="1149.5" y2="535.9" stroke="#000" stroke-width="0.8"/>
 <circle cx="1149.5" cy="535.9" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
 <text x="1273.5" y="571.4" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Kragplatte STB 20 cm</text>
-<text x="1024.0" y="244.0" font-size="13" text-anchor="middle" font-weight="bold" fill="#000">Dachterrasse Penthouse</text>
-<text x="1024.0" y="261.5" font-size="12" text-anchor="middle" font-weight="normal" fill="#000">Belag +6,168 · Gefälle 2 %</text>
-<line x1="1044.0" y1="291.5" x2="971.5" y2="365.5" stroke="#000" stroke-width="0.8"/>
+<text x="977.0" y="241.5" font-size="13" text-anchor="start" font-weight="bold" fill="#000">Dachterrasse Penthouse</text>
+<text x="977.0" y="256.5" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Belag +6,168 · Gefälle 2 %</text>
+<line x1="1000.0" y1="311.5" x2="971.5" y2="365.5" stroke="#000" stroke-width="0.8"/>
 <circle cx="971.5" cy="365.5" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="1048.0" y="295.5" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Entwässerungsrinne</text>
+<text x="1004.0" y="315.5" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Entwässerungsrinne</text>
 <text x="689.5" y="163.0" font-size="13" text-anchor="middle" font-weight="normal" fill="#000">Flachdach (Gründach) +9,45 · Attika H 0,50 / d 0,25</text>
 <line x1="45.0" y1="175.0" x2="275.0" y2="175.0" stroke="#000" stroke-width="1.2"/>
 <polygon points="286.0,170.0 296.0,170.0 291.0,178.0" fill="#000" stroke="#000" stroke-width="1" stroke-linejoin="round"/>
@@ -183,60 +177,60 @@
 <text x="275.0" y="766.4" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Kies/Rollierung 20 cm</text>
 <polyline points="275.0,769.4 297.0,717.4 399.0,717.4" fill="none" stroke="#000" stroke-width="0.7" stroke-linejoin="round"/>
 <circle cx="399.0" cy="717.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<line x1="1329.5" y1="680.4" x2="1329.5" y2="217.4" stroke="#000" stroke-width="1"/>
-<line x1="1325.5" y1="684.4" x2="1333.5" y2="676.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="680.4" x2="1324.5" y2="680.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="676.4" x2="1333.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="672.4" x2="1324.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="545.9" x2="1333.5" y2="537.9" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="541.9" x2="1324.5" y2="541.9" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="531.4" x2="1333.5" y2="523.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="527.4" x2="1324.5" y2="527.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="521.4" x2="1333.5" y2="513.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="517.4" x2="1324.5" y2="517.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="390.9" x2="1333.5" y2="382.9" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="386.9" x2="1324.5" y2="386.9" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="376.4" x2="1333.5" y2="368.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="372.4" x2="1324.5" y2="372.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="366.4" x2="1333.5" y2="358.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="362.4" x2="1324.5" y2="362.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="235.9" x2="1333.5" y2="227.9" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="231.9" x2="1324.5" y2="231.9" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1325.5" y1="221.4" x2="1333.5" y2="213.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="217.4" x2="1324.5" y2="217.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<text x="1324.5" y="680.4" font-size="8" text-anchor="end" font-weight="normal" fill="#000">0,16</text>
-<text x="1324.5" y="607.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1324.5 607.1)">lichte H. 2,61</text>
-<text x="1324.5" y="534.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1324.5 534.6)">0,29</text>
-<text x="1324.5" y="526.4" font-size="8" text-anchor="end" font-weight="normal" fill="#000">0,20</text>
-<text x="1324.5" y="452.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1324.5 452.1)">lichte H. 2,61</text>
-<text x="1324.5" y="379.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1324.5 379.6)">0,29</text>
-<text x="1324.5" y="371.4" font-size="8" text-anchor="end" font-weight="normal" fill="#000">0,20</text>
-<text x="1324.5" y="297.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1324.5 297.1)">lichte H. 2,61</text>
-<text x="1324.5" y="224.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1324.5 224.6)">0,29</text>
-<line x1="1373.5" y1="672.4" x2="1373.5" y2="217.4" stroke="#000" stroke-width="1"/>
-<line x1="1369.5" y1="676.4" x2="1377.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="672.4" x2="1368.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1369.5" y1="521.4" x2="1377.5" y2="513.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="517.4" x2="1368.5" y2="517.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1369.5" y1="366.4" x2="1377.5" y2="358.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="362.4" x2="1368.5" y2="362.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1369.5" y1="221.4" x2="1377.5" y2="213.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="217.4" x2="1368.5" y2="217.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<text x="1368.5" y="594.9" font-size="12" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1368.5 594.9)">3,10</text>
-<text x="1368.5" y="439.9" font-size="12" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1368.5 439.9)">3,10</text>
-<text x="1368.5" y="289.9" font-size="12" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1368.5 289.9)">2,90</text>
-<line x1="1417.5" y1="672.4" x2="1417.5" y2="200.0" stroke="#000" stroke-width="1"/>
-<line x1="1413.5" y1="676.4" x2="1421.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="672.4" x2="1412.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1413.5" y1="204.0" x2="1421.5" y2="196.0" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="200.0" x2="1412.5" y2="200.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<text x="1412.5" y="436.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000" transform="rotate(-90 1412.5 436.2)">Gebäudehöhe 9,45</text>
-<line x1="1461.5" y1="672.4" x2="1461.5" y2="175.0" stroke="#000" stroke-width="1"/>
-<line x1="1457.5" y1="676.4" x2="1465.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="672.4" x2="1456.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1457.5" y1="179.0" x2="1465.5" y2="171.0" stroke="#000" stroke-width="1.5"/>
-<line x1="1279.5" y1="175.0" x2="1456.5" y2="175.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<text x="1456.5" y="423.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000" transform="rotate(-90 1456.5 423.7)">mit Attika 9,95</text>
+<line x1="1439.5" y1="680.4" x2="1439.5" y2="217.4" stroke="#000" stroke-width="1"/>
+<line x1="1435.5" y1="684.4" x2="1443.5" y2="676.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="680.4" x2="1434.5" y2="680.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="676.4" x2="1443.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="672.4" x2="1434.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="545.9" x2="1443.5" y2="537.9" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="541.9" x2="1434.5" y2="541.9" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="531.4" x2="1443.5" y2="523.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="527.4" x2="1434.5" y2="527.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="521.4" x2="1443.5" y2="513.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="517.4" x2="1434.5" y2="517.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="390.9" x2="1443.5" y2="382.9" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="386.9" x2="1434.5" y2="386.9" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="376.4" x2="1443.5" y2="368.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="372.4" x2="1434.5" y2="372.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="366.4" x2="1443.5" y2="358.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="362.4" x2="1434.5" y2="362.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="235.9" x2="1443.5" y2="227.9" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="231.9" x2="1434.5" y2="231.9" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1435.5" y1="221.4" x2="1443.5" y2="213.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="217.4" x2="1434.5" y2="217.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="1434.5" y="680.4" font-size="8" text-anchor="end" font-weight="normal" fill="#000">0,16</text>
+<text x="1434.5" y="607.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1434.5 607.1)">lichte H. 2,61</text>
+<text x="1434.5" y="534.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1434.5 534.6)">0,29</text>
+<text x="1434.5" y="526.4" font-size="8" text-anchor="end" font-weight="normal" fill="#000">0,20</text>
+<text x="1434.5" y="452.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1434.5 452.1)">lichte H. 2,61</text>
+<text x="1434.5" y="379.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1434.5 379.6)">0,29</text>
+<text x="1434.5" y="371.4" font-size="8" text-anchor="end" font-weight="normal" fill="#000">0,20</text>
+<text x="1434.5" y="297.1" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1434.5 297.1)">lichte H. 2,61</text>
+<text x="1434.5" y="224.6" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1434.5 224.6)">0,29</text>
+<line x1="1483.5" y1="672.4" x2="1483.5" y2="217.4" stroke="#000" stroke-width="1"/>
+<line x1="1479.5" y1="676.4" x2="1487.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="672.4" x2="1478.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1479.5" y1="521.4" x2="1487.5" y2="513.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="517.4" x2="1478.5" y2="517.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1479.5" y1="366.4" x2="1487.5" y2="358.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="362.4" x2="1478.5" y2="362.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1479.5" y1="221.4" x2="1487.5" y2="213.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="217.4" x2="1478.5" y2="217.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="1478.5" y="594.9" font-size="12" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1478.5 594.9)">3,10</text>
+<text x="1478.5" y="439.9" font-size="12" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1478.5 439.9)">3,10</text>
+<text x="1478.5" y="289.9" font-size="12" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1478.5 289.9)">2,90</text>
+<line x1="1527.5" y1="672.4" x2="1527.5" y2="200.0" stroke="#000" stroke-width="1"/>
+<line x1="1523.5" y1="676.4" x2="1531.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="672.4" x2="1522.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1523.5" y1="204.0" x2="1531.5" y2="196.0" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="200.0" x2="1522.5" y2="200.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="1522.5" y="436.2" font-size="12" text-anchor="middle" font-weight="bold" fill="#000" transform="rotate(-90 1522.5 436.2)">Gebäudehöhe 9,45</text>
+<line x1="1571.5" y1="672.4" x2="1571.5" y2="175.0" stroke="#000" stroke-width="1"/>
+<line x1="1567.5" y1="676.4" x2="1575.5" y2="668.4" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="672.4" x2="1566.5" y2="672.4" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1567.5" y1="179.0" x2="1575.5" y2="171.0" stroke="#000" stroke-width="1.5"/>
+<line x1="1279.5" y1="175.0" x2="1566.5" y2="175.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="1566.5" y="423.7" font-size="12" text-anchor="middle" font-weight="bold" fill="#000" transform="rotate(-90 1566.5 423.7)">mit Attika 9,95</text>
 <line x1="1144.5" y1="673.9" x2="1144.5" y2="537.4" stroke="#000" stroke-width="1"/>
 <line x1="1140.5" y1="677.9" x2="1148.5" y2="669.9" stroke="#000" stroke-width="1.5"/>
 <line x1="1140.5" y1="541.4" x2="1148.5" y2="533.4" stroke="#000" stroke-width="1.5"/>
@@ -316,80 +310,79 @@
 <text x="40.0" y="957.4" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Schwarz = geschnittene Bauteile (Stahlbeton-Wände, Decken, Bodenplatte, Attika; Außenwand 38 cm gesamt, WDVS nicht getrennt dargestellt). Grau = Fußbodenaufbau, Dämm-/Dachschichten, Erdreich; Möbel und Personen farbig (Möbel nach raumliste.json, Höhen schematisch).</text>
 <text x="40.0" y="975.4" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Wandstärken, Fenster-/Türlagen und Raumfolgen aus raumliste.json; Brüstungen/Fensterhöhen = Annahmen laut meta.fenster_annahmen; Türhöhe 2,10 m (Annahme). Wandachsen = Raumkanten, Maßketten in Achsmaßen bzw. lichten Maßen.</text>
 <text x="40.0" y="993.4" font-size="12.5" text-anchor="start" font-weight="normal" fill="#222">Gelände = OKFF EG ±0,00 (Annahme, mit Bebauungsplan abzugleichen). Bodenplatte OKRD −0,16, WU-Platte 0,40 m bis −0,56, XPS bis −0,70, Magerbeton bis −0,80, Kies bis −1,00.</text>
-<text x="1564.5" y="134.0" font-size="15" text-anchor="start" font-weight="bold" fill="#000">Detail Dachterrasse PH – Schwelle und Entwässerungsrinne</text>
+<text x="1674.5" y="134.0" font-size="15" text-anchor="start" font-weight="bold" fill="#000">Detail Dachterrasse PH – Schwelle und Entwässerungsrinne</text>
 <g clip-path="url(#c1)">
-<rect x="1564.5" y="150.0" width="500.0" height="240.0" fill="#fff" stroke="none" stroke-width="1" />
-<rect x="1799.5" y="303.8" width="550.0" height="1.2" fill="#000" stroke="none" stroke-width="1" />
-<polygon points="2349.5,303.8 1824.5,303.8 1824.5,276.2 2349.5,286.8" fill="url(#pir)" stroke="#444" stroke-width="0.8" stroke-linejoin="round"/>
-<polygon points="2349.5,283.5 1824.5,273.0 1824.5,268.0 2349.5,268.0" fill="#f0f0f0" stroke="#888" stroke-width="0.7" stroke-linejoin="round"/>
-<polyline points="2349.5,285.8 1824.5,275.2 1824.5,291.2 1799.5,291.2 1799.5,258.0" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
-<rect x="1824.5" y="263.0" width="525.0" height="5.0" fill="#555" stroke="none" stroke-width="1" />
-<rect x="1799.5" y="263.0" width="25.0" height="28.8" fill="#fff" stroke="#000" stroke-width="1.2" />
-<rect x="1799.5" y="263.0" width="25.0" height="5.0" fill="#000" stroke="none" stroke-width="1" />
-<line x1="2337.0" y1="263.0" x2="2337.0" y2="13.0" stroke="#000" stroke-width="2.4"/>
-<rect x="2327.0" y="13.0" width="17.5" height="7.5" fill="#000" stroke="none" stroke-width="1" />
-<rect x="1539.5" y="305.0" width="550.0" height="70.0" fill="#000" stroke="none" stroke-width="1" />
-<rect x="1704.5" y="255.0" width="95.0" height="50.0" fill="#000" stroke="none" stroke-width="1" />
-<rect x="1539.5" y="255.0" width="165.0" height="50.0" fill="#d6d6d6" stroke="#888" stroke-width="0.8" />
-<rect x="1539.5" y="255.0" width="165.0" height="3.7" fill="#c9a27a" stroke="#7a5a3a" stroke-width="0.6" />
-<rect x="1729.5" y="237.5" width="45.0" height="17.5" fill="#333" stroke="none" stroke-width="1" />
-<line x1="1752.0" y1="237.5" x2="1752.0" y2="150.0" stroke="#000" stroke-width="3"/>
-<line x1="1764.5" y1="237.5" x2="1764.5" y2="150.0" stroke="#666" stroke-width="1"/>
-<line x1="2064.5" y1="255.0" x2="1564.5" y2="255.0" stroke="#c00000" stroke-width="0.8" stroke-dasharray="6,4"/>
-<line x1="2064.5" y1="263.0" x2="1799.5" y2="263.0" stroke="#0050a0" stroke-width="0.8" stroke-dasharray="6,4"/>
-<text x="1572.5" y="323.0" font-size="12" text-anchor="start" font-weight="normal" fill="#fff">Rohdecke STB 280 mm · OKRD +6,00</text>
-<text x="1572.5" y="249.0" font-size="12" text-anchor="start" font-weight="bold" fill="#000">OKFF PH +6,20</text>
-<text x="2056.5" y="257.0" font-size="12" text-anchor="end" font-weight="bold" fill="#0050a0">Belag-OK / Rost-OK +6,168</text>
+<rect x="1674.5" y="150.0" width="500.0" height="240.0" fill="#fff" stroke="none" stroke-width="1" />
+<rect x="1909.5" y="303.8" width="550.0" height="1.2" fill="#000" stroke="none" stroke-width="1" />
+<polygon points="2459.5,303.8 1934.5,303.8 1934.5,276.2 2459.5,286.8" fill="url(#pir)" stroke="#444" stroke-width="0.8" stroke-linejoin="round"/>
+<polygon points="2459.5,283.5 1934.5,273.0 1934.5,268.0 2459.5,268.0" fill="#f0f0f0" stroke="#888" stroke-width="0.7" stroke-linejoin="round"/>
+<polyline points="2459.5,285.8 1934.5,275.2 1934.5,291.2 1909.5,291.2 1909.5,258.0" fill="none" stroke="#000" stroke-width="2.2" stroke-linejoin="round"/>
+<rect x="1934.5" y="263.0" width="525.0" height="5.0" fill="#555" stroke="none" stroke-width="1" />
+<rect x="1909.5" y="263.0" width="25.0" height="28.8" fill="#fff" stroke="#000" stroke-width="1.2" />
+<rect x="1909.5" y="263.0" width="25.0" height="5.0" fill="#000" stroke="none" stroke-width="1" />
+<line x1="2447.0" y1="263.0" x2="2447.0" y2="13.0" stroke="#000" stroke-width="2.4"/>
+<rect x="2437.0" y="13.0" width="17.5" height="7.5" fill="#000" stroke="none" stroke-width="1" />
+<rect x="1649.5" y="305.0" width="550.0" height="70.0" fill="#000" stroke="none" stroke-width="1" />
+<rect x="1814.5" y="255.0" width="95.0" height="50.0" fill="#000" stroke="none" stroke-width="1" />
+<rect x="1649.5" y="255.0" width="165.0" height="50.0" fill="#d6d6d6" stroke="#888" stroke-width="0.8" />
+<rect x="1649.5" y="255.0" width="165.0" height="3.7" fill="#c9a27a" stroke="#7a5a3a" stroke-width="0.6" />
+<rect x="1839.5" y="237.5" width="45.0" height="17.5" fill="#333" stroke="none" stroke-width="1" />
+<line x1="1862.0" y1="237.5" x2="1862.0" y2="150.0" stroke="#000" stroke-width="3"/>
+<line x1="1874.5" y1="237.5" x2="1874.5" y2="150.0" stroke="#666" stroke-width="1"/>
+<line x1="2174.5" y1="255.0" x2="1674.5" y2="255.0" stroke="#c00000" stroke-width="0.8" stroke-dasharray="6,4"/>
+<line x1="2174.5" y1="263.0" x2="1909.5" y2="263.0" stroke="#0050a0" stroke-width="0.8" stroke-dasharray="6,4"/>
+<text x="1682.5" y="323.0" font-size="12" text-anchor="start" font-weight="normal" fill="#fff">Rohdecke STB 280 mm · OKRD +6,00</text>
+<text x="1682.5" y="249.0" font-size="12" text-anchor="start" font-weight="bold" fill="#000">OKFF PH +6,20</text>
+<text x="2166.5" y="257.0" font-size="12" text-anchor="end" font-weight="bold" fill="#0050a0">Belag-OK / Rost-OK +6,168</text>
 </g>
-<rect x="1564.5" y="150.0" width="500.0" height="240.0" fill="none" stroke="#000" stroke-width="1.2" />
-<line x1="1540.5" y1="305.0" x2="1540.5" y2="255.0" stroke="#000" stroke-width="1"/>
-<line x1="1536.5" y1="309.0" x2="1544.5" y2="301.0" stroke="#000" stroke-width="1.5"/>
-<line x1="1564.5" y1="305.0" x2="1535.5" y2="305.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1536.5" y1="267.0" x2="1544.5" y2="259.0" stroke="#000" stroke-width="1.5"/>
-<line x1="1564.5" y1="263.0" x2="1535.5" y2="263.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<line x1="1536.5" y1="259.0" x2="1544.5" y2="251.0" stroke="#000" stroke-width="1.5"/>
-<line x1="1564.5" y1="255.0" x2="1535.5" y2="255.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
-<text x="1535.5" y="284.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1535.5 284.0)">168</text>
-<text x="1535.5" y="263.0" font-size="8" text-anchor="end" font-weight="normal" fill="#000">32</text>
-<text x="1518.5" y="249.0" font-size="11" text-anchor="end" font-weight="normal" fill="#333">Aufbau / Absatz [mm]</text>
-<line x1="2104.5" y1="170.0" x2="2014.5" y2="265.5" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="265.5" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="174.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Feinsteinzeugplatte 20 mm</text>
-<line x1="2104.5" y1="191.0" x2="2014.5" y2="272.4" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="272.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="195.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Stelzlager höhenverstellbar 20 bis ca. 39 mm</text>
-<line x1="2104.5" y1="212.0" x2="2014.5" y2="277.4" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="277.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="216.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Schutz-/Drainagematte 5 mm</text>
-<line x1="2104.5" y1="233.0" x2="2014.5" y2="279.1" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="279.1" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="237.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Abdichtung Bitumen 2-lagig 8 mm</text>
-<line x1="2104.5" y1="254.0" x2="2014.5" y2="291.9" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="291.9" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="258.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Gefälledämmung PIR, 110 mm an der Tür</text>
-<line x1="2104.5" y1="275.0" x2="2014.5" y2="304.4" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="304.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="279.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Dampfsperre Bitumen 5 mm</text>
-<line x1="2104.5" y1="296.0" x2="2014.5" y2="340.0" stroke="#000" stroke-width="0.7"/>
-<circle cx="2014.5" cy="340.0" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2108.5" y="300.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Stahlbeton-Rohdecke 280 mm</text>
-<line x1="2048.5" y1="174.0" x2="1812.0" y2="259.0" stroke="#000" stroke-width="0.8"/>
-<circle cx="1812.0" cy="259.0" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="2044.5" y="178.0" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Gitterrost-Rinne ca. 10 cm</text>
-<line x1="1674.5" y1="174.0" x2="1752.0" y2="240.0" stroke="#000" stroke-width="0.8"/>
-<circle cx="1752.0" cy="240.0" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="1670.5" y="178.0" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Schwelle Hebeschiebetür</text>
-<line x1="1859.5" y1="308.0" x2="1799.5" y2="272.5" stroke="#000" stroke-width="0.8"/>
-<circle cx="1799.5" cy="272.5" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
-<text x="1863.5" y="312.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Abdichtung über Rinne zur Schwelle</text>
-<text x="1814.5" y="410.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#333">Maßstab 1:20 bei Ausdruck mit 127 dpi · Innen links (Nord), Terrasse rechts (Süd)</text>
-<text x="1564.5" y="440.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Terrassenaufbau PH nach raumliste.json / HOEHEN.md: Aufbauhöhe über Rohdecke 168</text>
-<text x="1564.5" y="458.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">mm, Belag-OK +6,168 = 3,2 cm unter OKFF PH, kein Deckenversprung, lichte Höhe OG1</text>
-<text x="1564.5" y="476.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">darunter 2,61 m.</text>
-<text x="1564.5" y="494.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Offener Punkt: HOEHEN.md nennt Gefälledämmung 110 mm (Tür) bis 154 mm (Süd) und</text>
-<text x="1564.5" y="512.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">zugleich Gefälle 2 % nach Süd mit Stelzlagern 20 bis 64 mm. Bei ebener Rohdecke und</text>
-<text x="1564.5" y="530.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ebenem Belag folgt daraus PIR-Dicke 110 mm an der Tür und ca. 66 mm am Südrand</text>
-<text x="1564.5" y="548.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(nicht 154 mm) – U-Wert dort ca. 0,30 W/m²K &gt; 0,20. Gefälleführung (Rohdecke mit</text>
-<text x="1564.5" y="566.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Gefälle oder Gefälle zur Rinne) mit Planer klären.</text>
-<text x="1564.5" y="584.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Barrierefreie Schwelle (Absatz 3,2 cm) und Abdichtungsanschluss über der Rinne:</text>
-<text x="1564.5" y="602.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ÖNORM B 7220 / Flachdachrichtlinie zu prüfen (Annahme).</text></svg>
+<rect x="1674.5" y="150.0" width="500.0" height="240.0" fill="none" stroke="#000" stroke-width="1.2" />
+<line x1="1650.5" y1="305.0" x2="1650.5" y2="255.0" stroke="#000" stroke-width="1"/>
+<line x1="1646.5" y1="309.0" x2="1654.5" y2="301.0" stroke="#000" stroke-width="1.5"/>
+<line x1="1674.5" y1="305.0" x2="1645.5" y2="305.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1646.5" y1="267.0" x2="1654.5" y2="259.0" stroke="#000" stroke-width="1.5"/>
+<line x1="1674.5" y1="263.0" x2="1645.5" y2="263.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<line x1="1646.5" y1="259.0" x2="1654.5" y2="251.0" stroke="#000" stroke-width="1.5"/>
+<line x1="1674.5" y1="255.0" x2="1645.5" y2="255.0" stroke="#888" stroke-width="0.7" stroke-dasharray="2,3"/>
+<text x="1645.5" y="284.0" font-size="11" text-anchor="middle" font-weight="normal" fill="#000" transform="rotate(-90 1645.5 284.0)">168</text>
+<text x="1645.5" y="263.0" font-size="8" text-anchor="end" font-weight="normal" fill="#000">32</text>
+<line x1="2214.5" y1="170.0" x2="2124.5" y2="265.5" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="265.5" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="174.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Feinsteinzeugplatte 20 mm</text>
+<line x1="2214.5" y1="191.0" x2="2124.5" y2="272.4" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="272.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="195.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Stelzlager höhenverstellbar 20 bis ca. 39 mm</text>
+<line x1="2214.5" y1="212.0" x2="2124.5" y2="277.4" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="277.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="216.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Schutz-/Drainagematte 5 mm</text>
+<line x1="2214.5" y1="233.0" x2="2124.5" y2="279.1" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="279.1" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="237.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Abdichtung Bitumen 2-lagig 8 mm</text>
+<line x1="2214.5" y1="254.0" x2="2124.5" y2="291.9" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="291.9" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="258.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Gefälledämmung PIR, 110 mm an der Tür</text>
+<line x1="2214.5" y1="275.0" x2="2124.5" y2="304.4" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="304.4" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="279.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Dampfsperre Bitumen 5 mm</text>
+<line x1="2214.5" y1="296.0" x2="2124.5" y2="340.0" stroke="#000" stroke-width="0.7"/>
+<circle cx="2124.5" cy="340.0" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2218.5" y="300.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Stahlbeton-Rohdecke 280 mm</text>
+<line x1="2158.5" y1="174.0" x2="1922.0" y2="259.0" stroke="#000" stroke-width="0.8"/>
+<circle cx="1922.0" cy="259.0" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="2154.5" y="178.0" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Gitterrost-Rinne ca. 10 cm</text>
+<line x1="1784.5" y1="174.0" x2="1862.0" y2="240.0" stroke="#000" stroke-width="0.8"/>
+<circle cx="1862.0" cy="240.0" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="1780.5" y="178.0" font-size="12" text-anchor="end" font-weight="normal" fill="#000">Schwelle Hebeschiebetür</text>
+<line x1="1969.5" y1="308.0" x2="1909.5" y2="272.5" stroke="#000" stroke-width="0.8"/>
+<circle cx="1909.5" cy="272.5" r="2.0" fill="#000" stroke="none" stroke-width="1"/>
+<text x="1973.5" y="312.0" font-size="12" text-anchor="start" font-weight="normal" fill="#000">Abdichtung über Rinne zur Schwelle</text>
+<text x="1924.5" y="410.0" font-size="12" text-anchor="middle" font-weight="normal" fill="#333">Maßstab 1:20 bei Ausdruck mit 127 dpi · Innen links (Nord), Terrasse rechts (Süd)</text>
+<text x="1674.5" y="440.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Terrassenaufbau PH nach raumliste.json / HOEHEN.md: Aufbauhöhe über Rohdecke 168</text>
+<text x="1674.5" y="458.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">mm, Belag-OK +6,168 = 3,2 cm unter OKFF PH, kein Deckenversprung, lichte Höhe OG1</text>
+<text x="1674.5" y="476.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">darunter 2,61 m.</text>
+<text x="1674.5" y="494.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Offener Punkt: HOEHEN.md nennt Gefälledämmung 110 mm (Tür) bis 154 mm (Süd) und</text>
+<text x="1674.5" y="512.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">zugleich Gefälle 2 % nach Süd mit Stelzlagern 20 bis 64 mm. Bei ebener Rohdecke und</text>
+<text x="1674.5" y="530.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ebenem Belag folgt daraus PIR-Dicke 110 mm an der Tür und ca. 66 mm am Südrand</text>
+<text x="1674.5" y="548.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">(nicht 154 mm) – U-Wert dort ca. 0,30 W/m²K &gt; 0,20. Gefälleführung (Rohdecke mit</text>
+<text x="1674.5" y="566.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Gefälle oder Gefälle zur Rinne) mit Planer klären.</text>
+<text x="1674.5" y="584.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">Barrierefreie Schwelle (Absatz 3,2 cm) und Abdichtungsanschluss über der Rinne:</text>
+<text x="1674.5" y="602.0" font-size="12" text-anchor="start" font-weight="normal" fill="#222">ÖNORM B 7220 / Flachdachrichtlinie zu prüfen (Annahme).</text></svg>

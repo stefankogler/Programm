@@ -41,7 +41,7 @@ TD = {
     'richtung': 'außen (oben) -> innen (unten)', 'rsi': 0.10, 'rse': 0.04,
     'schichten': [
         L(1, 'Feinsteinzeugplatte', 20, 1.3, 'belag', rho=2300),
-        L(2, 'Stelzlager niedrig, höhenverstellbar (Luft)', 20, None, 'luft', False, 'nicht angerechnet; Höhe 20 mm an der Tür'),
+        L(2, 'Stelzlager niedrig, höhenverstellbar (Luft)', 20, None, 'luft', False, 'Höhe 20 mm an der Tür'),
         L(3, 'Schutz-/Drainagematte', 5, None, 'drain', False, 'nicht angerechnet'),
         L(4, 'Abdichtung Bitumen 2-lagig', 8, 0.17, 'abd', rho=1200),
         L(5, 'Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel)', 132, 0.022, 'daemm',
@@ -63,7 +63,7 @@ BA = {
     'richtung': 'außen (oben) -> unten (Kragplatte, kalt/unbeheizt)', 'rsi': 0.0, 'rse': 0.0, 'u_nicht_erforderlich': True,
     'schichten': [
         L(1, 'Feinsteinzeugplatte', 20, 1.3, 'belag', rho=2300),
-        L(2, 'Stelzlager höhenverstellbar (Luft, Gefälleausgleich)', 130, None, 'luft', False, 'nicht angerechnet; ca. 13 cm laut HOEHEN.md'),
+        L(2, 'Stelzlager höhenverstellbar (Luft, Gefälleausgleich)', 130, None, 'luft', False, 'ca. 13 cm laut HOEHEN.md'),
         L(3, 'Abdichtung (Bitumen/Flüssigkunststoff)', 8, 0.17, 'abd', anm='[A] Aufteilung Abdichtung/Gefälle 8 + 12 mm Annahme'),
         L(4, 'Gefälleschicht (Gefällemörtel) 2 %', 12, 1.4, 'estrich', anm='[A] 2 % über 2,2 m = 44 mm: Gefälle in Kragplatte oder Stelzhöhe, zu klären'),
         L(5, 'Stahlbeton-Kragplatte 20 cm (Isokorb K [A])', 200, 2.5, 'beton', rho=2400)],

@@ -576,14 +576,14 @@ def section_ns(name, c, vs, title, sub, persons, detail=False):
     zbot = -1.6
     sgn = 1 if vs < 0 else -1
     wsec = (umax - umin) * S
-    extra = 1020 if detail else 0
+    extra = 1130 if detail else 0
     W = Lm + wsec + 230 + extra
     H = T + (ztop - zbot) * S + 150 + 7 * 18 + 90
     d = Doc(W, H)
     sec = Sec(d, Lm, T + ztop * S, 'x', c, vs, sgn, umin, umax, S)
     header(d, title, sub + ' · ' + MASSTAB)
-    d.text(sec.X(umin + 1.0 if sgn > 0 else umin + 1.0), T - 22, 'SÜD' if sgn > 0 else 'NORD', 20, 'middle', 'bold')
-    d.text(sec.X(umax - 1.0 if sgn > 0 else umax - 1.0), T - 22, 'NORD' if sgn > 0 else 'SÜD', 20, 'middle', 'bold')
+    d.text(sec.X(umin + 1.0), T - 22, 'SÜD', 20, 'middle', 'bold')
+    d.text(sec.X(umax - 1.0), T - 22, 'NORD', 20, 'middle', 'bold')
     d.text(sec.X((umin + umax) / 2), T - 22, f'Schnittebene x = {de(c)} m · Blickrichtung {"West" if vs < 0 else "Ost"}', 13.5, 'middle', fill='#444')
     # Gelaende (Linie nur ausserhalb Gebaeude/Terrasse)
     sec.box(umin, umax, zbot, 0.0, 'url(#erd)')
@@ -606,9 +606,11 @@ def section_ns(name, c, vs, title, sub, persons, detail=False):
     callout(d, X(bo['uo'] - ISO_D / 2) + (-100 if sgn > 0 else 100), Z(BK['kragplatte_uk_m']) + 52, X(bo['uo'] - ISO_D / 2), Z((BK['kragplatte_ok_m'] + BK['kragplatte_uk_m']) / 2) , 'Isokorb K (Annahme)', 'end' if sgn > 0 else 'start')
     callout(d, X(bo['ub'] + 0.6) + (-120 if sgn > 0 else 120), Z(BK['kragplatte_uk_m']) + 30, X(bo['ub'] + 0.6), Z(BK['kragplatte_uk_m'] + 0.03), 'Kragplatte STB 20 cm', 'end' if sgn > 0 else 'start')
     ent = sec.ext['PH'][1]
-    d.text(X((tp['ua'] + tp['uw']) / 2) - (0 if sgn > 0 else 0), Z(T_BELAG_OK + 2.4), 'Dachterrasse Penthouse', 13, 'middle', 'bold')
-    d.text(X((tp['ua'] + tp['uw']) / 2), Z(T_BELAG_OK + 2.05), f'Belag {kote(T_BELAG_OK, 3)} · Gefälle 2 %', 12, 'middle')
-    callout(d, X(tp['uP']) + (-70 if sgn > 0 else 70), Z(T_BELAG_OK + 1.45), X(tp['uP'] + RINNE_B / 2), Z(T_BELAG_OK - 0.03), 'Entwässerungsrinne', 'end' if sgn > 0 else 'start')
+    tsg = -1 if sgn > 0 else 1
+    an = 'end' if sgn > 0 else 'start'
+    d.text(X(tp['uw']) + tsg * 8, Z(T_BELAG_OK + 2.45), 'Dachterrasse Penthouse', 13, an, 'bold')
+    d.text(X(tp['uw']) + tsg * 8, Z(T_BELAG_OK + 2.15), f'Belag {kote(T_BELAG_OK, 3)} · Gefälle 2 %', 12, an)
+    callout(d, X(tp['uP']) + tsg * 26, Z(T_BELAG_OK + 1.05), X(tp['uP'] + RINNE_B / 2), Z(T_BELAG_OK - 0.03), 'Entwässerungsrinne', an)
     d.text(X(sec.ext['PH'][1] - 0.125) if False else X((sec.ext['PH'][0] + sec.ext['PH'][1]) / 2), Z(DACH['ok_attika_m']) - 12,
            f'Flachdach (Gründach) {kote(DACH["ok_substrat_m"], 2)} · Attika H {de(DACH["attika_h_m"])} / d {de(DACH["attika_dicke_m"])}', 13, 'middle')
     # Hoehenkoten links/rechts
@@ -620,7 +622,7 @@ def section_ns(name, c, vs, title, sub, persons, detail=False):
                               (-0.63, f'XPS-Perimeterdämmung {de(BPL["xps_dicke_m"]*100, 0)} cm'),
                               (-0.75, f'Magerbeton {de(BPL["magerbeton_dicke_m"]*100, 0)} cm'),
                               (-0.90, f'Kies/Rollierung {de(BPL["kies_dicke_m"]*100, 0)} cm')], xl, (X(e0) if sgn > 0 else X(e1)) - 0.3 * S + 4, Z(OKRD['EG']) + 38)
-    xr = max(X(umin), X(umax)) + 40
+    xr = max(X(umin), X(umax)) + (40 if sgn > 0 else 150)
     vchain_heights(d, Z, xr, max(X(umin), X(umax)) - 10 - (0 if sgn > 0 else 0))
     # lichte Hoehe unter Balkon / Terrasse
     ub = bo['ub']
@@ -642,7 +644,7 @@ def section_AA():
                               f'Schnitt A–A – Nord–Süd durch Wohnküche Whg 1 mit Terrasse/Balkon',
                               BASIS,
                               [(5.0, OKFF['EG'], {}), (-1.3, BK['belag_ok_m'], dict(shirt='#2e8b57', pants='#5b4a3a')),
-                               (0.9, T_BELAG_OK, dict(shirt='#3b78c4', pants='#2c3e50')), (-1.2, BAL_EG[0]['belag_ok_m'], dict(shirt='#e0a030', pants='#34495e', h=1.2))])
+                               (-1.2, BAL_EG[0]['belag_ok_m'], dict(shirt='#e0a030', pants='#34495e', h=1.2))])
     return d.svg(), d.W, d.H
 
 
@@ -677,7 +679,6 @@ def detail_schwelle(d, x0, y0):
     d.clip_end()
     d.rect(x0, y0, Wd, Hd, 'none', '#000', 1.2)
     dim_v(d, x0 - 24, [Z(OKRD['PH']), Z(T_BELAG_OK), Z(OKFF['PH'])], [f'{de(T_AUFBAU * 1000, 0)}', '32'], 11, x0)
-    d.text(x0 - 46, Z(OKFF['PH']) - 6, 'Aufbau / Absatz [mm]', 11, 'end', fill='#333')
     xr = x0 + Wd
     ub = 1.15
     pir = lambda u: OKRD['PH'] + T_DAMPF + T_PIR_TUER - GEFAELLE * (uP - u)
@@ -706,8 +707,7 @@ def section_CC():
     c = 5.0
     d, sec, info = section_ns('schnitt_CC', c, +1,
                               'Schnitt C–C – Nord–Süd durch die Dachterrasse des Penthouse (Rinne, Schwelle)', BASIS,
-                              [(0.8, T_BELAG_OK, dict(shirt='#3b78c4', pants='#2c3e50')),
-                               (-1.3, BK['belag_ok_m'], dict(shirt='#2e8b57', pants='#5b4a3a')),
+                              [(-1.3, BK['belag_ok_m'], dict(shirt='#2e8b57', pants='#5b4a3a')),
                                (-1.2, BAL_EG[0]['belag_ok_m'], dict(shirt='#e0a030', pants='#34495e', h=1.2)),
                                (4.6, OKFF['EG'], dict(shirt='#8e44ad', pants='#34495e'))], detail=True)
     x0 = info['xr'] + 235

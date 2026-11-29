@@ -456,7 +456,7 @@
      "rho": null,
      "kategorie": "luft",
      "in_u_wert_enthalten": false,
-     "anmerkung": "nicht angerechnet; Höhe 20 mm an der Tür",
+     "anmerkung": "Höhe 20 mm an der Tür",
      "ok_m": 6.148
     },
     {
@@ -722,7 +722,7 @@
      "rho": null,
      "kategorie": "luft",
      "in_u_wert_enthalten": false,
-     "anmerkung": "nicht angerechnet; ca. 13 cm laut HOEHEN.md",
+     "anmerkung": "ca. 13 cm laut HOEHEN.md",
      "ok_m": 3.05
     },
     {
