@@ -8,8 +8,8 @@ bgf=dict(EG=BW*BD,OG1=BW*BD,PH=BW*(BD-PHS))
 tot=sum(bgf.values()); print('BGF',bgf,tot,'GFZ',tot/PLOT)
 # ---------- Raeume (lokale Koordinaten, Haus-Sued-West = 0/0) ----------
 def mir(r): n,x0,y0,x1,y1=r; return (n,BW-x1,y0,BW-x0,y1)
-west=[('Wohnen/Essen/Küche',0,0,7.5,7.5),('Schlafen',7.5,0,11,5.5),('Bad',7.5,5.5,11,8.5),
-      ('Flur',7.5,8.5,11,13),('Kind',0,7.5,4.5,13),('Abstell',4.5,7.5,7.5,9.5),('Arbeiten',4.5,9.5,7.5,13)]
+west=[('Wohnen/Essen/Küche',0,0,7.5,7.5),('Schlafen',7.5,0,11,5),('Abstell',7.5,5,11,7.5),
+      ('Flur',0,7.5,11,9),('Kind',0,9,4.5,13),('Arbeiten',4.5,9,7.5,13),('Bad',7.5,9,11,13)]
 core=[('Technik/Müll',11,0,15,3.5),('Lift/Windfang',11,3.5,15,6.5),('Stiegenhaus',11,6.5,15,13)]
 def apt(prefix,rooms): return [(prefix+n,)+r[1:] for r,n in [(r,r[0]) for r in rooms]]
 EG=[('W1 ',)+r for r in []]
@@ -20,10 +20,11 @@ def floor(tag,a,b):
     for n,*c in core: R.append((n,*c,'core'))
     return R
 FL={'EG':floor('EG','Whg 1','Whg 2'),'OG1':floor('OG1','Whg 3','Whg 4')}
-ph=[('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,7.5,8.5),('Ankleide',7.5,5.5,11,8.5),
-    ('Bad en suite',7.5,8.5,11,13),('Kind 1',0,8.5,7.5,13),('Kind 2',7.5,PHS,11,5.5),
+ph=[('Wohnen/Essen/Küche',15,PHS,26,9),('Flur',0,5,11,6.5),('Kind 2',0,PHS,7.5,5),('Büro/Abstell',7.5,PHS,11,5),
+    ('Eltern',0,6.5,7.5,10.5),('Bad en suite',0,10.5,4,13),('Garderobe',4,10.5,7.5,13),('Kind 1',7.5,6.5,11,13),
     ('Gäste-Bad',15,9,19,13),('Arbeiten',19,9,26,13)]
-FL['PH']=[(n,x0,y0,x1,y1,'Penthouse') for n,x0,y0,x1,y1 in ph]+[(n,x0,max(y0,PHS),x1,y1,'core') for n,x0,y0,x1,y1,_ in [(c[0],)+c[1:]+('c',) for c in core]]
+phcore=[('Diele/Lift',11,PHS,15,6.5),('Stiegenhaus',11,6.5,15,13)]
+FL['PH']=[(n,x0,y0,x1,y1,'Penthouse') for n,x0,y0,x1,y1 in ph]+[(n,x0,y0,x1,y1,'core') for n,x0,y0,x1,y1 in phcore]
 nutz={}
 for f,R in FL.items():
     for n,x0,y0,x1,y1,w in R:
