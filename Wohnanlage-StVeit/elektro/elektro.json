@@ -1,0 +1,510 @@
+{
+ "status": "ENTWURF - nicht ausfuehrungsreif, vom Elektroplaner/Elektriker zu pruefen",
+ "symbole": {
+  "L": "Lichtauslass (Decke/Wand)",
+  "S": "Schalter / Taster",
+  "ST": "Steckdose (Schuko, 1-fach/2-fach je Stelle)",
+  "H": "Herdanschluss (Kraft 3~)",
+  "SP": "Geschirrspüler-Anschluss",
+  "WM": "Waschmaschinen-Anschluss",
+  "TR": "Trockner-Anschluss",
+  "D": "Datendose (Cat.-Verkabelung)",
+  "TV": "TV/SAT-Dose",
+  "GS": "Gegensprechstelle innen mit Türöffner",
+  "K": "Wohnungsklingel (Taster Stiegenhaus)",
+  "GA": "Außensprechstelle / Klingeltableau Haustür",
+  "RM": "Rauchmelder",
+  "LF": "Ventilator-/Lüfteranschluss",
+  "BM": "Bewegungsmelder (Stiegenhaus/Windfang)",
+  "UV": "Wohnungsverteiler (UV)",
+  "ZV": "Zähler-/Hauptverteiler",
+  "HAK": "Hausanschlusskasten (Annahme)",
+  "SL": "Steigleitung im Schacht (Annahme: Technik Westecke)",
+  "LI": "Lift-Anschluss (Steuerung/Schachtkopf bzw. -grube)",
+  "AL": "Außenleuchte",
+  "AS": "Außensteckdose (Terrasse/Garten)"
+ },
+ "geschosse": {
+  "EG": {
+   "Whg 1: Wohnen/Essen/Küche": {
+    "L": 3,
+    "S": 3,
+    "ST": 10,
+    "H": 1,
+    "SP": 1,
+    "TV": 1,
+    "D": 1
+   },
+   "Whg 2: Wohnen/Essen/Küche": {
+    "L": 3,
+    "S": 3,
+    "ST": 10,
+    "H": 1,
+    "SP": 1,
+    "TV": 1,
+    "D": 1
+   },
+   "Whg 1: Schlafen": {
+    "L": 1,
+    "S": 2,
+    "ST": 6,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 2: Schlafen": {
+    "L": 1,
+    "S": 2,
+    "ST": 6,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 1: Bad": {
+    "L": 2,
+    "S": 1,
+    "ST": 2,
+    "LF": 1
+   },
+   "Whg 2: Bad": {
+    "L": 2,
+    "S": 1,
+    "ST": 2,
+    "LF": 1
+   },
+   "Whg 1: Flur": {
+    "L": 2,
+    "S": 2,
+    "GS": 1,
+    "UV": 1,
+    "RM": 1,
+    "ST": 1,
+    "D": 1
+   },
+   "Whg 2: Flur": {
+    "L": 2,
+    "S": 2,
+    "GS": 1,
+    "UV": 1,
+    "RM": 1,
+    "ST": 1,
+    "D": 1
+   },
+   "Whg 1: Kind": {
+    "L": 1,
+    "S": 1,
+    "ST": 5,
+    "D": 1,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 2: Kind": {
+    "L": 1,
+    "S": 1,
+    "ST": 5,
+    "D": 1,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 1: Abstell": {
+    "L": 1,
+    "S": 1,
+    "WM": 1,
+    "TR": 1,
+    "ST": 1
+   },
+   "Whg 2: Abstell": {
+    "L": 1,
+    "S": 1,
+    "WM": 1,
+    "TR": 1,
+    "ST": 1
+   },
+   "Whg 1: Arbeiten": {
+    "L": 1,
+    "S": 1,
+    "ST": 4,
+    "D": 2
+   },
+   "Whg 2: Arbeiten": {
+    "L": 1,
+    "S": 1,
+    "ST": 4,
+    "D": 2
+   },
+   "Kern: Technik/Müll": {
+    "HAK": 1,
+    "ZV": 1,
+    "SL": 1,
+    "L": 1,
+    "S": 1,
+    "ST": 2
+   },
+   "Kern: Lift/Windfang": {
+    "L": 2,
+    "BM": 1,
+    "LI": 1,
+    "ST": 1
+   },
+   "Kern: Stiegenhaus": {
+    "L": 3,
+    "BM": 2,
+    "RM": 1,
+    "GA": 1,
+    "AL": 1
+   },
+   "Whg 1: Flur(Eingang)": {
+    "K": 1
+   },
+   "Whg 2: Flur(Eingang)": {
+    "K": 1
+   },
+   "Whg 1: Garten Süd (Aussen)": {
+    "AL": 1,
+    "AS": 1
+   },
+   "Whg 2: Garten Süd (Aussen)": {
+    "AL": 1,
+    "AS": 1
+   }
+  },
+  "OG1": {
+   "Whg 3: Wohnen/Essen/Küche": {
+    "L": 3,
+    "S": 3,
+    "ST": 10,
+    "H": 1,
+    "SP": 1,
+    "TV": 1,
+    "D": 1
+   },
+   "Whg 4: Wohnen/Essen/Küche": {
+    "L": 3,
+    "S": 3,
+    "ST": 10,
+    "H": 1,
+    "SP": 1,
+    "TV": 1,
+    "D": 1
+   },
+   "Whg 3: Schlafen": {
+    "L": 1,
+    "S": 2,
+    "ST": 6,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 4: Schlafen": {
+    "L": 1,
+    "S": 2,
+    "ST": 6,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 3: Bad": {
+    "L": 2,
+    "S": 1,
+    "ST": 2,
+    "LF": 1
+   },
+   "Whg 4: Bad": {
+    "L": 2,
+    "S": 1,
+    "ST": 2,
+    "LF": 1
+   },
+   "Whg 3: Flur": {
+    "L": 2,
+    "S": 2,
+    "GS": 1,
+    "UV": 1,
+    "RM": 1,
+    "ST": 1,
+    "D": 1
+   },
+   "Whg 4: Flur": {
+    "L": 2,
+    "S": 2,
+    "GS": 1,
+    "UV": 1,
+    "RM": 1,
+    "ST": 1,
+    "D": 1
+   },
+   "Whg 3: Kind": {
+    "L": 1,
+    "S": 1,
+    "ST": 5,
+    "D": 1,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 4: Kind": {
+    "L": 1,
+    "S": 1,
+    "ST": 5,
+    "D": 1,
+    "TV": 1,
+    "RM": 1
+   },
+   "Whg 3: Abstell": {
+    "L": 1,
+    "S": 1,
+    "WM": 1,
+    "TR": 1,
+    "ST": 1
+   },
+   "Whg 4: Abstell": {
+    "L": 1,
+    "S": 1,
+    "WM": 1,
+    "TR": 1,
+    "ST": 1
+   },
+   "Whg 3: Arbeiten": {
+    "L": 1,
+    "S": 1,
+    "ST": 4,
+    "D": 2
+   },
+   "Whg 4: Arbeiten": {
+    "L": 1,
+    "S": 1,
+    "ST": 4,
+    "D": 2
+   },
+   "Kern: Technik/Müll": {
+    "L": 1,
+    "S": 1,
+    "SL": 1
+   },
+   "Kern: Lift/Windfang": {
+    "L": 1,
+    "BM": 1
+   },
+   "Kern: Stiegenhaus": {
+    "L": 3,
+    "BM": 2,
+    "RM": 1
+   },
+   "Whg 3: Flur(Eingang)": {
+    "K": 1
+   },
+   "Whg 4: Flur(Eingang)": {
+    "K": 1
+   }
+  },
+  "PH": {
+   "Penthouse: Wohnen/Essen/Küche": {
+    "L": 5,
+    "S": 4,
+    "ST": 13,
+    "H": 1,
+    "SP": 1,
+    "TV": 2,
+    "D": 2,
+    "GS": 1,
+    "UV": 1,
+    "RM": 1
+   },
+   "Penthouse: Eltern": {
+    "L": 2,
+    "S": 2,
+    "ST": 8,
+    "TV": 1,
+    "D": 1,
+    "RM": 1
+   },
+   "Penthouse: Ankleide": {
+    "L": 1,
+    "S": 1,
+    "ST": 2
+   },
+   "Penthouse: Bad en suite": {
+    "L": 3,
+    "S": 2,
+    "ST": 3,
+    "LF": 1
+   },
+   "Penthouse: Kind 1": {
+    "L": 1,
+    "S": 1,
+    "ST": 6,
+    "D": 1,
+    "TV": 1,
+    "RM": 1
+   },
+   "Penthouse: Kind 2": {
+    "L": 1,
+    "S": 1,
+    "ST": 5,
+    "D": 1,
+    "TV": 1,
+    "RM": 1
+   },
+   "Penthouse: Gäste-Bad": {
+    "L": 2,
+    "S": 1,
+    "ST": 2,
+    "LF": 1,
+    "WM": 1,
+    "TR": 1
+   },
+   "Penthouse: Arbeiten": {
+    "L": 2,
+    "S": 2,
+    "ST": 6,
+    "D": 3
+   },
+   "Penthouse: Terrasse Süd": {
+    "AL": 2,
+    "AS": 1
+   },
+   "Kern: Technik/Müll": {
+    "L": 1,
+    "SL": 1
+   },
+   "Kern: Lift/Windfang": {
+    "L": 1,
+    "BM": 1,
+    "LI": 1
+   },
+   "Kern: Stiegenhaus": {
+    "L": 3,
+    "BM": 2,
+    "RM": 1
+   },
+   "Penthouse: Wohnen/Essen/Küche(Eingang)": {
+    "K": 1
+   }
+  }
+ },
+ "je_wohnung_bzw_kern": {
+  "Whg 1": {
+   "L": 11,
+   "S": 11,
+   "ST": 29,
+   "H": 1,
+   "SP": 1,
+   "TV": 3,
+   "D": 5,
+   "RM": 3,
+   "LF": 1,
+   "GS": 1,
+   "UV": 1,
+   "WM": 1,
+   "TR": 1,
+   "K": 1,
+   "AL": 1,
+   "AS": 1
+  },
+  "Whg 2": {
+   "L": 11,
+   "S": 11,
+   "ST": 29,
+   "H": 1,
+   "SP": 1,
+   "TV": 3,
+   "D": 5,
+   "RM": 3,
+   "LF": 1,
+   "GS": 1,
+   "UV": 1,
+   "WM": 1,
+   "TR": 1,
+   "K": 1,
+   "AL": 1,
+   "AS": 1
+  },
+  "Kern": {
+   "HAK": 1,
+   "ZV": 1,
+   "SL": 3,
+   "L": 16,
+   "S": 2,
+   "ST": 3,
+   "BM": 9,
+   "LI": 2,
+   "RM": 3,
+   "GA": 1,
+   "AL": 1
+  },
+  "Whg 3": {
+   "L": 11,
+   "S": 11,
+   "ST": 29,
+   "H": 1,
+   "SP": 1,
+   "TV": 3,
+   "D": 5,
+   "RM": 3,
+   "LF": 1,
+   "GS": 1,
+   "UV": 1,
+   "WM": 1,
+   "TR": 1,
+   "K": 1
+  },
+  "Whg 4": {
+   "L": 11,
+   "S": 11,
+   "ST": 29,
+   "H": 1,
+   "SP": 1,
+   "TV": 3,
+   "D": 5,
+   "RM": 3,
+   "LF": 1,
+   "GS": 1,
+   "UV": 1,
+   "WM": 1,
+   "TR": 1,
+   "K": 1
+  },
+  "Penthouse": {
+   "L": 17,
+   "S": 14,
+   "ST": 45,
+   "H": 1,
+   "SP": 1,
+   "TV": 5,
+   "D": 8,
+   "GS": 1,
+   "UV": 1,
+   "RM": 4,
+   "LF": 2,
+   "WM": 1,
+   "TR": 1,
+   "AL": 2,
+   "AS": 1,
+   "K": 1
+  }
+ },
+ "gesamt": {
+  "L": 77,
+  "S": 60,
+  "ST": 164,
+  "H": 5,
+  "SP": 5,
+  "TV": 17,
+  "D": 28,
+  "RM": 19,
+  "LF": 6,
+  "GS": 5,
+  "UV": 5,
+  "WM": 5,
+  "TR": 5,
+  "HAK": 1,
+  "ZV": 1,
+  "SL": 3,
+  "BM": 9,
+  "LI": 2,
+  "GA": 1,
+  "AL": 5,
+  "K": 5,
+  "AS": 3
+ },
+ "lageplan": {
+  "ladeinfrastruktur_leerrohr_stellplaetze": 12,
+  "aussenleuchten_masten_annahme": 4,
+  "hausanschluss": "Annahme"
+ }
+}
