@@ -1,0 +1,1984 @@
+{
+ "_hinweis": "ENTWURF / Vorbemessung – keine Statik im rechtlichen Sinn. Alle Werte sind Annahmen und vom Ziviltechniker/Statiker zu prüfen. Quelle der Geometrie: geruest.json/gen2.py (unverändert).",
+ "koordinaten": "lokal in m, x West→Ost, y Süd→Nord, Haus-Südwest = 0/0",
+ "bauweise": "Stahlbeton-Massivbau, tragende Wände + wandgestützte Flachdecken (Platten), Kern aus Stahlbeton",
+ "baustoffe": {
+  "beton": "C30/37 (Annahme), XC1 innen / XC4,XF1 außen",
+  "betonstahl": "B500B",
+  "expositionsklasse_bodenplatte": "XC2"
+ },
+ "geschosshoehe_m": 3.0,
+ "decken": {
+  "EG": {
+   "staerke_m": 0.28,
+   "empfohlen_m": 0.28,
+   "bemerkung": "Decke über EG, vierseitig gelagerte Felder 7,5 m; 28 cm ausreichend mit Nachweis, Reserve: 30 cm im Wohnbereich",
+   "felder": [
+    {
+     "name": "Whg West: Wohnen 7,5 x 7,5",
+     "rect": [
+      0,
+      0,
+      7.5,
+      7.5
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 7.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig (x=0, y=0, x=7,5, y=7,5)",
+     "w_qp_mm": 9.0,
+     "l_durch_w": 833
+    },
+    {
+     "name": "Whg West: Kind/Abstell/Arbeiten 7,5 x 5,5",
+     "rect": [
+      0,
+      7.5,
+      7.5,
+      13
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 5.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig",
+     "w_qp_mm": 4.4,
+     "l_durch_w": 1250
+    },
+    {
+     "name": "Whg West: Schlafen/Bad/Flur",
+     "rect": [
+      7.5,
+      0,
+      11,
+      13
+     ],
+     "richtung": "x",
+     "spannweite_m": 3.5,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.149,
+     "bemerkung": "einachsig, Streifen 3,5 m",
+     "w_qp_mm": 0.9,
+     "l_durch_w": 3889
+    },
+    {
+     "name": "Whg Ost: Wohnen 7,5 x 7,5",
+     "rect": [
+      18.5,
+      0,
+      26.0,
+      7.5
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 7.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig (x=0, y=0, x=7,5, y=7,5)",
+     "w_qp_mm": 9.0,
+     "l_durch_w": 833
+    },
+    {
+     "name": "Whg Ost: Kind/Abstell/Arbeiten 7,5 x 5,5",
+     "rect": [
+      18.5,
+      7.5,
+      26.0,
+      13
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 5.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig",
+     "w_qp_mm": 4.4,
+     "l_durch_w": 1250
+    },
+    {
+     "name": "Whg Ost: Schlafen/Bad/Flur",
+     "rect": [
+      15.0,
+      0,
+      18.5,
+      13
+     ],
+     "richtung": "x",
+     "spannweite_m": 3.5,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.149,
+     "bemerkung": "einachsig, Streifen 3,5 m",
+     "w_qp_mm": 0.9,
+     "l_durch_w": 3889
+    },
+    {
+     "name": "Kern: Technik/Lift/Stiegenhaus",
+     "rect": [
+      11,
+      0,
+      15,
+      13
+     ],
+     "richtung": "x",
+     "spannweite_m": 4.0,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.165,
+     "bemerkung": "einachsig 4,0 m (Podeste/Treppenläufe separat)",
+     "w_qp_mm": 1.6,
+     "l_durch_w": 2500
+    }
+   ]
+  },
+  "OG1": {
+   "staerke_m": 0.28,
+   "empfohlen_m": 0.28,
+   "bemerkung": "Decke über 1.OG = Boden Penthouse + Terrassendach (Süd, 2,2 m)",
+   "felder": [
+    {
+     "name": "Whg West: Wohnen 7,5 x 7,5",
+     "rect": [
+      0,
+      0,
+      7.5,
+      7.5
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 7.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig (x=0, y=0, x=7,5, y=7,5)",
+     "w_qp_mm": 9.0,
+     "l_durch_w": 833
+    },
+    {
+     "name": "Whg West: Kind/Abstell/Arbeiten 7,5 x 5,5",
+     "rect": [
+      0,
+      7.5,
+      7.5,
+      13
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 5.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig",
+     "w_qp_mm": 4.4,
+     "l_durch_w": 1250
+    },
+    {
+     "name": "Whg West: Schlafen/Bad/Flur",
+     "rect": [
+      7.5,
+      0,
+      11,
+      13
+     ],
+     "richtung": "x",
+     "spannweite_m": 3.5,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.149,
+     "bemerkung": "einachsig, Streifen 3,5 m",
+     "w_qp_mm": 0.9,
+     "l_durch_w": 3889
+    },
+    {
+     "name": "Whg Ost: Wohnen 7,5 x 7,5",
+     "rect": [
+      18.5,
+      0,
+      26.0,
+      7.5
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 7.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig (x=0, y=0, x=7,5, y=7,5)",
+     "w_qp_mm": 9.0,
+     "l_durch_w": 833
+    },
+    {
+     "name": "Whg Ost: Kind/Abstell/Arbeiten 7,5 x 5,5",
+     "rect": [
+      18.5,
+      7.5,
+      26.0,
+      13
+     ],
+     "richtung": "xy",
+     "spannweite_m": 7.5,
+     "spannweite2_m": 5.5,
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "vierseitig",
+     "w_qp_mm": 4.4,
+     "l_durch_w": 1250
+    },
+    {
+     "name": "Whg Ost: Schlafen/Bad/Flur",
+     "rect": [
+      15.0,
+      0,
+      18.5,
+      13
+     ],
+     "richtung": "x",
+     "spannweite_m": 3.5,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.149,
+     "bemerkung": "einachsig, Streifen 3,5 m",
+     "w_qp_mm": 0.9,
+     "l_durch_w": 3889
+    },
+    {
+     "name": "Kern: Technik/Lift/Stiegenhaus",
+     "rect": [
+      11,
+      0,
+      15,
+      13
+     ],
+     "richtung": "x",
+     "spannweite_m": 4.0,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.165,
+     "bemerkung": "einachsig 4,0 m (Podeste/Treppenläufe separat)",
+     "w_qp_mm": 1.6,
+     "l_durch_w": 2500
+    }
+   ]
+  },
+  "PH": {
+   "staerke_m": 0.28,
+   "empfohlen_m": 0.28,
+   "bemerkung": "Dachdecke; Feld 6,8 m (PH Ost) und 6,5 m (PH West) grenzwertig nach l/d, Nachweis nötig; Überzug Glasfront",
+   "felder": [
+    {
+     "name": "PH West: Eltern/Kind 1",
+     "rect": [
+      0,
+      2.2,
+      6.5,
+      13.0
+     ],
+     "richtung": "x",
+     "spannweite_m": 6.5,
+     "spannweite2_m": null,
+     "ld_grenz": 26.7,
+     "h_erf_einachsig_m": 0.279,
+     "bemerkung": "Dach, einachsig x, Wand x=6,5",
+     "w_qp_mm": 10.9,
+     "l_durch_w": 596
+    },
+    {
+     "name": "PH West: Kind 2/Ankleide/Bad",
+     "rect": [
+      6.5,
+      2.2,
+      11,
+      13.0
+     ],
+     "richtung": "x",
+     "spannweite_m": 4.5,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.181,
+     "bemerkung": "Dach",
+     "w_qp_mm": 2.5,
+     "l_durch_w": 1800
+    },
+    {
+     "name": "PH Kern",
+     "rect": [
+      11,
+      2.2,
+      15,
+      13.0
+     ],
+     "richtung": "x",
+     "spannweite_m": 4.0,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.165,
+     "bemerkung": "Dach",
+     "w_qp_mm": 1.6,
+     "l_durch_w": 2500
+    },
+    {
+     "name": "PH Ost: Wohnen",
+     "rect": [
+      15,
+      2.2,
+      26.0,
+      9
+     ],
+     "richtung": "y",
+     "spannweite_m": 6.8,
+     "spannweite2_m": null,
+     "ld_grenz": 26.7,
+     "h_erf_einachsig_m": 0.29,
+     "bemerkung": "Dach, einachsig y; Auflager Überzug Süd + Wand y=9",
+     "w_qp_mm": 13.0,
+     "l_durch_w": 523
+    },
+    {
+     "name": "PH Ost: Gäste-Bad/Arbeiten",
+     "rect": [
+      15,
+      9,
+      26.0,
+      13.0
+     ],
+     "richtung": "y",
+     "spannweite_m": 4.0,
+     "spannweite2_m": null,
+     "ld_grenz": 30.8,
+     "h_erf_einachsig_m": 0.165,
+     "bemerkung": "Dach",
+     "w_qp_mm": 1.6,
+     "l_durch_w": 2500
+    }
+   ]
+  },
+  "bodenplatte": {
+   "staerke_m": 0.4,
+   "bemerkung": "Annahme Plattengründung 40 cm, Überstand 0,5 m"
+  }
+ },
+ "waende": {
+  "EG": [
+   {
+    "geschoss": "EG",
+    "von": [
+     0,
+     0.0
+    ],
+    "nach": [
+     26.0,
+     0.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Süd",
+    "aussteifend": true,
+    "laenge_m": 26.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     0,
+     13.0
+    ],
+    "nach": [
+     26.0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Nord",
+    "aussteifend": true,
+    "laenge_m": 26.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     0,
+     0.0
+    ],
+    "nach": [
+     0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "West",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     26.0,
+     0.0
+    ],
+    "nach": [
+     26.0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Ost",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     11,
+     0.0
+    ],
+    "nach": [
+     11,
+     13.0
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Wohnungstrennwand/Kern",
+    "rolle": "Kernwand West",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     15,
+     0.0
+    ],
+    "nach": [
+     15,
+     13.0
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Wohnungstrennwand/Kern",
+    "rolle": "Kernwand Ost",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     11,
+     3.5
+    ],
+    "nach": [
+     15,
+     3.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Kern",
+    "rolle": "Kern-Querwand y=3.5",
+    "aussteifend": true,
+    "laenge_m": 4.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     11,
+     6.5
+    ],
+    "nach": [
+     15,
+     6.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Kern",
+    "rolle": "Kern-Querwand y=6.5",
+    "aussteifend": true,
+    "laenge_m": 4.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     12.875,
+     3.5
+    ],
+    "nach": [
+     12.875,
+     6.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Liftschacht",
+    "rolle": "Schachtwand West (Vorschlag)",
+    "aussteifend": true,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     7.5,
+     0
+    ],
+    "nach": [
+     7.5,
+     13.0
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "x=7.5",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     18.5,
+     0
+    ],
+    "nach": [
+     18.5,
+     13.0
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "x=18.5",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     0,
+     7.5
+    ],
+    "nach": [
+     7.5,
+     7.5
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "y=7,5 West (Plattenlagerung)",
+    "aussteifend": true,
+    "laenge_m": 7.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     18.5,
+     7.5
+    ],
+    "nach": [
+     26.0,
+     7.5
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "y=7,5 Ost (Plattenlagerung)",
+    "aussteifend": true,
+    "laenge_m": 7.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     4.5,
+     7.5
+    ],
+    "nach": [
+     4.5,
+     13
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 5.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     21.5,
+     7.5
+    ],
+    "nach": [
+     21.5,
+     13
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 5.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     4.5,
+     9.5
+    ],
+    "nach": [
+     7.5,
+     9.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     21.5,
+     9.5
+    ],
+    "nach": [
+     18.5,
+     9.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     7.5,
+     5.5
+    ],
+    "nach": [
+     11,
+     5.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     18.5,
+     5.5
+    ],
+    "nach": [
+     15.0,
+     5.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     7.5,
+     8.5
+    ],
+    "nach": [
+     11,
+     8.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   },
+   {
+    "geschoss": "EG",
+    "von": [
+     18.5,
+     8.5
+    ],
+    "nach": [
+     15.0,
+     8.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   }
+  ],
+  "OG1": [
+   {
+    "geschoss": "OG1",
+    "von": [
+     0,
+     0.0
+    ],
+    "nach": [
+     26.0,
+     0.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Süd",
+    "aussteifend": true,
+    "laenge_m": 26.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     0,
+     13.0
+    ],
+    "nach": [
+     26.0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Nord",
+    "aussteifend": true,
+    "laenge_m": 26.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     0,
+     0.0
+    ],
+    "nach": [
+     0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "West",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     26.0,
+     0.0
+    ],
+    "nach": [
+     26.0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Ost",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     11,
+     0.0
+    ],
+    "nach": [
+     11,
+     13.0
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Wohnungstrennwand/Kern",
+    "rolle": "Kernwand West",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     15,
+     0.0
+    ],
+    "nach": [
+     15,
+     13.0
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Wohnungstrennwand/Kern",
+    "rolle": "Kernwand Ost",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     11,
+     3.5
+    ],
+    "nach": [
+     15,
+     3.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Kern",
+    "rolle": "Kern-Querwand y=3.5",
+    "aussteifend": true,
+    "laenge_m": 4.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     11,
+     6.5
+    ],
+    "nach": [
+     15,
+     6.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Kern",
+    "rolle": "Kern-Querwand y=6.5",
+    "aussteifend": true,
+    "laenge_m": 4.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     12.875,
+     3.5
+    ],
+    "nach": [
+     12.875,
+     6.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Liftschacht",
+    "rolle": "Schachtwand West (Vorschlag)",
+    "aussteifend": true,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     7.5,
+     0
+    ],
+    "nach": [
+     7.5,
+     13.0
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "x=7.5",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     18.5,
+     0
+    ],
+    "nach": [
+     18.5,
+     13.0
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "x=18.5",
+    "aussteifend": true,
+    "laenge_m": 13.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     0,
+     7.5
+    ],
+    "nach": [
+     7.5,
+     7.5
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "y=7,5 West (Plattenlagerung)",
+    "aussteifend": true,
+    "laenge_m": 7.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     18.5,
+     7.5
+    ],
+    "nach": [
+     26.0,
+     7.5
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "y=7,5 Ost (Plattenlagerung)",
+    "aussteifend": true,
+    "laenge_m": 7.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     4.5,
+     7.5
+    ],
+    "nach": [
+     4.5,
+     13
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 5.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     21.5,
+     7.5
+    ],
+    "nach": [
+     21.5,
+     13
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 5.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     4.5,
+     9.5
+    ],
+    "nach": [
+     7.5,
+     9.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     21.5,
+     9.5
+    ],
+    "nach": [
+     18.5,
+     9.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     7.5,
+     5.5
+    ],
+    "nach": [
+     11,
+     5.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     18.5,
+     5.5
+    ],
+    "nach": [
+     15.0,
+     5.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     7.5,
+     8.5
+    ],
+    "nach": [
+     11,
+     8.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   },
+   {
+    "geschoss": "OG1",
+    "von": [
+     18.5,
+     8.5
+    ],
+    "nach": [
+     15.0,
+     8.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 3.5
+   }
+  ],
+  "PH": [
+   {
+    "geschoss": "PH",
+    "von": [
+     0,
+     2.2
+    ],
+    "nach": [
+     26.0,
+     2.2
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Süd",
+    "aussteifend": true,
+    "laenge_m": 26.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     0,
+     13.0
+    ],
+    "nach": [
+     26.0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Nord",
+    "aussteifend": true,
+    "laenge_m": 26.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     0,
+     2.2
+    ],
+    "nach": [
+     0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "West",
+    "aussteifend": true,
+    "laenge_m": 10.8
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     26.0,
+     2.2
+    ],
+    "nach": [
+     26.0,
+     13.0
+    ],
+    "dicke_m": 0.38,
+    "tragend": true,
+    "typ": "Aussenwand",
+    "rolle": "Ost",
+    "aussteifend": true,
+    "laenge_m": 10.8
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     11,
+     2.2
+    ],
+    "nach": [
+     11,
+     13.0
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Wohnungstrennwand/Kern",
+    "rolle": "Kernwand West",
+    "aussteifend": true,
+    "laenge_m": 10.8
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     15,
+     2.2
+    ],
+    "nach": [
+     15,
+     13.0
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Wohnungstrennwand/Kern",
+    "rolle": "Kernwand Ost",
+    "aussteifend": true,
+    "laenge_m": 10.8
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     11,
+     3.5
+    ],
+    "nach": [
+     15,
+     3.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Kern",
+    "rolle": "Kern-Querwand y=3.5",
+    "aussteifend": true,
+    "laenge_m": 4.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     11,
+     6.5
+    ],
+    "nach": [
+     15,
+     6.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Kern",
+    "rolle": "Kern-Querwand y=6.5",
+    "aussteifend": true,
+    "laenge_m": 4.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     12.875,
+     3.5
+    ],
+    "nach": [
+     12.875,
+     6.5
+    ],
+    "dicke_m": 0.25,
+    "tragend": true,
+    "typ": "Liftschacht",
+    "rolle": "Schachtwand West (Vorschlag)",
+    "aussteifend": true,
+    "laenge_m": 3.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     6.5,
+     2.2
+    ],
+    "nach": [
+     6.5,
+     13.0
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "x=6,5 (Versatz zu OG1 x=7,5!)",
+    "aussteifend": true,
+    "laenge_m": 10.8
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     15,
+     9
+    ],
+    "nach": [
+     26.0,
+     9
+    ],
+    "dicke_m": 0.2,
+    "tragend": true,
+    "typ": "tragende Innenwand",
+    "rolle": "y=9 Ost (Wandscheibe)",
+    "aussteifend": true,
+    "laenge_m": 11.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     0,
+     8.5
+    ],
+    "nach": [
+     11,
+     8.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 11.0
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     6.5,
+     5.5
+    ],
+    "nach": [
+     11,
+     5.5
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 4.5
+   },
+   {
+    "geschoss": "PH",
+    "von": [
+     19,
+     9
+    ],
+    "nach": [
+     19,
+     13
+    ],
+    "dicke_m": 0.1,
+    "tragend": false,
+    "typ": "Trennwand",
+    "rolle": "nichttragend",
+    "aussteifend": false,
+    "laenge_m": 4
+   }
+  ]
+ },
+ "aussenwand_aufbau": {
+  "gesamt_m": 0.38,
+  "tragschale_stahlbeton_m": 0.2,
+  "daemmung_putz_m": 0.18,
+  "bemerkung": "Annahme; U-Wert ca. 0,17 W/m²K mit 18 cm EPS-F (λ=0,032)"
+ },
+ "oeffnungen_aussenwand": {
+  "EG": [
+   {
+    "seite": "Süd",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "West",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Süd",
+    "von": 8.3,
+    "bis": 10.2,
+    "breite": 1.9,
+    "raum": "Schlafen"
+   },
+   {
+    "seite": "Nord",
+    "von": 8.3,
+    "bis": 10.2,
+    "breite": 1.9,
+    "raum": "Flur"
+   },
+   {
+    "seite": "Nord",
+    "von": 0.8,
+    "bis": 3.7,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "West",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Nord",
+    "von": 5.3,
+    "bis": 6.7,
+    "breite": 1.4,
+    "raum": "Arbeiten"
+   },
+   {
+    "seite": "Süd",
+    "von": 19.3,
+    "bis": 25.2,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Ost",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Süd",
+    "von": 15.8,
+    "bis": 17.7,
+    "breite": 1.9,
+    "raum": "Schlafen"
+   },
+   {
+    "seite": "Nord",
+    "von": 15.8,
+    "bis": 17.7,
+    "breite": 1.9,
+    "raum": "Flur"
+   },
+   {
+    "seite": "Nord",
+    "von": 22.3,
+    "bis": 25.2,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Ost",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Nord",
+    "von": 19.3,
+    "bis": 20.7,
+    "breite": 1.4,
+    "raum": "Arbeiten"
+   }
+  ],
+  "OG1": [
+   {
+    "seite": "Süd",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "West",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Süd",
+    "von": 8.3,
+    "bis": 10.2,
+    "breite": 1.9,
+    "raum": "Schlafen"
+   },
+   {
+    "seite": "Nord",
+    "von": 8.3,
+    "bis": 10.2,
+    "breite": 1.9,
+    "raum": "Flur"
+   },
+   {
+    "seite": "Nord",
+    "von": 0.8,
+    "bis": 3.7,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "West",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Nord",
+    "von": 5.3,
+    "bis": 6.7,
+    "breite": 1.4,
+    "raum": "Arbeiten"
+   },
+   {
+    "seite": "Süd",
+    "von": 19.3,
+    "bis": 25.2,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Ost",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Süd",
+    "von": 15.8,
+    "bis": 17.7,
+    "breite": 1.9,
+    "raum": "Schlafen"
+   },
+   {
+    "seite": "Nord",
+    "von": 15.8,
+    "bis": 17.7,
+    "breite": 1.9,
+    "raum": "Flur"
+   },
+   {
+    "seite": "Nord",
+    "von": 22.3,
+    "bis": 25.2,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Ost",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Nord",
+    "von": 19.3,
+    "bis": 20.7,
+    "breite": 1.4,
+    "raum": "Arbeiten"
+   }
+  ],
+  "PH": [
+   {
+    "seite": "Süd",
+    "von": 15.8,
+    "bis": 25.2,
+    "breite": 9.4,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Ost",
+    "von": 3.0,
+    "bis": 8.2,
+    "breite": 5.2,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Süd",
+    "von": 0.8,
+    "bis": 5.7,
+    "breite": 4.9,
+    "raum": "Eltern"
+   },
+   {
+    "seite": "West",
+    "von": 3.0,
+    "bis": 7.7,
+    "breite": 4.7,
+    "raum": "Eltern"
+   },
+   {
+    "seite": "Nord",
+    "von": 7.3,
+    "bis": 10.2,
+    "breite": 2.9,
+    "raum": "Bad en suite"
+   },
+   {
+    "seite": "Nord",
+    "von": 0.8,
+    "bis": 5.7,
+    "breite": 4.9,
+    "raum": "Kind 1"
+   },
+   {
+    "seite": "West",
+    "von": 9.3,
+    "bis": 12.2,
+    "breite": 2.9,
+    "raum": "Kind 1"
+   },
+   {
+    "seite": "Süd",
+    "von": 7.3,
+    "bis": 10.2,
+    "breite": 2.9,
+    "raum": "Kind 2"
+   },
+   {
+    "seite": "Nord",
+    "von": 15.8,
+    "bis": 18.2,
+    "breite": 2.4,
+    "raum": "Gäste-Bad"
+   },
+   {
+    "seite": "Nord",
+    "von": 19.8,
+    "bis": 25.2,
+    "breite": 5.4,
+    "raum": "Arbeiten"
+   },
+   {
+    "seite": "Ost",
+    "von": 9.8,
+    "bis": 12.2,
+    "breite": 2.4,
+    "raum": "Arbeiten"
+   }
+  ]
+ },
+ "stuerze_wandtraeger": {
+  "EG": [
+   {
+    "seite": "Süd",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "West",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Nord",
+    "von": 0.8,
+    "bis": 3.7,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "West",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Süd",
+    "von": 19.3,
+    "bis": 25.2,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Ost",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Nord",
+    "von": 22.3,
+    "bis": 25.2,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Ost",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   }
+  ],
+  "OG1": [
+   {
+    "seite": "Süd",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "West",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Nord",
+    "von": 0.8,
+    "bis": 3.7,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "West",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Süd",
+    "von": 19.3,
+    "bis": 25.2,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Ost",
+    "von": 0.8,
+    "bis": 6.7,
+    "breite": 5.9,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Nord",
+    "von": 22.3,
+    "bis": 25.2,
+    "breite": 2.9,
+    "raum": "Kind"
+   },
+   {
+    "seite": "Ost",
+    "von": 8.3,
+    "bis": 12.2,
+    "breite": 3.9,
+    "raum": "Kind"
+   }
+  ],
+  "PH": [
+   {
+    "seite": "Ost",
+    "von": 3.0,
+    "bis": 8.2,
+    "breite": 5.2,
+    "raum": "Wohnen/Essen/Küche"
+   },
+   {
+    "seite": "Süd",
+    "von": 0.8,
+    "bis": 5.7,
+    "breite": 4.9,
+    "raum": "Eltern"
+   },
+   {
+    "seite": "West",
+    "von": 3.0,
+    "bis": 7.7,
+    "breite": 4.7,
+    "raum": "Eltern"
+   },
+   {
+    "seite": "Nord",
+    "von": 7.3,
+    "bis": 10.2,
+    "breite": 2.9,
+    "raum": "Bad en suite"
+   },
+   {
+    "seite": "Nord",
+    "von": 0.8,
+    "bis": 5.7,
+    "breite": 4.9,
+    "raum": "Kind 1"
+   },
+   {
+    "seite": "West",
+    "von": 9.3,
+    "bis": 12.2,
+    "breite": 2.9,
+    "raum": "Kind 1"
+   },
+   {
+    "seite": "Süd",
+    "von": 7.3,
+    "bis": 10.2,
+    "breite": 2.9,
+    "raum": "Kind 2"
+   },
+   {
+    "seite": "Nord",
+    "von": 19.8,
+    "bis": 25.2,
+    "breite": 5.4,
+    "raum": "Arbeiten"
+   }
+  ]
+ },
+ "ueberzuege_unterzuege": [
+  {
+   "id": "UZ-PH-1",
+   "art": "Überzug (nach oben)",
+   "geschoss": "PH",
+   "von": [
+    15.8,
+    2.2
+   ],
+   "nach": [
+    25.2,
+    2.2
+   ],
+   "querschnitt_b_h_m": [
+    0.4,
+    0.5
+   ],
+   "gesamthoehe_inkl_decke_m": 0.78,
+   "spannweite_m": 9.4,
+   "w_Ed_kN_m": 50.2,
+   "M_Ed_kNm": 615,
+   "As_erf_cm2": 21.5,
+   "bemerkung": "Glasfront Wohnen PH, trägt Dachdecke (Spannrichtung y)"
+  },
+  {
+   "id": "UNTERZUG",
+   "art": "Unterzüge",
+   "bemerkung": "Keine vorgesehen (wandgestützte Flachdecke); Unterzug nur falls PH-Wand y=9 nicht als Wandscheibe nachweisbar"
+  }
+ ],
+ "sonderpunkte": [
+  {
+   "id": "SP1",
+   "ort": "PH-Wand x=6,5 / OG1-Wand x=7,5",
+   "problem": "Lastversatz 1,0 m, keine Wand darunter",
+   "empfehlung": "PH-Wand x=6,5 auf x=7,5 verschieben (Grundrissänderung PH Eltern/Kind 2) oder Abfangung nachweisen"
+  },
+  {
+   "id": "SP2",
+   "ort": "PH-Wand y=9 (x 15–26)",
+   "problem": "liegt über Decke OG1 Whg 4 (Wände dort bei y=8,5 / 9,5)",
+   "empfehlung": "als Wandscheibe über Wänden x=15/18,5/26 ausbilden, Öffnungen begrenzen"
+  },
+  {
+   "id": "SP3",
+   "ort": "Liftüberfahrt",
+   "problem": "Kern muss ca. 0,6–1,0 m über Dach (Annahme Überfahrt ca. 3,6 m über PH-Fußboden)",
+   "empfehlung": "mit Liftlieferant/Architektur klären"
+  }
+ ],
+ "kern": {
+  "lage": "x 11–15, y 0–13 (zentral, durchgehend EG bis Dach)",
+  "wandstaerke_m": 0.25,
+  "bodenplatte_gruben_m": 1.5,
+  "liftschacht": {
+   "wand_west_x_m": 12.875,
+   "lichte_maße_m": {
+    "lichte_breite_m": 1.875,
+    "lichte_tiefe_m": 2.75
+   },
+   "bemerkung": "Vorschlag, mit Liftlieferant (EN 81-20/-50) abstimmen; Schachtgrube ca. 1,5 m"
+  },
+  "treppe": {
+   "steigungen": 17,
+   "steigung_m": 0.176,
+   "lauflaenge_m": 2.24,
+   "bemerkung": "zweiläufig, Läufe/Podeste Stahlbeton 20 cm, schallentkoppelt (Tronsole)"
+  }
+ },
+ "lasten_kN_m2": {
+  "decke_28cm": 7.000000000000001,
+  "ausbau_wohn_g2": 3.2,
+  "g_wohn": 10.200000000000001,
+  "dach_aufbau_g2": 2.5,
+  "g_dach": 9.5,
+  "nutzlast_A_wohnen": 2.0,
+  "nutzlast_treppe": 3.0,
+  "nutzlast_terrasse": 4.0,
+  "nutzlast_dach_H": 0.4,
+  "schnee_sk": 2.0,
+  "schnee_dach_s": 1.6,
+  "schnee_verwehung_wandfuss": 6.0,
+  "qp_wind": 0.74,
+  "bemessung_decke_wohn": 16.77,
+  "bemessung_dach": 15.23
+ },
+ "aussteifung": {
+  "EG": {
+   "x": {
+    "summe_laenge_m": 47.0,
+    "summe_t_l_m2": 9.8,
+    "steifigkeitsmitte": 6.98
+   },
+   "y": {
+    "summe_laenge_m": 61.4,
+    "summe_t_l_m2": 13.73,
+    "steifigkeitsmitte": 13.0
+   },
+   "masse_mitte": [
+    13.0,
+    6.5
+   ],
+   "ex_m": 0.0,
+   "ey_m": 0.48
+  },
+  "OG1": {
+   "x": {
+    "summe_laenge_m": 47.0,
+    "summe_t_l_m2": 9.8,
+    "steifigkeitsmitte": 6.98
+   },
+   "y": {
+    "summe_laenge_m": 61.4,
+    "summe_t_l_m2": 13.73,
+    "steifigkeitsmitte": 13.0
+   },
+   "masse_mitte": [
+    13.0,
+    6.5
+   ],
+   "ex_m": 0.0,
+   "ey_m": 0.48
+  },
+  "PH": {
+   "x": {
+    "summe_laenge_m": 38.2,
+    "summe_t_l_m2": 8.04,
+    "steifigkeitsmitte": 8.39
+   },
+   "y": {
+    "summe_laenge_m": 41.8,
+    "summe_t_l_m2": 9.59,
+    "steifigkeitsmitte": 11.16
+   },
+   "masse_mitte": [
+    13.0,
+    7.6
+   ],
+   "ex_m": -1.84,
+   "ey_m": 0.79
+  }
+ },
+ "wind_kN": {
+  "quer_zur_langen_fassade_y": 241,
+  "quer_zur_giebelfassade_x": 120
+ },
+ "erdbeben": {
+  "agR_m_s2_platzhalter": 1.0,
+  "S": 1.5,
+  "q": 1.5,
+  "T1_s": 0.26,
+  "Sd_g": 0.255,
+  "Fb_kN": 3311,
+  "W_kN": 15283,
+  "status": "Platzhalter – Zone/agR aus ÖNORM B 1998-1 entnehmen"
+ },
+ "gruendung": {
+  "art": "Plattengründung (Empfehlung) auf Frostschürze, alternativ Streifenfundamente unter tragenden Wänden",
+  "platte_t_m": 0.4,
+  "frosttiefe_m": 1.0,
+  "sohldruck_mittel_kN_m2": 54,
+  "sohlwiderstand_annahme_kN_m2": 250.0,
+  "setzung_mm_Es20_Es50": [
+   29,
+   11
+  ],
+  "bemerkung": "Baugrundgutachten zwingend"
+ },
+ "wandproben": [
+  {
+   "wand": "Außenwand West x=0 (Tragschale 20 cm)",
+   "t_m": 0.2,
+   "N_Ed_kN_m": 195,
+   "N_Rd_kN_m": 1603,
+   "phi": 0.5,
+   "ausn": 0.12
+  },
+  {
+   "wand": "Innenwand x=7,5 (20 cm), PH-Wand auf x=7,5 angenommen",
+   "t_m": 0.2,
+   "N_Ed_kN_m": 364,
+   "N_Rd_kN_m": 1968,
+   "phi": 0.61,
+   "ausn": 0.18
+  },
+  {
+   "wand": "Kern-/Trennwand x=11 (25 cm)",
+   "t_m": 0.25,
+   "N_Ed_kN_m": 270,
+   "N_Rd_kN_m": 2880,
+   "phi": 0.72,
+   "ausn": 0.09
+  }
+ ],
+ "empfehlungen": [
+  "Deckenstärke 28 cm beibehalten (Nachweis im 7,5 m-Feld grenzwertig; Option 30 cm im Wohnbereich)",
+  "PH-Wand x=6,5 auf x=7,5 verschieben",
+  "Außenwand 38 cm = 20 cm Stahlbeton + 18 cm WDVS; keine Änderung an geruest.json nötig",
+  "Wohnungstrennwände x=11/x=15 mit 25 cm Stahlbeton (Schallschutz)"
+ ]
+}

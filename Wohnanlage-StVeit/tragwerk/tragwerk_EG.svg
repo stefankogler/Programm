@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="722" viewBox="0 0 1024 722" font-family="Arial, Helvetica, sans-serif" font-size="11">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="30" font-size="18" font-weight="bold">Tragwerk EG – Wände EG, Decke über EG</text>
+<text x="70" y="50" fill="#b00020" font-weight="bold">VORBEMESSUNG – ENTWURF. Keine Statik im rechtlichen Sinn; Prüfung/Bemessung durch Ziviltechniker/Statiker erforderlich.</text>
+<text x="70" y="66" fill="#555">Lokale Koordinaten (x West→Ost, y Süd→Nord), Außenwand 0,38 m (Annahme: 20 cm Stahlbeton + 18 cm WDVS), Decke 0,28 m. Maßstab 1 m = 34 px.</text>
+<rect x="70" y="277.0" width="255.0" height="255.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="325.0" y="345.0" width="119.0" height="187.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="325.0" y="243.0" width="119.0" height="102.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="325.0" y="90.0" width="119.0" height="153.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="70" y="90.0" width="153.0" height="187.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="223.0" y="209.0" width="102.0" height="68.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="223.0" y="90.0" width="102.0" height="119.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="699.0" y="277.0" width="255.0" height="255.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="580.0" y="345.0" width="119.0" height="187.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="580.0" y="243.0" width="119.0" height="102.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="580.0" y="90.0" width="119.0" height="153.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="801.0" y="90.0" width="153.0" height="187.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="699.0" y="209.0" width="102.0" height="68.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="699.0" y="90.0" width="102.0" height="119.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="444" y="413.0" width="136" height="119.0" fill="#e3f0f0" stroke="#ddd" stroke-width="1"/>
+<rect x="444" y="311.0" width="136" height="102.0" fill="#e3f0f0" stroke="#ddd" stroke-width="1"/>
+<rect x="444" y="90.0" width="136" height="221.0" fill="#e3f0f0" stroke="#ddd" stroke-width="1"/>
+<text x="197.5" y="304.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Wohnen/Essen/Küche</text>
+<text x="384.5" y="372.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Schlafen</text>
+<text x="384.5" y="270.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Bad</text>
+<text x="384.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Flur</text>
+<text x="146.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Kind</text>
+<text x="274.0" y="236.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Abstell</text>
+<text x="274.0" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Arbeiten</text>
+<text x="826.5" y="304.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Wohnen/Essen/Küche</text>
+<text x="639.5" y="372.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Schlafen</text>
+<text x="639.5" y="270.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Bad</text>
+<text x="639.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Flur</text>
+<text x="877.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Kind</text>
+<text x="750.0" y="236.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Abstell</text>
+<text x="750.0" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Arbeiten</text>
+<text x="512.0" y="440.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Technik/Müll</text>
+<text x="512.0" y="338.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Lift/Windfang</text>
+<text x="512.0" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Stiegenhaus</text>
+<line x1="87.0" y1="416.5" x2="308.0" y2="416.5" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="211.5" y1="297.4" x2="211.5" y2="511.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="197.5" y="400.5" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 7,5 × 7,5 m (2-achsig)</text>
+<line x1="87.0" y1="195.5" x2="308.0" y2="195.5" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="211.5" y1="110.4" x2="211.5" y2="256.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="197.5" y="179.5" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 7,5 × 5,5 m (2-achsig)</text>
+<line x1="342.0" y1="323.0" x2="427.0" y2="323.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="384.5" y="307.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 3,5 m</text>
+<line x1="716.0" y1="416.5" x2="937.0" y2="416.5" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="840.5" y1="297.4" x2="840.5" y2="511.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="826.5" y="400.5" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 7,5 × 7,5 m (2-achsig)</text>
+<line x1="716.0" y1="195.5" x2="937.0" y2="195.5" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<line x1="840.5" y1="110.4" x2="840.5" y2="256.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="826.5" y="179.5" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 7,5 × 5,5 m (2-achsig)</text>
+<line x1="597.0" y1="323.0" x2="682.0" y2="323.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="639.5" y="307.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 3,5 m</text>
+<line x1="461.0" y1="204.0" x2="563.0" y2="204.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="512.0" y="188.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 4,0 m</text>
+<rect x="221.3" y="90.0" width="3.4" height="187.0" fill="#bdbdbd"/>
+<rect x="799.3" y="90.0" width="3.4" height="187.0" fill="#bdbdbd"/>
+<rect x="223.0" y="207.3" width="102.0" height="3.4" fill="#bdbdbd"/>
+<rect x="699.0" y="207.3" width="102.0" height="3.4" fill="#bdbdbd"/>
+<rect x="325.0" y="343.3" width="119.0" height="3.4" fill="#bdbdbd"/>
+<rect x="580.0" y="343.3" width="119.0" height="3.4" fill="#bdbdbd"/>
+<rect x="325.0" y="241.3" width="119.0" height="3.4" fill="#bdbdbd"/>
+<rect x="580.0" y="241.3" width="119.0" height="3.4" fill="#bdbdbd"/>
+<rect x="439.8" y="90.0" width="8.5" height="442.0" fill="#0e6b6b"/>
+<rect x="575.8" y="90.0" width="8.5" height="442.0" fill="#0e6b6b"/>
+<rect x="444.0" y="408.8" width="136.0" height="8.5" fill="#0e6b6b"/>
+<rect x="444.0" y="306.8" width="136.0" height="8.5" fill="#0e6b6b"/>
+<rect x="503.5" y="311.0" width="8.5" height="102.0" fill="#0e6b6b"/>
+<rect x="321.6" y="90.0" width="6.8" height="442.0" fill="#3a3a3a"/>
+<rect x="695.6" y="90.0" width="6.8" height="442.0" fill="#3a3a3a"/>
+<rect x="70.0" y="273.6" width="255.0" height="6.8" fill="#3a3a3a"/>
+<rect x="699.0" y="273.6" width="255.0" height="6.8" fill="#3a3a3a"/>
+<rect x="70.0" y="519.1" width="884.0" height="12.9" fill="#1d1d1d"/>
+<rect x="70.0" y="90.0" width="884.0" height="12.9" fill="#1d1d1d"/>
+<rect x="70.0" y="90.0" width="12.9" height="442.0" fill="#1d1d1d"/>
+<rect x="941.1" y="90.0" width="12.9" height="442.0" fill="#1d1d1d"/>
+<rect x="97.2" y="519.1" width="200.6" height="12.9" fill="#fff"/>
+<line x1="97.2" x2="297.8" y1="525.5" y2="525.5" stroke="#39f" stroke-width="2"/>
+<rect x="70.0" y="304.2" width="12.9" height="200.6" fill="#fff"/>
+<line y1="304.2" y2="504.8" x1="76.5" x2="76.5" stroke="#39f" stroke-width="2"/>
+<rect x="352.2" y="519.1" width="64.6" height="12.9" fill="#fff"/>
+<line x1="352.2" x2="416.8" y1="525.5" y2="525.5" stroke="#39f" stroke-width="2"/>
+<rect x="352.2" y="90.0" width="64.6" height="12.9" fill="#fff"/>
+<line x1="352.2" x2="416.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="97.2" y="90.0" width="98.6" height="12.9" fill="#fff"/>
+<line x1="97.2" x2="195.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="70.0" y="117.2" width="12.9" height="132.6" fill="#fff"/>
+<line y1="117.2" y2="249.8" x1="76.5" x2="76.5" stroke="#39f" stroke-width="2"/>
+<rect x="250.2" y="90.0" width="47.6" height="12.9" fill="#fff"/>
+<line x1="250.2" x2="297.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="726.2" y="519.1" width="200.6" height="12.9" fill="#fff"/>
+<line x1="726.2" x2="926.8" y1="525.5" y2="525.5" stroke="#39f" stroke-width="2"/>
+<rect x="941.1" y="304.2" width="12.9" height="200.6" fill="#fff"/>
+<line y1="304.2" y2="504.8" x1="947.5" x2="947.5" stroke="#39f" stroke-width="2"/>
+<rect x="607.2" y="519.1" width="64.6" height="12.9" fill="#fff"/>
+<line x1="607.2" x2="671.8" y1="525.5" y2="525.5" stroke="#39f" stroke-width="2"/>
+<rect x="607.2" y="90.0" width="64.6" height="12.9" fill="#fff"/>
+<line x1="607.2" x2="671.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="828.2" y="90.0" width="98.6" height="12.9" fill="#fff"/>
+<line x1="828.2" x2="926.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="941.1" y="117.2" width="12.9" height="132.6" fill="#fff"/>
+<line y1="117.2" y2="249.8" x1="947.5" x2="947.5" stroke="#39f" stroke-width="2"/>
+<rect x="726.2" y="90.0" width="47.6" height="12.9" fill="#fff"/>
+<line x1="726.2" x2="773.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<line x1="97.2" x2="297.8" y1="537.0" y2="537.0" stroke="#7b1fa2" stroke-width="4"/>
+<line y1="504.79999999999995" y2="304.2" x1="65" x2="65" stroke="#7b1fa2" stroke-width="4"/>
+<line x1="97.2" x2="195.8" y1="85.0" y2="85.0" stroke="#7b1fa2" stroke-width="4"/>
+<line y1="249.79999999999998" y2="117.20000000000002" x1="65" x2="65" stroke="#7b1fa2" stroke-width="4"/>
+<line x1="726.2" x2="926.8" y1="537.0" y2="537.0" stroke="#7b1fa2" stroke-width="4"/>
+<line y1="504.79999999999995" y2="304.2" x1="959.0" x2="959.0" stroke="#7b1fa2" stroke-width="4"/>
+<line x1="828.2" x2="926.8" y1="85.0" y2="85.0" stroke="#7b1fa2" stroke-width="4"/>
+<line y1="249.79999999999998" y2="117.20000000000002" x1="959.0" x2="959.0" stroke="#7b1fa2" stroke-width="4"/>
+<circle cx="512.0" cy="311.0" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="520.0" y="305.0" font-size="10">M</text>
+<path d="M506.0,288.67999999999995 l12,12 m0,-12 l-12,12" stroke="#c00" stroke-width="2"/><text x="520.0" y="310.67999999999995" font-size="10" fill="#c00">S</text>
+<rect x="70" y="557.0" width="30" height="9" fill="#1d1d1d"/><text x="108" y="566.0">tragende Außenwand 0,38 m (Tragschale 20 cm)</text>
+<rect x="70" y="574.0" width="30" height="9" fill="#0e6b6b"/><text x="108" y="583.0">Kern / Wohnungstrennwand 25 cm, Liftschacht (Stahlbeton)</text>
+<rect x="70" y="591.0" width="30" height="9" fill="#3a3a3a"/><text x="108" y="600.0">tragende Innenwand 20 cm</text>
+<rect x="70" y="608.0" width="30" height="9" fill="#bdbdbd"/><text x="108" y="617.0">nichttragende Trennwand (10 cm, leicht)</text>
+<line x1="430.0" y1="562.0" x2="464.0" y2="562.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="472" y="566.0">Spannrichtung der Decke (zweiachsig = 2 Pfeile)</text>
+<line x1="430" y1="579.0" x2="464" y2="579.0" stroke="#e8710a" stroke-width="8"/><text x="472" y="583.0">Überzug (nach oben, im Dach/Aufbau)</text>
+<line x1="430" y1="596.0" x2="464" y2="596.0" stroke="#7b1fa2" stroke-width="4"/><text x="472" y="600.0">Sturz/Wandträger über Öffnung &gt; 2,5 m</text>
+<line x1="430" y1="613.0" x2="464" y2="613.0" stroke="#d81b60" stroke-width="5" stroke-dasharray="9 5"/><text x="472" y="617.0">Abfangung nötig (Lastversatz) – Empfehlung: Wand verschieben</text>
+<rect x="70" y="628.0" width="30" height="9" fill="none" stroke="#7a8fa6" stroke-dasharray="4 3"/><text x="108" y="636.0">tragende Wand im Geschoss darunter (Lastabtrag)</text>
+<circle cx="85" cy="652.0" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="108" y="656.0">M = Massenmittelpunkt; rotes Kreuz S = Steifigkeitsmittelpunkt (nur Wände, ohne Türen)</text>
+<text x="430" y="636.0" fill="#a0561c">Orange gepunktet = PH-Wand als Wandscheibe über darunterliegenden Wänden</text>
+<text x="70" y="710" fill="#555">Süd ↓ · blau = Fensteröffnung · Maße/Annahmen siehe tragwerk.md · Stand Entwurf 2026-11-29</text>
+</svg>
