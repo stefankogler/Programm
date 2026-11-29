@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900.0" height="540.0" font-family="Arial" font-size="11"><rect width="100%" height="100%" fill="#fff"/>
+<text x="60" y="30" font-size="18" font-weight="bold">Grundriss OG1 mit Türen – Entwurf</text>
+<rect x="60" y="225.0" width="225.0" height="225.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="172.5" y="337.5" text-anchor="middle">Wohnen/Essen/Küche</text><text x="172.5" y="350.5" text-anchor="middle" fill="#555">56 m²</text>
+<rect x="285.0" y="285.0" width="105.0" height="165.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="337.5" y="367.5" text-anchor="middle">Schlafen</text><text x="337.5" y="380.5" text-anchor="middle" fill="#555">19 m²</text>
+<rect x="285.0" y="195.0" width="105.0" height="90.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="337.5" y="240.0" text-anchor="middle">Bad</text><text x="337.5" y="253.0" text-anchor="middle" fill="#555">10 m²</text>
+<rect x="285.0" y="60.0" width="105.0" height="135.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="337.5" y="127.5" text-anchor="middle">Flur</text><text x="337.5" y="140.5" text-anchor="middle" fill="#555">16 m²</text>
+<rect x="60" y="60.0" width="135.0" height="165.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="127.5" y="142.5" text-anchor="middle">Kind</text><text x="127.5" y="155.5" text-anchor="middle" fill="#555">25 m²</text>
+<rect x="195.0" y="165.0" width="90.0" height="60.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="240.0" y="195.0" text-anchor="middle">Abstell</text><text x="240.0" y="208.0" text-anchor="middle" fill="#555">6 m²</text>
+<rect x="195.0" y="60.0" width="90.0" height="105.0" fill="#fff3cf" stroke="#222" stroke-width="3"/>
+<text x="240.0" y="112.5" text-anchor="middle">Arbeiten</text><text x="240.0" y="125.5" text-anchor="middle" fill="#555">10 m²</text>
+<rect x="615.0" y="225.0" width="225.0" height="225.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="727.5" y="337.5" text-anchor="middle">Wohnen/Essen/Küche</text><text x="727.5" y="350.5" text-anchor="middle" fill="#555">56 m²</text>
+<rect x="510.0" y="285.0" width="105.0" height="165.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="562.5" y="367.5" text-anchor="middle">Schlafen</text><text x="562.5" y="380.5" text-anchor="middle" fill="#555">19 m²</text>
+<rect x="510.0" y="195.0" width="105.0" height="90.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="562.5" y="240.0" text-anchor="middle">Bad</text><text x="562.5" y="253.0" text-anchor="middle" fill="#555">10 m²</text>
+<rect x="510.0" y="60.0" width="105.0" height="135.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="562.5" y="127.5" text-anchor="middle">Flur</text><text x="562.5" y="140.5" text-anchor="middle" fill="#555">16 m²</text>
+<rect x="705.0" y="60.0" width="135.0" height="165.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="772.5" y="142.5" text-anchor="middle">Kind</text><text x="772.5" y="155.5" text-anchor="middle" fill="#555">25 m²</text>
+<rect x="615.0" y="165.0" width="90.0" height="60.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="660.0" y="195.0" text-anchor="middle">Abstell</text><text x="660.0" y="208.0" text-anchor="middle" fill="#555">6 m²</text>
+<rect x="615.0" y="60.0" width="90.0" height="105.0" fill="#dcefff" stroke="#222" stroke-width="3"/>
+<text x="660.0" y="112.5" text-anchor="middle">Arbeiten</text><text x="660.0" y="125.5" text-anchor="middle" fill="#555">10 m²</text>
+<rect x="390" y="345.0" width="120" height="105.0" fill="#e5e5e5" stroke="#222" stroke-width="3"/>
+<text x="450.0" y="397.5" text-anchor="middle">Technik/Müll</text><text x="450.0" y="410.5" text-anchor="middle" fill="#555">14 m²</text>
+<rect x="390" y="255.0" width="120" height="90.0" fill="#e5e5e5" stroke="#222" stroke-width="3"/>
+<text x="450.0" y="300.0" text-anchor="middle">Lift/Windfang</text><text x="450.0" y="313.0" text-anchor="middle" fill="#555">12 m²</text>
+<rect x="390" y="60.0" width="120" height="195.0" fill="#e5e5e5" stroke="#222" stroke-width="3"/>
+<text x="450.0" y="157.5" text-anchor="middle">Stiegenhaus</text><text x="450.0" y="170.5" text-anchor="middle" fill="#555">26 m²</text>
+<rect x="60" y="60.0" width="780.0" height="390.0" transform="translate(0,0)" fill="none" stroke="#000" stroke-width="9"/>
+<line x1="84.0" x2="261.0" y1="450.0" y2="450.0" stroke="#39f" stroke-width="7"/>
+<line x1="60" x2="60" y1="426.0" y2="249.0" stroke="#39f" stroke-width="7"/>
+<line x1="309.0" x2="366.0" y1="450.0" y2="450.0" stroke="#39f" stroke-width="7"/>
+<line x1="309.0" x2="366.0" y1="60.0" y2="60.0" stroke="#39f" stroke-width="7"/>
+<line x1="84.0" x2="171.0" y1="60.0" y2="60.0" stroke="#39f" stroke-width="7"/>
+<line x1="60" x2="60" y1="200.99999999999997" y2="84.00000000000003" stroke="#39f" stroke-width="7"/>
+<line x1="219.0" x2="261.0" y1="60.0" y2="60.0" stroke="#39f" stroke-width="7"/>
+<line x1="639.0" x2="816.0" y1="450.0" y2="450.0" stroke="#39f" stroke-width="7"/>
+<line x1="840.0" x2="840.0" y1="426.0" y2="249.0" stroke="#39f" stroke-width="7"/>
+<line x1="534.0" x2="591.0" y1="450.0" y2="450.0" stroke="#39f" stroke-width="7"/>
+<line x1="534.0" x2="591.0" y1="60.0" y2="60.0" stroke="#39f" stroke-width="7"/>
+<line x1="729.0" x2="816.0" y1="60.0" y2="60.0" stroke="#39f" stroke-width="7"/>
+<line x1="840.0" x2="840.0" y1="200.99999999999997" y2="84.00000000000003" stroke="#39f" stroke-width="7"/>
+<line x1="639.0" x2="681.0" y1="60.0" y2="60.0" stroke="#39f" stroke-width="7"/>
+<text x="450" y="485.0" text-anchor="middle">SÜD ↓ · Außenwand 38 cm (Annahme) · blau = Fenster</text>
+<rect x="113.5" y="220.0" width="25.0" height="10" fill="#fff"/><line x1="112.5" y1="225.0" x2="112.5" y2="198.0" stroke="#222" stroke-width="2.5"/><path d="M112.5,198.0 A27.0,27.0 0 0 1 139.5,225.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="112.5" cy="225.0" r="1.8" fill="#222"/>
+<rect x="227.5" y="220.0" width="25.0" height="10" fill="#fff"/><line x1="253.5" y1="225.0" x2="253.5" y2="198.0" stroke="#222" stroke-width="2.5"/><path d="M253.5,198.0 A27.0,27.0 0 0 0 226.5,225.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="253.5" cy="225.0" r="1.8" fill="#222"/>
+<rect x="280.0" y="311.5" width="10" height="25.0" fill="#fff"/><line x1="285.0" y1="337.5" x2="312.0" y2="337.5" stroke="#222" stroke-width="2.5"/><path d="M312.0,337.5 A27.0,27.0 0 0 0 285.0,310.5" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="285.0" cy="337.5" r="1.8" fill="#222"/>
+<rect x="354.99999999999994" y="190.0" width="22.0" height="10" fill="#fff"/><line x1="378.0" y1="195.0" x2="378.0" y2="219.0" stroke="#222" stroke-width="2.5"/><path d="M378.0,219.0 A24.0,24.0 0 0 1 353.99999999999994,195.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="378.0" cy="195.0" r="1.8" fill="#222"/>
+<rect x="280.0" y="119.50000000000003" width="10" height="25.0" fill="#fff"/><line x1="285.0" y1="118.50000000000003" x2="258.0" y2="118.50000000000003" stroke="#222" stroke-width="2.5"/><path d="M258.0,118.50000000000003 A27.0,27.0 0 0 0 285.0,145.5" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="285.0" cy="118.50000000000003" r="1.8" fill="#222"/>
+<rect x="280.0" y="169.0" width="10" height="22.0" fill="#fff"/><line x1="285.0" y1="192.0" x2="261.0" y2="192.0" stroke="#222" stroke-width="2.5"/><path d="M261.0,192.0 A24.0,24.0 0 0 1 285.0,168.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="285.0" cy="192.0" r="1.8" fill="#222"/>
+<rect x="385.0" y="113.5" width="10" height="28.0" fill="#fff"/><line x1="390.0" y1="142.5" x2="360.0" y2="142.5" stroke="#b00020" stroke-width="2.5"/><path d="M360.0,142.5 A30.0,30.0 0 0 1 390.0,112.5" fill="none" stroke="#b00020" stroke-width="1" stroke-dasharray="3 2"/><circle cx="390.0" cy="142.5" r="1.8" fill="#b00020"/>
+<rect x="761.5" y="220.0" width="25.0" height="10" fill="#fff"/><line x1="787.5" y1="225.0" x2="787.5" y2="198.0" stroke="#222" stroke-width="2.5"/><path d="M787.5,198.0 A27.0,27.0 0 0 0 760.5,225.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="787.5" cy="225.0" r="1.8" fill="#222"/>
+<rect x="647.5" y="220.0" width="25.0" height="10" fill="#fff"/><line x1="646.5" y1="225.0" x2="646.5" y2="198.0" stroke="#222" stroke-width="2.5"/><path d="M646.5,198.0 A27.0,27.0 0 0 1 673.5,225.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="646.5" cy="225.0" r="1.8" fill="#222"/>
+<rect x="610.0" y="311.5" width="10" height="25.0" fill="#fff"/><line x1="615.0" y1="337.5" x2="588.0" y2="337.5" stroke="#222" stroke-width="2.5"/><path d="M588.0,337.5 A27.0,27.0 0 0 1 615.0,310.5" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="615.0" cy="337.5" r="1.8" fill="#222"/>
+<rect x="523.0" y="190.0" width="22.0" height="10" fill="#fff"/><line x1="522.0" y1="195.0" x2="522.0" y2="219.0" stroke="#222" stroke-width="2.5"/><path d="M522.0,219.0 A24.0,24.0 0 0 0 546.0,195.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="522.0" cy="195.0" r="1.8" fill="#222"/>
+<rect x="610.0" y="119.50000000000003" width="10" height="25.0" fill="#fff"/><line x1="615.0" y1="118.50000000000003" x2="642.0" y2="118.50000000000003" stroke="#222" stroke-width="2.5"/><path d="M642.0,118.50000000000003 A27.0,27.0 0 0 1 615.0,145.5" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="615.0" cy="118.50000000000003" r="1.8" fill="#222"/>
+<rect x="610.0" y="169.0" width="10" height="22.0" fill="#fff"/><line x1="615.0" y1="192.0" x2="639.0" y2="192.0" stroke="#222" stroke-width="2.5"/><path d="M639.0,192.0 A24.0,24.0 0 0 0 615.0,168.0" fill="none" stroke="#222" stroke-width="1" stroke-dasharray="3 2"/><circle cx="615.0" cy="192.0" r="1.8" fill="#222"/>
+<rect x="505.0" y="113.5" width="10" height="28.0" fill="#fff"/><line x1="510.0" y1="142.5" x2="540.0" y2="142.5" stroke="#b00020" stroke-width="2.5"/><path d="M540.0,142.5 A30.0,30.0 0 0 0 510.0,112.5" fill="none" stroke="#b00020" stroke-width="1" stroke-dasharray="3 2"/><circle cx="510.0" cy="142.5" r="1.8" fill="#b00020"/>
+<text x="450" y="502.0" text-anchor="middle" font-size="10" fill="#444">Türen: Blatt (90° geöffnet) + Schwingbogen · 0,90 m Zimmer, 0,80 m Bad/Abstell (Flurseite), 1,00 m Wohnungseingang (rot) · Annahmen, Raumgeometrie unverändert</text>
+</svg>

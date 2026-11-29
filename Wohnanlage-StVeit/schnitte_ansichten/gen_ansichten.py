@@ -19,17 +19,17 @@ BW, BD = 26.0, 13.0
 PHS = 2.2                    # Penthouse-Ruecksprung Sued
 WAND = 0.38                  # Aussenwand
 DECKE = 0.28                 # Rohdecke
-AUF = 0.10                   # Fussbodenaufbau (ANNAHME) -> OKRD = OKFF - 0,10
+AUF = 0.20                   # Fussbodenaufbau 20 cm (aufbauten.json GD: 490 - 280 STB - 10 Putz) -> OKRD = OKFF - 0,20
 FF = {'EG': 0.0, 'OG1': 3.0, 'PH': 6.0}
-ROOF_OKRD = 9.0 - AUF        # 8,90
-ROOF_UK = ROOF_OKRD - DECKE  # 8,62
-DACH_OK = ROOF_OKRD + 0.35   # Dachaufbau 0,35 m ueber OKRD (aufbauten.json FD: 638 mm - 280 STB - 10 Putz = 348 mm) -> Gebaeudehoehe 9,25
+ROOF_OKRD = 9.0 - AUF        # 8,80
+ROOF_UK = ROOF_OKRD - DECKE  # 8,52
+DACH_OK = ROOF_OKRD + 0.35   # Dachaufbau 0,35 m ueber OKRD (aufbauten.json FD: 638 mm - 280 STB - 10 Putz = 348 mm) -> Gebaeudehoehe 9,15
 ATTIKA_H = 0.50
 ATTIKA_OK = DACH_OK + ATTIKA_H
 ATTIKA_D = 0.25              # Attika-Dicke (ANNAHME)
 GELAENDER = 1.00             # Absturzsicherung Terrasse / franz. Balkon
 BODENPL = 0.40               # Bodenplatte 40 cm (Tragwerk-Empfehlung, wandtypen.md)
-FUND_T, FUND_B = 0.80, 0.80  # Streifenfundament Breite / UK (angedeutet)
+FUND_T, FUND_B = 0.80, 0.95  # Streifenfundament Breite / UK (angedeutet)
 IW, IT, KW = 0.115, 0.20, 0.25  # nichttragende Innenwand / tragende Innenwand / Kern- und Trennwand (wandtypen.md)
 BR_FENSTER, KOPF = 0.90, 2.25  # Brüstung Fenster, Sturzhöhe ab OKFF
 
@@ -255,7 +255,7 @@ def kotes_and_vchain(d, xa, xchain, ext_building_px, extra_terrasse=True, chain_
     ex = ext_building_px
     d.kote(ATTIKA_OK, xa, f'OK Attika  {fmt(ATTIKA_OK, True)}', None, ext_to=None, bold=True)
     d.kote(DACH_OK, xa, f'OK Flachdach  {fmt(DACH_OK, True)}', None, ext_to=None, bold=True)
-    for lab, z in (('OKFF PH', 6.0), ('OKFF OG1', 3.0), ('OKFF EG = Gelände (OKRD -0,10)', 0.0)):
+    for lab, z in (('OKFF PH', 6.0), ('OKFF OG1', 3.0), ('OKFF EG = Gelände (OKRD -0,20)', 0.0)):
         d.kote(z, xa, f'{lab}  {fmt(z, True)}', (f'OKRD {fmt(z - AUF, True)}' if z > 0 else None), ext_to=None, bold=True)
     d.kote(ROOF_OKRD, xa, f'OKRD Dach  {fmt(ROOF_OKRD, True)}', None, ext_to=None)
     d.kote(-BODENPL - AUF, xa, f'UK Bodenplatte  {fmt(-BODENPL - AUF, True)}', None, ext_to=None)
@@ -345,7 +345,7 @@ def section_AA():
     d.text(X(0.2), Y(6.0) - 18, 'Terrasse Penthouse', 13, anchor='start', fill='#245')
     d.text(X(0.2), Y(6.0) - 5, f'{fmt(PHS)} m tief', 11, anchor='start', fill='#245')
     d.text(X(7.5), Y(DACH_OK) - 8 - 2, 'Flachdach, Attika 0,50 m', 12, anchor='middle', fill='#333')
-    d.text(X(BD / 2), Y(-0.93), 'Bodenplatte 40 cm / Fundamente (angedeutet)', 11, fill='#443')
+    d.text(X(BD / 2), Y(-0.80), 'Bodenplatte 40 cm / Fundamente (angedeutet)', 11, fill='#443')
     d.text(X(BD + 0.3), Y(0.0) + 15, 'Gelände ±0,00', 12, anchor='start', fill='#443')
     # Himmelsrichtungen
     d.text(X(-0.5), Y(10.45), 'SÜD', 16, anchor='end', font_weight='bold')
@@ -428,7 +428,7 @@ def section_BB():
     for ff in (0.0, 3.0, 6.0):
         pass
     d.text(X(BW + 0.3), Y(0.0) + 15, 'Gelände ±0,00', 12, anchor='start', fill='#443')
-    d.text(X(BW / 2), Y(-0.93), 'Bodenplatte 40 cm / Fundamente (angedeutet)', 11, fill='#443')
+    d.text(X(BW / 2), Y(-0.80), 'Bodenplatte 40 cm / Fundamente (angedeutet)', 11, fill='#443')
     d.text(X(-0.5), Y(10.45), 'WEST', 16, anchor='end', font_weight='bold')
     d.text(X(BW + 0.5), Y(10.45), 'OST', 16, anchor='start', font_weight='bold')
     d.text(X(BW / 2), Y(zmax) + 6, 'Blickrichtung Nord · Schnittlage y = 10,00 m durch Stiegenhaus', 11, fill='#555')
