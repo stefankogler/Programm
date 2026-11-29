@@ -645,7 +645,9 @@ def build_json(SUMS):
 # ------------------------------------------------------------------ Hauptprogramm
 if __name__ == '__main__':
     rows, ok, SUMS = pruefung()
-    LABEL_OFF.update({('PH', 'PH:Diele'): (-0.9, -0.2), ('PH', 'PH:W_GB'): (0, 0.8)})
+    LABEL_OFF.update({('PH', 'PH:Diele'): (-0.9, -0.2), ('PH', 'PH:W_GB'): (0, 0.8), ('PH', 'PH:W_KU'): (-3.2, 0.3)})
+    for f_, ws in (('EG', ('Whg 1', 'Whg 2')), ('OG1', ('Whg 3', 'Whg 4'))):
+        LABEL_OFF[(f_, ws[0] + ':EL')] = (0.6, 1.9); LABEL_OFF[(f_, ws[1] + ':EL')] = (-0.6, 1.9)
     for fl in FLOORS:
         svg, W, H = build_svg(fl, SUMS, LABEL_OFF)
         open(os.path.join(HERE, f'{fl}.svg'), 'w', encoding='utf-8').write(svg)
