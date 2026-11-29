@@ -17,8 +17,8 @@ def mir(r): n, x0, y0, x1, y1 = r; return (n, BW-x1, y0, BW-x0, y1)
 west = [('Wohnen/Essen/Küche',0,0,7.5,7.5),('Schlafen',7.5,0,11,5.5),('Bad',7.5,5.5,11,8.5),
         ('Flur',7.5,8.5,11,13),('Kind',0,7.5,4.5,13),('Abstell',4.5,7.5,7.5,9.5),('Arbeiten',4.5,9.5,7.5,13)]
 core = [('Technik/Müll',11,0,15,3.5),('Lift/Windfang',11,3.5,15,6.5),('Stiegenhaus',11,6.5,15,13)]
-ph = [('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,6.5,8.5),('Ankleide',6.5,5.5,11,8.5),
-      ('Bad en suite',6.5,8.5,11,13),('Kind 1',0,8.5,6.5,13),('Kind 2',6.5,PHS,11,5.5),
+ph = [('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,7.5,8.5),('Ankleide',7.5,5.5,11,8.5),
+      ('Bad en suite',7.5,8.5,11,13),('Kind 1',0,8.5,7.5,13),('Kind 2',7.5,PHS,11,5.5),
       ('Gäste-Bad',15,9,19,13),('Arbeiten',19,9,26,13)]
 ROOMS = {}
 for f in ('EG', 'OG1'):
@@ -53,13 +53,13 @@ def walls(f):
         out.append(W(f, 0, 7.5, 7.5, 7.5, .20, True, 'tragende Innenwand', 'y=7,5 West (Plattenlagerung)'))
         out.append(W(f, BW-7.5, 7.5, BW, 7.5, .20, True, 'tragende Innenwand', 'y=7,5 Ost (Plattenlagerung)'))
         for (a, b, c, d) in [(4.5,7.5,4.5,13),(4.5,9.5,7.5,9.5),(7.5,5.5,11,5.5),(7.5,8.5,11,8.5)]:
-            out.append(W(f, a, b, c, d, .10, False, 'Trennwand', 'nichttragend'))
-            out.append(W(f, BW-a, b, BW-c, d, .10, False, 'Trennwand', 'nichttragend'))
+            out.append(W(f, a, b, c, d, .115, False, 'Trennwand', 'nichttragend'))
+            out.append(W(f, BW-a, b, BW-c, d, .115, False, 'Trennwand', 'nichttragend'))
     else:
-        out.append(W(f, 6.5, ys, 6.5, BD, .20, True, 'tragende Innenwand', 'x=6,5 (Versatz zu OG1 x=7,5!)'))
+        out.append(W(f, 7.5, ys, 7.5, BD, .20, True, 'tragende Innenwand', 'x=7,5 (über OG1-Wand x=7,5, Lastabtrag direkt)'))
         out.append(W(f, 15, 9, BW, 9, .20, True, 'tragende Innenwand', 'y=9 Ost (Wandscheibe)'))
-        for (a, b, c, d) in [(0,8.5,11,8.5),(6.5,5.5,11,5.5),(19,9,19,13)]:
-            out.append(W(f, a, b, c, d, .10, False, 'Trennwand', 'nichttragend'))
+        for (a, b, c, d) in [(0,8.5,11,8.5),(7.5,5.5,11,5.5),(19,9,19,13)]:
+            out.append(W(f, a, b, c, d, .115, False, 'Trennwand', 'nichttragend'))
     return out
 
 WALLS = {f: walls(f) for f in ('EG', 'OG1', 'PH')}
@@ -164,8 +164,8 @@ for f in ('EG', 'OG1'):
         feld(f'Whg {tag}: Kind/Abstell/Arbeiten 7,5 x 5,5', f, *R(0, 7.5, 7.5, 13), 'xy', 7.5, 5.5, bem='vierseitig')
         feld(f'Whg {tag}: Schlafen/Bad/Flur', f, *R(7.5, 0, 11, 13), 'x', 3.5, K=1.5, bem='einachsig, Streifen 3,5 m')
     feld('Kern: Technik/Lift/Stiegenhaus', f, 11, 0, 15, 13, 'x', 4.0, K=1.5, bem='einachsig 4,0 m (Podeste/Treppenläufe separat)')
-feld('PH West: Eltern/Kind 1', 'PH', 0, PHS, 6.5, BD, 'x', 6.5, bem='Dach, einachsig x, Wand x=6,5')
-feld('PH West: Kind 2/Ankleide/Bad', 'PH', 6.5, PHS, 11, BD, 'x', 4.5, K=1.5, bem='Dach')
+feld('PH West: Eltern/Kind 1', 'PH', 0, PHS, 7.5, BD, 'x', 7.5, bem='Dach, einachsig x, Wand x=7,5 (über OG1-Wand)')
+feld('PH West: Kind 2/Ankleide/Bad', 'PH', 7.5, PHS, 11, BD, 'x', 3.5, K=1.5, bem='Dach')
 feld('PH Kern', 'PH', 11, PHS, 15, BD, 'x', 4.0, K=1.5, bem='Dach')
 feld('PH Ost: Wohnen', 'PH', 15, PHS, BW, 9, 'y', 6.8, bem='Dach, einachsig y; Auflager Überzug Süd + Wand y=9')
 feld('PH Ost: Gäste-Bad/Arbeiten', 'PH', 15, 9, BW, BD, 'y', 4.0, K=1.5, bem='Dach')
@@ -276,8 +276,8 @@ def wall_check(name, t, RW, RD, nwalls=3, e0=.02, wt=None):
     N = 2*RW + RD + 1.35*nwalls*(wt or t)*(H-T_DECKE)*GAM
     nrd, ph_ = Nrd(t, e0)
     wall_samples.append(dict(wand=name, t_m=t, N_Ed_kN_m=round(N), N_Rd_kN_m=round(nrd), phi=round(ph_, 2), ausn=round(N/nrd, 2)))
-wall_check('Außenwand West x=0 (Tragschale 20 cm)', .20, q_d_wohn*.4*7.5, q_d_dach*.4*6.5, e0=.03)
-wall_check('Innenwand x=7,5 (20 cm), PH-Wand auf x=7,5 angenommen', .20, q_d_wohn*1.15*(7.5+3.5)/2, q_d_dach*1.15*(7.5+3.5)/2)
+wall_check('Außenwand West x=0 (Tragschale 20 cm)', .20, q_d_wohn*.4*7.5, q_d_dach*.4*7.5, e0=.03)
+wall_check('Innenwand x=7,5 (20 cm), PH-Wand x=7,5 liegt darüber', .20, q_d_wohn*1.15*(7.5+3.5)/2, q_d_dach*1.15*(7.5+3.5)/2)
 wall_check('Kern-/Trennwand x=11 (25 cm)', .25, q_d_wohn*1.1*(3.5+4.0)/2, q_d_dach*1.1*(3.5+4.0)/2)
 
 # Ueberzug Glasfront PH (Dach)
@@ -320,7 +320,6 @@ R = dict(sk_Z2=sk_alpen(2), sk_Z3=sk_alpen(3), sk=sk, s_dach=s_dach, mu_w=mu_w, 
 SONDER = {
  'EG': [],
  'OG1': [
-   dict(art='abfangung', von=[6.5, PHS], nach=[6.5, BD], label='PH-Wand x=6,5 ohne Wand darunter (Versatz 1,0 m)'),
    dict(art='wandscheibe', von=[15, 9], nach=[BW, 9], label='PH-Wand y=9 als Wandscheibe auf Wänden x=15 / 18,5 / 26'),
    dict(art='ueberzug', von=[15.8, PHS], nach=[25.2, PHS], label='Auflager Überzug PH (Pfeiler 0,8 m, Last s. Text)', nur_marker=True),
  ],
@@ -468,14 +467,14 @@ def plan(f):
     # Legende
     ly = gy(0)+34
     items = [(COL['aussen'], 'tragende Außenwand 0,38 m (Tragschale 20 cm)'), (COL['kern'], 'Kern / Wohnungstrennwand 25 cm, Liftschacht (Stahlbeton)'),
-             (COL['innen'], 'tragende Innenwand 20 cm'), (COL['nicht'], 'nichttragende Trennwand (10 cm, leicht)')]
+             (COL['innen'], 'tragende Innenwand 20 cm'), (COL['nicht'], 'nichttragende Trennwand (11,5 cm, leicht)')]
     for i, (c, t) in enumerate(items):
         s.append(f'<rect x="{MX}" y="{ly+i*17-9}" width="30" height="9" fill="{c}"/><text x="{MX+38}" y="{ly+i*17}">{t}</text>')
     x2 = MX+360
     s.append(arrow(x2, ly-4, x2+34, ly-4)); s.append(f'<text x="{x2+42}" y="{ly}">Spannrichtung der Decke (zweiachsig = 2 Pfeile)</text>')
     s.append(f'<line x1="{x2}" y1="{ly+13}" x2="{x2+34}" y2="{ly+13}" stroke="{COL["ueberzug"]}" stroke-width="8"/><text x="{x2+42}" y="{ly+17}">Überzug (nach oben, im Dach/Aufbau)</text>')
     s.append(f'<line x1="{x2}" y1="{ly+30}" x2="{x2+34}" y2="{ly+30}" stroke="{COL["sturz"]}" stroke-width="4"/><text x="{x2+42}" y="{ly+34}">Sturz/Wandträger über Öffnung &gt; 2,5 m</text>')
-    s.append(f'<line x1="{x2}" y1="{ly+47}" x2="{x2+34}" y2="{ly+47}" stroke="{COL["abf"]}" stroke-width="5" stroke-dasharray="9 5"/><text x="{x2+42}" y="{ly+51}">Abfangung nötig (Lastversatz) – Empfehlung: Wand verschieben</text>')
+    s.append(f'<text x="{x2}" y="{ly+51}" fill="#2e6b2e">PH-Wand x=7,5 über OG1-Wand x=7,5: Abfangung entfällt (umgesetzt)</text>')
     x3 = MX+0
     s.append(f'<rect x="{x3}" y="{ly+62}" width="30" height="9" fill="none" stroke="#7a8fa6" stroke-dasharray="4 3"/><text x="{x3+38}" y="{ly+70}">tragende Wand im Geschoss darunter (Lastabtrag)</text>')
     s.append(f'<circle cx="{x3+15}" cy="{ly+86}" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="{x3+38}" y="{ly+90}">M = Massenmittelpunkt; rotes Kreuz S = Steifigkeitsmittelpunkt (nur Wände, ohne Türen)</text>')
@@ -499,7 +498,7 @@ out = dict(
     decken=dict(
         EG=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Decke über EG, vierseitig gelagerte Felder 7,5 m; 28 cm ausreichend mit Nachweis, Reserve: 30 cm im Wohnbereich', felder=FELDER['EG']),
         OG1=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Decke über 1.OG = Boden Penthouse + Terrassendach (Süd, 2,2 m)', felder=FELDER['OG1']),
-        PH=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Dachdecke; Feld 6,8 m (PH Ost) und 6,5 m (PH West) grenzwertig nach l/d, Nachweis nötig; Überzug Glasfront', felder=FELDER['PH']),
+        PH=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Dachdecke; Feld 6,8 m (PH Ost) und 7,5 m (PH West) grenzwertig nach l/d, Nachweis nötig; Überzug Glasfront', felder=FELDER['PH']),
         bodenplatte=dict(staerke_m=t_bp, bemerkung='Annahme Plattengründung 40 cm, Überstand 0,5 m'),
     ),
     waende={f: WALLS[f] for f in WALLS},
@@ -512,7 +511,7 @@ out = dict(
         dict(id='UNTERZUG', art='Unterzüge', bemerkung='Keine vorgesehen (wandgestützte Flachdecke); Unterzug nur falls PH-Wand y=9 nicht als Wandscheibe nachweisbar'),
     ],
     sonderpunkte=[
-        dict(id='SP1', ort='PH-Wand x=6,5 / OG1-Wand x=7,5', problem='Lastversatz 1,0 m, keine Wand darunter', empfehlung='PH-Wand x=6,5 auf x=7,5 verschieben (Grundrissänderung PH Eltern/Kind 2) oder Abfangung nachweisen'),
+        dict(id='SP1', ort='PH-Wand x=7,5 / OG1-Wand x=7,5', problem='ehemals Lastversatz 1,0 m (PH-Wand x=6,5 ohne Wand darunter)', empfehlung='UMGESETZT: PH-Wand von x=6,5 auf x=7,5 verschoben (Auftraggeber-Freigabe); liegt über der OG1-Wand x=7,5, keine Abfangung mehr nötig', status='umgesetzt'),
         dict(id='SP2', ort='PH-Wand y=9 (x 15–26)', problem='liegt über Decke OG1 Whg 4 (Wände dort bei y=8,5 / 9,5)', empfehlung='als Wandscheibe über Wänden x=15/18,5/26 ausbilden, Öffnungen begrenzen'),
         dict(id='SP3', ort='Liftüberfahrt', problem='Kern muss ca. 0,6–1,0 m über Dach (Annahme Überfahrt ca. 3,6 m über PH-Fußboden)', empfehlung='mit Liftlieferant/Architektur klären'),
     ],
@@ -529,7 +528,7 @@ out = dict(
                    sohldruck_mittel_kN_m2=round(sig_mean), sohlwiderstand_annahme_kN_m2=sigR_ann, setzung_mm_Es20_Es50=[round(z) for z in setz], bemerkung='Baugrundgutachten zwingend'),
     wandproben=wall_samples,
     empfehlungen=['Deckenstärke 28 cm beibehalten (Nachweis im 7,5 m-Feld grenzwertig; Option 30 cm im Wohnbereich)',
-                  'PH-Wand x=6,5 auf x=7,5 verschieben', 'Außenwand 38 cm = 20 cm Stahlbeton + 18 cm WDVS; keine Änderung an geruest.json nötig',
+                  'UMGESETZT: PH-Wand x=6,5 → x=7,5 verschoben (Lastabtrag auf OG1-Wand x=7,5, keine Abfangung)', 'Außenwand 38 cm = 20 cm Stahlbeton + 18 cm WDVS; keine Änderung an geruest.json nötig',
                   'Wohnungstrennwände x=11/x=15 mit 25 cm Stahlbeton (Schallschutz)'],
 )
 json.dump(out, open(os.path.join(HERE, 'tragwerk.json'), 'w'), indent=1, ensure_ascii=False)

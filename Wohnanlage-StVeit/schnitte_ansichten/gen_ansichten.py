@@ -23,14 +23,14 @@ AUF = 0.10                   # Fussbodenaufbau (ANNAHME) -> OKRD = OKFF - 0,10
 FF = {'EG': 0.0, 'OG1': 3.0, 'PH': 6.0}
 ROOF_OKRD = 9.0 - AUF        # 8,90
 ROOF_UK = ROOF_OKRD - DECKE  # 8,62
-DACH_OK = 9.50               # Dachaufbau 0,60 m (ANNAHME) -> Gebaeudehoehe 9,50
+DACH_OK = ROOF_OKRD + 0.35   # Dachaufbau 0,35 m ueber OKRD (aufbauten.json FD: 638 mm - 280 STB - 10 Putz = 348 mm) -> Gebaeudehoehe 9,25
 ATTIKA_H = 0.50
 ATTIKA_OK = DACH_OK + ATTIKA_H
 ATTIKA_D = 0.25              # Attika-Dicke (ANNAHME)
 GELAENDER = 1.00             # Absturzsicherung Terrasse / franz. Balkon
-BODENPL = 0.30               # Bodenplatte (ANNAHME)
+BODENPL = 0.40               # Bodenplatte 40 cm (Tragwerk-Empfehlung, wandtypen.md)
 FUND_T, FUND_B = 0.80, 0.80  # Streifenfundament Breite / UK (angedeutet)
-IW, KW = 0.20, 0.25          # Innenwand / Kernwand (ANNAHME)
+IW, IT, KW = 0.115, 0.20, 0.25  # nichttragende Innenwand / tragende Innenwand / Kern- und Trennwand (wandtypen.md)
 BR_FENSTER, KOPF = 0.90, 2.25  # Brüstung Fenster, Sturzhöhe ab OKFF
 
 PPM = 50                     # SVG-Einheiten je Meter  -> mm = Einheiten/5 => 1:100
@@ -45,8 +45,8 @@ west = [('Wohnküche', 0, 0, 7.5, 7.5), ('Schlafen', 7.5, 0, 11, 5.5), ('Bad', 7
         ('Flur', 7.5, 8.5, 11, 13), ('Kind', 0, 7.5, 4.5, 13), ('Abstell', 4.5, 7.5, 7.5, 9.5),
         ('Arbeiten', 4.5, 9.5, 7.5, 13)]
 core = [('Technik/Müll', 11, 0, 15, 3.5), ('Lift/Windfang', 11, 3.5, 15, 6.5), ('Stiegenhaus', 11, 6.5, 15, 13)]
-ph = [('Wohnküche', 15, PHS, 26, 9), ('Eltern', 0, PHS, 6.5, 8.5), ('Ankleide', 6.5, 5.5, 11, 8.5),
-      ('Bad en suite', 6.5, 8.5, 11, 13), ('Kind 1', 0, 8.5, 6.5, 13), ('Kind 2', 6.5, PHS, 11, 5.5),
+ph = [('Wohnküche', 15, PHS, 26, 9), ('Eltern', 0, PHS, 7.5, 8.5), ('Ankleide', 7.5, 5.5, 11, 8.5),
+      ('Bad en suite', 7.5, 8.5, 11, 13), ('Kind 1', 0, 8.5, 7.5, 13), ('Kind 2', 7.5, PHS, 11, 5.5),
       ('Gäste-Bad', 15, 9, 19, 13), ('Arbeiten', 19, 9, 26, 13)]
 ROOMS = {'EG': [], 'OG1': [], 'PH': []}
 for fl, (a, b) in (('EG', ('Whg 1', 'Whg 2')), ('OG1', ('Whg 3', 'Whg 4'))):
@@ -262,6 +262,18 @@ def kotes_and_vchain(d, xa, xchain, ext_building_px, extra_terrasse=True, chain_
     d.kote(-FUND_B, xa, f'UK Fundament  {fmt(-FUND_B, True)} (angedeutet)', None, ext_to=None)
 
 
+def wall_t(fl, ax, c, pos, r1, r2):
+    """Wanddicke laut wandtypen.md: Kern/Trennwand 25 cm, tragende Innenwand 20 cm, sonst 11,5 cm.
+    ax 'v' = Wand bei x=c (Schnitt B-B), 'h' = Wand bei y=c an Schnittlage x=pos (Schnitt A-A)."""
+    if r1[5] == 'core' or r2[5] == 'core':
+        return KW
+    if ax == 'v':
+        return IT if (abs(c - 7.5) < .01 or (fl != 'PH' and abs(c - 18.5) < .01)) else IW
+    if fl != 'PH':
+        return IT if (abs(c - 7.5) < .01 and (pos <= 7.5 or pos >= 18.5)) else IW
+    return IT if (abs(c - 9.0) < .01 and pos >= 15) else IW
+
+
 def section_AA():
     xcut = 3.0     # Schnittlage x (m) durch Wohnkueche Whg 1 (x 0-7,5), schneidet Fenster S+N
     # Zeichenflaeche
@@ -313,7 +325,8 @@ def section_AA():
         rs = sorted([r for r in ROOMS[fl] if r[1] <= xcut < r[3]], key=lambda r: r[2])
         for r1, r2 in zip(rs, rs[1:]):
             yw = r1[4]
-            d.cut(yw - IW / 2, zb, yw + IW / 2, zt)
+            tw = wall_t(fl, 'h', yw, xcut, r1, r2)
+            d.cut(yw - tw / 2, zb, yw + tw / 2, zt)
             # Beschriftung Raumnamen
         for r in rs:
             y0, y1 = max(r[2], WAND if fl != 'PH' else PHS + WAND), min(r[4], BD - WAND)
@@ -332,7 +345,7 @@ def section_AA():
     d.text(X(0.2), Y(6.0) - 18, 'Terrasse Penthouse', 13, anchor='start', fill='#245')
     d.text(X(0.2), Y(6.0) - 5, f'{fmt(PHS)} m tief', 11, anchor='start', fill='#245')
     d.text(X(7.5), Y(DACH_OK) - 8 - 2, 'Flachdach, Attika 0,50 m', 12, anchor='middle', fill='#333')
-    d.text(X(BD / 2), Y(-0.65), 'Bodenplatte / Fundamente (angedeutet)', 11, fill='#443')
+    d.text(X(BD / 2), Y(-0.93), 'Bodenplatte 40 cm / Fundamente (angedeutet)', 11, fill='#443')
     d.text(X(BD + 0.3), Y(0.0) + 15, 'Gelände ±0,00', 12, anchor='start', fill='#443')
     # Himmelsrichtungen
     d.text(X(-0.5), Y(10.45), 'SÜD', 16, anchor='end', font_weight='bold')
@@ -348,7 +361,7 @@ def section_AA():
     d.chain_v([0.0, ATTIKA_OK], X(BD) + 145, X(BD) + 6, labels=[f'mit Attika {fmt(ATTIKA_OK)}'])
     # Horizontale Masse (unten)
     pyb = Y(zmin) + 28
-    us = [0, WAND, 7.5 - IW / 2, 7.5 + IW / 2, BD - WAND, BD]
+    us = [0, WAND, 7.5 - IT / 2, 7.5 + IT / 2, BD - WAND, BD]
     d.chain_h(us, pyb, Y(-FUND_B) + 4)
     d.chain_h([0, PHS, BD], pyb + 34, Y(-FUND_B) + 4)
     d.chain_h([0, BD], pyb + 68, Y(-FUND_B) + 4)
@@ -358,7 +371,7 @@ def section_AA():
     title = 'Schnitt A–A  –  Nord-Süd durch Wohnküche Whg 1 (Westseite, x = 3,00 m)'
     sub = f'Mehrparteienhaus St. Veit an der Glan · M 1:{SCALE_NENNER} (bei Druck 100 %: 1 m = 10 mm) · Maße in m · Entwurf'
     leg = ['Schraffur = geschnittene Bauteile (Stahlbeton / Mauerwerk). Blau = Verglasung (Fenster / Fenstertür), Fenster aus freigegebenen Grundrissen abgeleitet.',
-           f'Annahmen: Außenwand {fmt(WAND)} m, Decke {fmt(DECKE)} m, Fußbodenaufbau {fmt(AUF)} m (OKRD = OKFF − {fmt(AUF)}), Dachaufbau {fmt(DACH_OK - ROOF_OKRD)} m, Attika {fmt(ATTIKA_D)} m dick, Innenwand {fmt(IW)} m.',
+           f'Annahmen: Außenwand {fmt(WAND)} m, Decke {fmt(DECKE)} m, Fußbodenaufbau {fmt(AUF)} m (OKRD = OKFF − {fmt(AUF)}), Dachaufbau {fmt(DACH_OK - ROOF_OKRD)} m, Attika {fmt(ATTIKA_D)} m dick, tragende Innenwand {fmt(IT)} m, nichttragende Innenwand 0,115 m.',
            'Bodenplatte ' + fmt(BODENPL) + ' m und Streifenfundamente nur angedeutet (Tiefe/Frostgrenze statisch festzulegen). ±0,00 = OKFF EG = Gelände.']
     return d.svg(title, sub, leg), W, H
 
@@ -402,7 +415,7 @@ def section_BB():
         rs = sorted([r for r in ROOMS[fl] if r[2] <= ycut < r[4]], key=lambda r: r[1])
         for r1, r2 in zip(rs, rs[1:]):
             xw = r1[3]
-            t = KW if (r1[5] == 'core' or r2[5] == 'core') else IW
+            t = wall_t(fl, 'v', xw, ycut, r1, r2)
             d.cut(xw - t / 2, zb, xw + t / 2, zt)
         for r in rs:
             x0, x1 = max(r[1], WAND), min(r[3], BW - WAND)
@@ -415,7 +428,7 @@ def section_BB():
     for ff in (0.0, 3.0, 6.0):
         pass
     d.text(X(BW + 0.3), Y(0.0) + 15, 'Gelände ±0,00', 12, anchor='start', fill='#443')
-    d.text(X(BW / 2), Y(-0.65), 'Bodenplatte / Fundamente (angedeutet)', 11, fill='#443')
+    d.text(X(BW / 2), Y(-0.93), 'Bodenplatte 40 cm / Fundamente (angedeutet)', 11, fill='#443')
     d.text(X(-0.5), Y(10.45), 'WEST', 16, anchor='end', font_weight='bold')
     d.text(X(BW + 0.5), Y(10.45), 'OST', 16, anchor='start', font_weight='bold')
     d.text(X(BW / 2), Y(zmax) + 6, 'Blickrichtung Nord · Schnittlage y = 10,00 m durch Stiegenhaus', 11, fill='#555')
@@ -426,8 +439,8 @@ def section_BB():
     d.chain_v([0.0, DACH_OK], X(BW) + 95, X(BW) + 6, labels=[f'Gebäudehöhe {fmt(DACH_OK)}'])
     d.chain_v([0.0, ATTIKA_OK], X(BW) + 145, X(BW) + 6, labels=[f'mit Attika {fmt(ATTIKA_OK)}'])
     pyb = Y(zmin) + 28
-    us = [0, WAND, 4.5 - IW / 2, 4.5 + IW / 2, 7.5 - IW / 2, 7.5 + IW / 2, 11 - KW / 2, 11 + KW / 2,
-          15 - KW / 2, 15 + KW / 2, 18.5 - IW / 2, 18.5 + IW / 2, 21.5 - IW / 2, 21.5 + IW / 2, BW - WAND, BW]
+    us = [0, WAND, 4.5 - IW / 2, 4.5 + IW / 2, 7.5 - IT / 2, 7.5 + IT / 2, 11 - KW / 2, 11 + KW / 2,
+          15 - KW / 2, 15 + KW / 2, 18.5 - IT / 2, 18.5 + IT / 2, 21.5 - IW / 2, 21.5 + IW / 2, BW - WAND, BW]
     # Kette nur mit EG/OG1-Wandachsen; Details in zweiter Kette (Kern)
     d.chain_h([0, 11, 15, BW], pyb, Y(-FUND_B) + 4)
     d.chain_h([0, WAND, 11 - KW / 2, 11 + KW / 2, 15 - KW / 2, 15 + KW / 2, BW - WAND, BW], pyb + 34, Y(-FUND_B) + 4)
@@ -436,7 +449,7 @@ def section_BB():
     title = 'Schnitt B–B  –  West-Ost durch Stiegenhaus (y = 10,00 m)'
     sub = f'Mehrparteienhaus St. Veit an der Glan · M 1:{SCALE_NENNER} (bei Druck 100 %: 1 m = 10 mm) · Maße in m · Entwurf'
     leg = ['Schraffur = geschnittene Bauteile. Blau = Verglasung (Fenster West/Ost aus Grundrissen). Hell hinterlegte Fenster = Nordfenster in Ansicht hinter der Schnittebene.',
-           f'Annahmen: Außenwand {fmt(WAND)} m, Decke {fmt(DECKE)} m, Fußbodenaufbau {fmt(AUF)} m, Kernwand {fmt(KW)} m, Innenwand {fmt(IW)} m, Dachaufbau {fmt(DACH_OK - ROOF_OKRD)} m, Attika {fmt(ATTIKA_D)} m dick.',
+           f'Annahmen: Außenwand {fmt(WAND)} m, Decke {fmt(DECKE)} m, Fußbodenaufbau {fmt(AUF)} m, Kernwand {fmt(KW)} m, tragende Innenwand {fmt(IT)} m, nichttragende Innenwand 0,115 m, Dachaufbau {fmt(DACH_OK - ROOF_OKRD)} m, Attika {fmt(ATTIKA_D)} m dick.',
            'Treppenlauf und Liftschacht (Lift/Windfang y = 3,50–6,50 m, südlich der Schnittebene) sind in den Grundrissen nicht gezeichnet und hier nicht dargestellt. ±0,00 = OKFF EG = Gelände.']
     return d.svg(title, sub, leg), W, H
 

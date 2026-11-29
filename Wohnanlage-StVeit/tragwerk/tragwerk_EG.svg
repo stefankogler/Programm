@@ -56,14 +56,14 @@
 <text x="639.5" y="307.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 3,5 m</text>
 <line x1="461.0" y1="204.0" x2="563.0" y2="204.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <text x="512.0" y="188.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 4,0 m</text>
-<rect x="221.3" y="90.0" width="3.4" height="187.0" fill="#bdbdbd"/>
-<rect x="799.3" y="90.0" width="3.4" height="187.0" fill="#bdbdbd"/>
-<rect x="223.0" y="207.3" width="102.0" height="3.4" fill="#bdbdbd"/>
-<rect x="699.0" y="207.3" width="102.0" height="3.4" fill="#bdbdbd"/>
-<rect x="325.0" y="343.3" width="119.0" height="3.4" fill="#bdbdbd"/>
-<rect x="580.0" y="343.3" width="119.0" height="3.4" fill="#bdbdbd"/>
-<rect x="325.0" y="241.3" width="119.0" height="3.4" fill="#bdbdbd"/>
-<rect x="580.0" y="241.3" width="119.0" height="3.4" fill="#bdbdbd"/>
+<rect x="221.0" y="90.0" width="3.9" height="187.0" fill="#bdbdbd"/>
+<rect x="799.0" y="90.0" width="3.9" height="187.0" fill="#bdbdbd"/>
+<rect x="223.0" y="207.0" width="102.0" height="3.9" fill="#bdbdbd"/>
+<rect x="699.0" y="207.0" width="102.0" height="3.9" fill="#bdbdbd"/>
+<rect x="325.0" y="343.0" width="119.0" height="3.9" fill="#bdbdbd"/>
+<rect x="580.0" y="343.0" width="119.0" height="3.9" fill="#bdbdbd"/>
+<rect x="325.0" y="241.0" width="119.0" height="3.9" fill="#bdbdbd"/>
+<rect x="580.0" y="241.0" width="119.0" height="3.9" fill="#bdbdbd"/>
 <rect x="439.8" y="90.0" width="8.5" height="442.0" fill="#0e6b6b"/>
 <rect x="575.8" y="90.0" width="8.5" height="442.0" fill="#0e6b6b"/>
 <rect x="444.0" y="408.8" width="136.0" height="8.5" fill="#0e6b6b"/>
@@ -118,12 +118,12 @@
 <rect x="70" y="557.0" width="30" height="9" fill="#1d1d1d"/><text x="108" y="566.0">tragende Außenwand 0,38 m (Tragschale 20 cm)</text>
 <rect x="70" y="574.0" width="30" height="9" fill="#0e6b6b"/><text x="108" y="583.0">Kern / Wohnungstrennwand 25 cm, Liftschacht (Stahlbeton)</text>
 <rect x="70" y="591.0" width="30" height="9" fill="#3a3a3a"/><text x="108" y="600.0">tragende Innenwand 20 cm</text>
-<rect x="70" y="608.0" width="30" height="9" fill="#bdbdbd"/><text x="108" y="617.0">nichttragende Trennwand (10 cm, leicht)</text>
+<rect x="70" y="608.0" width="30" height="9" fill="#bdbdbd"/><text x="108" y="617.0">nichttragende Trennwand (11,5 cm, leicht)</text>
 <line x1="430.0" y1="562.0" x2="464.0" y2="562.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <text x="472" y="566.0">Spannrichtung der Decke (zweiachsig = 2 Pfeile)</text>
 <line x1="430" y1="579.0" x2="464" y2="579.0" stroke="#e8710a" stroke-width="8"/><text x="472" y="583.0">Überzug (nach oben, im Dach/Aufbau)</text>
 <line x1="430" y1="596.0" x2="464" y2="596.0" stroke="#7b1fa2" stroke-width="4"/><text x="472" y="600.0">Sturz/Wandträger über Öffnung &gt; 2,5 m</text>
-<line x1="430" y1="613.0" x2="464" y2="613.0" stroke="#d81b60" stroke-width="5" stroke-dasharray="9 5"/><text x="472" y="617.0">Abfangung nötig (Lastversatz) – Empfehlung: Wand verschieben</text>
+<text x="430" y="617.0" fill="#2e6b2e">PH-Wand x=7,5 über OG1-Wand x=7,5: Abfangung entfällt (umgesetzt)</text>
 <rect x="70" y="628.0" width="30" height="9" fill="none" stroke="#7a8fa6" stroke-dasharray="4 3"/><text x="108" y="636.0">tragende Wand im Geschoss darunter (Lastabtrag)</text>
 <circle cx="85" cy="652.0" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="108" y="656.0">M = Massenmittelpunkt; rotes Kreuz S = Steifigkeitsmittelpunkt (nur Wände, ohne Türen)</text>
 <text x="430" y="636.0" fill="#a0561c">Orange gepunktet = PH-Wand als Wandscheibe über darunterliegenden Wänden</text>

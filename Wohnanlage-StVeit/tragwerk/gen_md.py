@@ -74,7 +74,7 @@ Bemessungslasten (Rechenweg): Wohndecke q_Ed = 1,35·{n(g.L['g_wohn'])} + 1,5·{
 
 * Wohn-/Essbereich je Wohnung 7,5 × 7,5 m und Kind/Abstell/Arbeiten 7,5 × 5,5 m: **vierseitig gelagert** (zweiachsig). Maßgebende Feldweite 7,5 m.
 * Streifen Schlafen/Bad/Flur zwischen x = 7,5 und x = 11: **einachsig x, 3,5 m**; Kern 4,0 m.
-* PH Dach: West einachsig x (6,5 m und 4,5 m), Ost einachsig y (6,8 m über Wohnen, 4,0 m über Bad/Arbeiten).
+* PH Dach: West einachsig x (7,5 m und 3,5 m), Ost einachsig y (6,8 m über Wohnen, 4,0 m über Bad/Arbeiten).
 
 **Nachweisweg** (EN 1992-1-1, 7.4.2 „l/d-Richtwert“, C30/37, ρ = 0,5 %): l/d ≤ K·[11 + 1,5·√fck·ρ₀/ρ + 3,2·√fck·(ρ₀/ρ−1)^1,5], ρ₀ = √fck·10⁻³ → Basis 20,5; Endfeld K = 1,3 → **{n(F['EG'][0]['ld_grenz']/ (7/7.5),1)}**, für l > 7 m ×7/l (Trennwände) → **{n(F['EG'][0]['ld_grenz'])}**. Erforderliche Gesamthöhe h = l/(l/d) + 3,5 cm (Deckung/Bewehrungslage).
 
@@ -87,12 +87,12 @@ Zusätzlich Durchbiegungsabschätzung (Plattenformel, Eckfeld, Ecm = 33 000 N/mm
 **Beurteilung der geplanten Deckenstärke 28 cm:**
 
 * Wohnbereich 7,5 × 7,5 m: Der konservative l/d-Richtwert (einachsig) würde **{n(F['EG'][0]['h_erf_einachsig_m']*100,0)} cm** verlangen; unter Ansatz der vierseitigen Lagerung ergibt die Durchbiegungsabschätzung w ≈ {n(F['EG'][0]['w_qp_mm'])} mm = l/{F['EG'][0]['l_durch_w']} (Grenzwert l/250 gesamt, ≈ l/500 für schadensanfällige Trennwände): **28 cm ausreichend, aber nur bei tatsächlich vierseitiger Lagerung** (Wand y = 7,5 und x = 7,5 müssen durchgehend tragend ausgeführt werden) und mit rechnerischem Durchbiegungsnachweis. Das Feld ist **grenzwertig** (7,5 m > 7 m, Faktor 7/l).
-* PH Dach Ost (6,8 m einachsig) und PH West (6,5 m): l/d-Richtwert {n(F['PH'][3]['h_erf_einachsig_m']*100,0)} cm bzw. {n(F['PH'][0]['h_erf_einachsig_m']*100,0)} cm – **grenzwertig**; w = {n(F['PH'][3]['w_qp_mm'])} mm (l/{F['PH'][3]['l_durch_w']}), rechnerisch ok, kein Reserveplus.
+* PH Dach Ost (6,8 m einachsig) und PH West (7,5 m): l/d-Richtwert {n(F['PH'][3]['h_erf_einachsig_m']*100,0)} cm bzw. {n(F['PH'][0]['h_erf_einachsig_m']*100,0)} cm – **grenzwertig**; w = {n(F['PH'][3]['w_qp_mm'])} mm (l/{F['PH'][3]['l_durch_w']}) bzw. {n(F['PH'][0]['w_qp_mm'])} mm (l/{F['PH'][0]['l_durch_w']}), rechnerisch ok (l/250), kein Reserveplus; PH West nach der Wandverschiebung 7,5 m statt 6,5 m – Durchbiegungsnachweis mit Priorität.
 * Alle übrigen Felder (3,5–4,5 m) mit 16–18 cm statisch ausreichend; 28 cm bleibt aus Schall-/Brandschutz-/Einheitlichkeitsgründen sinnvoll.
 * Biegung (einachsig, konservative Obergrenze, 7,5 m, Randeinspannung): M_Ed,Stütz = q·l²/8 = **{n(R['M_sup'],0)} kNm/m**, M_Ed,Feld = q·l²/11 = {n(R['M_fld'],0)} kNm/m; d = 24,5 cm → A_s,Stütz ≈ **{n(R['as_sup'],1)} cm²/m** (≈ Ø16/17), A_s,Feld ≈ {n(R['as_fld'],1)} cm²/m (≈ Ø14/18). Zweiachsiger Abtrag liefert deutlich weniger. Querkraft V_Ed = 0,6·q·l = {n(R['V_ed'],0)} kN/m < V_Rd,c ≈ {n(R['v_rdc'],0)} kN/m: ohne Querkraftbewehrung ok. **Durchstanzen entfällt** (wandgestützt).
 * Terrassenstreifen (Süd, 2,2 m, Decke über 1.OG): Schneeverwehung ({n(g.s_wand)} kN/m² am Wandfuß) und Nutzlast 4 kN/m² → Bewehrungszulage im Südstreifen; PH-Südwand (y = 2,2) liegt 2,2 m hinter der Auflagerwand y = 0 → Lasteinleitung nachweisen.
 
-**Empfehlung:** Decke **28 cm beibehalten**. Für den Wohnbereich 7,5 m und das PH-Dach (6,5/6,8 m) optional **30 cm** vorsehen (+2 cm Rohbauhöhe, lichte Höhe ≈ 2,58 m), falls der Statiker die Durchbiegung mit 28 cm nicht freigibt. Alternative ohne Mehrdicke: Vorspannung/Überhöhung (nicht empfohlen im Wohnbau).
+**Empfehlung:** Decke **28 cm beibehalten**. Für den Wohnbereich 7,5 m und das PH-Dach (7,5/6,8 m) optional **30 cm** vorsehen (+2 cm Rohbauhöhe, lichte Höhe ≈ 2,58 m), falls der Statiker die Durchbiegung mit 28 cm nicht freigibt. Alternative ohne Mehrdicke: Vorspannung/Überhöhung (nicht empfohlen im Wohnbau).
 
 ## 5 Wandlängen und Aussteifung
 
@@ -120,7 +120,7 @@ Aussteifende Wandlängen (ohne Türen; Außenwandpfeiler nach Abzug der Fenster�
 * **Fensteröffnungen:** nach gen2-Logik je Raumkante ±0,8 m. Öffnungen > 2,5 m (Plan: violett) werden als **Sturz/Wandträger** (Höhe über Fenster ≈ 0,9 m inkl. Decke, l/h ≈ 6 → Wandscheibe) ausgebildet: EG/1.OG Süd-/Westwände Wohnen 5,9 m, Kind 3,9 m; PH Süd 4,9 m, Ost 5,2 m, West 4,7 m, Nord 4,9/5,4 m. Brüstungsfreie Fenstertüren gegebenenfalls als Rahmen/Randbalken.
 * **Überzug PH-Glasfront (orange, Dach):** Die Dachdecke PH Ost spannt in y und liegt an der Südkante auf der Wand y = 2,2, die auf 9,4 m verglast ist. Der Überzug (nach oben, im Attika-/Dachaufbau verborgen) übernimmt: Auflager 0,4·q·l = {n(g.R_roof,1)} kN/m + Eigengewicht/Fassade → w_Ed ≈ **{n(R['w_uz'],0)} kN/m**, l_eff ≈ 9,9 m, M_Ed ≈ **{n(R['M_uz'],0)} kNm**, V_Ed ≈ {n(R['V_uz'],0)} kN. Vorbemessung **b/h = 40/50 cm über Platte (Gesamthöhe 78 cm)**, A_s ≈ {n(R['As_uz'],0)} cm² (≈ 5 Ø25), l/h ≈ 12,7. Auflagerpfeiler 0,8 m (x 15–15,8 und 25,2–26) leiten ca. {n(R['V_uz'],0)} kN in die Wände x = 15 / x = 26 darunter ein. Schneeverwehung/Windsog an der Attika zusätzlich prüfen.
 * **Unterzüge:** keine vorgesehen (wandgestützte Flachdecke). Nur falls Sonderpunkt 2 nicht nachweisbar ist.
-* **Sonderpunkt 1 – Lastversatz PH-Wand x = 6,5:** Die PH-Wand (Eltern | Ankleide, Kind 1 | Bad, Kind 2) liegt **1,0 m neben der tragenden OG1-Wand x = 7,5** – darunter keine Wand (Plan 1.OG, magenta). Linienlast ca. {n(1.35*g.L['g_dach']*0+g.q_d_dach*(0.5*6.5+0.6*4.5)+1.35*0.20*(g.H-g.T_DECKE)*g.GAM,0)} kN/m auf der Decke → Abfangung (Wandscheibe/Trägerrost) aufwändig. **Empfehlung: PH-Innenwand von x = 6,5 auf x = 7,5 verschieben** (Eltern 7,5 m breit, Kind 2/Ankleide/Bad 3,5 m statt 4,5 m) – Änderung im PH-Grundriss, daher mit Architektur abzustimmen; geruest.json bleibt unverändert.
+* **Sonderpunkt 1 – PH-Wand x = 7,5 (UMGESETZT):** Die PH-Innenwand (Eltern | Ankleide, Kind 1 | Bad, Kind 2) stand ursprünglich bei x = 6,5, **1,0 m neben der tragenden OG1-Wand x = 7,5** (Linienlast ca. {n(g.q_d_dach*(0.5*6.5+0.6*4.5)+1.35*0.20*(g.H-g.T_DECKE)*g.GAM,0)} kN/m ohne Wand darunter, Abfangung nötig). Auf Freigabe des Auftraggebers wurde die Wand auf **x = 7,5** verschoben (Eltern/Kind 1 7,5 m breit, Kind 2/Ankleide/Bad 3,5 m): Sie liegt jetzt **direkt über der OG1-Wand x = 7,5**, Linienlast ca. {n(g.q_d_dach*(0.5*7.5+0.6*3.5)+1.35*0.20*(g.H-g.T_DECKE)*g.GAM,0)} kN/m wird ohne Abfangung abgetragen; die Wand x = 7,5 ist im EG und 1.OG ebenfalls tragend (Wandprobe oben, 20 cm). Die Dachfelder Eltern/Kind 1 spannen nun 7,5 m (grenzwertig, siehe Kapitel 4). geruest.json bleibt unverändert.
 * **Sonderpunkt 2 – PH-Wand y = 9 (x 15–26):** liegt über Whg 4 zwischen den Wänden y = 8,5 / 9,5 (keine tragende Wand darunter). Last ≈ {n(g.q_d_dach*(0.6*6.8+0.5*4.0)+1.35*0.20*(g.H-g.T_DECKE)*g.GAM,0)} kN/m. Als **Wandscheibe** (l/h ≈ 2,5) auf den Wänden x = 15 / 18,5 / 26 ausbilden; Türöffnungen darin begrenzen und mit Zugband/Bewehrung am Wandfuß. Alternativ Wand auf y = 8,5 bzw. 9,5 verschieben (nicht notwendig).
 * **PH-Südwand (y = 2,2):** liegt 2,2 m hinter der Auflagerwand der Decke OG1; Pfeilerlasten (ca. 26–55 kN/m) in die Decke 1.OG einleiten → Zulagebewehrung/Nachweis.
 
@@ -142,13 +142,13 @@ Aussteifende Wandlängen (ohne Türen; Außenwandpfeiler nach Abzug der Fenster�
 
 * Kärnten liegt teilweise in erhöhten Erdbebenzonen der **ÖNORM B 1998-1** (Region Villach/Klagenfurt höher als Oberkärnten). **Zone/Bemessungs-Bodenbeschleunigung a_gR für die Gemeinde St. Veit an der Glan ist der ÖNORM-Zonenkarte bzw. Gemeindeliste (ZAMG/GeoSphere) zu entnehmen – hier nur Platzhalter:** a_gR = {n(g.agR,1)} m/s² (≈ 0,10 g, vermutlich konservativ).
 * Vereinfachtes Ersatzkraftverfahren (EN 1998-1, 4.3.3.2), Bedeutungskategorie II (γ_I = 1,0), Baugrundklasse C *[A]* (S = {n(g.S_eq,1)}), Verhaltensbeiwert q = {n(g.q_eq,1)} (Stahlbetonwände, geringe Duktilität DCL) *[A]*: T₁ = 0,05·H^¾ = {n(R['T1'],2)} s (Plateau), S_d = a_g·S·2,5/q = {n(R['Sd'],2)} m/s² = **{n(R['Sd_g'],3)} g**; Gewicht W ≈ {n(R['W_tot'],0)} kN (g + 0,3·q) → **F_b = 0,85·S_d·W ≈ {n(R['Fb'],0)} kN**.
-* Gegenüberstellung: Wind quer ≈ {n(R['F_wind_y'],0)} kN → **Erdbeben ist rund {n(R['Fb']/R['F_wind_y'],0)}-fach maßgebender**. Mittlere Schubspannung im EG: τ_x ≈ **{n(R['tau_EQ_x'],2)} N/mm²** (Wände ∥ x, schwächere Richtung), τ_y ≈ {n(R['tau_EQ_y'],2)} N/mm² – nur mit **duktiler Bewehrung (Randglieder, Mindestbewehrung, EN 1998-1 DCL)** und Nachweis der Wandscheiben (Schub, Kippen/Zug in Gründung) erreichbar. Die Gebäudegeometrie (kompakt, symmetrischer Kern) ist günstig; ungünstig: PH-Rücksprung, Lastversatz x = 6,5, große Öffnungen in Südwand und Wänden ∥ x.
+* Gegenüberstellung: Wind quer ≈ {n(R['F_wind_y'],0)} kN → **Erdbeben ist rund {n(R['Fb']/R['F_wind_y'],0)}-fach maßgebender**. Mittlere Schubspannung im EG: τ_x ≈ **{n(R['tau_EQ_x'],2)} N/mm²** (Wände ∥ x, schwächere Richtung), τ_y ≈ {n(R['tau_EQ_y'],2)} N/mm² – nur mit **duktiler Bewehrung (Randglieder, Mindestbewehrung, EN 1998-1 DCL)** und Nachweis der Wandscheiben (Schub, Kippen/Zug in Gründung) erreichbar. Die Gebäudegeometrie (kompakt, symmetrischer Kern) ist günstig; ungünstig: PH-Rücksprung, große Öffnungen in Südwand und Wänden ∥ x.
 * Vereinfachter Verzicht auf den Nachweis ist ab a_g·S > ca. 0,04–0,08 g nicht möglich (hier a_g·S ≈ {n(g.agR*g.S_eq/9.81,2)} g) → **Erdbebennachweis erforderlich**.
 
 ## 10 Zusammenfassung der Empfehlungen
 
 1. Decke **28 cm beibehalten**; Wohnfelder 7,5 × 7,5 m nur mit vierseitiger Lagerung (Wände x = 7,5 und y = 7,5 durchgehend tragend) – Option **30 cm** in diesen Feldern und im PH-Dach, falls der Nachweis es verlangt.
-2. **PH-Wand x = 6,5 → x = 7,5 verschieben** (Lastabtrag auf OG1-Wand).
+2. **PH-Wand x = 6,5 → x = 7,5 verschieben** (Lastabtrag auf OG1-Wand) – **umgesetzt** (Grundriss PH freigegeben und aktualisiert).
 3. PH-Wand y = 9 als **Wandscheibe** nachweisen; Terrassenstreifen (Schneeverwehung {n(g.s_wand)} kN/m²) mit Zulagebewehrung.
 4. **Überzug 40/50 cm** über PH-Glasfront (oder Stahlträger im Attika-Bereich).
 5. Außenwand 38 cm = 20 cm STB + 18 cm WDVS; Wohnungstrennwände und Kernwände **25 cm** (Schall) – keine Änderung der geplanten Wandstärke nötig.
@@ -160,7 +160,7 @@ Aussteifende Wandlängen (ohne Türen; Außenwandpfeiler nach Abzug der Fenster�
 * Schneelastzone und Windlast (v_b,0, Geländekategorie) für den Standort bestätigen; Nutzlasten nach ÖNORM B 1991-1-1.
 * Erdbebenzone/a_gR, Baugrundklasse, Duktilitätsklasse, Regelmäßigkeit (PH-Rücksprung, Exzentrizität PH {n(abs(A['PH']['ex_m']),1)} m).
 * Rechnerischer Durchbiegungs-/Rissnachweis 7,5 m-Felder (Kriechen, Schwinden, Bauablauf); Entscheid 28 cm vs. 30 cm.
-* Lastversatz PH x = 6,5, Wandscheibe y = 9, Lasteinleitung PH-Südwand in Decke 1.OG, Überzug 9,4 m.
+* Wandscheibe y = 9 (Lastversatz PH x = 7,5 entfällt, Dachfeld 7,5 m prüfen), Lasteinleitung PH-Südwand in Decke 1.OG, Überzug 9,4 m.
 * Aussteifungsnachweis (Türöffnungen, Kernöffnungen, Torsion), Wandschub und Randglieder.
 * Baugrundgutachten: Sohlwiderstand, Setzungen, Grundwasser/Hochwasser, Frosttiefe; Gründungsart endgültig.
 * Liftdaten (Schachtmaße, Grube, Überfahrt, Lasten), Stiegenhaus-Schallentkopplung, Brandschutzklasse.

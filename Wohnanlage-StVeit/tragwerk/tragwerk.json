@@ -264,41 +264,41 @@
   "PH": {
    "staerke_m": 0.28,
    "empfohlen_m": 0.28,
-   "bemerkung": "Dachdecke; Feld 6,8 m (PH Ost) und 6,5 m (PH West) grenzwertig nach l/d, Nachweis nötig; Überzug Glasfront",
+   "bemerkung": "Dachdecke; Feld 6,8 m (PH Ost) und 7,5 m (PH West) grenzwertig nach l/d, Nachweis nötig; Überzug Glasfront",
    "felder": [
     {
      "name": "PH West: Eltern/Kind 1",
      "rect": [
       0,
       2.2,
-      6.5,
+      7.5,
       13.0
      ],
      "richtung": "x",
-     "spannweite_m": 6.5,
+     "spannweite_m": 7.5,
      "spannweite2_m": null,
-     "ld_grenz": 26.7,
-     "h_erf_einachsig_m": 0.279,
-     "bemerkung": "Dach, einachsig x, Wand x=6,5",
-     "w_qp_mm": 10.9,
-     "l_durch_w": 596
+     "ld_grenz": 24.9,
+     "h_erf_einachsig_m": 0.336,
+     "bemerkung": "Dach, einachsig x, Wand x=7,5 (über OG1-Wand)",
+     "w_qp_mm": 19.3,
+     "l_durch_w": 389
     },
     {
      "name": "PH West: Kind 2/Ankleide/Bad",
      "rect": [
-      6.5,
+      7.5,
       2.2,
       11,
       13.0
      ],
      "richtung": "x",
-     "spannweite_m": 4.5,
+     "spannweite_m": 3.5,
      "spannweite2_m": null,
      "ld_grenz": 30.8,
-     "h_erf_einachsig_m": 0.181,
+     "h_erf_einachsig_m": 0.149,
      "bemerkung": "Dach",
-     "w_qp_mm": 2.5,
-     "l_durch_w": 1800
+     "w_qp_mm": 0.9,
+     "l_durch_w": 3889
     },
     {
      "name": "PH Kern",
@@ -591,7 +591,7 @@
      4.5,
      13
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -608,7 +608,7 @@
      21.5,
      13
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -625,7 +625,7 @@
      7.5,
      9.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -642,7 +642,7 @@
      18.5,
      9.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -659,7 +659,7 @@
      11,
      5.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -676,7 +676,7 @@
      15.0,
      5.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -693,7 +693,7 @@
      11,
      8.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -710,7 +710,7 @@
      15.0,
      8.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -950,7 +950,7 @@
      4.5,
      13
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -967,7 +967,7 @@
      21.5,
      13
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -984,7 +984,7 @@
      7.5,
      9.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1001,7 +1001,7 @@
      18.5,
      9.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1018,7 +1018,7 @@
      11,
      5.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1035,7 +1035,7 @@
      15.0,
      5.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1052,7 +1052,7 @@
      11,
      8.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1069,7 +1069,7 @@
      15.0,
      8.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1234,17 +1234,17 @@
    {
     "geschoss": "PH",
     "von": [
-     6.5,
+     7.5,
      2.2
     ],
     "nach": [
-     6.5,
+     7.5,
      13.0
     ],
     "dicke_m": 0.2,
     "tragend": true,
     "typ": "tragende Innenwand",
-    "rolle": "x=6,5 (Versatz zu OG1 x=7,5!)",
+    "rolle": "x=7,5 (über OG1-Wand x=7,5, Lastabtrag direkt)",
     "aussteifend": true,
     "laenge_m": 10.8
    },
@@ -1275,7 +1275,7 @@
      11,
      8.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1285,19 +1285,19 @@
    {
     "geschoss": "PH",
     "von": [
-     6.5,
+     7.5,
      5.5
     ],
     "nach": [
      11,
      5.5
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
     "aussteifend": false,
-    "laenge_m": 4.5
+    "laenge_m": 3.5
    },
    {
     "geschoss": "PH",
@@ -1309,7 +1309,7 @@
      19,
      13
     ],
-    "dicke_m": 0.1,
+    "dicke_m": 0.115,
     "tragend": false,
     "typ": "Trennwand",
     "rolle": "nichttragend",
@@ -1543,8 +1543,8 @@
    {
     "seite": "Süd",
     "von": 0.8,
-    "bis": 5.7,
-    "breite": 4.9,
+    "bis": 6.7,
+    "breite": 5.9,
     "raum": "Eltern"
    },
    {
@@ -1556,16 +1556,16 @@
    },
    {
     "seite": "Nord",
-    "von": 7.3,
+    "von": 8.3,
     "bis": 10.2,
-    "breite": 2.9,
+    "breite": 1.9,
     "raum": "Bad en suite"
    },
    {
     "seite": "Nord",
     "von": 0.8,
-    "bis": 5.7,
-    "breite": 4.9,
+    "bis": 6.7,
+    "breite": 5.9,
     "raum": "Kind 1"
    },
    {
@@ -1577,9 +1577,9 @@
    },
    {
     "seite": "Süd",
-    "von": 7.3,
+    "von": 8.3,
     "bis": 10.2,
-    "breite": 2.9,
+    "breite": 1.9,
     "raum": "Kind 2"
    },
    {
@@ -1733,8 +1733,8 @@
    {
     "seite": "Süd",
     "von": 0.8,
-    "bis": 5.7,
-    "breite": 4.9,
+    "bis": 6.7,
+    "breite": 5.9,
     "raum": "Eltern"
    },
    {
@@ -1746,16 +1746,9 @@
    },
    {
     "seite": "Nord",
-    "von": 7.3,
-    "bis": 10.2,
-    "breite": 2.9,
-    "raum": "Bad en suite"
-   },
-   {
-    "seite": "Nord",
     "von": 0.8,
-    "bis": 5.7,
-    "breite": 4.9,
+    "bis": 6.7,
+    "breite": 5.9,
     "raum": "Kind 1"
    },
    {
@@ -1764,13 +1757,6 @@
     "bis": 12.2,
     "breite": 2.9,
     "raum": "Kind 1"
-   },
-   {
-    "seite": "Süd",
-    "von": 7.3,
-    "bis": 10.2,
-    "breite": 2.9,
-    "raum": "Kind 2"
    },
    {
     "seite": "Nord",
@@ -1814,9 +1800,10 @@
  "sonderpunkte": [
   {
    "id": "SP1",
-   "ort": "PH-Wand x=6,5 / OG1-Wand x=7,5",
-   "problem": "Lastversatz 1,0 m, keine Wand darunter",
-   "empfehlung": "PH-Wand x=6,5 auf x=7,5 verschieben (Grundrissänderung PH Eltern/Kind 2) oder Abfangung nachweisen"
+   "ort": "PH-Wand x=7,5 / OG1-Wand x=7,5",
+   "problem": "ehemals Lastversatz 1,0 m (PH-Wand x=6,5 ohne Wand darunter)",
+   "empfehlung": "UMGESETZT: PH-Wand von x=6,5 auf x=7,5 verschoben (Auftraggeber-Freigabe); liegt über der OG1-Wand x=7,5, keine Abfangung mehr nötig",
+   "status": "umgesetzt"
   },
   {
    "id": "SP2",
@@ -1913,13 +1900,13 @@
    "y": {
     "summe_laenge_m": 41.8,
     "summe_t_l_m2": 9.59,
-    "steifigkeitsmitte": 11.16
+    "steifigkeitsmitte": 11.44
    },
    "masse_mitte": [
     13.0,
     7.6
    ],
-   "ex_m": -1.84,
+   "ex_m": -1.56,
    "ey_m": 0.79
   }
  },
@@ -1933,8 +1920,8 @@
   "q": 1.5,
   "T1_s": 0.26,
   "Sd_g": 0.255,
-  "Fb_kN": 3311,
-  "W_kN": 15283,
+  "Fb_kN": 3319,
+  "W_kN": 15321,
   "status": "Platzhalter – Zone/agR aus ÖNORM B 1998-1 entnehmen"
  },
  "gruendung": {
@@ -1953,13 +1940,13 @@
   {
    "wand": "Außenwand West x=0 (Tragschale 20 cm)",
    "t_m": 0.2,
-   "N_Ed_kN_m": 195,
+   "N_Ed_kN_m": 201,
    "N_Rd_kN_m": 1603,
    "phi": 0.5,
-   "ausn": 0.12
+   "ausn": 0.13
   },
   {
-   "wand": "Innenwand x=7,5 (20 cm), PH-Wand auf x=7,5 angenommen",
+   "wand": "Innenwand x=7,5 (20 cm), PH-Wand x=7,5 liegt darüber",
    "t_m": 0.2,
    "N_Ed_kN_m": 364,
    "N_Rd_kN_m": 1968,
@@ -1977,7 +1964,7 @@
  ],
  "empfehlungen": [
   "Deckenstärke 28 cm beibehalten (Nachweis im 7,5 m-Feld grenzwertig; Option 30 cm im Wohnbereich)",
-  "PH-Wand x=6,5 auf x=7,5 verschieben",
+  "UMGESETZT: PH-Wand x=6,5 → x=7,5 verschoben (Lastabtrag auf OG1-Wand x=7,5, keine Abfangung)",
   "Außenwand 38 cm = 20 cm Stahlbeton + 18 cm WDVS; keine Änderung an geruest.json nötig",
   "Wohnungstrennwände x=11/x=15 mit 25 cm Stahlbeton (Schallschutz)"
  ]

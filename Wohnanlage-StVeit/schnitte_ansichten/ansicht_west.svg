@@ -5,8 +5,8 @@
 <text x="30" y="62" font-size="13" fill="#333">Mehrparteienhaus St. Veit an der Glan · M 1:100 (bei Druck 100 %: 1 m = 10 mm) · Maße in m · Entwurf</text>
 <rect x="300.0" y="630.0" width="810.0" height="50.0" fill="url(#soil)" stroke="none"/>
 <rect x="380.0" y="330.0" width="650.0" height="300.0" fill="url(#putz)" stroke="#222" stroke-width="1.6"/>
-<rect x="380.0" y="155.0" width="540.0" height="175.0" fill="url(#putz)" stroke="#222" stroke-width="1.6"/>
-<rect x="380.0" y="130.0" width="540.0" height="25.0" fill="#c9c4b8" stroke="#222" stroke-width="1.6"/>
+<rect x="380.0" y="167.5" width="540.0" height="162.5" fill="url(#putz)" stroke="#222" stroke-width="1.6"/>
+<rect x="380.0" y="142.5" width="540.0" height="25.0" fill="#c9c4b8" stroke="#222" stroke-width="1.6"/>
 <rect x="380.0" y="485.0" width="650.0" height="14.0" fill="#e1dccf" stroke="#999" stroke-width="0.6"/>
 <rect x="380.0" y="335.0" width="650.0" height="14.0" fill="#e1dccf" stroke="#999" stroke-width="0.6"/>
 <rect x="695.0" y="517.5" width="295.0" height="67.5" fill="#cfe6fb" stroke="#1b3a5c" stroke-width="1.8"/>
@@ -49,16 +49,16 @@
 <rect x="920.0" y="280.0" width="110.0" height="50.0" fill="#cfe6fb" fill-opacity=".6" stroke="#000" stroke-width="1.8"/>
 <text x="975.0" y="274.0" font-size="11" text-anchor="middle" fill="#245">Terrassengel.</text>
 <text x="975.0" y="261.0" font-size="11" text-anchor="middle" fill="#245">H 1,00</text>
-<text x="650.0" y="125.0" font-size="12" text-anchor="middle" fill="#333">Attika H = 0,50 · Flachdach</text>
+<text x="650.0" y="137.5" font-size="12" text-anchor="middle" fill="#333">Attika H = 0,50 · Flachdach</text>
 <text x="355.0" y="107.5" font-size="16" text-anchor="end" font-weight="bold" fill="#111">NORD</text>
 <text x="1055.0" y="107.5" font-size="16" text-anchor="start" font-weight="bold" fill="#111">SÜD</text>
 <text x="1045.0" y="645.0" font-size="12" text-anchor="start" fill="#443">Gelände ±0,00</text>
-<line x1="280.0" y1="130.0" x2="130.0" y2="130.0" stroke-width="1" stroke="#000"/>
-<polygon points="280.0,130.0 274.0,120.0 286.0,120.0" fill="#000"/>
-<text x="270.0" y="126.0" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Attika  +10,00</text>
-<line x1="280.0" y1="155.0" x2="130.0" y2="155.0" stroke-width="1" stroke="#000"/>
-<polygon points="280.0,155.0 274.0,145.0 286.0,145.0" fill="#000"/>
-<text x="270.0" y="151.0" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Flachdach  +9,50</text>
+<line x1="280.0" y1="142.5" x2="130.0" y2="142.5" stroke-width="1" stroke="#000"/>
+<polygon points="280.0,142.5 274.0,132.5 286.0,132.5" fill="#000"/>
+<text x="270.0" y="138.5" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Attika  +9,75</text>
+<line x1="280.0" y1="167.5" x2="130.0" y2="167.5" stroke-width="1" stroke="#000"/>
+<polygon points="280.0,167.5 274.0,157.5 286.0,157.5" fill="#000"/>
+<text x="270.0" y="163.5" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Flachdach  +9,25</text>
 <line x1="280.0" y1="330.0" x2="130.0" y2="330.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,330.0 274.0,320.0 286.0,320.0" fill="#000"/>
 <text x="270.0" y="326.0" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OKFF PH  +6,00</text>
@@ -73,42 +73,42 @@
 <line x1="280.0" y1="185.0" x2="130.0" y2="185.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,185.0 274.0,175.0 286.0,175.0" fill="#000"/>
 <text x="270.0" y="181.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">OKRD Dach  +8,90</text>
-<line x1="280.0" y1="650.0" x2="130.0" y2="650.0" stroke-width="1" stroke="#000"/>
-<polygon points="280.0,650.0 274.0,640.0 286.0,640.0" fill="#000"/>
-<text x="270.0" y="646.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">UK Bodenplatte  -0,40</text>
+<line x1="280.0" y1="655.0" x2="130.0" y2="655.0" stroke-width="1" stroke="#000"/>
+<polygon points="280.0,655.0 274.0,645.0 286.0,645.0" fill="#000"/>
+<text x="270.0" y="651.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">UK Bodenplatte  -0,50</text>
 <line x1="280.0" y1="670.0" x2="130.0" y2="670.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,670.0 274.0,660.0 286.0,660.0" fill="#000"/>
 <text x="270.0" y="666.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">UK Fundament  -0,80 (angedeutet)</text>
 <line x1="280.0" y1="280.0" x2="130.0" y2="280.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,280.0 274.0,270.0 286.0,270.0" fill="#000"/>
 <text x="270.0" y="276.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">OK Geländer Terrasse  +7,00</text>
-<line x1="1075.0" y1="630.0" x2="1075.0" y2="130.0" stroke-width="1" stroke="#000"/>
+<line x1="1075.0" y1="630.0" x2="1075.0" y2="142.5" stroke-width="1" stroke="#000"/>
 <line x1="1036.0" y1="630.0" x2="1080.0" y2="630.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1071.0" y1="634.0" x2="1079.0" y2="626.0" stroke-width="1.6" stroke="#000"/>
 <line x1="1036.0" y1="480.0" x2="1080.0" y2="480.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1071.0" y1="484.0" x2="1079.0" y2="476.0" stroke-width="1.6" stroke="#000"/>
 <line x1="1036.0" y1="330.0" x2="1080.0" y2="330.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1071.0" y1="334.0" x2="1079.0" y2="326.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="155.0" x2="1080.0" y2="155.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1071.0" y1="159.0" x2="1079.0" y2="151.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="130.0" x2="1080.0" y2="130.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1071.0" y1="134.0" x2="1079.0" y2="126.0" stroke-width="1.6" stroke="#000"/>
+<line x1="1036.0" y1="167.5" x2="1080.0" y2="167.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1071.0" y1="171.5" x2="1079.0" y2="163.5" stroke-width="1.6" stroke="#000"/>
+<line x1="1036.0" y1="142.5" x2="1080.0" y2="142.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1071.0" y1="146.5" x2="1079.0" y2="138.5" stroke-width="1.6" stroke="#000"/>
 <text x="1071.0" y="555.0" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 555.0)" fill="#111">3,00</text>
 <text x="1071.0" y="405.0" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 405.0)" fill="#111">3,00</text>
-<text x="1071.0" y="242.5" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 242.5)" fill="#111">3,50</text>
-<text x="1071.0" y="142.5" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 142.5)" fill="#111">0,50</text>
-<line x1="1125.0" y1="630.0" x2="1125.0" y2="155.0" stroke-width="1" stroke="#000"/>
+<text x="1071.0" y="248.8" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 248.8)" fill="#111">3,25</text>
+<text x="1071.0" y="155.0" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 155.0)" fill="#111">0,50</text>
+<line x1="1125.0" y1="630.0" x2="1125.0" y2="167.5" stroke-width="1" stroke="#000"/>
 <line x1="1036.0" y1="630.0" x2="1130.0" y2="630.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1121.0" y1="634.0" x2="1129.0" y2="626.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="155.0" x2="1130.0" y2="155.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1121.0" y1="159.0" x2="1129.0" y2="151.0" stroke-width="1.6" stroke="#000"/>
-<text x="1121.0" y="392.5" font-size="11" text-anchor="middle" transform="rotate(-90 1121.0 392.5)" fill="#111">Gebäudehöhe 9,50</text>
-<line x1="1175.0" y1="630.0" x2="1175.0" y2="130.0" stroke-width="1" stroke="#000"/>
+<line x1="1036.0" y1="167.5" x2="1130.0" y2="167.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1121.0" y1="171.5" x2="1129.0" y2="163.5" stroke-width="1.6" stroke="#000"/>
+<text x="1121.0" y="398.8" font-size="11" text-anchor="middle" transform="rotate(-90 1121.0 398.8)" fill="#111">Gebäudehöhe 9,25</text>
+<line x1="1175.0" y1="630.0" x2="1175.0" y2="142.5" stroke-width="1" stroke="#000"/>
 <line x1="1036.0" y1="630.0" x2="1180.0" y2="630.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1171.0" y1="634.0" x2="1179.0" y2="626.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="130.0" x2="1180.0" y2="130.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1171.0" y1="134.0" x2="1179.0" y2="126.0" stroke-width="1.6" stroke="#000"/>
-<text x="1171.0" y="380.0" font-size="11" text-anchor="middle" transform="rotate(-90 1171.0 380.0)" fill="#111">mit Attika 10,00</text>
+<line x1="1036.0" y1="142.5" x2="1180.0" y2="142.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1171.0" y1="146.5" x2="1179.0" y2="138.5" stroke-width="1.6" stroke="#000"/>
+<text x="1171.0" y="386.2" font-size="11" text-anchor="middle" transform="rotate(-90 1171.0 386.2)" fill="#111">mit Attika 9,75</text>
 <line x1="380.0" y1="708.0" x2="1030.0" y2="708.0" stroke-width="1" stroke="#000"/>
 <line x1="380.0" y1="632.0" x2="380.0" y2="713.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="376.0" y1="712.0" x2="384.0" y2="704.0" stroke-width="1.6" stroke="#000"/>
@@ -152,8 +152,8 @@
 <line x1="1026.0" y1="780.0" x2="1034.0" y2="772.0" stroke-width="1.6" stroke="#000"/>
 <text x="705.0" y="772.0" font-size="11" text-anchor="middle" fill="#111">13,00</text>
 <text x="30" y="811" font-size="11" fill="#333">Fenster- und Türöffnungen aus den freigegebenen Grundrissen abgeleitet (blau markierte Linien). Fenster: Brüstung 0,90 m, Sturz 2,25 m über OKFF; Fenstertüren: Schwelle = OKFF, Sturz 2,25 m.</text>
-<text x="30" y="826" font-size="11" fill="#333">Gebäudehöhe 9,50 m (OK Flachdach über OKFF EG), mit Attika 10,00 m. Penthouse im Süden 2,20 m zurückgesetzt (Terrasse auf Decke OG1).</text>
-<text x="30" y="841" font-size="11" fill="#333">Annahmen: Dachaufbau 0,60 m, Fußbodenaufbau 0,10 m (OKRD = OKFF − 0,10), Geländer 1,00 m; Fensterbreiten/Teilungen schematisch. ±0,00 = OKFF EG = Gelände.</text>
+<text x="30" y="826" font-size="11" fill="#333">Gebäudehöhe 9,25 m (OK Flachdach über OKFF EG), mit Attika 9,75 m. Penthouse im Süden 2,20 m zurückgesetzt (Terrasse auf Decke OG1).</text>
+<text x="30" y="841" font-size="11" fill="#333">Annahmen: Dachaufbau 0,35 m, Fußbodenaufbau 0,10 m (OKRD = OKFF − 0,10), Geländer 1,00 m; Fensterbreiten/Teilungen schematisch. ±0,00 = OKFF EG = Gelände.</text>
 <rect x="1020" y="827" width="50" height="7" fill="#000" stroke="#000"/>
 <rect x="1070" y="827" width="50" height="7" fill="#fff" stroke="#000"/>
 <rect x="1120" y="827" width="50" height="7" fill="#000" stroke="#000"/>

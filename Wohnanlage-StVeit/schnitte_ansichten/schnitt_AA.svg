@@ -8,15 +8,15 @@
 <rect x="399.0" y="480.0" width="612.0" height="5.0" fill="#d9cfa8" stroke="#8a7f5a" stroke-width="0.8"/>
 <rect x="509.0" y="330.0" width="502.0" height="5.0" fill="#d9cfa8" stroke="#8a7f5a" stroke-width="0.8"/>
 <rect x="380.0" y="330.0" width="110.0" height="5.0" fill="#c9d9c0" stroke="#6a8a5a" stroke-width="0.8"/>
-<rect x="490.0" y="155.0" width="540.0" height="30.0" fill="#cfd4d8" stroke="#667" stroke-width="1"/>
-<rect x="380.0" y="635.0" width="650.0" height="15.0" fill="#000" stroke="#000" stroke-width="3.2"/>
-<rect x="369.5" y="650.0" width="40.0" height="20.0" fill="#000" stroke="#000" stroke-width="3.2"/>
-<rect x="1000.5" y="650.0" width="40.0" height="20.0" fill="#000" stroke="#000" stroke-width="3.2"/>
+<rect x="490.0" y="167.5" width="540.0" height="17.5" fill="#cfd4d8" stroke="#667" stroke-width="1"/>
+<rect x="380.0" y="635.0" width="650.0" height="20.0" fill="#000" stroke="#000" stroke-width="3.2"/>
+<rect x="369.5" y="655.0" width="40.0" height="15.0" fill="#000" stroke="#000" stroke-width="3.2"/>
+<rect x="1000.5" y="655.0" width="40.0" height="15.0" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="380.0" y="485.0" width="650.0" height="14.0" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="380.0" y="335.0" width="650.0" height="14.0" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="490.0" y="185.0" width="540.0" height="14.0" fill="#000" stroke="#000" stroke-width="3.2"/>
-<rect x="490.0" y="130.0" width="12.5" height="25.0" fill="#000" stroke="#000" stroke-width="3.2"/>
-<rect x="1017.5" y="130.0" width="12.5" height="25.0" fill="#000" stroke="#000" stroke-width="3.2"/>
+<rect x="490.0" y="142.5" width="12.5" height="25.0" fill="#000" stroke="#000" stroke-width="3.2"/>
+<rect x="1017.5" y="142.5" width="12.5" height="25.0" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="380.0" y="630.0" width="19.0" height="5.0" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="380.0" y="499.0" width="19.0" height="18.5" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="1011.0" y="585.0" width="19.0" height="50.0" fill="#000" stroke="#000" stroke-width="3.2"/>
@@ -31,15 +31,15 @@
 <rect x="490.0" y="199.0" width="19.0" height="18.5" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="1011.0" y="285.0" width="19.0" height="50.0" fill="#000" stroke="#000" stroke-width="3.2"/>
 <rect x="1011.0" y="199.0" width="19.0" height="18.5" fill="#000" stroke="#000" stroke-width="3.2"/>
-<rect x="800.0" y="199.0" width="10.0" height="136.0" fill="#000" stroke="#000" stroke-width="3.2"/>
-<rect x="380.0" y="635.0" width="650.0" height="15.0" fill="url(#cut)" stroke="none"/>
-<rect x="369.5" y="650.0" width="40.0" height="20.0" fill="url(#cut)" stroke="none"/>
-<rect x="1000.5" y="650.0" width="40.0" height="20.0" fill="url(#cut)" stroke="none"/>
+<rect x="802.1" y="199.0" width="5.8" height="136.0" fill="#000" stroke="#000" stroke-width="3.2"/>
+<rect x="380.0" y="635.0" width="650.0" height="20.0" fill="url(#cut)" stroke="none"/>
+<rect x="369.5" y="655.0" width="40.0" height="15.0" fill="url(#cut)" stroke="none"/>
+<rect x="1000.5" y="655.0" width="40.0" height="15.0" fill="url(#cut)" stroke="none"/>
 <rect x="380.0" y="485.0" width="650.0" height="14.0" fill="url(#cut)" stroke="none"/>
 <rect x="380.0" y="335.0" width="650.0" height="14.0" fill="url(#cut)" stroke="none"/>
 <rect x="490.0" y="185.0" width="540.0" height="14.0" fill="url(#cut)" stroke="none"/>
-<rect x="490.0" y="130.0" width="12.5" height="25.0" fill="url(#cut)" stroke="none"/>
-<rect x="1017.5" y="130.0" width="12.5" height="25.0" fill="url(#cut)" stroke="none"/>
+<rect x="490.0" y="142.5" width="12.5" height="25.0" fill="url(#cut)" stroke="none"/>
+<rect x="1017.5" y="142.5" width="12.5" height="25.0" fill="url(#cut)" stroke="none"/>
 <rect x="380.0" y="630.0" width="19.0" height="5.0" fill="url(#cut)" stroke="none"/>
 <rect x="380.0" y="499.0" width="19.0" height="18.5" fill="url(#cut)" stroke="none"/>
 <rect x="1011.0" y="585.0" width="19.0" height="50.0" fill="url(#cut)" stroke="none"/>
@@ -54,7 +54,7 @@
 <rect x="490.0" y="199.0" width="19.0" height="18.5" fill="url(#cut)" stroke="none"/>
 <rect x="1011.0" y="285.0" width="19.0" height="50.0" fill="url(#cut)" stroke="none"/>
 <rect x="1011.0" y="199.0" width="19.0" height="18.5" fill="url(#cut)" stroke="none"/>
-<rect x="800.0" y="199.0" width="10.0" height="136.0" fill="url(#cut)" stroke="none"/>
+<rect x="802.1" y="199.0" width="5.8" height="136.0" fill="url(#cut)" stroke="none"/>
 <line x1="300.0" y1="630.0" x2="1110.0" y2="630.0" stroke-width="2.2" stroke="#000"/>
 <line x1="389.5" y1="630.0" x2="389.5" y2="517.5" stroke="#2f7fe0" stroke-width="3"/>
 <line x1="1020.5" y1="585.0" x2="1020.5" y2="517.5" stroke="#2f7fe0" stroke-width="3"/>
@@ -81,17 +81,17 @@
 <text x="370.0" y="274.0" font-size="11" text-anchor="end" fill="#333">Terrassengeländer H = 1,00</text>
 <text x="390.0" y="312.0" font-size="13" text-anchor="start" fill="#245">Terrasse Penthouse</text>
 <text x="390.0" y="325.0" font-size="11" text-anchor="start" fill="#245">2,20 m tief</text>
-<text x="755.0" y="145.0" font-size="12" text-anchor="middle" fill="#333">Flachdach, Attika 0,50 m</text>
-<text x="705.0" y="662.5" font-size="11" text-anchor="middle" fill="#443">Bodenplatte / Fundamente (angedeutet)</text>
+<text x="755.0" y="157.5" font-size="12" text-anchor="middle" fill="#333">Flachdach, Attika 0,50 m</text>
+<text x="705.0" y="676.5" font-size="11" text-anchor="middle" fill="#443">Bodenplatte 40 cm / Fundamente (angedeutet)</text>
 <text x="1045.0" y="645.0" font-size="12" text-anchor="start" fill="#443">Gelände ±0,00</text>
 <text x="355.0" y="107.5" font-size="16" text-anchor="end" font-weight="bold" fill="#111">SÜD</text>
 <text x="1055.0" y="107.5" font-size="16" text-anchor="start" font-weight="bold" fill="#111">NORD</text>
-<line x1="280.0" y1="130.0" x2="130.0" y2="130.0" stroke-width="1" stroke="#000"/>
-<polygon points="280.0,130.0 274.0,120.0 286.0,120.0" fill="#000"/>
-<text x="270.0" y="126.0" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Attika  +10,00</text>
-<line x1="280.0" y1="155.0" x2="130.0" y2="155.0" stroke-width="1" stroke="#000"/>
-<polygon points="280.0,155.0 274.0,145.0 286.0,145.0" fill="#000"/>
-<text x="270.0" y="151.0" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Flachdach  +9,50</text>
+<line x1="280.0" y1="142.5" x2="130.0" y2="142.5" stroke-width="1" stroke="#000"/>
+<polygon points="280.0,142.5 274.0,132.5 286.0,132.5" fill="#000"/>
+<text x="270.0" y="138.5" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Attika  +9,75</text>
+<line x1="280.0" y1="167.5" x2="130.0" y2="167.5" stroke-width="1" stroke="#000"/>
+<polygon points="280.0,167.5 274.0,157.5 286.0,157.5" fill="#000"/>
+<text x="270.0" y="163.5" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OK Flachdach  +9,25</text>
 <line x1="280.0" y1="330.0" x2="130.0" y2="330.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,330.0 274.0,320.0 286.0,320.0" fill="#000"/>
 <text x="270.0" y="326.0" font-size="12" text-anchor="end" font-weight="bold" fill="#111">OKFF PH  +6,00</text>
@@ -106,39 +106,39 @@
 <line x1="280.0" y1="185.0" x2="130.0" y2="185.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,185.0 274.0,175.0 286.0,175.0" fill="#000"/>
 <text x="270.0" y="181.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">OKRD Dach  +8,90</text>
-<line x1="280.0" y1="650.0" x2="130.0" y2="650.0" stroke-width="1" stroke="#000"/>
-<polygon points="280.0,650.0 274.0,640.0 286.0,640.0" fill="#000"/>
-<text x="270.0" y="646.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">UK Bodenplatte  -0,40</text>
+<line x1="280.0" y1="655.0" x2="130.0" y2="655.0" stroke-width="1" stroke="#000"/>
+<polygon points="280.0,655.0 274.0,645.0 286.0,645.0" fill="#000"/>
+<text x="270.0" y="651.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">UK Bodenplatte  -0,50</text>
 <line x1="280.0" y1="670.0" x2="130.0" y2="670.0" stroke-width="1" stroke="#000"/>
 <polygon points="280.0,670.0 274.0,660.0 286.0,660.0" fill="#000"/>
 <text x="270.0" y="666.0" font-size="12" text-anchor="end" font-weight="normal" fill="#111">UK Fundament  -0,80 (angedeutet)</text>
-<line x1="1075.0" y1="630.0" x2="1075.0" y2="130.0" stroke-width="1" stroke="#000"/>
+<line x1="1075.0" y1="630.0" x2="1075.0" y2="142.5" stroke-width="1" stroke="#000"/>
 <line x1="1036.0" y1="630.0" x2="1080.0" y2="630.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1071.0" y1="634.0" x2="1079.0" y2="626.0" stroke-width="1.6" stroke="#000"/>
 <line x1="1036.0" y1="480.0" x2="1080.0" y2="480.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1071.0" y1="484.0" x2="1079.0" y2="476.0" stroke-width="1.6" stroke="#000"/>
 <line x1="1036.0" y1="330.0" x2="1080.0" y2="330.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1071.0" y1="334.0" x2="1079.0" y2="326.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="155.0" x2="1080.0" y2="155.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1071.0" y1="159.0" x2="1079.0" y2="151.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="130.0" x2="1080.0" y2="130.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1071.0" y1="134.0" x2="1079.0" y2="126.0" stroke-width="1.6" stroke="#000"/>
+<line x1="1036.0" y1="167.5" x2="1080.0" y2="167.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1071.0" y1="171.5" x2="1079.0" y2="163.5" stroke-width="1.6" stroke="#000"/>
+<line x1="1036.0" y1="142.5" x2="1080.0" y2="142.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1071.0" y1="146.5" x2="1079.0" y2="138.5" stroke-width="1.6" stroke="#000"/>
 <text x="1071.0" y="555.0" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 555.0)" fill="#111">3,00</text>
 <text x="1071.0" y="405.0" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 405.0)" fill="#111">3,00</text>
-<text x="1071.0" y="242.5" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 242.5)" fill="#111">3,50</text>
-<text x="1071.0" y="142.5" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 142.5)" fill="#111">0,50</text>
-<line x1="1125.0" y1="630.0" x2="1125.0" y2="155.0" stroke-width="1" stroke="#000"/>
+<text x="1071.0" y="248.8" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 248.8)" fill="#111">3,25</text>
+<text x="1071.0" y="155.0" font-size="11" text-anchor="middle" transform="rotate(-90 1071.0 155.0)" fill="#111">0,50</text>
+<line x1="1125.0" y1="630.0" x2="1125.0" y2="167.5" stroke-width="1" stroke="#000"/>
 <line x1="1036.0" y1="630.0" x2="1130.0" y2="630.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1121.0" y1="634.0" x2="1129.0" y2="626.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="155.0" x2="1130.0" y2="155.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1121.0" y1="159.0" x2="1129.0" y2="151.0" stroke-width="1.6" stroke="#000"/>
-<text x="1121.0" y="392.5" font-size="11" text-anchor="middle" transform="rotate(-90 1121.0 392.5)" fill="#111">Gebäudehöhe 9,50</text>
-<line x1="1175.0" y1="630.0" x2="1175.0" y2="130.0" stroke-width="1" stroke="#000"/>
+<line x1="1036.0" y1="167.5" x2="1130.0" y2="167.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1121.0" y1="171.5" x2="1129.0" y2="163.5" stroke-width="1.6" stroke="#000"/>
+<text x="1121.0" y="398.8" font-size="11" text-anchor="middle" transform="rotate(-90 1121.0 398.8)" fill="#111">Gebäudehöhe 9,25</text>
+<line x1="1175.0" y1="630.0" x2="1175.0" y2="142.5" stroke-width="1" stroke="#000"/>
 <line x1="1036.0" y1="630.0" x2="1180.0" y2="630.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="1171.0" y1="634.0" x2="1179.0" y2="626.0" stroke-width="1.6" stroke="#000"/>
-<line x1="1036.0" y1="130.0" x2="1180.0" y2="130.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
-<line x1="1171.0" y1="134.0" x2="1179.0" y2="126.0" stroke-width="1.6" stroke="#000"/>
-<text x="1171.0" y="380.0" font-size="11" text-anchor="middle" transform="rotate(-90 1171.0 380.0)" fill="#111">mit Attika 10,00</text>
+<line x1="1036.0" y1="142.5" x2="1180.0" y2="142.5" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
+<line x1="1171.0" y1="146.5" x2="1179.0" y2="138.5" stroke-width="1.6" stroke="#000"/>
+<text x="1171.0" y="386.2" font-size="11" text-anchor="middle" transform="rotate(-90 1171.0 386.2)" fill="#111">mit Attika 9,75</text>
 <line x1="380.0" y1="708.0" x2="1030.0" y2="708.0" stroke-width="1" stroke="#000"/>
 <line x1="380.0" y1="674.0" x2="380.0" y2="713.0" stroke="#777" stroke-width="0.6" stroke-dasharray="2 2"/>
 <line x1="376.0" y1="712.0" x2="384.0" y2="704.0" stroke-width="1.6" stroke="#000"/>
@@ -175,8 +175,8 @@
 <text x="705.0" y="796.0" font-size="10" text-anchor="middle" fill="#555">Hinweis: EG/OG1 Wohnküche–Kind-Trennwand bei y = 7,50 m; Penthouse (Eltern/Kind 1) bei y = 8,50 m, in der Kette nur EG/OG1.</text>
 <text x="705.0" y="106.0" font-size="11" text-anchor="middle" fill="#555">Blickrichtung West</text>
 <text x="30" y="826" font-size="11" fill="#333">Schraffur = geschnittene Bauteile (Stahlbeton / Mauerwerk). Blau = Verglasung (Fenster / Fenstertür), Fenster aus freigegebenen Grundrissen abgeleitet.</text>
-<text x="30" y="841" font-size="11" fill="#333">Annahmen: Außenwand 0,38 m, Decke 0,28 m, Fußbodenaufbau 0,10 m (OKRD = OKFF − 0,10), Dachaufbau 0,60 m, Attika 0,25 m dick, Innenwand 0,20 m.</text>
-<text x="30" y="856" font-size="11" fill="#333">Bodenplatte 0,30 m und Streifenfundamente nur angedeutet (Tiefe/Frostgrenze statisch festzulegen). ±0,00 = OKFF EG = Gelände.</text>
+<text x="30" y="841" font-size="11" fill="#333">Annahmen: Außenwand 0,38 m, Decke 0,28 m, Fußbodenaufbau 0,10 m (OKRD = OKFF − 0,10), Dachaufbau 0,35 m, Attika 0,25 m dick, tragende Innenwand 0,20 m, nichttragende Innenwand 0,115 m.</text>
+<text x="30" y="856" font-size="11" fill="#333">Bodenplatte 0,40 m und Streifenfundamente nur angedeutet (Tiefe/Frostgrenze statisch festzulegen). ±0,00 = OKFF EG = Gelände.</text>
 <rect x="1020" y="842" width="50" height="7" fill="#000" stroke="#000"/>
 <rect x="1070" y="842" width="50" height="7" fill="#fff" stroke="#000"/>
 <rect x="1120" y="842" width="50" height="7" fill="#000" stroke="#000"/>

@@ -5,11 +5,11 @@
 <text x="70" y="50" fill="#b00020" font-weight="bold">VORBEMESSUNG – ENTWURF. Keine Statik im rechtlichen Sinn; Prüfung/Bemessung durch Ziviltechniker/Statiker erforderlich.</text>
 <text x="70" y="66" fill="#555">Lokale Koordinaten (x West→Ost, y Süd→Nord), Außenwand 0,38 m (Annahme: 20 cm Stahlbeton + 18 cm WDVS), Decke 0,28 m. Maßstab 1 m = 34 px.</text>
 <rect x="580" y="226.0" width="374" height="231.2" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
-<rect x="70" y="243.0" width="221.0" height="214.2" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
-<rect x="291.0" y="243.0" width="153.0" height="102.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
-<rect x="291.0" y="90.0" width="153.0" height="153.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
-<rect x="70" y="90.0" width="221.0" height="153.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
-<rect x="291.0" y="345.0" width="153.0" height="112.19999999999999" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="70" y="243.0" width="255.0" height="214.2" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="325.0" y="243.0" width="119.0" height="102.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="325.0" y="90.0" width="119.0" height="153.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="70" y="90.0" width="255.0" height="153.0" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
+<rect x="325.0" y="345.0" width="119.0" height="112.19999999999999" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
 <rect x="580" y="90.0" width="136" height="136" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
 <rect x="716" y="90.0" width="238" height="136" fill="#fbfbf7" stroke="#ddd" stroke-width="1"/>
 <rect x="444" y="413.0" width="136" height="44.199999999999996" fill="#e3f0f0" stroke="#ddd" stroke-width="1"/>
@@ -18,11 +18,11 @@
 <rect x="70" y="457.20000000000005" width="884.0" height="74.80000000000001" fill="#dff0d8" opacity=".8"/>
 <text x="512" y="498.6" text-anchor="middle" fill="#2e6b2e">Terrasse auf Dach 1.OG (Decke über 1.OG, Spannrichtung wie 1.OG-Plan)</text>
 <text x="767.0" y="253.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Wohnen/Essen/Küche</text>
-<text x="180.5" y="270.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Eltern</text>
-<text x="367.5" y="270.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Ankleide</text>
-<text x="367.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Bad en suite</text>
-<text x="180.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Kind 1</text>
-<text x="367.5" y="372.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Kind 2</text>
+<text x="197.5" y="270.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Eltern</text>
+<text x="384.5" y="270.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Ankleide</text>
+<text x="384.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Bad en suite</text>
+<text x="197.5" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Kind 1</text>
+<text x="384.5" y="372.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Kind 2</text>
 <text x="648.0" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Gäste-Bad</text>
 <text x="835.0" y="117.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Arbeiten</text>
 <text x="512.0" y="440.0" text-anchor="middle" fill="#8a8a8a" font-size="10">Technik/Müll</text>
@@ -37,10 +37,10 @@
 <rect x="695.6" y="90.0" width="6.8" height="442.0" fill="none" stroke="#7a8fa6" stroke-width="1.2" stroke-dasharray="4 3"/>
 <rect x="70.0" y="273.6" width="255.0" height="6.8" fill="none" stroke="#7a8fa6" stroke-width="1.2" stroke-dasharray="4 3"/>
 <rect x="699.0" y="273.6" width="255.0" height="6.8" fill="none" stroke="#7a8fa6" stroke-width="1.2" stroke-dasharray="4 3"/>
-<line x1="87.0" y1="285.6" x2="274.0" y2="285.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-<text x="180.5" y="269.6" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 6,5 m</text>
-<line x1="308.0" y1="285.6" x2="427.0" y2="285.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-<text x="367.5" y="269.6" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 4,5 m</text>
+<line x1="87.0" y1="285.6" x2="308.0" y2="285.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="197.5" y="269.6" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 7,5 m</text>
+<line x1="342.0" y1="285.6" x2="427.0" y2="285.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="384.5" y="269.6" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 3,5 m</text>
 <line x1="461.0" y1="187.0" x2="563.0" y2="187.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <text x="512.0" y="171.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 4,0 m</text>
 <line x1="767.0" y1="246.4" x2="767.0" y2="436.8" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
@@ -48,15 +48,15 @@
 <line x1="767.0" y1="110.4" x2="767.0" y2="205.6" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <text x="767.0" y="154.0" text-anchor="middle" fill="#1f6fb2" font-weight="bold" font-size="10">l = 4,0 m</text>
 <line x1="172.0" y1="484.6" x2="852.0" y2="484.6" stroke="#2e6b2e" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
-<rect x="70.0" y="241.3" width="374.0" height="3.4" fill="#bdbdbd"/>
-<rect x="291.0" y="343.3" width="153.0" height="3.4" fill="#bdbdbd"/>
-<rect x="714.3" y="90.0" width="3.4" height="136.0" fill="#bdbdbd"/>
+<rect x="70.0" y="241.0" width="374.0" height="3.9" fill="#bdbdbd"/>
+<rect x="325.0" y="343.0" width="119.0" height="3.9" fill="#bdbdbd"/>
+<rect x="714.0" y="90.0" width="3.9" height="136.0" fill="#bdbdbd"/>
 <rect x="439.8" y="90.0" width="8.5" height="367.2" fill="#0e6b6b"/>
 <rect x="575.8" y="90.0" width="8.5" height="367.2" fill="#0e6b6b"/>
 <rect x="444.0" y="408.8" width="136.0" height="8.5" fill="#0e6b6b"/>
 <rect x="444.0" y="306.8" width="136.0" height="8.5" fill="#0e6b6b"/>
 <rect x="503.5" y="311.0" width="8.5" height="102.0" fill="#0e6b6b"/>
-<rect x="287.6" y="90.0" width="6.8" height="367.2" fill="#3a3a3a"/>
+<rect x="321.6" y="90.0" width="6.8" height="367.2" fill="#3a3a3a"/>
 <rect x="580.0" y="222.6" width="374.0" height="6.8" fill="#3a3a3a"/>
 <rect x="70.0" y="444.3" width="884.0" height="12.9" fill="#1d1d1d"/>
 <rect x="70.0" y="90.0" width="884.0" height="12.9" fill="#1d1d1d"/>
@@ -66,18 +66,18 @@
 <line x1="607.2" x2="926.8" y1="450.7" y2="450.7" stroke="#39f" stroke-width="2"/>
 <rect x="941.1" y="253.2" width="12.9" height="176.8" fill="#fff"/>
 <line y1="253.2" y2="430.0" x1="947.5" x2="947.5" stroke="#39f" stroke-width="2"/>
-<rect x="97.2" y="444.3" width="166.6" height="12.9" fill="#fff"/>
-<line x1="97.2" x2="263.8" y1="450.7" y2="450.7" stroke="#39f" stroke-width="2"/>
+<rect x="97.2" y="444.3" width="200.6" height="12.9" fill="#fff"/>
+<line x1="97.2" x2="297.8" y1="450.7" y2="450.7" stroke="#39f" stroke-width="2"/>
 <rect x="70.0" y="270.2" width="12.9" height="159.8" fill="#fff"/>
 <line y1="270.2" y2="430.0" x1="76.5" x2="76.5" stroke="#39f" stroke-width="2"/>
-<rect x="318.2" y="90.0" width="98.6" height="12.9" fill="#fff"/>
-<line x1="318.2" x2="416.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
-<rect x="97.2" y="90.0" width="166.6" height="12.9" fill="#fff"/>
-<line x1="97.2" x2="263.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="352.2" y="90.0" width="64.6" height="12.9" fill="#fff"/>
+<line x1="352.2" x2="416.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
+<rect x="97.2" y="90.0" width="200.6" height="12.9" fill="#fff"/>
+<line x1="97.2" x2="297.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
 <rect x="70.0" y="117.2" width="12.9" height="98.6" fill="#fff"/>
 <line y1="117.2" y2="215.8" x1="76.5" x2="76.5" stroke="#39f" stroke-width="2"/>
-<rect x="318.2" y="444.3" width="98.6" height="12.9" fill="#fff"/>
-<line x1="318.2" x2="416.8" y1="450.7" y2="450.7" stroke="#39f" stroke-width="2"/>
+<rect x="352.2" y="444.3" width="64.6" height="12.9" fill="#fff"/>
+<line x1="352.2" x2="416.8" y1="450.7" y2="450.7" stroke="#39f" stroke-width="2"/>
 <rect x="607.2" y="90.0" width="81.6" height="12.9" fill="#fff"/>
 <line x1="607.2" x2="688.8" y1="96.5" y2="96.5" stroke="#39f" stroke-width="2"/>
 <rect x="743.2" y="90.0" width="183.6" height="12.9" fill="#fff"/>
@@ -85,26 +85,24 @@
 <rect x="941.1" y="117.2" width="12.9" height="81.6" fill="#fff"/>
 <line y1="117.2" y2="198.8" x1="947.5" x2="947.5" stroke="#39f" stroke-width="2"/>
 <line y1="430.0" y2="253.20000000000002" x1="959.0" x2="959.0" stroke="#7b1fa2" stroke-width="4"/>
-<line x1="97.2" x2="263.8" y1="462.20000000000005" y2="462.20000000000005" stroke="#7b1fa2" stroke-width="4"/>
+<line x1="97.2" x2="297.8" y1="462.20000000000005" y2="462.20000000000005" stroke="#7b1fa2" stroke-width="4"/>
 <line y1="430.0" y2="270.2" x1="65" x2="65" stroke="#7b1fa2" stroke-width="4"/>
-<line x1="318.2" x2="416.79999999999995" y1="85.0" y2="85.0" stroke="#7b1fa2" stroke-width="4"/>
-<line x1="97.2" x2="263.8" y1="85.0" y2="85.0" stroke="#7b1fa2" stroke-width="4"/>
+<line x1="97.2" x2="297.8" y1="85.0" y2="85.0" stroke="#7b1fa2" stroke-width="4"/>
 <line y1="215.79999999999998" y2="117.20000000000002" x1="65" x2="65" stroke="#7b1fa2" stroke-width="4"/>
-<line x1="318.2" x2="416.79999999999995" y1="462.20000000000005" y2="462.20000000000005" stroke="#7b1fa2" stroke-width="4"/>
 <line x1="743.2" x2="926.8" y1="85.0" y2="85.0" stroke="#7b1fa2" stroke-width="4"/>
 <line x1="607.2" y1="449.20000000000005" x2="926.8" y2="449.20000000000005" stroke="#e8710a" stroke-width="8" stroke-linecap="butt"/>
 <text x="767.0" y="441.20000000000005" text-anchor="middle" fill="#e8710a" font-weight="bold">Überzug 40/50 über Dach, l=9,4 m (Glasfront)</text>
 <circle cx="512.0" cy="273.6" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="520.0" y="267.6" font-size="10">M</text>
-<path d="M443.44,240.73999999999998 l12,12 m0,-12 l-12,12" stroke="#c00" stroke-width="2"/><text x="457.44" y="262.74" font-size="10" fill="#c00">S</text>
+<path d="M452.96,240.73999999999998 l12,12 m0,-12 l-12,12" stroke="#c00" stroke-width="2"/><text x="466.96" y="262.74" font-size="10" fill="#c00">S</text>
 <rect x="70" y="557.0" width="30" height="9" fill="#1d1d1d"/><text x="108" y="566.0">tragende Außenwand 0,38 m (Tragschale 20 cm)</text>
 <rect x="70" y="574.0" width="30" height="9" fill="#0e6b6b"/><text x="108" y="583.0">Kern / Wohnungstrennwand 25 cm, Liftschacht (Stahlbeton)</text>
 <rect x="70" y="591.0" width="30" height="9" fill="#3a3a3a"/><text x="108" y="600.0">tragende Innenwand 20 cm</text>
-<rect x="70" y="608.0" width="30" height="9" fill="#bdbdbd"/><text x="108" y="617.0">nichttragende Trennwand (10 cm, leicht)</text>
+<rect x="70" y="608.0" width="30" height="9" fill="#bdbdbd"/><text x="108" y="617.0">nichttragende Trennwand (11,5 cm, leicht)</text>
 <line x1="430.0" y1="562.0" x2="464.0" y2="562.0" stroke="#1f6fb2" stroke-width="2.2" marker-start="url(#ah)" marker-end="url(#ah)"/>
 <text x="472" y="566.0">Spannrichtung der Decke (zweiachsig = 2 Pfeile)</text>
 <line x1="430" y1="579.0" x2="464" y2="579.0" stroke="#e8710a" stroke-width="8"/><text x="472" y="583.0">Überzug (nach oben, im Dach/Aufbau)</text>
 <line x1="430" y1="596.0" x2="464" y2="596.0" stroke="#7b1fa2" stroke-width="4"/><text x="472" y="600.0">Sturz/Wandträger über Öffnung &gt; 2,5 m</text>
-<line x1="430" y1="613.0" x2="464" y2="613.0" stroke="#d81b60" stroke-width="5" stroke-dasharray="9 5"/><text x="472" y="617.0">Abfangung nötig (Lastversatz) – Empfehlung: Wand verschieben</text>
+<text x="430" y="617.0" fill="#2e6b2e">PH-Wand x=7,5 über OG1-Wand x=7,5: Abfangung entfällt (umgesetzt)</text>
 <rect x="70" y="628.0" width="30" height="9" fill="none" stroke="#7a8fa6" stroke-dasharray="4 3"/><text x="108" y="636.0">tragende Wand im Geschoss darunter (Lastabtrag)</text>
 <circle cx="85" cy="652.0" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="108" y="656.0">M = Massenmittelpunkt; rotes Kreuz S = Steifigkeitsmittelpunkt (nur Wände, ohne Türen)</text>
 <text x="430" y="636.0" fill="#a0561c">Orange gepunktet = PH-Wand als Wandscheibe über darunterliegenden Wänden</text>
