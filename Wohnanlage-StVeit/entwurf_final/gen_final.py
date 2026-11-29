@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Variante A "Zentralkern optimiert" - FINAL v2 (Mehrparteienhaus St. Veit an der Glan).
+"""Variante A "Zentralkern optimiert" - FINAL v3 (Mehrparteienhaus St. Veit an der Glan).
+v3 (Korrekturrunde): Terrassen-Rohdecke PH 2 % geneigt (Platte 28 cm konstant, PIR 110 konstant, Belag eben auf Stelzlagern 20-64), Balkon-Kragplatte 2 % geneigt,
+Gelaende-OK an der Fassade -0,30 (Eingaenge barrierefrei), PH-Wand x = 5,5 bis y = 6,5 verlaengert (Kuechen-Wandscheibe mit Durchgang), Schachtkopf Lift OK 10,35. v2 liegt unter v2/.
 v2: Hoehensystem 3,10 m, Kern schallentkoppelt (Eltern/Kind/Gast grenzen nicht an Lift/Technik/Schacht), Terrasse PH/Balkone OG1 festgelegt, Nebengebaeude+Lageplan.
 v1 liegt unter v1/.
 Koordinaten in m: x West->Ost, y Sued->Nord, y=0 Suedfassade (Raumkanten = Achslage, Konvention wie gen2.py / entwurf_A).
@@ -154,7 +156,7 @@ R('PH', 'K:SC', 'Schacht', 'Schacht', (13, PHS, 15, 4), 'core')
 R('PH', 'PH:Diele', 'Diele (privat)', 'Diele', (11, 6.5, 15, 8), 'PH')
 # West: Wohnen (Sued) / Kueche-Essen (Nord) durch tragende Wand y=6.5 mit Oeffnung getrennt; Arbeiten, Gaestebad, Bibliothek wie Entwurf A
 R('PH', 'PH:W_WO', 'Wohnen / Essen', 'WK', (0, PHS, 11, 6.5), 'PH')
-R('PH', 'PH:W_KU', 'Küche', 'WK', (0, 6.5, 11, 9), 'PH')
+R('PH', 'PH:W_KU', 'Küche / Essen', 'WK', (0, 6.5, 11, 9), 'PH')
 R('PH', 'PH:W_AR', 'Arbeiten', 'Arbeiten', (0, 9, 5.5, 13), 'PH')
 R('PH', 'PH:W_GB', 'Gästebad', 'Bad', (5.5, 9, 8, 13), 'PH')
 R('PH', 'PH:W_BI', 'Bibliothek', 'Aufenthalt', (8, 9, 11, 13), 'PH')
@@ -164,7 +166,8 @@ DOORS['PH'] += [
     dict(a='K:TE', b='PH:Diele', o='h', c=6.5, mid=12.0, w=0.9, hinge='lo', sw=-1),
     dict(a='PH:Diele', b='PH:W_KU', o='v', c=11, mid=7.15, w=1.0, hinge='lo', sw=-1),
     dict(a='PH:Diele', b='PH:E_FL', o='v', c=15, mid=7.15, w=1.0, hinge='lo', sw=1),
-    dict(a='PH:W_WO', b='PH:W_KU', o='h', c=6.5, mid=4.2, w=2.4, hinge='lo', sw=1, kind='Öffnung'),
+    dict(a='PH:W_WO', b='PH:W_KU', o='h', c=6.5, mid=3.9, w=2.0, hinge='lo', sw=1, kind='Öffnung'),
+    dict(a='PH:W_KU', b='PH:W_KU', o='v', c=5.5, mid=7.55, w=1.3, hinge='lo', sw=1, kind='Öffnung', intern=True),   # v3: Durchgang in Wandscheibe x = 5,5 (Sturz)
     dict(a='PH:W_KU', b='PH:W_AR', o='h', c=9, mid=3.8, w=0.9, hinge='lo', sw=1),
     dict(a='PH:W_KU', b='PH:W_GB', o='h', c=9, mid=6.75, w=0.9, hinge='lo', sw=1),
     dict(a='PH:W_KU', b='PH:W_BI', o='h', c=9, mid=9.8, w=0.9, hinge='hi', sw=1)]
@@ -176,13 +179,15 @@ WINS['PH'] += [
     dict(room='PH:W_GB', o='h', c=13, a=6.0, b=7.4, kind='F'), dict(room='PH:W_BI', o='h', c=13, a=8.4, b=10.6, kind='F')]
 FURN['PH'] += [('Sofa', 0.8, 3.0, 3.5, 3.9, 'PH:W_WO'), ('Sofa', 0.8, 4.2, 1.7, 5.7, 'PH:W_WO'),
                ('Couchtisch', 1.9, 4.4, 3.2, 5.0, 'PH:W_WO'), ('Esstisch', 6.9, 3.2, 9.3, 4.3, 'PH:W_WO'),
-               ('Küche', 0.4, 8.35, 3.2, 8.95, 'PH:W_KU'), ('Küche', 7.0, 8.35, 9.2, 8.95, 'PH:W_KU'), ('Insel', 3.9, 7.3, 6.5, 8.0, 'PH:W_KU'),
+               ('Küche', 0.4, 8.35, 3.2, 8.95, 'PH:W_KU'), ('Küche', 7.0, 8.35, 9.2, 8.95, 'PH:W_KU'), ('Insel', 6.7, 7.2, 9.1, 7.9, 'PH:W_KU'),
+               ('Esstisch', 0.9, 7.1, 2.9, 7.9, 'PH:W_KU'),
                ('Schreibtisch', 0.6, 12.3, 2.6, 12.9, 'PH:W_AR'), ('Regal', 0.25, 9.3, 0.8, 11.6, 'PH:W_AR'),
                ('Dusche', 6.9, 11.9, 7.8, 12.85, 'PH:W_GB'), ('Waschtisch', 5.7, 10.6, 6.2, 11.8, 'PH:W_GB'),
                ('WC', 5.7, 12.3, 6.3, 12.85, 'PH:W_GB'),
                ('Regal', 8.15, 9.3, 8.7, 12.7, 'PH:W_BI'), ('Sessel', 9.5, 11.6, 10.4, 12.5, 'PH:W_BI')]
-COLS['PH'].append((7.5, 6.5))        # Stahlstuetze im Oeffnungsbereich? nein: nur Hinweis, siehe unten
 COLS['PH'] = []
+# v3: tragende Wandscheibe x = 5,5 (TIW 20 cm) im Raum Kueche/Essen y 6,5-9 (verlaengert die Achse x = 5,5 aus y 9-13 bis y = 6,5); Durchgang 1,3 m mit Sturz
+EXTRA_WALLS = {'EG': [], 'OG1': [], 'PH': [('v', 5.5, 6.5, 9.0, 'PH:W_KU')]}
 add_apt('PH', 'PH', 'PH:E_', True, apt_south_PH_east(), apt_north('Gast'))
 
 for _f in DOORS:
@@ -194,6 +199,7 @@ AUFENTH = ('WK', 'Schlaf', 'Kind', 'Arbeiten', 'Aufenthalt')
 OPEN_MIN = 0.12
 TECH = ('Technik', 'Schacht', 'Lift')
 SCHALL_OK = ('Bad', 'HWR', 'Abstell', 'Flur', 'Diele', 'Stiegenhaus')
+PH_WNF_V2 = 243.6                                        # WNF PH in v2 (Referenz fuer v3-Aenderung <= 5 %)
 A_WNF = {'Whg': 143.0, 'PH': 243.6}                      # Entwurf A (Referenz fuer +-5 %)
 TYP_OUT = {'WK': 'Wohnen', 'Arbeiten': 'Wohnen', 'Aufenthalt': 'Wohnen', 'Schlaf': 'Schlafen', 'Kind': 'Schlafen',
            'Bad': 'Bad', 'Flur': 'Flur', 'Diele': 'Flur', 'Abstell': 'Abstell', 'HWR': 'Abstell',
@@ -217,18 +223,50 @@ def u_wert(layers, rsi=0.10, rse=0.04):
 def terrasse_layers(pir_d):
     return [('Feinsteinzeugplatte', 0.020, 1.3), ('Stelzlager niedrig, Luftschicht, hoehenverstellbar (nicht angerechnet)', 0.020, None),
             ('Schutz-/Drainagematte (nicht angerechnet)', 0.005, None), ('Abdichtung Bitumen 2-lagig', 0.008, 0.17),
-            (f'Gefaelledaemmung PIR lambda 0,022 (Annahme Herstellerwert), d = {fm(pir_d*100,0)} cm', pir_d, 0.022),
-            ('Dampfsperre Bitumen', 0.005, 0.17), ('Stahlbeton Rohdecke', DECKE, 2.5), ('Deckenputz', 0.01, 0.7)]
-PIR_MIN, PIR_MAX = 0.110, 0.154                    # 2 % Gefaelle ueber 2,2 m Terrassentiefe = 4,4 cm
-PIR_MEAN = (PIR_MIN + PIR_MAX) / 2
-T_AUFBAU = 0.020 + 0.020 + 0.005 + 0.008 + PIR_MIN + 0.005                       # Belag-OK ueber Rohdecke am Hochpunkt (Tuer)
-T_BELAG_OK = round(OKRD['PH'] + T_AUFBAU, 3)
-T_U_MEAN = u_wert(terrasse_layers(PIR_MEAN))[1]
-T_U_MIN = u_wert(terrasse_layers(PIR_MIN))[1]
-T_U_MIN_L023 = u_wert([(n, d, (0.023 if lam == 0.022 else lam)) for n, d, lam in terrasse_layers(PIR_MIN)])[1]
+            (f'Daemmung PIR lambda 0,022 (Annahme Herstellerwert), konstant d = {fm(pir_d*1000,0)} mm, folgt der geneigten Rohdecke', pir_d, 0.022),
+            ('Dampfsperre Bitumen', 0.005, 0.17), ('Stahlbeton Rohdecke 28 cm, 2 % nach Sueden geneigt (Dicke konstant)', DECKE, 2.5), ('Deckenputz', 0.01, 0.7)]
+# v3: Rohdecke der Terrasse (Streifen y 0-2,2) selbst 2 % nach Sueden geneigt; Platte 28 cm konstant, PIR 110 mm konstant, Belag eben auf Stelzlagern
+GEF = 0.02                                          # 2 % Gefaelle
+T_TIEFE = PHS                                       # 2,2 m
+T_DROP = round(GEF * T_TIEFE, 3)                    # 0,044 m
+PIR_D = 0.110
+T_OKRD_TUER = OKRD['PH']                            # Rohdecke-OK an der Tuer (y = 2,2) = 6,000
+T_OKRD_SUED = round(T_OKRD_TUER - T_DROP, 3)        # Rohdecke-OK am Suedrand (y = 0) = 5,956
+T_UK_TUER = round(T_OKRD_TUER - DECKE, 3)           # 5,720
+T_UK_SUED = round(T_OKRD_SUED - DECKE, 3)           # 5,676
+T_SCHICHTEN_OBEN = 0.005 + PIR_D + 0.008 + 0.005    # Dampfsperre 5 + PIR 110 + Abdichtung 8 + Schutz-/Drainagematte 5 = 128 mm (folgt der Rohdecke)
+T_BELAG_D, T_STELZ_MIN = 0.020, 0.020
+T_AUFBAU = T_BELAG_D + T_STELZ_MIN + T_SCHICHTEN_OBEN                           # 168 mm ueber Rohdecke an der Tuer
+T_BELAG_OK = round(T_OKRD_TUER + T_AUFBAU, 3)                                   # 6,168 (waagrecht)
+T_STELZ_MAX = round(T_BELAG_OK - T_BELAG_D - (T_OKRD_SUED + T_SCHICHTEN_OBEN), 3)   # am Suedrand 64 mm
+T_LICHT_TUER = round(T_UK_TUER - PUTZ - OKFF['OG1'], 3)                         # 2,61
+T_LICHT_SUED = round(T_UK_SUED - PUTZ - OKFF['OG1'], 3)                         # 2,566
+T_U = u_wert(terrasse_layers(PIR_D))[1]
+T_U_L023 = u_wert([(n, d, (0.023 if lam == 0.022 else lam)) for n, d, lam in terrasse_layers(PIR_D)])[1]
 
-BALKON = dict(kragplatte_cm=20, thermisch_getrennt=True, isokorb_typ='K (Annahme, Hersteller offen)', tiefe_m=2.2, breite_m=11.0,
-              rohdecke_ok_m=round(OKRD['OG1'], 3), belag_aufbau_m=0.17, belag_ok_m=round(OKFF['OG1'] - 0.03, 3), gelaender_m=1.00)
+# Balkon OG1: Kragplatte 20 cm (konstant), 2 % nach aussen (Sueden) geneigt, Belag eben auf Stelzlagern
+B_TIEFE, B_DROP = 2.2, round(GEF * 2.2, 3)
+BALKON = dict(kragplatte_cm=20, thermisch_getrennt=True, isokorb_typ='K (Annahme, Hersteller offen)', tiefe_m=B_TIEFE, breite_m=11.0,
+              rohdecke_ok_m=round(OKRD['OG1'], 3), rohdecke_ok_rand_m=round(OKRD['OG1'] - B_DROP, 3), gefaelle_mm=round(B_DROP * 1000),
+              belag_ok_m=round(OKFF['OG1'] - 0.03, 3), gelaender_m=1.00)
+B_BELAG_D, B_ABD_D = 0.020, 0.020                                              # Belag 20, Abdichtung/Schutz-/Drainagelage 20 (Annahme)
+B_AUFBAU = round(BALKON['belag_ok_m'] - BALKON['rohdecke_ok_m'], 3)            # 0,170 am Anschluss
+B_STELZ = round(B_AUFBAU - B_BELAG_D - B_ABD_D, 3)                             # 0,130 am Anschluss
+B_AUFBAU_RAND = round(BALKON['belag_ok_m'] - BALKON['rohdecke_ok_rand_m'], 3) # 0,214 am freien Rand
+B_STELZ_RAND = round(B_AUFBAU_RAND - B_BELAG_D - B_ABD_D, 3)                   # 0,174 am freien Rand
+B_UK_ANSCHLUSS = round(BALKON['rohdecke_ok_m'] - 0.20, 3); B_UK_RAND = round(BALKON['rohdecke_ok_rand_m'] - 0.20, 3)
+
+# Gelaende / Sockel (v3): Gelaende-OK an der Fassade 0,30 m unter OKFF EG (Spritzwasserzone); nur an den Eingaengen barrierefrei auf Schwellenniveau mit Rinne
+G_FASSADE = -0.30
+G_GEFAELLE = 0.02                                   # Annahme: Gelaende faellt mit 2 % von der Fassade weg (Grenze 5 %)
+G_GEFAELLE_MAX = 0.05
+G_EINGANG = -0.02                                   # Aussen-Belag-OK an Haustuer-/Garagenschwelle (Annahme: Schwelle 2 cm, Rinne davor)
+G_TERR_AUFBAU = 0.10                                # EG-Terrasse: Belag 20 + Stelz-/Splittbett 80 (Annahme)
+G_TERR_BELAG_OK = round(G_FASSADE + G_TERR_AUFBAU, 3)                          # -0,20 an der Fassade; parallel zum Gelaende (2 %) nach Sueden
+G_TERR_LICHT = round(B_UK_ANSCHLUSS - G_TERR_BELAG_OK, 3)                      # 2,90 (Kragplatte und Terrasse laufen parallel)
+G_TERR_STUFE = round(OKFF['EG'] - G_TERR_BELAG_OK, 3)                          # 0,20 Stufe zur Terrassentuer (offen)
+SCHACHT_UEBER_DACH = 0.90                           # Annahme (v3, Hersteller): Schachtkopf 0,90 ueber Dach OK 9,45
+SCHACHT_OK = round(DACH_OKRD + DACH_AUFBAU + SCHACHT_UEBER_DACH, 2)            # 10,35
 
 # Grundstueck 50 x 40 m, Haus 26 x 13 bei x = 12, y = 8 (gen2.py). Annahme: oeffentlicher Weg an der Ostgrenze (Nord-Sued), x = 50-54.
 PLOT = (0.0, 0.0, 50.0, 40.0); HX, HY = 12.0, 8.0
@@ -296,6 +334,9 @@ def wall_segments(fl):
                 t, typ, tr = wall_t(o, c, adj)
                 vs = any(r['typ'] in TECH for r in adj) and any(r['typ'] == 'WK' for r in adj)
                 segs.append(dict(o=o, c=c, a=p, b=q, t=t, typ=typ, tragend=tr, vs=vs, adj=[r['id'] for r in adj]))
+    for o, c, a, b, rid in EXTRA_WALLS[fl]:                     # v3: Wandscheiben innerhalb eines Raums (wall_t mit [r, r] -> TIW)
+        r_ = room(fl, rid); t, typ, tr = wall_t(o, c, [r_, r_])
+        segs.append(dict(o=o, c=c, a=a, b=b, t=t, typ=typ, tragend=tr, vs=False, adj=[rid, rid]))
     return segs
 
 def merged_walls(fl):
@@ -335,6 +376,8 @@ def pruefung():
             lo, hi = d['mid'] - d['w'] / 2, d['mid'] + d['w'] / 2
             if rb is None:
                 x0, y0, x1, y1 = ra['rect']; okd = d['o'] == 'h' and abs(d['c'] - y1) < EPS and x0 <= lo and hi <= x1
+            elif d.get('intern'):
+                okd = any(w_[0] == d['o'] and abs(w_[1] - d['c']) < EPS and w_[2] - EPS <= lo and hi <= w_[3] + EPS and w_[4] == d['a'] for w_ in EXTRA_WALLS[fl])
             else:
                 e = shared_edge(ra, rb); okd = e and e[0] == d['o'] and abs(e[1] - d['c']) < EPS and e[2] - EPS <= lo and hi <= e[3] + EPS
             if not okd: bad.append((d['a'], d['b']))
@@ -469,12 +512,14 @@ def pruefung():
     def cover(fl, o, c):
         return intervals_union([(s['a'], s['b']) for s in bear[fl] if s['o'] == o and abs(s['c'] - c) < EPS])
     miss = []
+    UEBERZUG = [('PH', 'OG1', 'v', 5.5, 6.5, 7.8)]          # v3: PH-Wand x = 5,5 y 6,5-7,8 steht ueber dem OG1-Flur -> Ueberzug/Wandscheibe (Statiker)
     for upper, lower in (('PH', 'OG1'), ('OG1', 'EG')):
         for s in bear[upper]:
-            if not any(a - 1e-6 <= s['a'] and b + 1e-6 >= s['b'] for a, b in cover(lower, s['o'], s['c'])):
+            cv_ = cover(lower, s['o'], s['c']) + [[ua, ub] for up_, lo_, uo, uc, ua, ub in UEBERZUG if up_ == upper and lo_ == lower and uo == s['o'] and abs(uc - s['c']) < EPS]
+            if not any(a - 1e-6 <= s['a'] and b + 1e-6 >= s['b'] for a, b in intervals_union(cv_)):
                 miss.append((upper, s['o'], s['c'], s['a'], s['b']))
     add('Tragende Innenwände laufen in allen Geschossen durch (Trennwand, Kernwände, TIW)', 'EG–PH', not miss,
-        'Wohnungstrenn-/Kernwände x = 11, 13, 15 (+ Kernquerwände), TIW x = 5,5 / 20,5 und y = 6,5: jede tragende Wand im PH steht über einer im OG1, jede im OG1 über EG' + (f'; ohne Unterstützung: {miss}' if miss else ''))
+        'Wohnungstrenn-/Kernwände x = 11, 13, 15 (+ Kernquerwände), TIW x = 5,5 / 20,5 und y = 6,5: jede tragende Wand im PH steht über einer im OG1, jede im OG1 über EG; einzige Ausnahme: PH x = 5,5, y 6,5–7,8 (1,3 m) über OG1-Flur → Überzug/Wandscheibe (Statiker)' + (f'; ohne Unterstützung: {miss}' if miss else ''))
     def axis(o, c, lo, hi):
         res_ = []
         for fl in FLOORS:
@@ -492,7 +537,7 @@ def pruefung():
     ax_x = all(f and (not dw or max(dw) <= 2.5) for _, f, dw in axr)
     add('Durchgehende tragende Innenwandachse in x-Richtung (Längsachse y = 6,5)', 'EG–PH', ax_x,
         'y = 6,5 über die volle Gebäudebreite 0–26 m in EG, OG1 und PH als tragende Wand (TIW 20 cm bzw. Kernquerwand 25 cm); Öffnungen: ' +
-        '; '.join(f'{fl}: {", ".join(fm(w) for w in dw)} m' for fl, f, dw in axr) + ' (PH: Öffnung Wohnen/Küche 2,4 m mit Sturz, Annahme)')
+        '; '.join(f'{fl}: {", ".join(fm(w) for w in dw)} m' for fl, f, dw in axr) + ' (PH: Öffnung Wohnen/Küche 2,0 m mit Sturz, Annahme)')
     # ---- v2: Schallschutz Kern
     for fl in FLOORS:
         bad_n, vsl = [], []
@@ -525,13 +570,41 @@ def pruefung():
     bp_ok = abs((-AUF_EG - 0.40) - (-0.56)) < 1e-9 and abs(-0.56 - 0.14 - (-0.70)) < 1e-9 and abs(-0.70 - 0.10 - (-0.80)) < 1e-9 and abs(-0.80 - 0.20 - (-1.00)) < 1e-9 and abs(0.015 + 0.065 + 0.030 + 0.050 - AUF_EG) < 1e-9
     add('Bodenplatte: Fußbodenaufbau 0,16 (15+65+30+50), OKRD −0,16, BP −0,56, XPS −0,70, Magerbeton −0,80, Kies −1,00', 'EG', bp_ok,
         'Wände EG stehen auf OKRD Bodenplatte −0,16; Liftgrube 1,50 m unter OKFF EG (Annahme)')
-    t_ok = (T_BELAG_OK - OKFF['PH'] <= 0.02 + 1e-9) and (-0.05 - 1e-9 <= T_BELAG_OK - OKFF['PH'] <= -0.03 + 1e-9) and T_U_MIN <= 0.20 and T_U_MEAN <= 0.20 and (UKD['OG1'] - PUTZ - OKFF['OG1']) >= 2.55
-    add('Terrasse PH: Belag-OK 3–5 cm unter OKFF (max. +2 cm), U ≤ 0,20, lichte Höhe OG1 darunter ≥ 2,55', 'PH', t_ok,
-        f'Rohdecke OKRD {fm(OKRD["PH"],2)} (kein Deckenversprung), Aufbau {fm(T_AUFBAU*100,1)} cm, Belag-OK {fm(T_BELAG_OK,3)} = {fm((OKFF["PH"]-T_BELAG_OK)*100,1)} cm unter OKFF; '
-        f'U mittel {fm(T_U_MEAN,3)} / an dünnster Stelle {fm(T_U_MIN,3)} W/m²K (λ 0,023: {fm(T_U_MIN_L023,3)}); lichte Höhe OG1 darunter {fm(LICHT["OG1"],2)} m; Entwässerungsrinne vor den Türen')
-    b_ok = BALKON['belag_ok_m'] <= OKFF['OG1'] and abs(OKFF['OG1'] - BALKON['belag_ok_m'] - 0.03) < 1e-9 and BALKON['kragplatte_cm'] == 20
-    add('Balkone OG1: Kragplatte 20 cm thermisch getrennt, Belag-OK 3 cm unter OKFF, Geländer 1,00', 'OG1', b_ok,
-        f'2 × {fm(BALKON["tiefe_m"])} × {fm(BALKON["breite_m"])} m, Belag-OK {fm(BALKON["belag_ok_m"],2)}, Kragplatte OK {fm(BALKON["rohdecke_ok_m"],2)}; Isokorb Typ K (Annahme)')
+    belag_unter = OKFF['PH'] - T_BELAG_OK
+    t_ok = (abs(T_DROP - 0.044) < 1e-9 and abs(T_OKRD_SUED - 5.956) < 1e-9 and abs((T_OKRD_TUER - T_UK_TUER) - DECKE) < 1e-9 and abs((T_OKRD_SUED - T_UK_SUED) - DECKE) < 1e-9
+            and abs(T_AUFBAU - 0.168) < 1e-9 and abs(T_BELAG_OK - 6.168) < 1e-9 and 0.03 - 1e-9 <= belag_unter <= 0.05 + 1e-9
+            and abs(T_STELZ_MAX - 0.064) < 1e-9 and T_STELZ_MIN >= 0.020 - 1e-9 and T_STELZ_MAX <= 0.064 + 1e-9
+            and T_U <= 0.20 and T_U_L023 <= 0.20 + 1e-9 and T_LICHT_SUED >= 2.55 - 1e-9 and abs(T_LICHT_SUED - 2.566) < 1e-9 and abs(T_LICHT_TUER - 2.61) < 1e-9)
+    add('Terrasse PH: Rohdecke 28 cm 2 % nach Süd geneigt (44 mm), PIR 110 konstant, Belag eben 3,2 cm unter OKFF, Stelzlager 20–64, U ≤ 0,20, lichte Höhe OG1 am Südrand ≥ 2,55', 'PH', t_ok,
+        f'Rohdecke-OK Tür {fm(T_OKRD_TUER,3)} → Südrand {fm(T_OKRD_SUED,3)} (UK {fm(T_UK_TUER,3)} → {fm(T_UK_SUED,3)}, Dicke 28 cm konstant); Aufbau über Rohdecke an der Tür {fm(T_AUFBAU*1000,0)} mm '
+        f'(Belag 20 + Stelzlager 20 + Schutzmatte 5 + Abdichtung 8 + PIR 110 + Dampfsperre 5); Belag-OK {fm(T_BELAG_OK,3)} = {fm(belag_unter*100,1)} cm unter OKFF PH; Stelzlager 20 (Tür) bis {fm(T_STELZ_MAX*1000,0)} mm (Südrand); '
+        f'U = {fm(T_U,3)} W/m²K (λ 0,023: {fm(T_U_L023,3)}); lichte Höhe OG1 darunter {fm(T_LICHT_TUER,2)} m (Tür) / {fm(T_LICHT_SUED,3)} m (Südrand); Entwässerungsrinne + Überdachung an der Tür (Ausnahme, Abdichter: zu prüfen)')
+    b_ok = (BALKON['kragplatte_cm'] == 20 and abs(B_DROP - 0.044) < 1e-9 and abs(BALKON['rohdecke_ok_rand_m'] - 2.856) < 1e-9 and abs(OKFF['OG1'] - BALKON['belag_ok_m'] - 0.03) < 1e-9
+            and abs(B_AUFBAU - 0.17) < 1e-9 and abs(B_BELAG_D + B_STELZ + B_ABD_D - B_AUFBAU) < 1e-9 and abs(B_STELZ_RAND - B_STELZ - B_DROP) < 1e-9 and B_STELZ > 0)
+    add('Balkone OG1: Kragplatte 20 cm konstant, 2 % Gefälle (44 mm), Belag-OK am Anschluss 3 cm unter OKFF, Aufbau abgeleitet, Geländer 1,00', 'OG1', b_ok,
+        f'2 × {fm(BALKON["tiefe_m"])} × {fm(BALKON["breite_m"])} m; Kragplatte OK {fm(BALKON["rohdecke_ok_m"],3)} (Anschluss) → {fm(BALKON["rohdecke_ok_rand_m"],3)} (Rand), UK {fm(B_UK_ANSCHLUSS,3)} → {fm(B_UK_RAND,3)}; '
+        f'Belag eben OK {fm(BALKON["belag_ok_m"],2)}; Aufbau {fm(B_AUFBAU*1000,0)} mm am Anschluss (Belag 20 + Stelzlager {fm(B_STELZ*1000,0)} + Abdichtung/Schutzlage 20) bis {fm(B_AUFBAU_RAND*1000,0)} mm am Rand (Stelzlager {fm(B_STELZ_RAND*1000,0)}); Isokorb Typ K (Annahme)')
+    # ---- v3: Gelaende / Sockel / Eingaenge
+    dz_eing = G_EINGANG - G_FASSADE
+    fw2 = FUSSWEG[1][1]; l_fw = fw2[2] - fw2[0]
+    ok_g = (abs(G_FASSADE + 0.30) < 1e-9 and G_GEFAELLE <= G_GEFAELLE_MAX and dz_eing / G_GEFAELLE_MAX <= l_fw + 1e-9 and abs(G_TERR_BELAG_OK + 0.20) < 1e-9 and G_TERR_LICHT >= 2.40
+            and abs(OKFF['EG'] - G_FASSADE - 0.30) < 1e-9)
+    add('Gelände/Sockel: Gelände-OK an der Fassade −0,30 (Spritzwasserzone 30 cm), Gefälle von der Fassade weg ≤ 5 %, Eingänge barrierefrei (Schwelle ±0, Rinne), EG-Terrasse', 'EG',
+        ok_g, f'Gelände-OK Fassade {fm(G_FASSADE,2)}, Gefälle weg von der Fassade {fm(G_GEFAELLE*100,1)} % (max. {fm(G_GEFAELLE_MAX*100,0)} %); Sockelabdichtung/Spritzwasserzone bis ≥ {fm(G_FASSADE+0.30,2)}; '
+              f'Eingang Haustür Nord: Belag-OK {fm(G_EINGANG,2)}, Weg auf Gelände −0,30 bei 5 % = {fm(dz_eing/G_GEFAELLE_MAX,1)} m ≤ Fußweg FW-2 {fm(l_fw,1)} m; '
+              f'EG-Terrasse: Belag-OK {fm(G_TERR_BELAG_OK,2)} (Gelände −0,30 + Aufbau {fm(G_TERR_AUFBAU,2)}), Stufe zur Terrassentür {fm(G_TERR_STUFE,2)} m (offen), lichte Höhe unter Balkon {fm(G_TERR_LICHT,2)} m')
+    # ---- v3: PH-Wand x = 5,5 verlaengert
+    segs_ph = [s_ for s_ in wall_segments('PH') if s_['o'] == 'v' and abs(s_['c'] - 5.5) < EPS and s_['tragend']]
+    cv55 = intervals_union([(s_['a'], s_['b']) for s_ in segs_ph])
+    op55 = [d for d in DOORS['PH'] if d['o'] == 'v' and abs(d['c'] - 5.5) < EPS]
+    wnf_ph = sum(area(r['rect']) for r in ROOMS['PH'] if r['whg'] == 'PH')
+    ok_w = len(cv55) == 1 and abs(cv55[0][0] - 6.5) < 1e-6 and abs(cv55[0][1] - 13.0) < 1e-6 and all(d['w'] >= 1.2 for d in op55) and abs(wnf_ph / PH_WNF_V2 - 1) <= 0.05
+    add('PH: Wand x = 5,5 bis y = 6,5 verlängert (durchgehende Auflagerlinie y 6,5–13), Öffnungen ≥ 1,2 m mit Sturz, WNF-Änderung ≤ 5 % ggü. v2', 'PH', ok_w,
+        f'TIW 20 cm x = 5,5 von y {fm(cv55[0][0],1)} bis {fm(cv55[0][1],1)} (neu y 6,5–9 in Küche/Essen); Durchgang in der Wandscheibe {", ".join(fm(d["w"],1) for d in op55)} m mit Sturz (Annahme, Statiker); '
+        f'WNF PH {fm(wnf_ph)} m² (v2: {fm(PH_WNF_V2)}; Änderung {fm((wnf_ph/PH_WNF_V2-1)*100,1)} %); Stück y 6,5–7,8 steht über dem OG1-Flur: Überzug/Wandscheibe (Statiker)')
+    sk_ok = abs(SCHACHT_OK - 10.35) < 1e-9 and SCHACHT_OK - (DACH_OKRD + DACH_AUFBAU + ATTIKA_H) > 0.30
+    add('Liftschachtkopf: OK 10,35 (0,90 über Dach OK 9,45), über Attika 9,95', 'Dach', sk_ok,
+        f'Schachtkopf-OK {fm(SCHACHT_OK,2)} = {fm(SCHACHT_OK-(DACH_OKRD+DACH_AUFBAU+ATTIKA_H),2)} m über Attika; über Gelände (Fassade −0,30): {fm(SCHACHT_OK-G_FASSADE,2)} m; Annahme, Höhenbeschränkung laut Bebauungsplan zu prüfen')
     # ---- v2: Lageplan / Nebengebaeude
     px0, py0, px1, py1 = PLOT
     inside = lambda r: r[0] >= px0 - EPS and r[1] >= py0 - EPS and r[2] <= px1 + EPS and r[3] <= py1 + EPS
@@ -565,6 +638,9 @@ def pruefung():
 
 # ------------------------------------------------------------------ SVG
 S = 38; MX = 70; MT = 150
+GEL_TXT = {'EG': f'Gelände-OK an der Fassade {fm(G_FASSADE,2)} (Spritzwasserzone 30 cm), fällt mit 2 % (max. 5 %) von der Fassade weg; nur Haustür Nord und Garage/Zugang barrierefrei auf Schwellenniveau ({fm(G_EINGANG,2)}) mit Rinne (Annahme).',
+           'OG1': f'Balkone: Kragplatte 20 cm konstant, 2 % (44 mm) nach Süd geneigt; Belag eben auf Stelzlagern, OK +3,07 am Anschluss (3 cm unter OKFF); darunter EG-Terrasse Belag-OK {fm(G_TERR_BELAG_OK,2)}.',
+           'PH': 'PH v3: Wand x = 5,5 bis y = 6,5 verlängert (Wandscheibe 20 cm in Küche/Essen y 6,5–9, Durchgang 1,3 m mit Sturz); y 6,5–7,8 über OG1-Flur: Überzug (Statiker). PH-Südwand y = 2,2: Überzug/Unterzug (Statiker).'}
 def build_svg(fl, SUMS, LABEL_OFF):
     W = int(MX * 2 + BW * S); H = int(MT + (BD + PHS) * S + 150)
     X = lambda x: MX + x * S
@@ -572,24 +648,25 @@ def build_svg(fl, SUMS, LABEL_OFF):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, Helvetica, sans-serif">',
          '<rect width="100%" height="100%" fill="#fff"/>']
     titel = {'EG': 'Erdgeschoss', 'OG1': '1. Obergeschoss', 'PH': 'Penthouse'}[fl]
-    o.append(f'<text x="{MX}" y="34" font-size="22" font-weight="bold">Variante A „Zentralkern optimiert“ FINAL v2 – {titel}  (M ≈ 1:100, Raster 1 m)</text>')
+    o.append(f'<text x="{MX}" y="34" font-size="22" font-weight="bold">Variante A „Zentralkern optimiert“ FINAL v3 – {titel}  (M ≈ 1:100, Raster 1 m)</text>')
     sums = {k: v for k, v in SUMS.items() if k[0] == fl}
     o.append(f'<text x="{MX}" y="58" font-size="13" fill="#333">' + '   |   '.join(f'{w}: WNF {fm(v)} m²' for (f_, w), v in sums.items()) +
              f'   |   Geschoss-BGF {fm(BW * BD if fl != "PH" else BW * (BD - PHS))} m²   |   OKFF {"±0,00" if fl == "EG" else "+" + fm(OKFF[fl], 2)} m   |   Geschosshöhe 3,10 m, lichte Höhe 2,61 m</text>')
-    o.append(f'<text x="{MX}" y="77" font-size="10" fill="#555">Wände: schwarz = Außenwand 38 cm · dunkelgrau = Kern-/Trennwand 25 cm · grau = tragende Innenwand 20 cm (x = 5,5 / 20,5 und Längsachse y = 6,5) · hellgrau = nichttragend 11,5 cm · blauer Strich = Vorsatzschale (Schall)</text>')
+    o.append(f'<text x="{MX}" y="77" font-size="10" fill="#555">Wände: schwarz = Außenwand 38 cm · dunkelgrau = Kern-/Trennwand 25 cm · grau = tragende Innenwand 20 cm (x = 5,5 / 20,5 und Längsachse y = 6,5; PH: x = 5,5 jetzt y 6,5–13) · hellgrau = nichttragend 11,5 cm · blauer Strich = Vorsatzschale (Schall)</text>')
     colr = {'Whg 1': '#fff1c9', 'Whg 3': '#fff1c9', 'Whg 2': '#d8ebff', 'Whg 4': '#d8ebff', 'core': '#e4e4e4', 'PH': '#ffe3e3'}
     if fl == 'PH':
         o.append(f'<rect x="{X(0)}" y="{Y(PHS)}" width="{BW*S}" height="{PHS*S}" fill="#d4ecc9" stroke="#6a6" stroke-dasharray="6 4"/>')
-        o.append(f'<text x="{X(13)}" y="{Y(PHS/2)+1}" text-anchor="middle" font-size="12" fill="#264">Dachterrasse Süd auf Dach 1.OG (tief 2,2 m, 57,2 m²): Belag-OK {fm(T_BELAG_OK,3)} = {fm((OKFF["PH"]-T_BELAG_OK)*100,1)} cm unter OKFF, U {fm(T_U_MEAN,2)} W/m²K</text>')
-        o.append(f'<text x="{X(13)}" y="{Y(PHS/2)+16}" text-anchor="middle" font-size="10" fill="#264">Rohdecke OKRD {fm(OKRD["PH"],2)} (kein Versprung), PIR 11–15,4 cm, Entwässerungsrinne (blau) vor den Türen</text>')
+        o.append(f'<text x="{X(13)}" y="{Y(PHS/2)-4}" text-anchor="middle" font-size="12" fill="#264">Dachterrasse Süd auf Dach 1.OG (tief 2,2 m, 57,2 m²): Belag eben, OK {fm(T_BELAG_OK,3)} = {fm((OKFF["PH"]-T_BELAG_OK)*100,1)} cm unter OKFF PH, U {fm(T_U,3)} W/m²K</text>')
+        o.append(f'<text x="{X(13)}" y="{Y(PHS/2)+10}" text-anchor="middle" font-size="10" fill="#264">Rohdecke 28 cm 2 % nach Süd geneigt (44 mm): OK {fm(T_OKRD_TUER,3)} Tür → {fm(T_OKRD_SUED,3)} Südrand; PIR 110 konstant; Stelzlager 20–64 mm</text>')
+        o.append(f'<text x="{X(13)}" y="{Y(PHS/2)+23}" text-anchor="middle" font-size="10" fill="#264">lichte Höhe OG1 darunter {fm(T_LICHT_TUER,2)} (Tür) / {fm(T_LICHT_SUED,3)} m (Südrand) · Entwässerungsrinne (blau) + Überdachung an der Tür (Ausnahme, zu prüfen)</text>')
         o.append(f'<line x1="{X(0.4)}" x2="{X(10.4)}" y1="{Y(PHS)+12}" y2="{Y(PHS)+12}" stroke="#1d74c8" stroke-width="4" stroke-dasharray="10 2"/>')
     else:
-        lab = 'Terrasse auf Gelände 2,2 m (unter Balkon, lichte Höhe ca. 2,7 m)' if fl == 'EG' else 'Balkon 2,2 × 11 m, Kragplatte STB 20 cm'
-        lab2 = '' if fl == 'EG' else 'therm. getrennt (Isokorb K) · Belag-OK +3,07 · Geländer 1,00'
+        lab = f'Terrasse auf Gelände 2,2 m: Belag-OK {fm(G_TERR_BELAG_OK,2)} (Gelände −0,30 + 0,10), lichte Höhe unter Balkon {fm(G_TERR_LICHT,2)} m' if fl == 'EG' else f'Balkon 2,2 × 11 m, Kragplatte STB 20 cm, 2 % Gefälle nach Süd (OK {fm(BALKON["rohdecke_ok_m"],2)} → {fm(BALKON["rohdecke_ok_rand_m"],3)})'
+        lab2 = 'Stufe/Rampe zur Terrassentür offen (Stufe 0,20 Annahme) · Gelände fällt 2 % von der Fassade weg' if fl == 'EG' else f'therm. getrennt (Isokorb K) · Belag eben OK +3,07 (3 cm unter OKFF) · Aufbau {fm(B_AUFBAU*1000,0)}–{fm(B_AUFBAU_RAND*1000,0)} mm · Geländer 1,00'
         for x0, x1 in ((0, 11), (15, 26)):
             o.append(f'<rect x="{X(x0)}" y="{Y(0)}" width="{(x1-x0)*S}" height="{PHS*S}" fill="#d9eccf" stroke="#6a6" stroke-width="2"/>')
-            o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+PHS*S/2+4}" text-anchor="middle" font-size="11" fill="#264">{lab}</text>')
-            if lab2: o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+PHS*S/2+19}" text-anchor="middle" font-size="10" fill="#264">{lab2}</text>')
+            o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+PHS*S/2-2}" text-anchor="middle" font-size="10.5" fill="#264">{lab}</text>')
+            if lab2: o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+PHS*S/2+13}" text-anchor="middle" font-size="9" fill="#264">{lab2}</text>')
     for r in ROOMS[fl]:
         x0, y0, x1, y1 = r['rect']
         o.append(f'<rect x="{X(x0)}" y="{Y(y1)}" width="{(x1-x0)*S}" height="{(y1-y0)*S}" fill="{colr[r["whg"]]}"/>')
@@ -710,6 +787,7 @@ def build_svg(fl, SUMS, LABEL_OFF):
              f'<line x1="200" x2="230" y1="6" y2="6" stroke="#0b5fd0" stroke-width="3"/><text x="236" y="10">Fenstertür / Hebeschiebetür</text>'
              f'<line x1="400" x2="430" y1="6" y2="6" stroke="#00a6d6" stroke-width="4"/><text x="436" y="10">Eckverglasung / raumhoch</text>'
              f'<path d="M600 10 A12 12 0 0 1 612 -2" fill="none" stroke="#444"/><line x1="600" x2="600" y1="10" y2="-2" stroke="#111" stroke-width="2"/><text x="620" y="10">Tür mit Schwingbogen (Aufschlag)</text>'
+             f'<text x="0" y="46" fill="#264">{GEL_TXT[fl]}</text>'
              f'<text x="0" y="28">Möblierung schematisch. Flächen = Rechteckmaße bis Wandachse (Konvention wie gen2.py), keine Nettoflächen. Fensterhöhen/Brüstungen sind Annahmen.</text></g>')
     o.append('</svg>')
     return '\n'.join(o), W, H
@@ -732,13 +810,58 @@ def hoehen_meta():
                         'magerbeton_dicke_m': 0.10, 'magerbeton_uk_m': -0.80, 'kies_dicke_m': 0.20, 'kies_uk_m': -1.00,
                         'eg_waende_stehen_auf_okrd_m': -0.16, 'liftgrube_uk_m': LIFTGRUBE, 'liftgrube_annahme': 'Grubentiefe 1,50 m unter OKFF EG (Annahme, Hersteller/Statik)'},
         'dach': {'okrd_dach_m': round(DACH_OKRD, 3), 'dachaufbau_m': DACH_AUFBAU, 'ok_substrat_m': round(DACH_OKRD + DACH_AUFBAU, 3),
-                 'attika_h_m': ATTIKA_H, 'ok_attika_m': round(DACH_OKRD + DACH_AUFBAU + ATTIKA_H, 3), 'attika_dicke_m': 0.25},
+                 'attika_h_m': ATTIKA_H, 'ok_attika_m': round(DACH_OKRD + DACH_AUFBAU + ATTIKA_H, 3), 'attika_dicke_m': 0.25,
+                 'liftschachtkopf': {'hoehe_ueber_dach_m': SCHACHT_UEBER_DACH, 'ok_m': SCHACHT_OK, 'ueber_attika_m': round(SCHACHT_OK - (DACH_OKRD + DACH_AUFBAU + ATTIKA_H), 2), 'vorher_ok_m': 10.00,
+                                     'annahme': 'ANNAHME v3: Schachtkopf 0,90 ueber Dach OK 9,45 -> OK 10,35 (v2/Ansichten: +10,00 war nur 0,05 ueber Attika 9,95); Ueberfahrt/Hersteller offen; Hoehenbeschraenkung laut Bebauungsplan pruefen (Ansicht wirkt)'}},
         'gebaeudehoehe_m': round(DACH_OKRD + DACH_AUFBAU, 2), 'gebaeudehoehe_mit_attika_m': round(DACH_OKRD + DACH_AUFBAU + ATTIKA_H, 2),
         'gebaeudehoehe_bezug': 'OK Substrat bzw. OK Attika über OKFF EG ±0,00 (Gelände = OKFF EG Annahme; zu klären)',
-        'terrasse_ph': {'rohdecke_okrd_m': round(OKRD['PH'], 3), 'aufbau_hoehe_m': round(T_AUFBAU, 3), 'belag_ok_m': T_BELAG_OK, 'belag_unter_okff_cm': round((OKFF['PH'] - T_BELAG_OK) * 100, 1),
-                        'entwaesserungsrinne': True, 'deckenversprung': False, 'u_wert_mittel': round(T_U_MEAN, 3), 'u_wert_duennste_stelle': round(T_U_MIN, 3)},
-        'balkon_og1': {'kragplatte_ok_m': BALKON['rohdecke_ok_m'], 'belag_ok_m': BALKON['belag_ok_m'], 'gelaender_ok_m': round(BALKON['belag_ok_m'] + 1.0, 2)},
+        'gebaeudehoehe_ueber_gelaende_fassade_m': {'dach_substrat': round(DACH_OKRD + DACH_AUFBAU - G_FASSADE, 2), 'attika': round(DACH_OKRD + DACH_AUFBAU + ATTIKA_H - G_FASSADE, 2), 'schachtkopf': round(SCHACHT_OK - G_FASSADE, 2),
+                                                   'hinweis': 'v3: Gelaende-OK an der Fassade -0,30 -> Hoehen ueber Gelaende 0,30 m groesser als ueber OKFF EG; Bebauungsplan (max. Gebaeudehoehe, Bezugsniveau) pruefen'},
+        'terrasse_ph': {'streifen': 'y 0-2,2, x 0-26 (Dach ueber OG1)', 'gefaelle_prozent': 2.0, 'gefaelle_mm': round(T_DROP * 1000), 'gefaelle_richtung': 'nach Sueden (y = 0), Rohdecke selbst geneigt',
+                        'rohdecke_dicke_m': DECKE, 'rohdecke_ok_tuer_m': T_OKRD_TUER, 'rohdecke_ok_suedrand_m': T_OKRD_SUED, 'rohdecke_uk_tuer_m': T_UK_TUER, 'rohdecke_uk_suedrand_m': T_UK_SUED,
+                        'rohdecke_okrd_m': round(OKRD['PH'], 3), 'aufbau_hoehe_m': round(T_AUFBAU, 3), 'aufbau_ueber_rohdecke_tuer_mm': round(T_AUFBAU * 1000),
+                        'schichten_ueber_rohdecke_mm': {'belag': 20, 'stelzlager_tuer': 20, 'stelzlager_suedrand': round(T_STELZ_MAX * 1000), 'schutz_drainagematte': 5, 'abdichtung_bitumen': 8, 'pir_konstant': 110, 'dampfsperre': 5},
+                        'stelzlager_bereich_mm': [20, round(T_STELZ_MAX * 1000)], 'belag_ok_m': T_BELAG_OK, 'belag_eben': True, 'belag_unter_okff_cm': round((OKFF['PH'] - T_BELAG_OK) * 100, 1),
+                        'lichte_hoehe_og1_darunter_tuer_m': T_LICHT_TUER, 'lichte_hoehe_og1_darunter_suedrand_m': T_LICHT_SUED,
+                        'entwaesserungsrinne': True, 'ueberdachung_an_tuer': True, 'abdichtung_anschluss': 'Ausnahme: nur mit Entwaesserungsrinne + Ueberdachung; Abdichter bestaetigt, "zu pruefen"',
+                        'deckenversprung': False, 'u_wert_mittel': round(T_U, 3), 'u_wert_duennste_stelle': round(T_U, 3), 'u_wert_lambda_023': round(T_U_L023, 3)},
+        'balkon_og1': {'kragplatte_dicke_m': 0.20, 'kragplatte_ok_m': BALKON['rohdecke_ok_m'], 'kragplatte_ok_rand_m': BALKON['rohdecke_ok_rand_m'], 'kragplatte_uk_m': B_UK_ANSCHLUSS, 'kragplatte_uk_rand_m': B_UK_RAND,
+                       'gefaelle_prozent': 2.0, 'gefaelle_mm': BALKON['gefaelle_mm'], 'belag_ok_m': BALKON['belag_ok_m'], 'belag_eben': True,
+                       'aufbau_anschluss_mm': round(B_AUFBAU * 1000), 'aufbau_rand_mm': round(B_AUFBAU_RAND * 1000),
+                       'schichten_mm': {'belag': 20, 'stelzlager_anschluss': round(B_STELZ * 1000), 'stelzlager_rand': round(B_STELZ_RAND * 1000), 'abdichtung_schutzlage': 20},
+                       'gelaender_ok_m': round(BALKON['belag_ok_m'] + 1.0, 2)},
     }
+
+def gelaende_meta():
+    return {
+        'einheit': 'm, bezogen auf OKFF EG = +-0,00',
+        'ok_an_fassade_m': G_FASSADE, 'spritzwasserzone_m': 0.30,
+        'sockel': {'abdichtung_ok_min_m': round(G_FASSADE + 0.30, 2), 'wdvs_sockelprofil_ok_min_m': round(G_FASSADE + 0.30, 2), 'perimeter_xps_uk_min_m': round(G_FASSADE - 0.30, 2),
+                   'hinweis': 'Sockelabdichtung/Spritzwasserzone bis >= 0,00 (30 cm ueber Gelaende -0,30); Perimeter-XPS >= 30 cm unter Gelaende (bis -0,70 durchgehend, ok); aufbauten/DETAILS.md Sockel (Gelaende +-0,00, Sockel +0,30) ist nachzuziehen'},
+        'gefaelle_von_fassade_weg': {'annahme_prozent': G_GEFAELLE * 100, 'max_prozent': G_GEFAELLE_MAX * 100, 'richtung': 'Gelaende faellt von der Fassade weg zum Grundstueck (Entwaesserung); Haus-Fassaden Sued/West/Ost',
+                                     'gelaende_ok_an_grundstuecksgrenze_m': {'Sued': round(G_FASSADE - G_GEFAELLE * (HY - PLOT[1]), 3), 'West': round(G_FASSADE - G_GEFAELLE * (HX - PLOT[0]), 3),
+                                                                          'Ost': round(G_FASSADE - G_GEFAELLE * (PLOT[2] - HAUS_ABS[2]), 3)},
+                                     'annahme': 'ANNAHME v3: konstant 2 % (<= 5 %), Vermessung/Hoehenbezug des Grundstuecks und Anschluss an den oeffentlichen Weg offen'},
+        'eingangsbereiche': [
+            {'id': 'E-1', 'name': 'Haustür Nord (Stiegenhaus)', 'lage_lokal': [14.3, BD], 'barrierefrei': True, 'schwelle_innen_okff_m': 0.0, 'belag_ok_aussen_m': G_EINGANG,
+             'rinne': 'Entwaesserungsrinne (Rost) vor der Haustuer, Abdichtung am Tuerschwellenprofil (Annahme)', 'zufahrt_weg': 'Eingangspodest (FW-1) eben, FW-2 mit <= 5 % bis Gelaende -0,30 (Laenge >= 5,6 m, FW-2 vorhanden ca. 24 m)',
+             'annahme': 'Belag-OK -0,02 (Schwelle 2 cm) Annahme; Rinne/Abdichtung mit Abdichter abzustimmen'},
+            {'id': 'E-2', 'name': 'Garage / Zugang Müll-/Fahrradraum (Nebengebäude)', 'barrierefrei': True, 'belag_ok_aussen_m': G_EINGANG,
+             'rinne': 'Rinne vor Garagentor Nord und vor Tuer Muell-/Fahrradraum West (Annahme)',
+             'annahme': 'ANNAHME: Nebengebaeude auf demselben Hoehenbezug (Schwelle -0,02 bezogen auf OKFF EG); Vorplatz faellt <= 5 % von der Garage weg; Hoehenlage Garage/Weg/Zufahrt zu klaeren'}],
+        'terrassen_eg': {'gelaende_ok_m': G_FASSADE, 'aufbau_m': G_TERR_AUFBAU, 'aufbau_schichten': 'Belag 20 mm + Stelzlager/Splittbett 80 mm (Annahme)', 'belag_ok_an_fassade_m': G_TERR_BELAG_OK,
+                         'gefaelle': '2 % von der Fassade weg (parallel zum Gelaende, ca. 44 mm ueber 2,2 m)', 'belag_ok_rand_m': round(G_TERR_BELAG_OK - B_DROP, 3),
+                         'lichte_hoehe_unter_balkon_m': G_TERR_LICHT, 'stufe_zur_terrassentuer_m': G_TERR_STUFE,
+                         'offen': 'OFFENE ANNAHME: Stufe 0,20 m (oder Rampe/Podest) zwischen Terrassenbelag und Terrassentuer-Schwelle (OKFF +-0,00) ist zu klaeren (barrierefreier Zugang? Podest/Stelzenterrasse auf -0,03 waere Alternative, dann Gelaende-Anschluss/Abgrenzung pruefen)'},
+        'quelle': 'Entscheidung Auftraggeber/Planer v3; Werte ausser Gelaende-OK -0,30 und Grenze 5 % sind Annahmen'}
+
+def vermerke():
+    return [
+        {'id': 'V-01', 'bereich': 'PH-Südwand y = 2,2 (x 0-26)', 'text': 'Überzug/Unterzug unter PH-Südwand (Statiker)', 'detail': 'PH-Aussenwand y = 2,2 steht auf der Rohdecke ueber OG1 (28 cm); darunter im OG1 keine Wand (Terrassenstreifen y 0-2,2 ist Dach ueber OG1, Rohdecke dort 2 % geneigt, Knick bei y = 2,2). Linienlast aus PH-Wand/Dach: Ueberzug/Unterzug bzw. Auflagerung der Decke durch Statiker festlegen.'},
+        {'id': 'V-02', 'bereich': 'PH Wand x = 5,5, y 6,5-9', 'text': 'Durchgehende Auflagerlinie x = 5,5 (PH y 6,5-13): Wandscheibe 20 cm in Küche/Essen mit Durchgang 1,3 m und Sturz', 'detail': 'Stück y 6,5-7,8 liegt ueber dem OG1-Flur (keine Wand darunter) -> Ueberzug/Wandscheibe (Statiker); y 7,8-13 steht ueber OG1-Wand Bad 2|HWR.'},
+        {'id': 'V-03', 'bereich': 'Rohdecke ueber OG1, Streifen y 0-2,2', 'text': 'Rohdecke 28 cm 2 % nach Süden geneigt (OK 6,000 → 5,956, UK 5,72 → 5,676)', 'detail': 'Knick/Versprung bei y = 2,2 gegen die waagrechte Decke im PH-Bereich; Auflager OG1-Südwand y = 0; Plattendicke konstant 28 cm; Statik, Bewehrungsfuehrung, Durchbiegung zu pruefen.'},
+        {'id': 'V-04', 'bereich': 'Balkone OG1', 'text': 'Kragplatte 20 cm konstant, 2 % (44 mm) nach aussen geneigt; Isokorb K und Statik offen', 'detail': 'OK 2,90 am Anschluss, 2,856 am freien Rand.'},
+        {'id': 'V-05', 'bereich': 'Dach / Liftschachtkopf', 'text': 'Schachtkopf OK 10,35 (0,90 über Dach OK 9,45), Attika 9,95 – Annahme', 'detail': 'Hoehenbeschraenkung laut Bebauungsplan pruefen; Ueberfahrt/Hersteller offen.'}]
 
 def site_json():
     ab = lambda r: [round(v, 3) for v in r]
@@ -775,9 +898,9 @@ def site_json():
 
 def build_json(SUMS):
     out = {'meta': {
-        'projekt': 'Mehrparteienhaus St. Veit an der Glan - Variante A "Zentralkern optimiert" FINAL v2',
-        'version': 'v2',
-        'vorgaenger': 'v1/ (Stand vor Freigabe Prüfbericht Bautechnik)',
+        'projekt': 'Mehrparteienhaus St. Veit an der Glan - Variante A "Zentralkern optimiert" FINAL v3',
+        'version': 'v3',
+        'vorgaenger': 'v2/ (Stand vor Korrekturrunde v3); v1/ (Stand vor Freigabe Prüfbericht Bautechnik)',
         'stand': '2026-11-29',
         'quelle_der_wahrheit': 'Diese Datei wird von gen_final.py erzeugt; Pläne (SVG/PNG), pruefung.md und BESCHREIBUNG.md leiten sich daraus ab.',
         'koordinaten': 'Lokale Meter, x West->Ost (0-26), y Sued->Nord (0-13, PH ab 2,2), Raumkanten = Wandachsen; Flaechen = Rechteckmasse bis Achse (keine Nettoflaechen)',
@@ -791,17 +914,22 @@ def build_json(SUMS):
         'tragende_achsen': {'y_richtung': 'x = 11 und x = 15 (Wohnungstrenn-/Kernwand, 25 cm, volle Tiefe) sowie x = 5,5 / 20,5 (TIW, 20 cm, v2: vorher 7,5 / 18,5) und x = 13 (y 0-2,5 Trennwand der Südtaschen, 25 cm)',
                             'x_richtung': 'y = 6,5 (volle Breite 0-26 m, TIW 20 cm bzw. Kernquerwand 25 cm) in EG, OG1, PH'},
         'hoehen': hoehen_meta(),
+        'gelaende': gelaende_meta(),
+        'vermerke': vermerke(),
         'schall_kern': 'Lift, Technik und Schacht grenzen in allen Geschossen nur an Bad, HWR/Abstell (Ankleide), Flur/Diele, Stiegenhaus; im PH an die Wohnküche (Wohnen/Essen) mit Vorsatzschale (walls[].vorsatzschale = true). Lift/Technik koerperschallentkoppelt zu planen (Haustechnik/Hersteller).',
         'nebengebaeude_ref': 'Top-Level-Schluessel "grundstueck" und "nebengebaeude" (absolute Grundstueckskoordinaten); Haus-lokal = abs - (12, 8)',
         'annahmen': ['Fensterhoehen/Bruestungen, Tuerbreiten und Aufschlag sind Entwurfsannahmen',
-                     'PH: Oeffnung 2,4 m in tragender Wand y = 6,5 (Wohnen/Kueche) mit Sturz/Unterzug, vom Statiker zu bestaetigen',
+                     'PH: Oeffnung 2,0 m in tragender Wand y = 6,5 (Wohnen/Kueche) und Durchgang 1,3 m in der Wandscheibe x = 5,5 (y 6,5-9) jeweils mit Sturz/Unterzug, vom Statiker zu bestaetigen',
                      'Technik im Kern EG/OG1 nur noch 11 m2 (Technik 8 + Schacht 3); Haustechnik-/Muellflaeche 10 m2 entfaellt im Kern, Muell/Fahrrad jetzt im Nebengebaeude',
                      'v2: tragende Innenwandachse x = 7,5 / 18,5 -> x = 5,5 / 20,5 (Spannweiten 5,5 + 5,5 statt 7,5 + 3,5; Statiker zu bestaetigen); PH: Dachdecke spannt in y, TIW nur x = 5,5 / 20,5 (y 9-13) und y = 6,5',
                      'v2: Eltern liegen mittig im Suedband, Ankleide (Abstell) + Bad Eltern + Dusche/WC puffern die Kernwand; PH Ost: Kind 2 -> Ankleide (Kind 2 entfaellt, WNF unveraendert)',
-                     'Terrasse PH: PIR lambda 0,022 ist Herstellerwert-Annahme (mit 0,023: U min 0,195); Gefaelle 2 % in der Daemmung, Belag auf Stelzlagern 20-64 mm; Abdichtungsanschluss an den Tueren ueber Entwaesserungsrinne (barrierefreie Ausnahme, ONORM B 7220 zu pruefen)',
-                     'Balkone OG1: Kragplatte OK = OKRD OG1 (2,90), Belag-Aufbau 0,17 (Belag 2 + hoehenverstellbare Stelzlager 13 + Abdichtung/Gefaelle 2); Isokorb Typ K, Hersteller und Statik offen',
+                     'v3 Terrasse PH: Rohdecke 28 cm selbst 2 % nach Sueden geneigt (44 mm; OK 6,000 Tuer -> 5,956 Suedrand, UK 5,72 -> 5,676), PIR 110 mm konstant (lambda 0,022 [A], U 0,187; mit 0,023: 0,195), Belag eben auf Stelzlagern 20-64 mm, Belag-OK 6,168 = 3,2 cm unter OKFF PH, lichte Hoehe OG1 darunter 2,61 (Tuer) / 2,566 (Suedrand) >= 2,55; Abdichtungsanschluss nur mit Entwaesserungsrinne + Ueberdachung als Ausnahme (Abdichter bestaetigt, zu pruefen)',
+                     'v3 Balkone OG1: Kragplatte 20 cm konstant, 2 % (44 mm) nach aussen geneigt (OK 2,90 -> 2,856), Belag eben auf Stelzlagern, OK +3,07 (3 cm unter OKFF) am Anschluss; Aufbau 170 mm am Anschluss (Belag 20 + Stelzlager 130 + Abdichtung/Schutzlage 20 [A]) bis 214 mm am Rand; Isokorb Typ K, Hersteller und Statik offen',
+                     'v3 Gelaende: Gelaende-OK an der Fassade -0,30 (Spritzwasserzone), faellt 2 % [A, max. 5 %] von der Fassade weg; nur Haustuer Nord und Garage/Zugang barrierefrei auf Schwellenniveau (-0,02 [A]) mit Rinne; EG-Terrassen Belag-OK -0,20 (Gelaende -0,30 + Aufbau 0,10 [A]), Stufe/Rampe zur Terrassentuer OFFEN (siehe meta.gelaende)',
+                     'v3 PH-Grundriss: Wand x = 5,5 bis y = 6,5 verlaengert (Wandscheibe 20 cm in Kueche/Essen y 6,5-9, Durchgang 1,3 m mit Sturz [A]); Raumflaechen/WNF unveraendert (243,6 m2); Moebel angepasst (Insel nach Ost, Essplatz West); y 6,5-7,8 steht ueber dem OG1-Flur -> Ueberzug/Wandscheibe (Statiker); Vermerk Ueberzug/Unterzug unter PH-Suedwand y = 2,2 (meta.vermerke V-01)',
+                     'v3 Liftschachtkopf: OK 10,35 (0,90 ueber Dach OK 9,45) statt 10,00 (nur 0,05 ueber Attika 9,95) - Annahme; Hoehenbeschraenkung laut Bebauungsplan pruefen (ueber Gelaende an der Fassade 10,65)',
                      'Lichte Hoehe 2,61 m = 3,10 - 0,20 Fussbodenaufbau - 0,28 Decke - 0,01 Putz; EG: Fussbodenaufbau 0,16 auf Bodenplatte (aufbauten.json BP), Waende EG ab OKRD BP -0,16',
-                     'Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf ragt ca. 0,6-1,0 m ueber das Dach (Pruefbericht B7, Annahme)',
+                     'Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf siehe v3 oben (0,90 ueber Dach, Annahme)',
                      'Lageplan: oeffentlicher Weg an der OSTGRENZE (Nord-Sued, x = 50-54) ist ANNAHME und vom Auftraggeber zu bestaetigen; Anfahrt aus Norden (rechts abbiegen = nach Westen); Garagenabstand 3 m statt 5 m Annahme (K-BV pruefen)']},
     }
     for fl in FLOORS:
@@ -816,6 +944,10 @@ def build_json(SUMS):
             wl.append({'id': f'W-{fl}-{i:02d}', 'typ': w['typ'], 'bezeichnung': wall_name(w['typ']), 'dicke_cm': round(w['t'] * 100, 1),
                        'tragend': w['tragend'], 'linienzug': lz, 'laenge_m': round(w['b'] - w['a'], 3),
                        'vorsatzschale': bool(w['vs']), 'z_von_m': round(OKRD[fl], 3), 'z_bis_m': UKD[fl]})
+            if fl == 'OG1' and w['o'] == 'h' and w['c'] < PHS - EPS:
+                wl[-1]['z_bis_m'] = T_UK_SUED; wl[-1]['z_bis_hinweis'] = 'v3: Rohdecke ueber OG1 im Streifen y 0-2,2 mit 2 % nach Sueden geneigt, UK 5,72 (y 2,2) -> 5,676 (y 0); Wandkopf an der Suedkante'
+            elif fl == 'OG1' and w['o'] == 'v' and w['a'] < PHS - EPS:
+                wl[-1]['z_bis_bei_y0_m'] = T_UK_SUED; wl[-1]['z_bis_hinweis'] = 'v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)'
         tl = []
         for i, d in enumerate(DOORS[fl], 1):
             rb = room(fl, d['b']) if d['b'] != 'AUSSEN' else None
@@ -829,7 +961,7 @@ def build_json(SUMS):
                     if (d['o'] == 'h' and ((d['sw'] > 0 and y0 >= d['c'] - EPS) or (d['sw'] < 0 and y1 <= d['c'] + EPS))) or \
                        (d['o'] == 'v' and ((d['sw'] > 0 and x0 >= d['c'] - EPS) or (d['sw'] < 0 and x1 <= d['c'] + EPS))):
                         ziel = rr['id']
-            tl.append({'id': f'T-{fl}-{i:02d}', 'art': d['kind'], 'verbindung': [d['a'], d['b']], 'wand_richtung': 'x (waagrecht)' if d['o'] == 'h' else 'y (senkrecht)',
+            tl.append({'id': f'T-{fl}-{i:02d}', 'art': d['kind'], 'intern_in_wandscheibe': bool(d.get('intern')), 'verbindung': [d['a'], d['b']], 'wand_richtung': 'x (waagrecht)' if d['o'] == 'h' else 'y (senkrecht)',
                        'wand_koordinate': d['c'], 'position_mitte': [round(pos[0], 3), round(pos[1], 3)], 'breite_m': d['w'],
                        'aufschlag': None if d['kind'] in ('Öffnung', 'Lift') else {
                            'angel': ('bei kleinerem ' + ('x (West)' if d['o'] == 'h' else 'y (Süd)')) if d['hinge'] == 'lo' else ('bei größerem ' + ('x (Ost)' if d['o'] == 'h' else 'y (Nord)')),

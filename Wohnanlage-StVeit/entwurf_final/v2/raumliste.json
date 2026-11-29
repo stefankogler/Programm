@@ -1,0 +1,7291 @@
+{
+ "meta": {
+  "projekt": "Mehrparteienhaus St. Veit an der Glan - Variante A \"Zentralkern optimiert\" FINAL v2",
+  "version": "v2",
+  "vorgaenger": "v1/ (Stand vor Freigabe Prüfbericht Bautechnik)",
+  "stand": "2026-11-29",
+  "quelle_der_wahrheit": "Diese Datei wird von gen_final.py erzeugt; Pläne (SVG/PNG), pruefung.md und BESCHREIBUNG.md leiten sich daraus ab.",
+  "koordinaten": "Lokale Meter, x West->Ost (0-26), y Sued->Nord (0-13, PH ab 2,2), Raumkanten = Wandachsen; Flaechen = Rechteckmasse bis Achse (keine Nettoflaechen)",
+  "typen_raum": [
+   "Wohnen",
+   "Schlafen",
+   "Bad",
+   "Flur",
+   "Abstell",
+   "Technik",
+   "Kern",
+   "Balkon/Terrasse"
+  ],
+  "wandtypen": {
+   "AW": {
+    "dicke_cm": 38,
+    "tragend": true
+   },
+   "WTW/KW": {
+    "dicke_cm": 25,
+    "tragend": true
+   },
+   "TIW": {
+    "dicke_cm": 20,
+    "tragend": true
+   },
+   "NIW": {
+    "dicke_cm": 11.5,
+    "tragend": false
+   },
+   "quelle": "../wandtypen.md"
+  },
+  "fenster_annahmen": {
+   "F": {
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5
+   },
+   "FT": {
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.2
+   },
+   "EV": {
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4
+   }
+  },
+  "fensterarten": {
+   "F": "Fenster",
+   "FT": "Fenstertür / Hebeschiebetür",
+   "EV": "Eckverglasung / raumhoch"
+  },
+  "bgf": {
+   "EG": 338.0,
+   "OG1": 338.0,
+   "PH": 280.8,
+   "summe": 956.8,
+   "gfz": 0.4784
+  },
+  "wohnnutzflaeche": {
+   "Whg 1 (EG)": 148.0,
+   "Whg 2 (EG)": 148.0,
+   "Whg 3 (OG1)": 148.0,
+   "Whg 4 (OG1)": 148.0,
+   "PH (PH)": 243.6
+  },
+  "tragende_achsen": {
+   "y_richtung": "x = 11 und x = 15 (Wohnungstrenn-/Kernwand, 25 cm, volle Tiefe) sowie x = 5,5 / 20,5 (TIW, 20 cm, v2: vorher 7,5 / 18,5) und x = 13 (y 0-2,5 Trennwand der Südtaschen, 25 cm)",
+   "x_richtung": "y = 6,5 (volle Breite 0-26 m, TIW 20 cm bzw. Kernquerwand 25 cm) in EG, OG1, PH"
+  },
+  "hoehen": {
+   "einheit": "m, bezogen auf OKFF EG = ±0,00",
+   "geschosshoehe_m": 3.1,
+   "okff_m": {
+    "EG": 0.0,
+    "OG1": 3.1,
+    "PH": 6.2
+   },
+   "okrd_m": {
+    "EG": -0.16,
+    "OG1": 2.9,
+    "PH": 6.0
+   },
+   "fussbodenaufbau_m": {
+    "EG": 0.16,
+    "OG1": 0.2,
+    "PH": 0.2,
+    "anmerkung": "EG: Aufbau auf Bodenplatte 15+65+30+50 mm (aufbauten.json BP); OG1/PH: 0,20 (aufbauten.json GD)"
+   },
+   "geschossdecke_rohbau_m": 0.28,
+   "deckenputz_m": 0.01,
+   "uk_rohdecke_m": {
+    "ueber_EG": 2.62,
+    "ueber_OG1": 5.72,
+    "ueber_PH_dach": 8.82
+   },
+   "lichte_raumhoehe_m": 2.61,
+   "lichte_raumhoehe_rechnung": "3,10 - 0,20 - 0,28 - 0,01 = 2,61",
+   "bodenplatte": {
+    "okrd_m": -0.16,
+    "bodenplatte_dicke_m": 0.4,
+    "bp_ok_m": -0.16,
+    "bp_uk_m": -0.56,
+    "xps_dicke_m": 0.14,
+    "xps_uk_m": -0.7,
+    "magerbeton_dicke_m": 0.1,
+    "magerbeton_uk_m": -0.8,
+    "kies_dicke_m": 0.2,
+    "kies_uk_m": -1.0,
+    "eg_waende_stehen_auf_okrd_m": -0.16,
+    "liftgrube_uk_m": -1.5,
+    "liftgrube_annahme": "Grubentiefe 1,50 m unter OKFF EG (Annahme, Hersteller/Statik)"
+   },
+   "dach": {
+    "okrd_dach_m": 9.1,
+    "dachaufbau_m": 0.348,
+    "ok_substrat_m": 9.448,
+    "attika_h_m": 0.5,
+    "ok_attika_m": 9.948,
+    "attika_dicke_m": 0.25
+   },
+   "gebaeudehoehe_m": 9.45,
+   "gebaeudehoehe_mit_attika_m": 9.95,
+   "gebaeudehoehe_bezug": "OK Substrat bzw. OK Attika über OKFF EG ±0,00 (Gelände = OKFF EG Annahme; zu klären)",
+   "terrasse_ph": {
+    "rohdecke_okrd_m": 6.0,
+    "aufbau_hoehe_m": 0.168,
+    "belag_ok_m": 6.168,
+    "belag_unter_okff_cm": 3.2,
+    "entwaesserungsrinne": true,
+    "deckenversprung": false,
+    "u_wert_mittel": 0.157,
+    "u_wert_duennste_stelle": 0.187
+   },
+   "balkon_og1": {
+    "kragplatte_ok_m": 2.9,
+    "belag_ok_m": 3.07,
+    "gelaender_ok_m": 4.07
+   }
+  },
+  "schall_kern": "Lift, Technik und Schacht grenzen in allen Geschossen nur an Bad, HWR/Abstell (Ankleide), Flur/Diele, Stiegenhaus; im PH an die Wohnküche (Wohnen/Essen) mit Vorsatzschale (walls[].vorsatzschale = true). Lift/Technik koerperschallentkoppelt zu planen (Haustechnik/Hersteller).",
+  "nebengebaeude_ref": "Top-Level-Schluessel \"grundstueck\" und \"nebengebaeude\" (absolute Grundstueckskoordinaten); Haus-lokal = abs - (12, 8)",
+  "annahmen": [
+   "Fensterhoehen/Bruestungen, Tuerbreiten und Aufschlag sind Entwurfsannahmen",
+   "PH: Oeffnung 2,4 m in tragender Wand y = 6,5 (Wohnen/Kueche) mit Sturz/Unterzug, vom Statiker zu bestaetigen",
+   "Technik im Kern EG/OG1 nur noch 11 m2 (Technik 8 + Schacht 3); Haustechnik-/Muellflaeche 10 m2 entfaellt im Kern, Muell/Fahrrad jetzt im Nebengebaeude",
+   "v2: tragende Innenwandachse x = 7,5 / 18,5 -> x = 5,5 / 20,5 (Spannweiten 5,5 + 5,5 statt 7,5 + 3,5; Statiker zu bestaetigen); PH: Dachdecke spannt in y, TIW nur x = 5,5 / 20,5 (y 9-13) und y = 6,5",
+   "v2: Eltern liegen mittig im Suedband, Ankleide (Abstell) + Bad Eltern + Dusche/WC puffern die Kernwand; PH Ost: Kind 2 -> Ankleide (Kind 2 entfaellt, WNF unveraendert)",
+   "Terrasse PH: PIR lambda 0,022 ist Herstellerwert-Annahme (mit 0,023: U min 0,195); Gefaelle 2 % in der Daemmung, Belag auf Stelzlagern 20-64 mm; Abdichtungsanschluss an den Tueren ueber Entwaesserungsrinne (barrierefreie Ausnahme, ONORM B 7220 zu pruefen)",
+   "Balkone OG1: Kragplatte OK = OKRD OG1 (2,90), Belag-Aufbau 0,17 (Belag 2 + hoehenverstellbare Stelzlager 13 + Abdichtung/Gefaelle 2); Isokorb Typ K, Hersteller und Statik offen",
+   "Lichte Hoehe 2,61 m = 3,10 - 0,20 Fussbodenaufbau - 0,28 Decke - 0,01 Putz; EG: Fussbodenaufbau 0,16 auf Bodenplatte (aufbauten.json BP), Waende EG ab OKRD BP -0,16",
+   "Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf ragt ca. 0,6-1,0 m ueber das Dach (Pruefbericht B7, Annahme)",
+   "Lageplan: oeffentlicher Weg an der OSTGRENZE (Nord-Sued, x = 50-54) ist ANNAHME und vom Auftraggeber zu bestaetigen; Anfahrt aus Norden (rechts abbiegen = nach Westen); Garagenabstand 3 m statt 5 m Annahme (K-BV pruefen)"
+  ]
+ },
+ "EG": {
+  "hoehen": {
+   "okff_m": 0.0,
+   "okrd_m": -0.16,
+   "uk_rohdecke_darueber_m": 2.62,
+   "lichte_hoehe_m": 2.61,
+   "wand_z_von_m": -0.16,
+   "wand_z_bis_m": 2.62,
+   "fussbodenaufbau_m": 0.16
+  },
+  "raeume": [
+   {
+    "id": "K:ST",
+    "name": "Stiegenhaus",
+    "wohnung": "Kern",
+    "typ": "Kern",
+    "nutzung": "Stiegenhaus",
+    "rect": [
+     11,
+     6.5,
+     15,
+     13
+    ],
+    "x0": 11,
+    "y0": 6.5,
+    "x1": 15,
+    "y1": 13,
+    "flaeche_m2": 26.0
+   },
+   {
+    "id": "K:LI",
+    "name": "Lift",
+    "wohnung": "Kern",
+    "typ": "Kern",
+    "nutzung": "Lift",
+    "rect": [
+     13,
+     4,
+     15,
+     6.5
+    ],
+    "x0": 13,
+    "y0": 4,
+    "x1": 15,
+    "y1": 6.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "K:TE",
+    "name": "Technik",
+    "wohnung": "Kern",
+    "typ": "Technik",
+    "nutzung": "Technik",
+    "rect": [
+     11,
+     2.5,
+     13,
+     6.5
+    ],
+    "x0": 11,
+    "y0": 2.5,
+    "x1": 13,
+    "y1": 6.5,
+    "flaeche_m2": 8.0
+   },
+   {
+    "id": "K:SC",
+    "name": "Schacht",
+    "wohnung": "Kern",
+    "typ": "Technik",
+    "nutzung": "Schacht",
+    "rect": [
+     13,
+     2.5,
+     15,
+     4
+    ],
+    "x0": 13,
+    "y0": 2.5,
+    "x1": 15,
+    "y1": 4,
+    "flaeche_m2": 3.0
+   },
+   {
+    "id": "Whg 1:WK",
+    "name": "Wohnküche",
+    "wohnung": "Whg 1",
+    "typ": "Wohnen",
+    "nutzung": "WK",
+    "rect": [
+     0,
+     0,
+     5.5,
+     6.5
+    ],
+    "x0": 0,
+    "y0": 0,
+    "x1": 5.5,
+    "y1": 6.5,
+    "flaeche_m2": 35.75
+   },
+   {
+    "id": "Whg 1:EL",
+    "name": "Eltern",
+    "wohnung": "Whg 1",
+    "typ": "Schlafen",
+    "nutzung": "Schlaf",
+    "rect": [
+     5.5,
+     0,
+     9,
+     6.5
+    ],
+    "x0": 5.5,
+    "y0": 0,
+    "x1": 9,
+    "y1": 6.5,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 1:BE",
+    "name": "Bad Eltern",
+    "wohnung": "Whg 1",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     9,
+     0,
+     11,
+     2.5
+    ],
+    "x0": 9,
+    "y0": 0,
+    "x1": 11,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 1:DW",
+    "name": "Dusche/WC",
+    "wohnung": "Whg 1",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     11,
+     0,
+     13,
+     2.5
+    ],
+    "x0": 11,
+    "y0": 0,
+    "x1": 13,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 1:AK",
+    "name": "Ankleide",
+    "wohnung": "Whg 1",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     9,
+     2.5,
+     11,
+     6.5
+    ],
+    "x0": 9,
+    "y0": 2.5,
+    "x1": 11,
+    "y1": 6.5,
+    "flaeche_m2": 8.0
+   },
+   {
+    "id": "Whg 1:FL",
+    "name": "Flur",
+    "wohnung": "Whg 1",
+    "typ": "Flur",
+    "nutzung": "Flur",
+    "rect": [
+     3.5,
+     6.5,
+     11,
+     7.8
+    ],
+    "x0": 3.5,
+    "y0": 6.5,
+    "x1": 11,
+    "y1": 7.8,
+    "flaeche_m2": 9.75
+   },
+   {
+    "id": "Whg 1:K1",
+    "name": "Kind 1",
+    "wohnung": "Whg 1",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     0,
+     6.5,
+     3.5,
+     13
+    ],
+    "x0": 0,
+    "y0": 6.5,
+    "x1": 3.5,
+    "y1": 13,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 1:B2",
+    "name": "Bad 2",
+    "wohnung": "Whg 1",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     3.5,
+     7.8,
+     5.5,
+     13
+    ],
+    "x0": 3.5,
+    "y0": 7.8,
+    "x1": 5.5,
+    "y1": 13,
+    "flaeche_m2": 10.4
+   },
+   {
+    "id": "Whg 1:HW",
+    "name": "HWR",
+    "wohnung": "Whg 1",
+    "typ": "Abstell",
+    "nutzung": "HWR",
+    "rect": [
+     5.5,
+     7.8,
+     6.8,
+     13
+    ],
+    "x0": 5.5,
+    "y0": 7.8,
+    "x1": 6.8,
+    "y1": 13,
+    "flaeche_m2": 6.76
+   },
+   {
+    "id": "Whg 1:AB",
+    "name": "Abstell",
+    "wohnung": "Whg 1",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     6.8,
+     7.8,
+     8.0,
+     13
+    ],
+    "x0": 6.8,
+    "y0": 7.8,
+    "x1": 8.0,
+    "y1": 13,
+    "flaeche_m2": 6.24
+   },
+   {
+    "id": "Whg 1:K2",
+    "name": "Kind 2",
+    "wohnung": "Whg 1",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     8.0,
+     7.8,
+     11,
+     13
+    ],
+    "x0": 8.0,
+    "y0": 7.8,
+    "x1": 11,
+    "y1": 13,
+    "flaeche_m2": 15.6
+   },
+   {
+    "id": "Whg 2:WK",
+    "name": "Wohnküche",
+    "wohnung": "Whg 2",
+    "typ": "Wohnen",
+    "nutzung": "WK",
+    "rect": [
+     20.5,
+     0,
+     26.0,
+     6.5
+    ],
+    "x0": 20.5,
+    "y0": 0,
+    "x1": 26.0,
+    "y1": 6.5,
+    "flaeche_m2": 35.75
+   },
+   {
+    "id": "Whg 2:EL",
+    "name": "Eltern",
+    "wohnung": "Whg 2",
+    "typ": "Schlafen",
+    "nutzung": "Schlaf",
+    "rect": [
+     17.0,
+     0,
+     20.5,
+     6.5
+    ],
+    "x0": 17.0,
+    "y0": 0,
+    "x1": 20.5,
+    "y1": 6.5,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 2:BE",
+    "name": "Bad Eltern",
+    "wohnung": "Whg 2",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     15.0,
+     0,
+     17.0,
+     2.5
+    ],
+    "x0": 15.0,
+    "y0": 0,
+    "x1": 17.0,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 2:DW",
+    "name": "Dusche/WC",
+    "wohnung": "Whg 2",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     13.0,
+     0,
+     15.0,
+     2.5
+    ],
+    "x0": 13.0,
+    "y0": 0,
+    "x1": 15.0,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 2:AK",
+    "name": "Ankleide",
+    "wohnung": "Whg 2",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     15.0,
+     2.5,
+     17.0,
+     6.5
+    ],
+    "x0": 15.0,
+    "y0": 2.5,
+    "x1": 17.0,
+    "y1": 6.5,
+    "flaeche_m2": 8.0
+   },
+   {
+    "id": "Whg 2:FL",
+    "name": "Flur",
+    "wohnung": "Whg 2",
+    "typ": "Flur",
+    "nutzung": "Flur",
+    "rect": [
+     15.0,
+     6.5,
+     22.5,
+     7.8
+    ],
+    "x0": 15.0,
+    "y0": 6.5,
+    "x1": 22.5,
+    "y1": 7.8,
+    "flaeche_m2": 9.75
+   },
+   {
+    "id": "Whg 2:K1",
+    "name": "Kind 1",
+    "wohnung": "Whg 2",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     22.5,
+     6.5,
+     26.0,
+     13
+    ],
+    "x0": 22.5,
+    "y0": 6.5,
+    "x1": 26.0,
+    "y1": 13,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 2:B2",
+    "name": "Bad 2",
+    "wohnung": "Whg 2",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     20.5,
+     7.8,
+     22.5,
+     13
+    ],
+    "x0": 20.5,
+    "y0": 7.8,
+    "x1": 22.5,
+    "y1": 13,
+    "flaeche_m2": 10.4
+   },
+   {
+    "id": "Whg 2:HW",
+    "name": "HWR",
+    "wohnung": "Whg 2",
+    "typ": "Abstell",
+    "nutzung": "HWR",
+    "rect": [
+     19.2,
+     7.8,
+     20.5,
+     13
+    ],
+    "x0": 19.2,
+    "y0": 7.8,
+    "x1": 20.5,
+    "y1": 13,
+    "flaeche_m2": 6.76
+   },
+   {
+    "id": "Whg 2:AB",
+    "name": "Abstell",
+    "wohnung": "Whg 2",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     18.0,
+     7.8,
+     19.2,
+     13
+    ],
+    "x0": 18.0,
+    "y0": 7.8,
+    "x1": 19.2,
+    "y1": 13,
+    "flaeche_m2": 6.24
+   },
+   {
+    "id": "Whg 2:K2",
+    "name": "Kind 2",
+    "wohnung": "Whg 2",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     15.0,
+     7.8,
+     18.0,
+     13
+    ],
+    "x0": 15.0,
+    "y0": 7.8,
+    "x1": 18.0,
+    "y1": 13,
+    "flaeche_m2": 15.6
+   }
+  ],
+  "waende": [
+   {
+    "id": "W-EG-01",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      0
+     ],
+     [
+      26.0,
+      0
+     ]
+    ],
+    "laenge_m": 26.0,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-02",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      9,
+      2.5
+     ],
+     [
+      11,
+      2.5
+     ]
+    ],
+    "laenge_m": 2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-03",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      15,
+      2.5
+     ],
+     [
+      17.0,
+      2.5
+     ]
+    ],
+    "laenge_m": 2.0,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-04",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      2.5
+     ],
+     [
+      15,
+      2.5
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-05",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      13,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ],
+    "laenge_m": 2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-06",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      6.5
+     ],
+     [
+      11,
+      6.5
+     ]
+    ],
+    "laenge_m": 11,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-07",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      15,
+      6.5
+     ],
+     [
+      26.0,
+      6.5
+     ]
+    ],
+    "laenge_m": 11.0,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-08",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      6.5
+     ],
+     [
+      15,
+      6.5
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-09",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      3.5,
+      7.8
+     ],
+     [
+      11,
+      7.8
+     ]
+    ],
+    "laenge_m": 7.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-10",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      15.0,
+      7.8
+     ],
+     [
+      22.5,
+      7.8
+     ]
+    ],
+    "laenge_m": 7.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-11",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      13
+     ],
+     [
+      26.0,
+      13
+     ]
+    ],
+    "laenge_m": 26.0,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-12",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-13",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      3.5,
+      6.5
+     ],
+     [
+      3.5,
+      13
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-14",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      5.5,
+      0
+     ],
+     [
+      5.5,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-15",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      5.5,
+      7.8
+     ],
+     [
+      5.5,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-16",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      6.8,
+      7.8
+     ],
+     [
+      6.8,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-17",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      8.0,
+      7.8
+     ],
+     [
+      8.0,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-18",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      9,
+      0
+     ],
+     [
+      9,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-19",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      0
+     ],
+     [
+      11,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-20",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      13,
+      0
+     ],
+     [
+      13,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-21",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      15,
+      0
+     ],
+     [
+      15,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-22",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      17.0,
+      0
+     ],
+     [
+      17.0,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-23",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      18.0,
+      7.8
+     ],
+     [
+      18.0,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-24",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      19.2,
+      7.8
+     ],
+     [
+      19.2,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-25",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      20.5,
+      0
+     ],
+     [
+      20.5,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-26",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      20.5,
+      7.8
+     ],
+     [
+      20.5,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-27",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      22.5,
+      6.5
+     ],
+     [
+      22.5,
+      13
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   },
+   {
+    "id": "W-EG-28",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      26.0,
+      0
+     ],
+     [
+      26.0,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": -0.16,
+    "z_bis_m": 2.62
+   }
+  ],
+  "tueren": [
+   {
+    "id": "T-EG-01",
+    "art": "Lift",
+    "verbindung": [
+     "K:LI",
+     "K:ST"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     14.2,
+     6.5
+    ],
+    "breite_m": 1.0,
+    "aufschlag": null
+   },
+   {
+    "id": "T-EG-02",
+    "art": "Tür",
+    "verbindung": [
+     "K:TE",
+     "K:ST"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     12.0,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "K:ST"
+    }
+   },
+   {
+    "id": "T-EG-03",
+    "art": "Tür",
+    "verbindung": [
+     "K:TE",
+     "K:SC"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 13,
+    "position_mitte": [
+     13,
+     3.25
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "K:TE"
+    }
+   },
+   {
+    "id": "T-EG-04",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:WK",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     4.6,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 1:WK"
+    }
+   },
+   {
+    "id": "T-EG-05",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:EL",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     7.25,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 1:EL"
+    }
+   },
+   {
+    "id": "T-EG-06",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:EL",
+     "Whg 1:BE"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     9,
+     1.85
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem y (Nord)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 1:BE"
+    }
+   },
+   {
+    "id": "T-EG-07",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:BE",
+     "Whg 1:DW"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 11,
+    "position_mitte": [
+     11,
+     1.25
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 1:DW"
+    }
+   },
+   {
+    "id": "T-EG-08",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:EL",
+     "Whg 1:AK"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     9,
+     4.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 1:AK"
+    }
+   },
+   {
+    "id": "T-EG-09",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:FL",
+     "Whg 1:K1"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 3.5,
+    "position_mitte": [
+     3.5,
+     7.15
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 1:K1"
+    }
+   },
+   {
+    "id": "T-EG-10",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:B2",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     4.5,
+     7.8
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 1:B2"
+    }
+   },
+   {
+    "id": "T-EG-11",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:HW",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     6.15,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 1:HW"
+    }
+   },
+   {
+    "id": "T-EG-12",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:AB",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     7.4,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 1:AB"
+    }
+   },
+   {
+    "id": "T-EG-13",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 1:K2",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     9.6,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 1:K2"
+    }
+   },
+   {
+    "id": "T-EG-14",
+    "art": "Wohnungstür",
+    "verbindung": [
+     "K:ST",
+     "Whg 1:FL"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 11,
+    "position_mitte": [
+     11,
+     7.15
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 1:FL"
+    }
+   },
+   {
+    "id": "T-EG-15",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:WK",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     21.4,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 2:WK"
+    }
+   },
+   {
+    "id": "T-EG-16",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:EL",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     18.75,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 2:EL"
+    }
+   },
+   {
+    "id": "T-EG-17",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:EL",
+     "Whg 2:BE"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 17.0,
+    "position_mitte": [
+     17.0,
+     1.85
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem y (Nord)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 2:BE"
+    }
+   },
+   {
+    "id": "T-EG-18",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:BE",
+     "Whg 2:DW"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 15.0,
+    "position_mitte": [
+     15.0,
+     1.25
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 2:DW"
+    }
+   },
+   {
+    "id": "T-EG-19",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:EL",
+     "Whg 2:AK"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 17.0,
+    "position_mitte": [
+     17.0,
+     4.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 2:AK"
+    }
+   },
+   {
+    "id": "T-EG-20",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:FL",
+     "Whg 2:K1"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 22.5,
+    "position_mitte": [
+     22.5,
+     7.15
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 2:K1"
+    }
+   },
+   {
+    "id": "T-EG-21",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:B2",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     21.5,
+     7.8
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 2:B2"
+    }
+   },
+   {
+    "id": "T-EG-22",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:HW",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     19.85,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 2:HW"
+    }
+   },
+   {
+    "id": "T-EG-23",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:AB",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     18.6,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 2:AB"
+    }
+   },
+   {
+    "id": "T-EG-24",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 2:K2",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     16.4,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 2:K2"
+    }
+   },
+   {
+    "id": "T-EG-25",
+    "art": "Wohnungstür",
+    "verbindung": [
+     "K:ST",
+     "Whg 2:FL"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 15,
+    "position_mitte": [
+     15,
+     7.15
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 2:FL"
+    }
+   },
+   {
+    "id": "T-EG-26",
+    "art": "Haustür",
+    "verbindung": [
+     "K:ST",
+     "AUSSEN"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 13,
+    "position_mitte": [
+     14.3,
+     13
+    ],
+    "breite_m": 1.2,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "K:ST"
+    }
+   }
+  ],
+  "fenster": [
+   {
+    "id": "F-EG-01",
+    "raum": "K:ST",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 11.4,
+    "position_bis": 13.3,
+    "breite_m": 1.9,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-02",
+    "raum": "Whg 1:WK",
+    "wand": "Süd",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 3.0,
+    "breite_m": 2.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-03",
+    "raum": "Whg 1:WK",
+    "wand": "Süd",
+    "art": "FT",
+    "position_von": 3.5,
+    "position_bis": 5.1,
+    "breite_m": 1.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.2,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-04",
+    "raum": "Whg 1:WK",
+    "wand": "West",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 5.9,
+    "breite_m": 5.5,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-EG-05",
+    "raum": "Whg 1:EL",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 6.1,
+    "position_bis": 8.5,
+    "breite_m": 2.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-06",
+    "raum": "Whg 1:BE",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 9.4,
+    "position_bis": 10.6,
+    "breite_m": 1.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-07",
+    "raum": "Whg 1:DW",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 11.5,
+    "position_bis": 12.5,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-08",
+    "raum": "Whg 1:K1",
+    "wand": "West",
+    "art": "F",
+    "position_von": 8.5,
+    "position_bis": 11.5,
+    "breite_m": 3.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-EG-09",
+    "raum": "Whg 1:K1",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 0.7,
+    "position_bis": 3.0,
+    "breite_m": 2.3,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-10",
+    "raum": "Whg 1:B2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 4.0,
+    "position_bis": 5.0,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-11",
+    "raum": "Whg 1:K2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 8.4,
+    "position_bis": 10.6,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-12",
+    "raum": "Whg 2:WK",
+    "wand": "Süd",
+    "art": "EV",
+    "position_von": 23.0,
+    "position_bis": 25.6,
+    "breite_m": 2.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-13",
+    "raum": "Whg 2:WK",
+    "wand": "Süd",
+    "art": "FT",
+    "position_von": 20.9,
+    "position_bis": 22.5,
+    "breite_m": 1.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.2,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-14",
+    "raum": "Whg 2:WK",
+    "wand": "Ost",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 5.9,
+    "breite_m": 5.5,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 26.0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-EG-15",
+    "raum": "Whg 2:EL",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 17.5,
+    "position_bis": 19.9,
+    "breite_m": 2.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-16",
+    "raum": "Whg 2:BE",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 15.4,
+    "position_bis": 16.6,
+    "breite_m": 1.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-17",
+    "raum": "Whg 2:DW",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 13.5,
+    "position_bis": 14.5,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-18",
+    "raum": "Whg 2:K1",
+    "wand": "Ost",
+    "art": "F",
+    "position_von": 8.5,
+    "position_bis": 11.5,
+    "breite_m": 3.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 26.0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-EG-19",
+    "raum": "Whg 2:K1",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 23.0,
+    "position_bis": 25.3,
+    "breite_m": 2.3,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-20",
+    "raum": "Whg 2:B2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 21.0,
+    "position_bis": 22.0,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-EG-21",
+    "raum": "Whg 2:K2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 15.4,
+    "position_bis": 17.6,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   }
+  ],
+  "balkone_terrassen": [
+   {
+    "id": "B-EG-1",
+    "name": "Terrasse auf Gelände",
+    "wohnung": "Whg 1",
+    "typ": "Balkon/Terrasse",
+    "rect": [
+     0,
+     -2.2,
+     11,
+     0
+    ],
+    "flaeche_m2": 24.2,
+    "in_bgf": false,
+    "auf_gelaende": true,
+    "belag_ok_m": -0.03,
+    "unter_balkon_lichte_hoehe_m": 2.73,
+    "hinweis": "Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70"
+   },
+   {
+    "id": "B-EG-2",
+    "name": "Terrasse auf Gelände",
+    "wohnung": "Whg 2",
+    "typ": "Balkon/Terrasse",
+    "rect": [
+     15,
+     -2.2,
+     26,
+     0
+    ],
+    "flaeche_m2": 24.2,
+    "in_bgf": false,
+    "auf_gelaende": true,
+    "belag_ok_m": -0.03,
+    "unter_balkon_lichte_hoehe_m": 2.73,
+    "hinweis": "Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70"
+   }
+  ],
+  "moebel": [
+   {
+    "art": "Küche",
+    "raum": "Whg 1:WK",
+    "rect": [
+     0.3,
+     5.85,
+     3.7,
+     6.42
+    ]
+   },
+   {
+    "art": "Insel",
+    "raum": "Whg 1:WK",
+    "rect": [
+     0.9,
+     3.9,
+     3.1,
+     4.7
+    ]
+   },
+   {
+    "art": "Sofa",
+    "raum": "Whg 1:WK",
+    "rect": [
+     0.5,
+     1.3,
+     3.1,
+     2.2
+    ]
+   },
+   {
+    "art": "Couchtisch",
+    "raum": "Whg 1:WK",
+    "rect": [
+     1.1,
+     0.45,
+     2.5,
+     0.95
+    ]
+   },
+   {
+    "art": "Esstisch",
+    "raum": "Whg 1:WK",
+    "rect": [
+     3.9,
+     1.3,
+     4.9,
+     3.7
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 1:EL",
+    "rect": [
+     6.4,
+     2.2,
+     8.4,
+     4.0
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 1:EL",
+    "rect": [
+     5.62,
+     2.9,
+     6.22,
+     5.3
+    ]
+   },
+   {
+    "art": "Kommode",
+    "raum": "Whg 1:EL",
+    "rect": [
+     7.7,
+     5.7,
+     8.9,
+     6.3
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 1:BE",
+    "rect": [
+     9.2,
+     0.1,
+     10.9,
+     0.85
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 1:BE",
+    "rect": [
+     10.1,
+     1.75,
+     10.8,
+     2.35
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 1:DW",
+    "rect": [
+     12.0,
+     0.1,
+     12.88,
+     1.0
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 1:DW",
+    "rect": [
+     12.35,
+     1.5,
+     12.85,
+     2.3
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 1:DW",
+    "rect": [
+     11.25,
+     1.85,
+     11.85,
+     2.35
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 1:AK",
+    "rect": [
+     10.35,
+     3.0,
+     10.85,
+     6.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 1:AK",
+    "rect": [
+     9.2,
+     5.2,
+     9.7,
+     6.1
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 1:K1",
+    "rect": [
+     0.4,
+     10.9,
+     1.3,
+     12.9
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 1:K1",
+    "rect": [
+     1.7,
+     12.3,
+     3.1,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 1:K1",
+    "rect": [
+     2.85,
+     8.3,
+     3.4,
+     10.5
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 1:B2",
+    "rect": [
+     4.85,
+     8.9,
+     5.4,
+     9.7
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 1:B2",
+    "rect": [
+     4.8,
+     10.1,
+     5.4,
+     10.7
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 1:B2",
+    "rect": [
+     3.6,
+     9.6,
+     4.35,
+     11.3
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 1:B2",
+    "rect": [
+     3.6,
+     11.9,
+     4.5,
+     12.8
+    ]
+   },
+   {
+    "art": "Waschmaschine",
+    "raum": "Whg 1:HW",
+    "rect": [
+     5.65,
+     11.9,
+     6.25,
+     12.5
+    ]
+   },
+   {
+    "art": "Trockner",
+    "raum": "Whg 1:HW",
+    "rect": [
+     5.65,
+     11.25,
+     6.25,
+     11.85
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 1:HW",
+    "rect": [
+     6.4,
+     8.9,
+     6.7,
+     11.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 1:AB",
+    "rect": [
+     7.4,
+     9.0,
+     7.95,
+     12.8
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 1:K2",
+    "rect": [
+     9.9,
+     10.4,
+     10.8,
+     12.4
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 1:K2",
+    "rect": [
+     8.2,
+     12.3,
+     9.5,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 1:K2",
+    "rect": [
+     8.15,
+     8.3,
+     8.75,
+     10.3
+    ]
+   },
+   {
+    "art": "Küche",
+    "raum": "Whg 2:WK",
+    "rect": [
+     22.3,
+     5.85,
+     25.7,
+     6.42
+    ]
+   },
+   {
+    "art": "Insel",
+    "raum": "Whg 2:WK",
+    "rect": [
+     22.9,
+     3.9,
+     25.1,
+     4.7
+    ]
+   },
+   {
+    "art": "Sofa",
+    "raum": "Whg 2:WK",
+    "rect": [
+     22.9,
+     1.3,
+     25.5,
+     2.2
+    ]
+   },
+   {
+    "art": "Couchtisch",
+    "raum": "Whg 2:WK",
+    "rect": [
+     23.5,
+     0.45,
+     24.9,
+     0.95
+    ]
+   },
+   {
+    "art": "Esstisch",
+    "raum": "Whg 2:WK",
+    "rect": [
+     21.1,
+     1.3,
+     22.1,
+     3.7
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 2:EL",
+    "rect": [
+     17.6,
+     2.2,
+     19.6,
+     4.0
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 2:EL",
+    "rect": [
+     19.78,
+     2.9,
+     20.38,
+     5.3
+    ]
+   },
+   {
+    "art": "Kommode",
+    "raum": "Whg 2:EL",
+    "rect": [
+     17.1,
+     5.7,
+     18.3,
+     6.3
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 2:BE",
+    "rect": [
+     15.1,
+     0.1,
+     16.8,
+     0.85
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 2:BE",
+    "rect": [
+     15.2,
+     1.75,
+     15.9,
+     2.35
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 2:DW",
+    "rect": [
+     13.12,
+     0.1,
+     14.0,
+     1.0
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 2:DW",
+    "rect": [
+     13.15,
+     1.5,
+     13.65,
+     2.3
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 2:DW",
+    "rect": [
+     14.15,
+     1.85,
+     14.75,
+     2.35
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 2:AK",
+    "rect": [
+     15.15,
+     3.0,
+     15.65,
+     6.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 2:AK",
+    "rect": [
+     16.3,
+     5.2,
+     16.8,
+     6.1
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 2:K1",
+    "rect": [
+     24.7,
+     10.9,
+     25.6,
+     12.9
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 2:K1",
+    "rect": [
+     22.9,
+     12.3,
+     24.3,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 2:K1",
+    "rect": [
+     22.6,
+     8.3,
+     23.15,
+     10.5
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 2:B2",
+    "rect": [
+     20.6,
+     8.9,
+     21.15,
+     9.7
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 2:B2",
+    "rect": [
+     20.6,
+     10.1,
+     21.2,
+     10.7
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 2:B2",
+    "rect": [
+     21.65,
+     9.6,
+     22.4,
+     11.3
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 2:B2",
+    "rect": [
+     21.5,
+     11.9,
+     22.4,
+     12.8
+    ]
+   },
+   {
+    "art": "Waschmaschine",
+    "raum": "Whg 2:HW",
+    "rect": [
+     19.75,
+     11.9,
+     20.35,
+     12.5
+    ]
+   },
+   {
+    "art": "Trockner",
+    "raum": "Whg 2:HW",
+    "rect": [
+     19.75,
+     11.25,
+     20.35,
+     11.85
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 2:HW",
+    "rect": [
+     19.3,
+     8.9,
+     19.6,
+     11.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 2:AB",
+    "rect": [
+     18.05,
+     9.0,
+     18.6,
+     12.8
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 2:K2",
+    "rect": [
+     15.2,
+     10.4,
+     16.1,
+     12.4
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 2:K2",
+    "rect": [
+     16.5,
+     12.3,
+     17.8,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 2:K2",
+    "rect": [
+     17.25,
+     8.3,
+     17.85,
+     10.3
+    ]
+   }
+  ]
+ },
+ "OG1": {
+  "hoehen": {
+   "okff_m": 3.1,
+   "okrd_m": 2.9,
+   "uk_rohdecke_darueber_m": 5.72,
+   "lichte_hoehe_m": 2.61,
+   "wand_z_von_m": 2.9,
+   "wand_z_bis_m": 5.72,
+   "fussbodenaufbau_m": 0.2
+  },
+  "raeume": [
+   {
+    "id": "K:ST",
+    "name": "Stiegenhaus",
+    "wohnung": "Kern",
+    "typ": "Kern",
+    "nutzung": "Stiegenhaus",
+    "rect": [
+     11,
+     6.5,
+     15,
+     13
+    ],
+    "x0": 11,
+    "y0": 6.5,
+    "x1": 15,
+    "y1": 13,
+    "flaeche_m2": 26.0
+   },
+   {
+    "id": "K:LI",
+    "name": "Lift",
+    "wohnung": "Kern",
+    "typ": "Kern",
+    "nutzung": "Lift",
+    "rect": [
+     13,
+     4,
+     15,
+     6.5
+    ],
+    "x0": 13,
+    "y0": 4,
+    "x1": 15,
+    "y1": 6.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "K:TE",
+    "name": "Technik",
+    "wohnung": "Kern",
+    "typ": "Technik",
+    "nutzung": "Technik",
+    "rect": [
+     11,
+     2.5,
+     13,
+     6.5
+    ],
+    "x0": 11,
+    "y0": 2.5,
+    "x1": 13,
+    "y1": 6.5,
+    "flaeche_m2": 8.0
+   },
+   {
+    "id": "K:SC",
+    "name": "Schacht",
+    "wohnung": "Kern",
+    "typ": "Technik",
+    "nutzung": "Schacht",
+    "rect": [
+     13,
+     2.5,
+     15,
+     4
+    ],
+    "x0": 13,
+    "y0": 2.5,
+    "x1": 15,
+    "y1": 4,
+    "flaeche_m2": 3.0
+   },
+   {
+    "id": "Whg 3:WK",
+    "name": "Wohnküche",
+    "wohnung": "Whg 3",
+    "typ": "Wohnen",
+    "nutzung": "WK",
+    "rect": [
+     0,
+     0,
+     5.5,
+     6.5
+    ],
+    "x0": 0,
+    "y0": 0,
+    "x1": 5.5,
+    "y1": 6.5,
+    "flaeche_m2": 35.75
+   },
+   {
+    "id": "Whg 3:EL",
+    "name": "Eltern",
+    "wohnung": "Whg 3",
+    "typ": "Schlafen",
+    "nutzung": "Schlaf",
+    "rect": [
+     5.5,
+     0,
+     9,
+     6.5
+    ],
+    "x0": 5.5,
+    "y0": 0,
+    "x1": 9,
+    "y1": 6.5,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 3:BE",
+    "name": "Bad Eltern",
+    "wohnung": "Whg 3",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     9,
+     0,
+     11,
+     2.5
+    ],
+    "x0": 9,
+    "y0": 0,
+    "x1": 11,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 3:DW",
+    "name": "Dusche/WC",
+    "wohnung": "Whg 3",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     11,
+     0,
+     13,
+     2.5
+    ],
+    "x0": 11,
+    "y0": 0,
+    "x1": 13,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 3:AK",
+    "name": "Ankleide",
+    "wohnung": "Whg 3",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     9,
+     2.5,
+     11,
+     6.5
+    ],
+    "x0": 9,
+    "y0": 2.5,
+    "x1": 11,
+    "y1": 6.5,
+    "flaeche_m2": 8.0
+   },
+   {
+    "id": "Whg 3:FL",
+    "name": "Flur",
+    "wohnung": "Whg 3",
+    "typ": "Flur",
+    "nutzung": "Flur",
+    "rect": [
+     3.5,
+     6.5,
+     11,
+     7.8
+    ],
+    "x0": 3.5,
+    "y0": 6.5,
+    "x1": 11,
+    "y1": 7.8,
+    "flaeche_m2": 9.75
+   },
+   {
+    "id": "Whg 3:K1",
+    "name": "Kind 1",
+    "wohnung": "Whg 3",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     0,
+     6.5,
+     3.5,
+     13
+    ],
+    "x0": 0,
+    "y0": 6.5,
+    "x1": 3.5,
+    "y1": 13,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 3:B2",
+    "name": "Bad 2",
+    "wohnung": "Whg 3",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     3.5,
+     7.8,
+     5.5,
+     13
+    ],
+    "x0": 3.5,
+    "y0": 7.8,
+    "x1": 5.5,
+    "y1": 13,
+    "flaeche_m2": 10.4
+   },
+   {
+    "id": "Whg 3:HW",
+    "name": "HWR",
+    "wohnung": "Whg 3",
+    "typ": "Abstell",
+    "nutzung": "HWR",
+    "rect": [
+     5.5,
+     7.8,
+     6.8,
+     13
+    ],
+    "x0": 5.5,
+    "y0": 7.8,
+    "x1": 6.8,
+    "y1": 13,
+    "flaeche_m2": 6.76
+   },
+   {
+    "id": "Whg 3:AB",
+    "name": "Abstell",
+    "wohnung": "Whg 3",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     6.8,
+     7.8,
+     8.0,
+     13
+    ],
+    "x0": 6.8,
+    "y0": 7.8,
+    "x1": 8.0,
+    "y1": 13,
+    "flaeche_m2": 6.24
+   },
+   {
+    "id": "Whg 3:K2",
+    "name": "Kind 2",
+    "wohnung": "Whg 3",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     8.0,
+     7.8,
+     11,
+     13
+    ],
+    "x0": 8.0,
+    "y0": 7.8,
+    "x1": 11,
+    "y1": 13,
+    "flaeche_m2": 15.6
+   },
+   {
+    "id": "Whg 4:WK",
+    "name": "Wohnküche",
+    "wohnung": "Whg 4",
+    "typ": "Wohnen",
+    "nutzung": "WK",
+    "rect": [
+     20.5,
+     0,
+     26.0,
+     6.5
+    ],
+    "x0": 20.5,
+    "y0": 0,
+    "x1": 26.0,
+    "y1": 6.5,
+    "flaeche_m2": 35.75
+   },
+   {
+    "id": "Whg 4:EL",
+    "name": "Eltern",
+    "wohnung": "Whg 4",
+    "typ": "Schlafen",
+    "nutzung": "Schlaf",
+    "rect": [
+     17.0,
+     0,
+     20.5,
+     6.5
+    ],
+    "x0": 17.0,
+    "y0": 0,
+    "x1": 20.5,
+    "y1": 6.5,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 4:BE",
+    "name": "Bad Eltern",
+    "wohnung": "Whg 4",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     15.0,
+     0,
+     17.0,
+     2.5
+    ],
+    "x0": 15.0,
+    "y0": 0,
+    "x1": 17.0,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 4:DW",
+    "name": "Dusche/WC",
+    "wohnung": "Whg 4",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     13.0,
+     0,
+     15.0,
+     2.5
+    ],
+    "x0": 13.0,
+    "y0": 0,
+    "x1": 15.0,
+    "y1": 2.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "Whg 4:AK",
+    "name": "Ankleide",
+    "wohnung": "Whg 4",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     15.0,
+     2.5,
+     17.0,
+     6.5
+    ],
+    "x0": 15.0,
+    "y0": 2.5,
+    "x1": 17.0,
+    "y1": 6.5,
+    "flaeche_m2": 8.0
+   },
+   {
+    "id": "Whg 4:FL",
+    "name": "Flur",
+    "wohnung": "Whg 4",
+    "typ": "Flur",
+    "nutzung": "Flur",
+    "rect": [
+     15.0,
+     6.5,
+     22.5,
+     7.8
+    ],
+    "x0": 15.0,
+    "y0": 6.5,
+    "x1": 22.5,
+    "y1": 7.8,
+    "flaeche_m2": 9.75
+   },
+   {
+    "id": "Whg 4:K1",
+    "name": "Kind 1",
+    "wohnung": "Whg 4",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     22.5,
+     6.5,
+     26.0,
+     13
+    ],
+    "x0": 22.5,
+    "y0": 6.5,
+    "x1": 26.0,
+    "y1": 13,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "Whg 4:B2",
+    "name": "Bad 2",
+    "wohnung": "Whg 4",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     20.5,
+     7.8,
+     22.5,
+     13
+    ],
+    "x0": 20.5,
+    "y0": 7.8,
+    "x1": 22.5,
+    "y1": 13,
+    "flaeche_m2": 10.4
+   },
+   {
+    "id": "Whg 4:HW",
+    "name": "HWR",
+    "wohnung": "Whg 4",
+    "typ": "Abstell",
+    "nutzung": "HWR",
+    "rect": [
+     19.2,
+     7.8,
+     20.5,
+     13
+    ],
+    "x0": 19.2,
+    "y0": 7.8,
+    "x1": 20.5,
+    "y1": 13,
+    "flaeche_m2": 6.76
+   },
+   {
+    "id": "Whg 4:AB",
+    "name": "Abstell",
+    "wohnung": "Whg 4",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     18.0,
+     7.8,
+     19.2,
+     13
+    ],
+    "x0": 18.0,
+    "y0": 7.8,
+    "x1": 19.2,
+    "y1": 13,
+    "flaeche_m2": 6.24
+   },
+   {
+    "id": "Whg 4:K2",
+    "name": "Kind 2",
+    "wohnung": "Whg 4",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     15.0,
+     7.8,
+     18.0,
+     13
+    ],
+    "x0": 15.0,
+    "y0": 7.8,
+    "x1": 18.0,
+    "y1": 13,
+    "flaeche_m2": 15.6
+   }
+  ],
+  "waende": [
+   {
+    "id": "W-OG1-01",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      0
+     ],
+     [
+      26.0,
+      0
+     ]
+    ],
+    "laenge_m": 26.0,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-02",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      9,
+      2.5
+     ],
+     [
+      11,
+      2.5
+     ]
+    ],
+    "laenge_m": 2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-03",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      15,
+      2.5
+     ],
+     [
+      17.0,
+      2.5
+     ]
+    ],
+    "laenge_m": 2.0,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-04",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      2.5
+     ],
+     [
+      15,
+      2.5
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-05",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      13,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ],
+    "laenge_m": 2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-06",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      6.5
+     ],
+     [
+      11,
+      6.5
+     ]
+    ],
+    "laenge_m": 11,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-07",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      15,
+      6.5
+     ],
+     [
+      26.0,
+      6.5
+     ]
+    ],
+    "laenge_m": 11.0,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-08",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      6.5
+     ],
+     [
+      15,
+      6.5
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-09",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      3.5,
+      7.8
+     ],
+     [
+      11,
+      7.8
+     ]
+    ],
+    "laenge_m": 7.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-10",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      15.0,
+      7.8
+     ],
+     [
+      22.5,
+      7.8
+     ]
+    ],
+    "laenge_m": 7.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-11",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      13
+     ],
+     [
+      26.0,
+      13
+     ]
+    ],
+    "laenge_m": 26.0,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-12",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-13",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      3.5,
+      6.5
+     ],
+     [
+      3.5,
+      13
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-14",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      5.5,
+      0
+     ],
+     [
+      5.5,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-15",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      5.5,
+      7.8
+     ],
+     [
+      5.5,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-16",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      6.8,
+      7.8
+     ],
+     [
+      6.8,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-17",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      8.0,
+      7.8
+     ],
+     [
+      8.0,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-18",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      9,
+      0
+     ],
+     [
+      9,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-19",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      0
+     ],
+     [
+      11,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-20",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      13,
+      0
+     ],
+     [
+      13,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-21",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      15,
+      0
+     ],
+     [
+      15,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-22",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      17.0,
+      0
+     ],
+     [
+      17.0,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-23",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      18.0,
+      7.8
+     ],
+     [
+      18.0,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-24",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      19.2,
+      7.8
+     ],
+     [
+      19.2,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-25",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      20.5,
+      0
+     ],
+     [
+      20.5,
+      6.5
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-26",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      20.5,
+      7.8
+     ],
+     [
+      20.5,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-27",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      22.5,
+      6.5
+     ],
+     [
+      22.5,
+      13
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   },
+   {
+    "id": "W-OG1-28",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      26.0,
+      0
+     ],
+     [
+      26.0,
+      13
+     ]
+    ],
+    "laenge_m": 13,
+    "vorsatzschale": false,
+    "z_von_m": 2.9,
+    "z_bis_m": 5.72
+   }
+  ],
+  "tueren": [
+   {
+    "id": "T-OG1-01",
+    "art": "Lift",
+    "verbindung": [
+     "K:LI",
+     "K:ST"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     14.2,
+     6.5
+    ],
+    "breite_m": 1.0,
+    "aufschlag": null
+   },
+   {
+    "id": "T-OG1-02",
+    "art": "Tür",
+    "verbindung": [
+     "K:TE",
+     "K:ST"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     12.0,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "K:ST"
+    }
+   },
+   {
+    "id": "T-OG1-03",
+    "art": "Tür",
+    "verbindung": [
+     "K:TE",
+     "K:SC"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 13,
+    "position_mitte": [
+     13,
+     3.25
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "K:TE"
+    }
+   },
+   {
+    "id": "T-OG1-04",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:WK",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     4.6,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 3:WK"
+    }
+   },
+   {
+    "id": "T-OG1-05",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:EL",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     7.25,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 3:EL"
+    }
+   },
+   {
+    "id": "T-OG1-06",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:EL",
+     "Whg 3:BE"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     9,
+     1.85
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem y (Nord)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 3:BE"
+    }
+   },
+   {
+    "id": "T-OG1-07",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:BE",
+     "Whg 3:DW"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 11,
+    "position_mitte": [
+     11,
+     1.25
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 3:DW"
+    }
+   },
+   {
+    "id": "T-OG1-08",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:EL",
+     "Whg 3:AK"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     9,
+     4.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 3:AK"
+    }
+   },
+   {
+    "id": "T-OG1-09",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:FL",
+     "Whg 3:K1"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 3.5,
+    "position_mitte": [
+     3.5,
+     7.15
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 3:K1"
+    }
+   },
+   {
+    "id": "T-OG1-10",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:B2",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     4.5,
+     7.8
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 3:B2"
+    }
+   },
+   {
+    "id": "T-OG1-11",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:HW",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     6.15,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 3:HW"
+    }
+   },
+   {
+    "id": "T-OG1-12",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:AB",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     7.4,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 3:AB"
+    }
+   },
+   {
+    "id": "T-OG1-13",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 3:K2",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     9.6,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 3:K2"
+    }
+   },
+   {
+    "id": "T-OG1-14",
+    "art": "Wohnungstür",
+    "verbindung": [
+     "K:ST",
+     "Whg 3:FL"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 11,
+    "position_mitte": [
+     11,
+     7.15
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 3:FL"
+    }
+   },
+   {
+    "id": "T-OG1-15",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:WK",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     21.4,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 4:WK"
+    }
+   },
+   {
+    "id": "T-OG1-16",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:EL",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     18.75,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "Whg 4:EL"
+    }
+   },
+   {
+    "id": "T-OG1-17",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:EL",
+     "Whg 4:BE"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 17.0,
+    "position_mitte": [
+     17.0,
+     1.85
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem y (Nord)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 4:BE"
+    }
+   },
+   {
+    "id": "T-OG1-18",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:BE",
+     "Whg 4:DW"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 15.0,
+    "position_mitte": [
+     15.0,
+     1.25
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 4:DW"
+    }
+   },
+   {
+    "id": "T-OG1-19",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:EL",
+     "Whg 4:AK"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 17.0,
+    "position_mitte": [
+     17.0,
+     4.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "Whg 4:AK"
+    }
+   },
+   {
+    "id": "T-OG1-20",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:FL",
+     "Whg 4:K1"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 22.5,
+    "position_mitte": [
+     22.5,
+     7.15
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 4:K1"
+    }
+   },
+   {
+    "id": "T-OG1-21",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:B2",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     21.5,
+     7.8
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 4:B2"
+    }
+   },
+   {
+    "id": "T-OG1-22",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:HW",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     19.85,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 4:HW"
+    }
+   },
+   {
+    "id": "T-OG1-23",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:AB",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     18.6,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 4:AB"
+    }
+   },
+   {
+    "id": "T-OG1-24",
+    "art": "Tür",
+    "verbindung": [
+     "Whg 4:K2",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     16.4,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "Whg 4:K2"
+    }
+   },
+   {
+    "id": "T-OG1-25",
+    "art": "Wohnungstür",
+    "verbindung": [
+     "K:ST",
+     "Whg 4:FL"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 15,
+    "position_mitte": [
+     15,
+     7.15
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "Whg 4:FL"
+    }
+   }
+  ],
+  "fenster": [
+   {
+    "id": "F-OG1-01",
+    "raum": "K:ST",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 11.4,
+    "position_bis": 13.3,
+    "breite_m": 1.9,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-02",
+    "raum": "Whg 3:WK",
+    "wand": "Süd",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 3.0,
+    "breite_m": 2.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-03",
+    "raum": "Whg 3:WK",
+    "wand": "Süd",
+    "art": "FT",
+    "position_von": 3.5,
+    "position_bis": 5.1,
+    "breite_m": 1.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.2,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-04",
+    "raum": "Whg 3:WK",
+    "wand": "West",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 5.9,
+    "breite_m": 5.5,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-OG1-05",
+    "raum": "Whg 3:EL",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 6.1,
+    "position_bis": 8.5,
+    "breite_m": 2.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-06",
+    "raum": "Whg 3:BE",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 9.4,
+    "position_bis": 10.6,
+    "breite_m": 1.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-07",
+    "raum": "Whg 3:DW",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 11.5,
+    "position_bis": 12.5,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-08",
+    "raum": "Whg 3:K1",
+    "wand": "West",
+    "art": "F",
+    "position_von": 8.5,
+    "position_bis": 11.5,
+    "breite_m": 3.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-OG1-09",
+    "raum": "Whg 3:K1",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 0.7,
+    "position_bis": 3.0,
+    "breite_m": 2.3,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-10",
+    "raum": "Whg 3:B2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 4.0,
+    "position_bis": 5.0,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-11",
+    "raum": "Whg 3:K2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 8.4,
+    "position_bis": 10.6,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-12",
+    "raum": "Whg 4:WK",
+    "wand": "Süd",
+    "art": "EV",
+    "position_von": 23.0,
+    "position_bis": 25.6,
+    "breite_m": 2.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-13",
+    "raum": "Whg 4:WK",
+    "wand": "Süd",
+    "art": "FT",
+    "position_von": 20.9,
+    "position_bis": 22.5,
+    "breite_m": 1.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.2,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-14",
+    "raum": "Whg 4:WK",
+    "wand": "Ost",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 5.9,
+    "breite_m": 5.5,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 26.0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-OG1-15",
+    "raum": "Whg 4:EL",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 17.5,
+    "position_bis": 19.9,
+    "breite_m": 2.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-16",
+    "raum": "Whg 4:BE",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 15.4,
+    "position_bis": 16.6,
+    "breite_m": 1.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-17",
+    "raum": "Whg 4:DW",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 13.5,
+    "position_bis": 14.5,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-18",
+    "raum": "Whg 4:K1",
+    "wand": "Ost",
+    "art": "F",
+    "position_von": 8.5,
+    "position_bis": 11.5,
+    "breite_m": 3.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 26.0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-OG1-19",
+    "raum": "Whg 4:K1",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 23.0,
+    "position_bis": 25.3,
+    "breite_m": 2.3,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-20",
+    "raum": "Whg 4:B2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 21.0,
+    "position_bis": 22.0,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-OG1-21",
+    "raum": "Whg 4:K2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 15.4,
+    "position_bis": 17.6,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   }
+  ],
+  "balkone_terrassen": [
+   {
+    "id": "B-OG1-1",
+    "name": "Balkon (auskragend)",
+    "wohnung": "Whg 3",
+    "typ": "Balkon/Terrasse",
+    "rect": [
+     0,
+     -2.2,
+     11,
+     0
+    ],
+    "flaeche_m2": 24.2,
+    "in_bgf": false,
+    "kragplatte_cm": 20,
+    "thermisch_getrennt": true,
+    "isokorb_typ": "K (Annahme, Hersteller offen)",
+    "kragplatte_ok_m": 2.9,
+    "kragplatte_uk_m": 2.7,
+    "belag_aufbau_m": 0.17,
+    "belag_ok_m": 3.07,
+    "belag_unter_okff_cm": 3.0,
+    "gelaender_m": 1.0,
+    "gelaender_ok_m": 4.07,
+    "tiefe_m": 2.2,
+    "breite_m": 11.0
+   },
+   {
+    "id": "B-OG1-2",
+    "name": "Balkon (auskragend)",
+    "wohnung": "Whg 4",
+    "typ": "Balkon/Terrasse",
+    "rect": [
+     15,
+     -2.2,
+     26,
+     0
+    ],
+    "flaeche_m2": 24.2,
+    "in_bgf": false,
+    "kragplatte_cm": 20,
+    "thermisch_getrennt": true,
+    "isokorb_typ": "K (Annahme, Hersteller offen)",
+    "kragplatte_ok_m": 2.9,
+    "kragplatte_uk_m": 2.7,
+    "belag_aufbau_m": 0.17,
+    "belag_ok_m": 3.07,
+    "belag_unter_okff_cm": 3.0,
+    "gelaender_m": 1.0,
+    "gelaender_ok_m": 4.07,
+    "tiefe_m": 2.2,
+    "breite_m": 11.0
+   }
+  ],
+  "moebel": [
+   {
+    "art": "Küche",
+    "raum": "Whg 3:WK",
+    "rect": [
+     0.3,
+     5.85,
+     3.7,
+     6.42
+    ]
+   },
+   {
+    "art": "Insel",
+    "raum": "Whg 3:WK",
+    "rect": [
+     0.9,
+     3.9,
+     3.1,
+     4.7
+    ]
+   },
+   {
+    "art": "Sofa",
+    "raum": "Whg 3:WK",
+    "rect": [
+     0.5,
+     1.3,
+     3.1,
+     2.2
+    ]
+   },
+   {
+    "art": "Couchtisch",
+    "raum": "Whg 3:WK",
+    "rect": [
+     1.1,
+     0.45,
+     2.5,
+     0.95
+    ]
+   },
+   {
+    "art": "Esstisch",
+    "raum": "Whg 3:WK",
+    "rect": [
+     3.9,
+     1.3,
+     4.9,
+     3.7
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 3:EL",
+    "rect": [
+     6.4,
+     2.2,
+     8.4,
+     4.0
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 3:EL",
+    "rect": [
+     5.62,
+     2.9,
+     6.22,
+     5.3
+    ]
+   },
+   {
+    "art": "Kommode",
+    "raum": "Whg 3:EL",
+    "rect": [
+     7.7,
+     5.7,
+     8.9,
+     6.3
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 3:BE",
+    "rect": [
+     9.2,
+     0.1,
+     10.9,
+     0.85
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 3:BE",
+    "rect": [
+     10.1,
+     1.75,
+     10.8,
+     2.35
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 3:DW",
+    "rect": [
+     12.0,
+     0.1,
+     12.88,
+     1.0
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 3:DW",
+    "rect": [
+     12.35,
+     1.5,
+     12.85,
+     2.3
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 3:DW",
+    "rect": [
+     11.25,
+     1.85,
+     11.85,
+     2.35
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 3:AK",
+    "rect": [
+     10.35,
+     3.0,
+     10.85,
+     6.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 3:AK",
+    "rect": [
+     9.2,
+     5.2,
+     9.7,
+     6.1
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 3:K1",
+    "rect": [
+     0.4,
+     10.9,
+     1.3,
+     12.9
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 3:K1",
+    "rect": [
+     1.7,
+     12.3,
+     3.1,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 3:K1",
+    "rect": [
+     2.85,
+     8.3,
+     3.4,
+     10.5
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 3:B2",
+    "rect": [
+     4.85,
+     8.9,
+     5.4,
+     9.7
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 3:B2",
+    "rect": [
+     4.8,
+     10.1,
+     5.4,
+     10.7
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 3:B2",
+    "rect": [
+     3.6,
+     9.6,
+     4.35,
+     11.3
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 3:B2",
+    "rect": [
+     3.6,
+     11.9,
+     4.5,
+     12.8
+    ]
+   },
+   {
+    "art": "Waschmaschine",
+    "raum": "Whg 3:HW",
+    "rect": [
+     5.65,
+     11.9,
+     6.25,
+     12.5
+    ]
+   },
+   {
+    "art": "Trockner",
+    "raum": "Whg 3:HW",
+    "rect": [
+     5.65,
+     11.25,
+     6.25,
+     11.85
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 3:HW",
+    "rect": [
+     6.4,
+     8.9,
+     6.7,
+     11.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 3:AB",
+    "rect": [
+     7.4,
+     9.0,
+     7.95,
+     12.8
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 3:K2",
+    "rect": [
+     9.9,
+     10.4,
+     10.8,
+     12.4
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 3:K2",
+    "rect": [
+     8.2,
+     12.3,
+     9.5,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 3:K2",
+    "rect": [
+     8.15,
+     8.3,
+     8.75,
+     10.3
+    ]
+   },
+   {
+    "art": "Küche",
+    "raum": "Whg 4:WK",
+    "rect": [
+     22.3,
+     5.85,
+     25.7,
+     6.42
+    ]
+   },
+   {
+    "art": "Insel",
+    "raum": "Whg 4:WK",
+    "rect": [
+     22.9,
+     3.9,
+     25.1,
+     4.7
+    ]
+   },
+   {
+    "art": "Sofa",
+    "raum": "Whg 4:WK",
+    "rect": [
+     22.9,
+     1.3,
+     25.5,
+     2.2
+    ]
+   },
+   {
+    "art": "Couchtisch",
+    "raum": "Whg 4:WK",
+    "rect": [
+     23.5,
+     0.45,
+     24.9,
+     0.95
+    ]
+   },
+   {
+    "art": "Esstisch",
+    "raum": "Whg 4:WK",
+    "rect": [
+     21.1,
+     1.3,
+     22.1,
+     3.7
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 4:EL",
+    "rect": [
+     17.6,
+     2.2,
+     19.6,
+     4.0
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 4:EL",
+    "rect": [
+     19.78,
+     2.9,
+     20.38,
+     5.3
+    ]
+   },
+   {
+    "art": "Kommode",
+    "raum": "Whg 4:EL",
+    "rect": [
+     17.1,
+     5.7,
+     18.3,
+     6.3
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 4:BE",
+    "rect": [
+     15.1,
+     0.1,
+     16.8,
+     0.85
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 4:BE",
+    "rect": [
+     15.2,
+     1.75,
+     15.9,
+     2.35
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 4:DW",
+    "rect": [
+     13.12,
+     0.1,
+     14.0,
+     1.0
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 4:DW",
+    "rect": [
+     13.15,
+     1.5,
+     13.65,
+     2.3
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 4:DW",
+    "rect": [
+     14.15,
+     1.85,
+     14.75,
+     2.35
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 4:AK",
+    "rect": [
+     15.15,
+     3.0,
+     15.65,
+     6.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 4:AK",
+    "rect": [
+     16.3,
+     5.2,
+     16.8,
+     6.1
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 4:K1",
+    "rect": [
+     24.7,
+     10.9,
+     25.6,
+     12.9
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 4:K1",
+    "rect": [
+     22.9,
+     12.3,
+     24.3,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 4:K1",
+    "rect": [
+     22.6,
+     8.3,
+     23.15,
+     10.5
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "Whg 4:B2",
+    "rect": [
+     20.6,
+     8.9,
+     21.15,
+     9.7
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "Whg 4:B2",
+    "rect": [
+     20.6,
+     10.1,
+     21.2,
+     10.7
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "Whg 4:B2",
+    "rect": [
+     21.65,
+     9.6,
+     22.4,
+     11.3
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "Whg 4:B2",
+    "rect": [
+     21.5,
+     11.9,
+     22.4,
+     12.8
+    ]
+   },
+   {
+    "art": "Waschmaschine",
+    "raum": "Whg 4:HW",
+    "rect": [
+     19.75,
+     11.9,
+     20.35,
+     12.5
+    ]
+   },
+   {
+    "art": "Trockner",
+    "raum": "Whg 4:HW",
+    "rect": [
+     19.75,
+     11.25,
+     20.35,
+     11.85
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 4:HW",
+    "rect": [
+     19.3,
+     8.9,
+     19.6,
+     11.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "Whg 4:AB",
+    "rect": [
+     18.05,
+     9.0,
+     18.6,
+     12.8
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "Whg 4:K2",
+    "rect": [
+     15.2,
+     10.4,
+     16.1,
+     12.4
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "Whg 4:K2",
+    "rect": [
+     16.5,
+     12.3,
+     17.8,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "Whg 4:K2",
+    "rect": [
+     17.25,
+     8.3,
+     17.85,
+     10.3
+    ]
+   }
+  ]
+ },
+ "PH": {
+  "hoehen": {
+   "okff_m": 6.2,
+   "okrd_m": 6.0,
+   "uk_rohdecke_darueber_m": 8.82,
+   "lichte_hoehe_m": 2.61,
+   "wand_z_von_m": 6.0,
+   "wand_z_bis_m": 8.82,
+   "fussbodenaufbau_m": 0.2
+  },
+  "raeume": [
+   {
+    "id": "K:ST",
+    "name": "Stiegenhaus",
+    "wohnung": "Kern",
+    "typ": "Kern",
+    "nutzung": "Stiegenhaus",
+    "rect": [
+     11,
+     8,
+     15,
+     13
+    ],
+    "x0": 11,
+    "y0": 8,
+    "x1": 15,
+    "y1": 13,
+    "flaeche_m2": 20
+   },
+   {
+    "id": "K:LI",
+    "name": "Lift",
+    "wohnung": "Kern",
+    "typ": "Kern",
+    "nutzung": "Lift",
+    "rect": [
+     13,
+     4,
+     15,
+     6.5
+    ],
+    "x0": 13,
+    "y0": 4,
+    "x1": 15,
+    "y1": 6.5,
+    "flaeche_m2": 5.0
+   },
+   {
+    "id": "K:TE",
+    "name": "Technik PH",
+    "wohnung": "Kern",
+    "typ": "Technik",
+    "nutzung": "Technik",
+    "rect": [
+     11,
+     2.2,
+     13,
+     6.5
+    ],
+    "x0": 11,
+    "y0": 2.2,
+    "x1": 13,
+    "y1": 6.5,
+    "flaeche_m2": 8.6
+   },
+   {
+    "id": "K:SC",
+    "name": "Schacht",
+    "wohnung": "Kern",
+    "typ": "Technik",
+    "nutzung": "Schacht",
+    "rect": [
+     13,
+     2.2,
+     15,
+     4
+    ],
+    "x0": 13,
+    "y0": 2.2,
+    "x1": 15,
+    "y1": 4,
+    "flaeche_m2": 3.6
+   },
+   {
+    "id": "PH:Diele",
+    "name": "Diele (privat)",
+    "wohnung": "PH",
+    "typ": "Flur",
+    "nutzung": "Diele",
+    "rect": [
+     11,
+     6.5,
+     15,
+     8
+    ],
+    "x0": 11,
+    "y0": 6.5,
+    "x1": 15,
+    "y1": 8,
+    "flaeche_m2": 6.0
+   },
+   {
+    "id": "PH:W_WO",
+    "name": "Wohnen / Essen",
+    "wohnung": "PH",
+    "typ": "Wohnen",
+    "nutzung": "WK",
+    "rect": [
+     0,
+     2.2,
+     11,
+     6.5
+    ],
+    "x0": 0,
+    "y0": 2.2,
+    "x1": 11,
+    "y1": 6.5,
+    "flaeche_m2": 47.3
+   },
+   {
+    "id": "PH:W_KU",
+    "name": "Küche",
+    "wohnung": "PH",
+    "typ": "Wohnen",
+    "nutzung": "WK",
+    "rect": [
+     0,
+     6.5,
+     11,
+     9
+    ],
+    "x0": 0,
+    "y0": 6.5,
+    "x1": 11,
+    "y1": 9,
+    "flaeche_m2": 27.5
+   },
+   {
+    "id": "PH:W_AR",
+    "name": "Arbeiten",
+    "wohnung": "PH",
+    "typ": "Wohnen",
+    "nutzung": "Arbeiten",
+    "rect": [
+     0,
+     9,
+     5.5,
+     13
+    ],
+    "x0": 0,
+    "y0": 9,
+    "x1": 5.5,
+    "y1": 13,
+    "flaeche_m2": 22.0
+   },
+   {
+    "id": "PH:W_GB",
+    "name": "Gästebad",
+    "wohnung": "PH",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     5.5,
+     9,
+     8,
+     13
+    ],
+    "x0": 5.5,
+    "y0": 9,
+    "x1": 8,
+    "y1": 13,
+    "flaeche_m2": 10.0
+   },
+   {
+    "id": "PH:W_BI",
+    "name": "Bibliothek",
+    "wohnung": "PH",
+    "typ": "Wohnen",
+    "nutzung": "Aufenthalt",
+    "rect": [
+     8,
+     9,
+     11,
+     13
+    ],
+    "x0": 8,
+    "y0": 9,
+    "x1": 11,
+    "y1": 13,
+    "flaeche_m2": 12
+   },
+   {
+    "id": "PH:E_EL",
+    "name": "Eltern",
+    "wohnung": "PH",
+    "typ": "Schlafen",
+    "nutzung": "Schlaf",
+    "rect": [
+     21.5,
+     2.2,
+     26.0,
+     6.5
+    ],
+    "x0": 21.5,
+    "y0": 2.2,
+    "x1": 26.0,
+    "y1": 6.5,
+    "flaeche_m2": 19.35
+   },
+   {
+    "id": "PH:E_BE",
+    "name": "Bad Eltern",
+    "wohnung": "PH",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     18.5,
+     2.2,
+     21.5,
+     6.5
+    ],
+    "x0": 18.5,
+    "y0": 2.2,
+    "x1": 21.5,
+    "y1": 6.5,
+    "flaeche_m2": 12.9
+   },
+   {
+    "id": "PH:E_K3",
+    "name": "Ankleide",
+    "wohnung": "PH",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     15.0,
+     2.2,
+     18.5,
+     6.5
+    ],
+    "x0": 15.0,
+    "y0": 2.2,
+    "x1": 18.5,
+    "y1": 6.5,
+    "flaeche_m2": 15.05
+   },
+   {
+    "id": "PH:E_FL",
+    "name": "Flur",
+    "wohnung": "PH",
+    "typ": "Flur",
+    "nutzung": "Flur",
+    "rect": [
+     15.0,
+     6.5,
+     22.5,
+     7.8
+    ],
+    "x0": 15.0,
+    "y0": 6.5,
+    "x1": 22.5,
+    "y1": 7.8,
+    "flaeche_m2": 9.75
+   },
+   {
+    "id": "PH:E_K1",
+    "name": "Kind 1",
+    "wohnung": "PH",
+    "typ": "Schlafen",
+    "nutzung": "Kind",
+    "rect": [
+     22.5,
+     6.5,
+     26.0,
+     13
+    ],
+    "x0": 22.5,
+    "y0": 6.5,
+    "x1": 26.0,
+    "y1": 13,
+    "flaeche_m2": 22.75
+   },
+   {
+    "id": "PH:E_B2",
+    "name": "Bad 2",
+    "wohnung": "PH",
+    "typ": "Bad",
+    "nutzung": "Bad",
+    "rect": [
+     20.5,
+     7.8,
+     22.5,
+     13
+    ],
+    "x0": 20.5,
+    "y0": 7.8,
+    "x1": 22.5,
+    "y1": 13,
+    "flaeche_m2": 10.4
+   },
+   {
+    "id": "PH:E_HW",
+    "name": "HWR",
+    "wohnung": "PH",
+    "typ": "Abstell",
+    "nutzung": "HWR",
+    "rect": [
+     19.2,
+     7.8,
+     20.5,
+     13
+    ],
+    "x0": 19.2,
+    "y0": 7.8,
+    "x1": 20.5,
+    "y1": 13,
+    "flaeche_m2": 6.76
+   },
+   {
+    "id": "PH:E_AB",
+    "name": "Abstell",
+    "wohnung": "PH",
+    "typ": "Abstell",
+    "nutzung": "Abstell",
+    "rect": [
+     18.0,
+     7.8,
+     19.2,
+     13
+    ],
+    "x0": 18.0,
+    "y0": 7.8,
+    "x1": 19.2,
+    "y1": 13,
+    "flaeche_m2": 6.24
+   },
+   {
+    "id": "PH:E_K2",
+    "name": "Gast",
+    "wohnung": "PH",
+    "typ": "Schlafen",
+    "nutzung": "Schlaf",
+    "rect": [
+     15.0,
+     7.8,
+     18.0,
+     13
+    ],
+    "x0": 15.0,
+    "y0": 7.8,
+    "x1": 18.0,
+    "y1": 13,
+    "flaeche_m2": 15.6
+   }
+  ],
+  "waende": [
+   {
+    "id": "W-PH-01",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      2.2
+     ],
+     [
+      26.0,
+      2.2
+     ]
+    ],
+    "laenge_m": 26.0,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-02",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      13,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ],
+    "laenge_m": 2,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-03",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      6.5
+     ],
+     [
+      11,
+      6.5
+     ]
+    ],
+    "laenge_m": 11,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-04",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      15,
+      6.5
+     ],
+     [
+      26.0,
+      6.5
+     ]
+    ],
+    "laenge_m": 11.0,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-05",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      6.5
+     ],
+     [
+      15,
+      6.5
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-06",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      15.0,
+      7.8
+     ],
+     [
+      22.5,
+      7.8
+     ]
+    ],
+    "laenge_m": 7.5,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-07",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      11,
+      8
+     ],
+     [
+      15,
+      8
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-08",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      0,
+      9
+     ],
+     [
+      11,
+      9
+     ]
+    ],
+    "laenge_m": 11,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-09",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      13
+     ],
+     [
+      26.0,
+      13
+     ]
+    ],
+    "laenge_m": 26.0,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-10",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      0,
+      2.2
+     ],
+     [
+      0,
+      13
+     ]
+    ],
+    "laenge_m": 10.8,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-11",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      5.5,
+      9
+     ],
+     [
+      5.5,
+      13
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-12",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      13
+     ]
+    ],
+    "laenge_m": 4,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-13",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      6.5
+     ],
+     [
+      11,
+      13
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-14",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      11,
+      2.2
+     ],
+     [
+      11,
+      6.5
+     ]
+    ],
+    "laenge_m": 4.3,
+    "vorsatzschale": true,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-15",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      13,
+      2.2
+     ],
+     [
+      13,
+      6.5
+     ]
+    ],
+    "laenge_m": 4.3,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-16",
+    "typ": "WTW/KW",
+    "bezeichnung": "Wohnungstrenn- bzw. Kernwand",
+    "dicke_cm": 25.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      15,
+      2.2
+     ],
+     [
+      15,
+      13
+     ]
+    ],
+    "laenge_m": 10.8,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-17",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      18.0,
+      7.8
+     ],
+     [
+      18.0,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-18",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      18.5,
+      2.2
+     ],
+     [
+      18.5,
+      6.5
+     ]
+    ],
+    "laenge_m": 4.3,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-19",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      19.2,
+      7.8
+     ],
+     [
+      19.2,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-20",
+    "typ": "TIW",
+    "bezeichnung": "Tragende Innenwand",
+    "dicke_cm": 20.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      20.5,
+      7.8
+     ],
+     [
+      20.5,
+      13
+     ]
+    ],
+    "laenge_m": 5.2,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-21",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      21.5,
+      2.2
+     ],
+     [
+      21.5,
+      6.5
+     ]
+    ],
+    "laenge_m": 4.3,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-22",
+    "typ": "NIW",
+    "bezeichnung": "Nichttragende Innenwand",
+    "dicke_cm": 11.5,
+    "tragend": false,
+    "linienzug": [
+     [
+      22.5,
+      6.5
+     ],
+     [
+      22.5,
+      13
+     ]
+    ],
+    "laenge_m": 6.5,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   },
+   {
+    "id": "W-PH-23",
+    "typ": "AW",
+    "bezeichnung": "Außenwand",
+    "dicke_cm": 38.0,
+    "tragend": true,
+    "linienzug": [
+     [
+      26.0,
+      2.2
+     ],
+     [
+      26.0,
+      13
+     ]
+    ],
+    "laenge_m": 10.8,
+    "vorsatzschale": false,
+    "z_von_m": 6.0,
+    "z_bis_m": 8.82
+   }
+  ],
+  "tueren": [
+   {
+    "id": "T-PH-01",
+    "art": "Wohnungstür",
+    "verbindung": [
+     "K:ST",
+     "PH:Diele"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 8,
+    "position_mitte": [
+     12.5,
+     8
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "PH:Diele"
+    }
+   },
+   {
+    "id": "T-PH-02",
+    "art": "Lift",
+    "verbindung": [
+     "K:LI",
+     "PH:Diele"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     14.2,
+     6.5
+    ],
+    "breite_m": 1.0,
+    "aufschlag": null
+   },
+   {
+    "id": "T-PH-03",
+    "art": "Tür",
+    "verbindung": [
+     "K:TE",
+     "PH:Diele"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     12.0,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "K:TE"
+    }
+   },
+   {
+    "id": "T-PH-04",
+    "art": "Tür",
+    "verbindung": [
+     "PH:Diele",
+     "PH:W_KU"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 11,
+    "position_mitte": [
+     11,
+     7.15
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "PH:W_KU"
+    }
+   },
+   {
+    "id": "T-PH-05",
+    "art": "Tür",
+    "verbindung": [
+     "PH:Diele",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 15,
+    "position_mitte": [
+     15,
+     7.15
+    ],
+    "breite_m": 1.0,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "PH:E_FL"
+    }
+   },
+   {
+    "id": "T-PH-06",
+    "art": "Öffnung",
+    "verbindung": [
+     "PH:W_WO",
+     "PH:W_KU"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     4.2,
+     6.5
+    ],
+    "breite_m": 2.4,
+    "aufschlag": null
+   },
+   {
+    "id": "T-PH-07",
+    "art": "Tür",
+    "verbindung": [
+     "PH:W_KU",
+     "PH:W_AR"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     3.8,
+     9
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:W_AR"
+    }
+   },
+   {
+    "id": "T-PH-08",
+    "art": "Tür",
+    "verbindung": [
+     "PH:W_KU",
+     "PH:W_GB"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     6.75,
+     9
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:W_GB"
+    }
+   },
+   {
+    "id": "T-PH-09",
+    "art": "Tür",
+    "verbindung": [
+     "PH:W_KU",
+     "PH:W_BI"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 9,
+    "position_mitte": [
+     9.8,
+     9
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:W_BI"
+    }
+   },
+   {
+    "id": "T-PH-10",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_EL",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     22.0,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "PH:E_EL"
+    }
+   },
+   {
+    "id": "T-PH-11",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_EL",
+     "PH:E_BE"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 21.5,
+    "position_mitte": [
+     21.5,
+     5.6
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem y (Nord)",
+     "schwenkt_nach": "West",
+     "schwenkt_in_raum": "PH:E_BE"
+    }
+   },
+   {
+    "id": "T-PH-12",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_K3",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 6.5,
+    "position_mitte": [
+     16.4,
+     6.5
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Süd",
+     "schwenkt_in_raum": "PH:E_K3"
+    }
+   },
+   {
+    "id": "T-PH-13",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_FL",
+     "PH:E_K1"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 22.5,
+    "position_mitte": [
+     22.5,
+     7.15
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem y (Süd)",
+     "schwenkt_nach": "Ost",
+     "schwenkt_in_raum": "PH:E_K1"
+    }
+   },
+   {
+    "id": "T-PH-14",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_B2",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     21.5,
+     7.8
+    ],
+    "breite_m": 0.8,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:E_B2"
+    }
+   },
+   {
+    "id": "T-PH-15",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_HW",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     19.85,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei größerem x (Ost)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:E_HW"
+    }
+   },
+   {
+    "id": "T-PH-16",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_AB",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     18.6,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:E_AB"
+    }
+   },
+   {
+    "id": "T-PH-17",
+    "art": "Tür",
+    "verbindung": [
+     "PH:E_K2",
+     "PH:E_FL"
+    ],
+    "wand_richtung": "x (waagrecht)",
+    "wand_koordinate": 7.8,
+    "position_mitte": [
+     16.4,
+     7.8
+    ],
+    "breite_m": 0.9,
+    "aufschlag": {
+     "angel": "bei kleinerem x (West)",
+     "schwenkt_nach": "Nord",
+     "schwenkt_in_raum": "PH:E_K2"
+    }
+   }
+  ],
+  "fenster": [
+   {
+    "id": "F-PH-01",
+    "raum": "K:ST",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 11.4,
+    "position_bis": 13.3,
+    "breite_m": 1.9,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-02",
+    "raum": "PH:W_WO",
+    "wand": "Süd",
+    "art": "EV",
+    "position_von": 0.4,
+    "position_bis": 1.8,
+    "breite_m": 1.4,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 2.2,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-03",
+    "raum": "PH:W_WO",
+    "wand": "Süd",
+    "art": "FT",
+    "position_von": 2.2,
+    "position_bis": 7.8,
+    "breite_m": 5.6,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.2,
+    "achse_koordinate": 2.2,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-04",
+    "raum": "PH:W_WO",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 8.2,
+    "position_bis": 10.4,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 2.2,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-05",
+    "raum": "PH:W_WO",
+    "wand": "West",
+    "art": "EV",
+    "position_von": 2.6,
+    "position_bis": 6.3,
+    "breite_m": 3.7,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-PH-06",
+    "raum": "PH:W_KU",
+    "wand": "West",
+    "art": "EV",
+    "position_von": 6.8,
+    "position_bis": 8.8,
+    "breite_m": 2.0,
+    "bruestung_m": 0.0,
+    "hoehe_m": 2.4,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-PH-07",
+    "raum": "PH:W_AR",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 0.8,
+    "position_bis": 4.2,
+    "breite_m": 3.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-08",
+    "raum": "PH:W_AR",
+    "wand": "West",
+    "art": "F",
+    "position_von": 9.8,
+    "position_bis": 12.2,
+    "breite_m": 2.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-PH-09",
+    "raum": "PH:W_GB",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 6.0,
+    "position_bis": 7.4,
+    "breite_m": 1.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-10",
+    "raum": "PH:W_BI",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 8.4,
+    "position_bis": 10.6,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-11",
+    "raum": "PH:E_EL",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 22.4,
+    "position_bis": 25.2,
+    "breite_m": 2.8,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 2.2,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-12",
+    "raum": "PH:E_EL",
+    "wand": "Ost",
+    "art": "F",
+    "position_von": 3.0,
+    "position_bis": 5.8,
+    "breite_m": 2.8,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 26.0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-PH-13",
+    "raum": "PH:E_BE",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 19.3,
+    "position_bis": 20.7,
+    "breite_m": 1.4,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 2.2,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-14",
+    "raum": "PH:E_K3",
+    "wand": "Süd",
+    "art": "F",
+    "position_von": 15.7,
+    "position_bis": 17.8,
+    "breite_m": 2.1,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 2.2,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-15",
+    "raum": "PH:E_K1",
+    "wand": "Ost",
+    "art": "F",
+    "position_von": 8.5,
+    "position_bis": 11.5,
+    "breite_m": 3.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 26.0,
+    "koordinate_laengs": "y"
+   },
+   {
+    "id": "F-PH-16",
+    "raum": "PH:E_K1",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 23.0,
+    "position_bis": 25.3,
+    "breite_m": 2.3,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-17",
+    "raum": "PH:E_B2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 21.0,
+    "position_bis": 22.0,
+    "breite_m": 1.0,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   },
+   {
+    "id": "F-PH-18",
+    "raum": "PH:E_K2",
+    "wand": "Nord",
+    "art": "F",
+    "position_von": 15.4,
+    "position_bis": 17.6,
+    "breite_m": 2.2,
+    "bruestung_m": 0.9,
+    "hoehe_m": 1.5,
+    "achse_koordinate": 13,
+    "koordinate_laengs": "x"
+   }
+  ],
+  "balkone_terrassen": [
+   {
+    "id": "B-PH-01",
+    "name": "Dachterrasse Süd (auf Dach 1.OG)",
+    "wohnung": "PH",
+    "typ": "Balkon/Terrasse",
+    "rect": [
+     0,
+     0,
+     26,
+     2.2
+    ],
+    "flaeche_m2": 57.2,
+    "in_bgf": false,
+    "rohdecke_okrd_m": 6.0,
+    "deckenversprung": false,
+    "aufbau_hoehe_m": 0.168,
+    "belag_ok_m": 6.168,
+    "belag_unter_okff_cm": 3.2,
+    "entwaesserungsrinne": true,
+    "rinne": "Gitterrost-Rinne ca. 10 cm vor den Fenstertüren/Hebeschiebetüren (x 0,4-10,4 m), Rost-OK = Belag-OK; Abdichtung am Türanschluss über Rinne (Annahme, ÖNORM B 7220 zu prüfen)",
+    "gefaelle": "2 % nach Süd (Dämmung 11,0 cm an der Tür bis 15,4 cm am Südrand), Belag eben auf Stelzlagern 2,0-6,4 cm",
+    "u_wert_w_m2k": 0.157,
+    "u_wert_duennste_stelle_w_m2k": 0.187,
+    "u_wert_lambda_023_w_m2k": 0.195,
+    "u_wert_grenze_w_m2k": 0.2,
+    "u_wert_rechenweg": "EN ISO 6946, Rsi 0,10 / Rse 0,04, nur Schichten mit lambda; mittlere PIR-Dicke 13,2 cm",
+    "lichte_hoehe_darunter_m": 2.61,
+    "schichten_aussen_innen": [
+     {
+      "schicht": "Feinsteinzeugplatte",
+      "dicke_mm": 20.0,
+      "lambda": 1.3
+     },
+     {
+      "schicht": "Stelzlager niedrig, Luftschicht, hoehenverstellbar (nicht angerechnet)",
+      "dicke_mm": 20.0,
+      "lambda": null
+     },
+     {
+      "schicht": "Schutz-/Drainagematte (nicht angerechnet)",
+      "dicke_mm": 5.0,
+      "lambda": null
+     },
+     {
+      "schicht": "Abdichtung Bitumen 2-lagig",
+      "dicke_mm": 8.0,
+      "lambda": 0.17
+     },
+     {
+      "schicht": "Gefaelledaemmung PIR lambda 0,022 (Annahme Herstellerwert), d = 13 cm",
+      "dicke_mm": 132.0,
+      "lambda": 0.022
+     },
+     {
+      "schicht": "Dampfsperre Bitumen",
+      "dicke_mm": 5.0,
+      "lambda": 0.17
+     },
+     {
+      "schicht": "Stahlbeton Rohdecke",
+      "dicke_mm": 280.0,
+      "lambda": 2.5
+     },
+     {
+      "schicht": "Deckenputz",
+      "dicke_mm": 10.0,
+      "lambda": 0.7
+     }
+    ]
+   }
+  ],
+  "moebel": [
+   {
+    "art": "Sofa",
+    "raum": "PH:W_WO",
+    "rect": [
+     0.8,
+     3.0,
+     3.5,
+     3.9
+    ]
+   },
+   {
+    "art": "Sofa",
+    "raum": "PH:W_WO",
+    "rect": [
+     0.8,
+     4.2,
+     1.7,
+     5.7
+    ]
+   },
+   {
+    "art": "Couchtisch",
+    "raum": "PH:W_WO",
+    "rect": [
+     1.9,
+     4.4,
+     3.2,
+     5.0
+    ]
+   },
+   {
+    "art": "Esstisch",
+    "raum": "PH:W_WO",
+    "rect": [
+     6.9,
+     3.2,
+     9.3,
+     4.3
+    ]
+   },
+   {
+    "art": "Küche",
+    "raum": "PH:W_KU",
+    "rect": [
+     0.4,
+     8.35,
+     3.2,
+     8.95
+    ]
+   },
+   {
+    "art": "Küche",
+    "raum": "PH:W_KU",
+    "rect": [
+     7.0,
+     8.35,
+     9.2,
+     8.95
+    ]
+   },
+   {
+    "art": "Insel",
+    "raum": "PH:W_KU",
+    "rect": [
+     3.9,
+     7.3,
+     6.5,
+     8.0
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "PH:W_AR",
+    "rect": [
+     0.6,
+     12.3,
+     2.6,
+     12.9
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "PH:W_AR",
+    "rect": [
+     0.25,
+     9.3,
+     0.8,
+     11.6
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "PH:W_GB",
+    "rect": [
+     6.9,
+     11.9,
+     7.8,
+     12.85
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "PH:W_GB",
+    "rect": [
+     5.7,
+     10.6,
+     6.2,
+     11.8
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "PH:W_GB",
+    "rect": [
+     5.7,
+     12.3,
+     6.3,
+     12.85
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "PH:W_BI",
+    "rect": [
+     8.15,
+     9.3,
+     8.7,
+     12.7
+    ]
+   },
+   {
+    "art": "Sessel",
+    "raum": "PH:W_BI",
+    "rect": [
+     9.5,
+     11.6,
+     10.4,
+     12.5
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "PH:E_EL",
+    "rect": [
+     23.7,
+     3.0,
+     25.7,
+     4.8
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "PH:E_EL",
+    "rect": [
+     21.6,
+     2.6,
+     22.2,
+     4.2
+    ]
+   },
+   {
+    "art": "Kommode",
+    "raum": "PH:E_EL",
+    "rect": [
+     24.1,
+     5.5,
+     25.5,
+     6.1
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "PH:E_BE",
+    "rect": [
+     19.2,
+     2.5,
+     21.0,
+     3.25
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "PH:E_BE",
+    "rect": [
+     18.6,
+     3.5,
+     19.5,
+     4.4
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "PH:E_BE",
+    "rect": [
+     20.5,
+     3.6,
+     21.0,
+     4.7
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "PH:E_BE",
+    "rect": [
+     18.6,
+     5.5,
+     19.2,
+     6.05
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "PH:E_K3",
+    "rect": [
+     17.75,
+     2.6,
+     18.35,
+     6.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "PH:E_K3",
+    "rect": [
+     15.1,
+     2.6,
+     15.65,
+     5.0
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "PH:E_K1",
+    "rect": [
+     24.7,
+     10.9,
+     25.6,
+     12.9
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "PH:E_K1",
+    "rect": [
+     22.9,
+     12.3,
+     24.3,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "PH:E_K1",
+    "rect": [
+     22.6,
+     8.3,
+     23.15,
+     10.5
+    ]
+   },
+   {
+    "art": "Waschtisch",
+    "raum": "PH:E_B2",
+    "rect": [
+     20.6,
+     8.9,
+     21.15,
+     9.7
+    ]
+   },
+   {
+    "art": "WC",
+    "raum": "PH:E_B2",
+    "rect": [
+     20.6,
+     10.1,
+     21.2,
+     10.7
+    ]
+   },
+   {
+    "art": "Wanne",
+    "raum": "PH:E_B2",
+    "rect": [
+     21.65,
+     9.6,
+     22.4,
+     11.3
+    ]
+   },
+   {
+    "art": "Dusche",
+    "raum": "PH:E_B2",
+    "rect": [
+     21.5,
+     11.9,
+     22.4,
+     12.8
+    ]
+   },
+   {
+    "art": "Waschmaschine",
+    "raum": "PH:E_HW",
+    "rect": [
+     19.75,
+     11.9,
+     20.35,
+     12.5
+    ]
+   },
+   {
+    "art": "Trockner",
+    "raum": "PH:E_HW",
+    "rect": [
+     19.75,
+     11.25,
+     20.35,
+     11.85
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "PH:E_HW",
+    "rect": [
+     19.3,
+     8.9,
+     19.6,
+     11.0
+    ]
+   },
+   {
+    "art": "Regal",
+    "raum": "PH:E_AB",
+    "rect": [
+     18.05,
+     9.0,
+     18.6,
+     12.8
+    ]
+   },
+   {
+    "art": "Bett",
+    "raum": "PH:E_K2",
+    "rect": [
+     15.2,
+     10.4,
+     16.1,
+     12.4
+    ]
+   },
+   {
+    "art": "Schreibtisch",
+    "raum": "PH:E_K2",
+    "rect": [
+     16.5,
+     12.3,
+     17.8,
+     12.9
+    ]
+   },
+   {
+    "art": "Schrank",
+    "raum": "PH:E_K2",
+    "rect": [
+     17.25,
+     8.3,
+     17.85,
+     10.3
+    ]
+   }
+  ]
+ },
+ "grundstueck": {
+  "rect": [
+   0.0,
+   0.0,
+   50.0,
+   40.0
+  ],
+  "flaeche_m2": 2000.0,
+  "gfz_grenze": 0.5,
+  "bgf_haus_m2": 956.8,
+  "bgf_nebengebaeude_geschlossen_m2": 42.56,
+  "bgf_gesamt_m2": 999.36,
+  "gfz_gesamt": 0.4997
+ },
+ "nebengebaeude": {
+  "haus": {
+   "rect": [
+    12.0,
+    8.0,
+    38.0,
+    21.0
+   ],
+   "lokal_offset": [
+    12.0,
+    8.0
+   ],
+   "ph_rect": [
+    12.0,
+    10.2,
+    38.0,
+    21.0
+   ],
+   "haustuer_abs": [
+    26.3,
+    21.0
+   ],
+   "haustuer_seite": "Nord"
+  },
+  "weg": {
+   "rect": [
+    50.0,
+    0.0,
+    54.0,
+    40.0
+   ],
+   "annahme": "Lage OSTGRENZE ist Annahme - Bestaetigung durch Auftraggeber erforderlich",
+   "richtung": "Nord-Sued"
+  },
+  "zufahrt": {
+   "rect": [
+    45.0,
+    14.0,
+    50.0,
+    18.0
+   ],
+   "breite_m": 4.0,
+   "anbindung": "Ostgrenze x = 50, vom Weg nach Westen (rechts abbiegen bei Fahrt nach Sueden)"
+  },
+  "vorplatz": {
+   "rect": [
+    39.5,
+    13.0,
+    50.0,
+    22.0
+   ],
+   "name": "Vorplatz/Rangierflaeche vor der Garage (inkl. Zufahrtsbereich)"
+  },
+  "fahrgasse_nord": {
+   "rect": [
+    39.5,
+    22.0,
+    45.0,
+    39.0
+   ],
+   "breite_m": 5.5
+  },
+  "garage": {
+   "rect": [
+    41.4,
+    7.6,
+    47.0,
+    13.0
+   ],
+   "rect_lokal": [
+    29.4,
+    -0.4,
+    35.0,
+    5.0
+   ],
+   "flaeche_m2": 30.24,
+   "plaetze": 2,
+   "tore": "Nord (zum Vorplatz)",
+   "geschlossen": true,
+   "in_bgf": true,
+   "platzmass_m": [
+    2.8,
+    5.4
+   ],
+   "abstand_ostgrenze_m": 3.0
+  },
+  "muell_fahrradraum": {
+   "rect": [
+    41.4,
+    5.4,
+    47.0,
+    7.6
+   ],
+   "rect_lokal": [
+    29.4,
+    -2.6,
+    35.0,
+    -0.4
+   ],
+   "flaeche_m2": 12.32,
+   "tuer": "West (zum Fussweg FW-3/FW-4)",
+   "geschlossen": true,
+   "in_bgf": true
+  },
+  "carport": {
+   "rect": [
+    34.5,
+    24.0,
+    39.5,
+    34.0
+   ],
+   "flaeche_m2": 50.0,
+   "plaetze": 4,
+   "offen": true,
+   "in_bgf": false
+  },
+  "stellplaetze": [
+   {
+    "id": "SP-G1",
+    "typ": "Garage",
+    "rect": [
+     41.4,
+     7.6,
+     44.2,
+     13.0
+    ]
+   },
+   {
+    "id": "SP-G2",
+    "typ": "Garage",
+    "rect": [
+     44.2,
+     7.6,
+     47.0,
+     13.0
+    ]
+   },
+   {
+    "id": "SP-C1",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     24.0,
+     39.5,
+     26.5
+    ]
+   },
+   {
+    "id": "SP-C2",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     26.5,
+     39.5,
+     29.0
+    ]
+   },
+   {
+    "id": "SP-C3",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     29.0,
+     39.5,
+     31.5
+    ]
+   },
+   {
+    "id": "SP-C4",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     31.5,
+     39.5,
+     34.0
+    ]
+   },
+   {
+    "id": "SP-V1",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     24.0,
+     50.0,
+     26.5
+    ]
+   },
+   {
+    "id": "SP-V2",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     26.5,
+     50.0,
+     29.0
+    ]
+   },
+   {
+    "id": "SP-V3",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     29.0,
+     50.0,
+     31.5
+    ]
+   },
+   {
+    "id": "SP-V4",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     31.5,
+     50.0,
+     34.0
+    ]
+   },
+   {
+    "id": "SP-V5",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     34.0,
+     50.0,
+     36.5
+    ]
+   },
+   {
+    "id": "SP-V6",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     36.5,
+     50.0,
+     39.0
+    ]
+   }
+  ],
+  "stellplaetze_gesamt": 12,
+  "fussweg": [
+   {
+    "id": "FW-1 Haustür Nord",
+    "rect": [
+     25.55,
+     21.0,
+     27.05,
+     22.0
+    ]
+   },
+   {
+    "id": "FW-2 Hauptweg zum Weg (Tor Ostgrenze)",
+    "rect": [
+     25.55,
+     22.0,
+     50.0,
+     23.5
+    ]
+   },
+   {
+    "id": "FW-3 entlang Ostfassade zum Müll-/Fahrradraum",
+    "rect": [
+     38.2,
+     6.1,
+     39.4,
+     22.0
+    ]
+   },
+   {
+    "id": "FW-4 Zugang Müll-/Fahrradraum",
+    "rect": [
+     39.4,
+     6.1,
+     41.4,
+     7.3
+    ]
+   }
+  ],
+  "fussweg_tor_ostgrenze_abs": [
+   50.0,
+   22.75
+  ],
+  "abstandsflaechen": {
+   "haus_m": 5.0,
+   "haus_rect": [
+    5.0,
+    5.0,
+    45.0,
+    35.0
+   ],
+   "garage_carport_m": 3.0,
+   "garage_rect": [
+    3.0,
+    3.0,
+    47.0,
+    37.0
+   ],
+   "annahme": true
+  }
+ }
+}
