@@ -101,9 +101,9 @@ Variante Dampfsperre sd 100 m: Tauebene „nach Dämmung PIR 110 mm“ (sd 134,7
 
 Variante Dampfsperre sd 1500 m (Alu-Einlage): Ergebnis: **kein Tauwasser** (Dampfdruckverlauf liegt überall unter der Sättigungslinie; sd gesamt 1634,7 m). zu prüfen.
 
-Die Neigung der Rohdecke (2 % nach Süden, v3) ändert den eindimensionalen Schichtaufbau nicht: PIR überall 110 mm, daher gilt das Ergebnis für die ganze Terrassenfläche (v2: Dämmung 110 bis 154 mm, zusätzlich Variante Mittelwert 132 mm; entfällt). Belag und Stelzlager (Luftraum, Splitt-/Drainschicht) sind nicht angesetzt.
+Die Neigung der Rohdecke (2 % nach Süden, v3) ändert den eindimensionalen Schichtaufbau nicht: PIR überall 110 mm, daher gilt das Ergebnis für die ganze Terrassenfläche (v2: Dämmung 110 bis 154 mm, zusätzlich Variante Mittelwert 132 mm; entfällt). Belag, Stelzlager (Luftraum) und Drainmatte sind nicht angesetzt.
 
-Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. Am geneigten Südrand liegt der Aufbau tiefer (Rohdecke 5,956), die Wärmedämmschicht bleibt gleich dick; Wasseransammlung auf der Dampfsperre am Tiefpunkt (Baufeuchte) ist bei der Ausführung zu vermeiden. **zu prüfen** (EN 15026, Herstellerangaben PIR).
+Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. Am geneigten Südrand liegt der Aufbau tiefer (Rohdecke 5,956), die Dämmschicht bleibt gleich dick. **zu prüfen** (EN 15026, Herstellerangaben PIR).
 
 ### 3.4 Zusammenfassung Glaser (alle Ergebnisse „zu prüfen“)
 

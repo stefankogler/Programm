@@ -260,7 +260,7 @@ p.call(-40, -8.1, '2 Abdichtung 2-lagig Bitumen 0,8, parallel zur Rohdecke,\n  u
 p.call(-40, -14, '3 Dämmung PIR λ 0,022 [A], überall 110 (konstant), folgt\n  der geneigten Rohdecke, U = 0,187 (λ 0,023: 0,195)')
 p.call(-9, -7.5, '4 Entwässerungsrinne mit Gitterrost ≈ 10 breit [A],\n  Rost-OK = Belag-OK, Anschluss Ablauf/Notüberlauf')
 p.call(-9, -15, '5 PIR unter Rinne lokal reduziert (Wärmebrücke,\n  Rinnentiefe ≈ 8 [A])')
-p.call(3.3, -4.5, '6 Abdichtung am Schwellenprofil nur ca. 3 cm über\n  Belag hochgezogen (statt 15 cm; nur mit Rinne + Überdachung)')
+p.call(3.3, -4.5, '6 Abdichtung am Schwellenprofil nur ca. 3 cm über\n  Belag (statt 15 cm): nur mit Rinne + Überdachung')
 p.call(7.2, -2.5, '7 Schwellenprofil thermisch getrennt, darunter\n  druckfeste PIR-Leiste (Unterbau)')
 p.call(40, -34, '8 Stahlbeton-Rohdecke 28 (Dicke konstant), 2 % geneigt;\n  Knick an der Tür (y = 2,2), Dampfsperre auf Rohdecke 0,5')
 p.call(60, -10, '9 Fußbodenaufbau 20 (Parkett 1,5, Estrich 6,5, Trittschall 3,\n  Dämmung 4, Ausgleich 5), Randdämmstreifen')

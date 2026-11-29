@@ -62,7 +62,7 @@
    "bauteil": "Bodenplatte",
    "dicke_cm": 40.0,
    "tragend": true,
-   "aufbau": "WU-Stahlbeton 40 cm (Tragwerk-Empfehlung Plattengründung); darüber Fußbodenaufbau 16 cm (Parkett 1,5 + Estrich 6,5 + Trittschall 3 + Dämmung 5; OKRD −0,16), darunter XPS 14 + Magerbeton 10 + Kies 20; U = 0,16 (ohne Erdreich)",
+   "aufbau": "WU-Stahlbeton 40 cm (Tragwerk-Empfehlung Plattengründung); darüber Fußbodenaufbau 16 cm (Parkett 1,5 + Estrich 6,5 + Trittschall 3 + Dämmung 5; OKRD −0,16), darunter XPS 14 + Magerbeton 10 + Kies 20 (Gesamtverbund „BP 100“ = 1000 mm = Fußboden 160 + Platte 400 + Unterbau 440); U = 0,16 (ohne Erdreich)",
    "tragschicht_cm": 40.0,
    "quelle": "tragwerk.json gruendung/decken.bodenplatte (40 cm); aufbauten.json BP: 40 cm (nachgeführt 2026-11-29, Höhensystem v2)",
    "lage": "unter EG",
@@ -75,8 +75,8 @@
    "tragend": true,
    "aufbau": "Rohdecke 28 + Dachaufbau 34,8 (Begrünung 10, Drän 3, Abdichtung 1,3, Gefälledämmung ø 20, Dampfsperre 0,5) + Deckenputz 1; Attika H 0,50 / d 0,25 (Annahme)",
    "tragschicht_cm": 28.0,
-   "quelle": "aufbauten.json (FD): Gesamt 638 mm; Aufbau über Rohdecke 348 mm ≈ 0,35 m; TD/BA: aufbauten.json v2 (aufbauten/aufbauten.md)",
-   "lage": "Dach PH; Terrassendach (TD, v2) 45,8 cm an der Tür: Rohdecke 28 + Aufbau 16,8 + Putz 1 (Belag-OK 3,2 cm unter OKFF PH, PIR λ 0,022 [A], U 0,16, dünnste Stelle 0,19); Balkon OG1 (BA): Kragplatte 20, Belagaufbau 17, Isokorb K [A]",
+   "quelle": "aufbauten.json (FD): Gesamt 638 mm; Aufbau über Rohdecke 348 mm ≈ 0,35 m; TD/BA: aufbauten.json v3 (aufbauten/aufbauten.md)",
+   "lage": "Dach PH; Terrassendach (TD, v3) 45,8 cm an der Tür (50,2 am Südrand): Rohdecke 28 (2 % nach Süden geneigt, Dicke konstant) + Aufbau 16,8 (Südrand 21,2) + Putz 1; Belag eben OK 3,2 cm unter OKFF PH, PIR 110 mm konstant (λ 0,022 [A]), U 0,187; Balkon OG1 (BA, v3): Kragplatte 20 (2 % geneigt), Belagaufbau 17 (Anschluss) bis 21,4 (Rand), Isokorb K [A]",
    "skripte": "Schnitte/Ansichten: Dachaufbau 0,35 (vorher 0,60) · IFC: nur Rohdecke 0,28 (Aufbau nicht modelliert)"
   }
  ],
@@ -119,10 +119,10 @@
   }
  ],
  "offene_punkte": [
-  "Erledigt 2026-11-29: aufbauten/aufbauten.json/aufbauten.md auf Wandtypen und Höhensystem v2 nachgeführt (WTW 34 cm, STW 37 cm, BP 80 cm, GD 49 cm, TD neu 45,8 cm, Balkon BA neu), U-Werte neu gerechnet (AW 0,21, WTW 0,58, STW 0,32, GD 0,38, FD 0,18, TD 0,16 / dünnste Stelle 0,19, BP 0,16).",
+  "Erledigt 2026-11-29: aufbauten/aufbauten.json/aufbauten.md auf Wandtypen und Höhensystem v2 nachgeführt (WTW 34 cm, STW 37 cm, BP 100 cm inkl. Kies, GD 49 cm, TD 45,8 cm an der Tür, Balkon BA), U-Werte neu gerechnet (AW 0,21, WTW 0,58, STW 0,32, GD 0,38, FD 0,18, TD 0,187 überall (v3: PIR 110 konstant), BP 0,16); v3: TD-Rohdecke und BA-Kragplatte 2 % geneigt.",
   "Nichttragende Innenwand 11,5 cm ist Annahme (Ziegel oder Trockenbau); Schallschutz zwischen Zimmern/Bad nach OIB-RL 5 nicht nachgewiesen.",
   "Lichte Raumhöhe 2,61 m (3,10 − 0,20 Fußboden − 0,28 Decke − 0,01 Putz, Höhensystem v2); EG mit Fußbodenaufbau 0,16 auf OKRD −0,16.",
-  "Terrassendach: Aufbau 16,8 cm über Rohdecke, Belag-OK 3,2 cm unter OKFF PH (Absatz zur Schwelle, barrierefreier Anschluss/Abdichtungsanschluss zu prüfen); Belag-/Gefällegeometrie offen (siehe aufbauten/aufbauten.md, Abschnitt Terrasse).",
+  "Terrassendach (v3): Rohdecke 2 % nach Süden geneigt (OK 6,000 → 5,956), Aufbau 16,8 cm über Rohdecke an der Tür (21,2 am Südrand), Belag eben OK 3,2 cm unter OKFF PH (Absatz zur Schwelle, Abdichtungsanschluss nur mit Rinne + Überdachung, zu prüfen); Statik der geneigten Rohdecke offen (siehe aufbauten/aufbauten.md, Abschnitt Terrasse).",
   "Dachaufbau und Attika sind im IFC nicht modelliert (nur Rohdecke 28 cm); Bodenplatte im IFC ohne Überstand 0,5 m und ohne lokale Liftgrube.",
   "Tragwerk-Ausbaulast g2 = 3,2 kN/m² (Wohnen) bzw. 2,5 kN/m² (Dach) ist mit den Aufbauten (GD, FD inkl. Gründach) abzugleichen."
  ]

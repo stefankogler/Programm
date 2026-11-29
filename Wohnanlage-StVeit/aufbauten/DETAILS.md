@@ -2,46 +2,50 @@
 
 Stand 2026-11-29 · Entwurf/Vorentwurf · **Prinzipskizzen, nicht zur Ausführung.** Alle Maße und Stoffe mit **[A]** sind Annahmen. Alle Norm- und Prüfhinweise sind aus der Erinnerung/Projektunterlagen übernommen und **nicht am Normtext verifiziert: zu prüfen** (Planverfasser, Bauphysiker, Statiker, Brandschutzplaner, Herstellerangaben).
 
-Grundlage: `../entwurf_final/HOEHEN.md` und `../entwurf_final/raumliste.json` (Höhensystem v2), `aufbauten.md`/`aufbauten.json` (Schichten), `../wandtypen.md` (Wandstärken: AW 38 = Außenputz 0,5 + WDVS Mineralwolle 16 + STB 20 + Innenputz 1,5; WTW/KW 25; Decke 28; Bodenplatte 40). Bezug sofern nicht anders angegeben: **OKFF EG = ±0,00 m**. Wärmebrücken-IDs (W1 bis W9) und ψ-Annahmen siehe `bauphysik.md`, Abschnitt 2. Die Skizzen werden mit `gen_details.py` erzeugt (SVG), `render_details.js` (PNG, Playwright).
+Grundlage: `../entwurf_final/HOEHEN.md` und `../entwurf_final/raumliste.json` (Höhensystem **v3**), `aufbauten.md`/`aufbauten.json` (Schichten), `../wandtypen.md` (Wandstärken: AW 38 = Außenputz 0,5 + WDVS Mineralwolle 16 + STB 20 + Innenputz 1,5; WTW/KW 25; Decke 28; Bodenplatte 40). Bezug sofern nicht anders angegeben: **OKFF EG = ±0,00 m**. Wärmebrücken-IDs (W1 bis W12) und ψ-Annahmen siehe `bauphysik.md`, Abschnitt 2. **v3 (Korrekturrunde):** Gelände an der Fassade −0,30 mit Sockel bis ≥ 0,00 (Detail 1), Terrassen-Rohdecke 2 % geneigt (Detail 3), Balkon-Kragplatte 2 % geneigt (Detail 5), Schachtkopf Lift OK +10,35 (Detail 6), neues Detail 9 Eingangsschwelle mit Rinne. Die Skizzen werden mit `gen_details.py` erzeugt (SVG), `render_details.js` (PNG, Playwright).
 
 ## Übersicht
 
 | Nr | Detail | Datei | Wärmebrücke (bauphysik.md) | Prüfhinweis (zu prüfen) |
 |---|---|---|---|---|
-| 1 | Sockel | `detail_sockel.svg/png` | W1 | Sockelhöhen vs. barrierefreie Eingänge, Perimeter-XPS, Sockelprofil |
+| 1 | Sockel (Gelände −0,30, Sockel +0,30 über Gelände) | `detail_sockel.svg/png` | W1 | Sockelabdichtung ≥ 0,00, Perimeter-/Sockeldämmung XPS im Spritzwasserbereich, Sockelprofil |
 | 2 | Fensteranschluss | `detail_fenster.svg/png` | W3 | Fensterprofil, Montagesystem, Dichtebenen, ψ_Einbau |
-| 3 | Fenstertür-/Terrassenschwelle mit Rinne | `detail_schwelle.svg/png` | W4 | Abdichtungsanschluss ≥ 15 cm nicht erreichbar, Absatz 3,2 cm, Belag-Geometrie |
+| 3 | Terrassenschwelle mit Rinne (Rohdecke 2 % geneigt) | `detail_schwelle.svg/png` | W4 | Abdichtungsanschluss ≥ 15 cm nicht erreichbar (Rinne + Überdachung), Absatz 3,2 cm, Statik geneigte Rohdecke |
 | 4 | Attika | `detail_attika.svg/png` | W6 | Anschlusshöhe, Notüberlauf, Absturzsicherung, Brand/Gründach |
-| 5 | Balkon mit Isokorb | `detail_balkon.svg/png` | W5 | Statik Kragplatte, Isokorb, Gefälle, Brand |
+| 5 | Balkon mit Isokorb (Kragplatte 2 % geneigt) | `detail_balkon.svg/png` | W5 | Statik geneigte Kragplatte, Isokorb, Stelzlager 130 bis 174 mm, Brand |
 | 6 | Dachdurchdringung / Liftschachtkopf | `detail_dach_lift.svg/png` | W8 | Schachtkopfhöhe, Rauchabzug, Abdichtung, Brandschutz |
 | 7 | Wohnungstrennwand an Außenwand (Schallflanke) | `detail_wtw_aw.svg/png` | W7 | DnT,w mit Flanken, Vorsatzschale |
 | 8 | Bodenplatte/Wand (weiße Wanne, Fugenband) | `detail_bodenplatte.svg/png` | W1 | WU-Konzept, Fugenabdichtung, Grundwasser |
+| 9 | Eingangsschwelle mit Rinne (Haustür Nord) | `detail_eingang.svg/png` | W11 | Absatz 2 cm, Abdichtung nur mit Rinne, Podest-Entwässerung |
 
 ---
 
-## 1. Sockel (Außenwand EG, Wandfuß)
+## 1. Sockel (Außenwand EG, Wandfuß) – v3: Gelände −0,30, Sockel +0,30 über Gelände
 
 ![Sockel](detail_sockel.png)
 
-Skizzenbeschreibung: Schnitt durch Außenwand EG am Wandfuß, Außen links. Die Perimeterdämmung läuft bündig zum WDVS bis zur Sockelhöhe, darüber folgt Mineralwolle-WDVS auf einem Sockelprofil.
+Skizzenbeschreibung: Schnitt durch Außenwand EG am Wandfuß, Außen links. **Gelände-OK an der Fassade −0,30** (Spritzwasserzone 30 cm unter OKFF EG), fällt von der Fassade weg (Annahme 2 %, max. 5 %). Der Sockel steht damit **30 cm über Gelände**: Sockelabdichtung und WDVS-Sockelprofil bei **≥ 0,00**. Im Spritzwasserbereich (−0,30 bis ≥ 0,00) liegt die **Perimeter-/Sockeldämmung XPS** bündig zum WDVS (Sockelputz darauf), darunter läuft sie ohne Unterbrechung als Perimeterdämmung bis zur XPS unter der Platte; darüber folgt Mineralwolle-WDVS auf dem Sockelprofil.
 
 | Zone | Schichten (außen → innen) | Maß |
 |---|---|---|
-| Über Sockelprofil (> +0,30) | Außenputz 0,5, Mineralwolle-WDVS 16 (A1), Stahlbeton 20, Innenputz 1,5 | Wand 38 |
-| Sockelbereich (−0,70 bis +0,30) | Sockelputz 0,5 (über Gelände) bzw. Noppenbahn/Filtervlies [A] (unter Gelände), **XPS-Sockel-/Perimeterdämmung 16 [A]**, Sockelabdichtung (bituminöse Dickbeschichtung oder Flüssigkunststoff [A]), Stahlbeton 20, Innenputz 1,5 | Dämmung 16 bündig zum WDVS |
-| Bodenplatte | WU-Stahlbeton 40 (OK −0,16, UK −0,56), XPS 14 (UK −0,70), Magerbeton 10 (UK −0,80), Kies 20 (UK −1,00) | siehe `aufbauten.md` BP |
+| Über Sockelprofil (≥ 0,00) | Außenputz 0,5, Mineralwolle-WDVS 16 (A1), Stahlbeton 20, Innenputz 1,5 | Wand 38 |
+| Spritzwasserbereich (−0,30 bis ≥ 0,00, 30 cm über Gelände) | Sockelputz 0,5 auf **XPS-Sockeldämmung 16 [A]**, Sockelabdichtung (bituminöse Dickbeschichtung oder Flüssigkunststoff [A]) bis ≥ 0,00, Stahlbeton 20, Innenputz 1,5 | Dämmung 16 bündig zum WDVS |
+| Erdberührt (−0,70 bis −0,30) | Noppenbahn/Filtervlies [A], **XPS-Perimeterdämmung 16 [A]**, Sockelabdichtung/Wandabdichtung, Stahlbeton 20 | ≥ 30 cm unter Gelände (≥ −0,60) erfüllt, durchgehend bis UK Platte −0,70 |
+| Bodenplatte | WU-Stahlbeton 40 (OK −0,16, UK −0,56), XPS 14 (UK −0,70), Magerbeton 10 (UK −0,80), Kies 20 (UK −1,00) | siehe `aufbauten.md` BP (Gesamtdicke 1000 mm) |
 | Innen | Fußbodenaufbau 16 (Parkett 1,5, Heizestrich 6,5, Trittschall 3, Dämmung 5) mit Randdämmstreifen | OKFF ±0,00 |
 
 Maße:
-- Gelände ±0,00 (Annahme laut HOEHEN.md: Gelände = OKFF EG).
-- **Perimeterdämmung ≥ 30 cm unter Gelände** (Mindestlage −0,30); in der Skizze durchgehend bis UK Platte (−0,70).
-- **Sockelabdichtung ≥ 30 cm über Gelände** (bis ≥ +0,30), am Wandfuß an die weiße Wanne/Plattenabdichtung angeschlossen.
-- **WDVS-Sockelprofil** (Alu, mit Tropfkante) bei ≥ +0,30; darüber Mineralwolle, darunter XPS (Mineralwolle am Sockel ungeeignet, Prüfbericht B8).
+- Gelände −0,30 an der Fassade (v2: ±0,00); Gelände an den Grundstücksgrenzen rechnerisch Süd −0,46 / West und Ost −0,54 (Vermessung offen).
+- **Sockelabdichtung ≥ 30 cm über Gelände = ≥ 0,00**, am Wandfuß an die weiße Wanne/Plattenabdichtung angeschlossen; sie liegt damit auf Höhe OKFF. Oberkante Arbeitsfuge Wand/Platte ±0,00 (Detail 8) fällt in die Abdichtungsebene, Abstimmung mit der Abdichtung nötig.
+- **Perimeter-/Sockeldämmung XPS im Spritzwasserbereich** (−0,30 bis ≥ 0,00) und **≥ 30 cm unter Gelände** (Mindestlage −0,60; in der Skizze durchgehend bis −0,70).
+- **WDVS-Sockelprofil** (Alu, mit Tropfkante) bei ≥ 0,00; darüber Mineralwolle, darunter XPS (Mineralwolle am Sockel ungeeignet, Prüfbericht B8).
 - Wand steht auf OKRD −0,16.
 
-Wärmebrücken-Hinweis: Wandfuß W1, ψ ≈ 0,05 W/mK nur Annahme (Bandbreite 0,00 bis 0,10), setzt voraus, dass die XPS-Dämmung ohne Unterbrechung von der Wand-Dämmebene zur XPS unter der Platte läuft. Ein Versatz oder eine Unterbrechung am Plattenrand erhöht ψ deutlich.
+Eingänge: Haustür Nord und Garage/Zugang (Nebengebäude) sind barrierefrei auf Schwellenniveau mit Belag-OK außen −0,02 [A] und Rinne ausgebildet (Detail 9); der Spritzwassersockel liegt an der Wand, an den Türen übernimmt die Rinne mit dem Schwellenprofil die Funktion (Ausnahme, zu prüfen). Die EG-Terrassentüren haben eine offene Stufe 0,20 (Belag −0,20 zur Schwelle ±0,00, Annahme; Alternative Rampe/Podest).
 
-Norm-/Prüfhinweis (zu prüfen): Bauwerksabdichtung/Spritzwasserbereich (ÖNORM B 2209-1, Herstellerangaben, Sockelhöhe); WDVS-Systemzulassung (Sockelprofil, Perimeter-XPS, Brandverhalten); Frosttiefe St. Veit (ca. 480 m) und Baugrund (Prüfbericht B8). **Konflikt:** Bei Gelände = OKFF EG ist eine Sockelabdichtung/Spritzwasserzone von 30 cm über Gelände an Haustür und Terrassentüren nicht ohne Rinne/Abstufung herstellbar; Geländehöhe bzw. Türschwellen mit dem Bebauungsplan und der Barrierefreiheit (B12) abgleichen.
+Wärmebrücken-Hinweis: Wandfuß W1, ψ ≈ 0,05 W/mK nur Annahme (Bandbreite 0,00 bis 0,10), setzt voraus, dass die XPS-Dämmung ohne Unterbrechung von der Wand-Dämmebene (Sockel, Perimeter) zur XPS unter der Platte läuft. Ein Versatz oder eine Unterbrechung am Plattenrand erhöht ψ deutlich.
+
+Norm-/Prüfhinweis (zu prüfen): Bauwerksabdichtung/Spritzwasserbereich (ÖNORM B 2209-1, Herstellerangaben, Sockelhöhe); WDVS-Systemzulassung (Sockelprofil, Sockel-/Perimeter-XPS, Brandverhalten); Frosttiefe St. Veit (ca. 480 m) und Baugrund (Prüfbericht B8); Gelände-Höhenbezug und Gefälle (Vermessung, Bebauungsplan); Gebäudehöhen über Gelände je +0,30 m (Substrat 9,75, Attika 10,25, Schachtkopf 10,65).
 
 ---
 
@@ -68,29 +72,29 @@ Norm-/Prüfhinweis (zu prüfen): Fenstereinbau (ÖNORM B 5320 bzw. Montageleitfa
 
 ---
 
-## 3. Fenstertür-/Terrassenschwelle mit Rinne (Penthouse-Terrasse TD)
+## 3. Terrassenschwelle mit Rinne (Penthouse-Terrasse TD) – v3: Rohdecke 2 % geneigt
 
 ![Schwelle](detail_schwelle.png)
 
-Skizzenbeschreibung: Vertikalschnitt an der Hebeschiebetür zur Südterrasse (Dach über 1.OG); Bezug OKFF PH = ±0,00 (= +6,20). Rohdecke 28 mit OKRD −0,20, Terrassenaufbau 16,8 darüber, Belag-OK −0,032 (= 3,2 cm unter OKFF PH, +6,168). Vor den Türen liegt eine Entwässerungsrinne mit Gitterrost, Rost-OK = Belag-OK.
+Skizzenbeschreibung: Vertikalschnitt an der Hebeschiebetür zur Südterrasse (Dach über 1.OG); Bezug OKFF PH = ±0,00 (= +6,20). **Die Rohdecke (28 cm) ist im Terrassenstreifen selbst 2 % nach Süden geneigt** (44 mm auf 2,2 m, Dicke konstant; Knick an der Tür bei y = 2,2): OK +6,000 an der Tür (−0,20 zu OKFF PH), +5,956 am Südrand. Dämmung, Dampfsperre, Abdichtung und Drainmatte laufen parallel zur Rohdecke, der **Belag liegt eben** (OK −0,032 = +6,168) auf höhenverstellbaren Stelzlagern. Vor den Türen liegt eine Entwässerungsrinne mit Gitterrost, Rost-OK = Belag-OK.
 
-| Schicht (außen → innen), an der Tür | d [mm] | OK [m über OKFF PH] |
-|---|---:|---:|
-| Feinsteinzeugplatte | 20 | −0,032 |
-| Stelzlager niedrig, höhenverstellbar (Luft) | 20 | −0,052 |
-| Schutz-/Drainagematte | 5 | −0,072 |
-| Abdichtung Bitumen 2-lagig | 8 | −0,077 |
-| Gefälledämmung PIR λ 0,022 [A], an der Tür **110** (bis 154 am Südrand) | 110 | −0,085 |
-| Dampfsperre Bitumen | 5 | −0,195 |
-| Stahlbeton-Rohdecke | 280 | −0,20 (UK −0,48) |
+| Schicht (außen → innen), an der Tür | d [mm] | OK [m über OKFF PH] | OK [m über OKFF EG] |
+|---|---:|---:|---:|
+| Feinsteinzeugplatte, eben | 20 | −0,032 | +6,168 |
+| Stelzlager höhenverstellbar (Luft), **20 an der Tür, bis 64 am Südrand** | 20 | −0,052 | +6,148 |
+| Schutz-/Drainagematte | 5 | −0,072 | +6,128 |
+| Abdichtung Bitumen 2-lagig | 8 | −0,077 | +6,123 |
+| Dämmung PIR λ 0,022 [A], **konstant 110**, folgt der Rohdecke | 110 | −0,085 | +6,115 |
+| Dampfsperre Bitumen | 5 | −0,195 | +6,005 |
+| Stahlbeton-Rohdecke, 2 % geneigt, Dicke konstant | 280 | −0,200 | +6,000 (Südrand +5,956) |
 
-Maße: Aufbauhöhe über Rohdecke **16,8** cm; Absatz Belag zu OKFF PH **3,2** cm; Rinne ca. 10 breit, Tiefe ca. 8 [A], Rost-OK = Belag-OK; Fußbodenaufbau innen 20 (OKRD = OKFF − 0,20); Abdichtung am Schwellenprofil nur ca. 3 cm über Belag hochgezogen [A] (statt 15 cm); lichte Höhe darunter 2,61 m. U-Wert (EN ISO 6946): Mittel (PIR 132) 0,157, **dünnste Stelle (PIR 110) 0,187**, mit λ 0,023 0,195; Grenze 0,20 wird ab ca. λ 0,0237 überschritten.
+Maße: Aufbauhöhe über Rohdecke **16,8 cm an der Tür** (168 mm) und **21,2 cm am Südrand** (5,956 + 0,128 + 0,064 + 0,020 = 6,168); Absatz Belag zu OKFF PH **3,2 cm**; Rinne ca. 10 breit, Tiefe ca. 8 [A], Rost-OK = Belag-OK; Fußbodenaufbau innen 20 (OKRD = OKFF − 0,20); Abdichtung am Schwellenprofil nur ca. 3 cm über Belag hochgezogen [A] (statt 15 cm); lichte Höhe OG1 darunter **2,61 m (Tür) bis 2,566 m (Südrand, ≥ 2,55)**. U-Wert (EN ISO 6946): **0,187 überall** (PIR 110 mm konstant), mit λ 0,023 0,195; Grenze 0,20 wird ab ca. λ 0,0237 überschritten (geringe Reserve).
 
-**Geometriebefund (Korrektur gegenüber HOEHEN.md):** Mit 2 % Gefälle über 2,2 m (44 mm) und einem *ebenen* Belag müssten Stelzlager und Dämmung gegenläufig (20 bis 64 mm bzw. 110 bis 154 mm) angeordnet werden; die Summe wäre dann 212 mm (Belag-OK +1,2 cm über OKFF PH), nicht 168 mm. Die Skizze folgt daher der Variante, bei der **Belag und Abdichtung dem Gefälle zur Rinne folgen** (Stelzlager konstant 20 mm; Belag-OK an der Tür −0,032, am Südrand +0,012 über OKFF PH; Geländer und Absturzhöhe daran messen). Alternativen: ebener Belag mit 21,2 cm Aufbau, oder Deckenversprung. Entscheidung offen.
+Abdichtungsanschluss: nur mit **Entwässerungsrinne und Überdachung** als Ausnahme (Abdichter bestätigt, zu prüfen); Überdachung noch ohne Ausladung/Höhe. Tragwerk: Knick der Rohdecke bei y = 2,2, Überzug/Unterzug unter der PH-Südwand (Statiker), OG1-Südwände enden an der geneigten Deckenunterkante (z_bis 5,676 bei y = 0).
 
-Wärmebrücken-Hinweis: W4, ψ ≈ 0,15 W/mK nur Annahme (0,10 bis 0,25). Unter der Rinne ist die PIR-Dämmung lokal reduziert; Schwellenprofil thermisch getrennt auf druckfester PIR-Leiste.
+Wärmebrücken-Hinweis: W4, ψ ≈ 0,15 W/mK nur Annahme (0,10 bis 0,25). Unter der Rinne ist die PIR-Dämmung lokal reduziert; Schwellenprofil thermisch getrennt auf druckfester PIR-Leiste. Terrassenrand Südkante/Ost-/Westkante: W12, Randanschluss offen.
 
-Norm-/Prüfhinweis (zu prüfen): Abdichtungsanschluss an der Tür (nach Projektunterlagen ÖNORM B 7220 und Flachdachrichtlinie; Regel 15 cm über Belag, hier Ausnahme mit Rinne); barrierefreie Schwelle (ÖNORM B 1600 u. a., Absatz 3,2 cm vs. üblicher Grenze 2 cm); Rinnenablauf, Notüberlauf; PIR-Bemessungswert, Brandschutz PIR (Abschottung); Trittschall zur Wohnung darunter.
+Norm-/Prüfhinweis (zu prüfen): Abdichtungsanschluss an der Tür (nach Projektunterlagen ÖNORM B 7220 und Flachdachrichtlinie; Regel 15 cm über Belag, hier Ausnahme mit Rinne + Überdachung); barrierefreie Schwelle (ÖNORM B 1600 u. a., Absatz 3,2 cm vs. üblicher Grenze 2 cm); Rinnenablauf, Notüberlauf; Stelzlager-Bereich 20 bis 64 mm (Herstellerangabe); PIR-Bemessungswert, Brandschutz PIR (Abschottung); Trittschall zur Wohnung darunter; Statik der geneigten Rohdecke (Durchbiegung, Bewehrung am Knick).
 
 ---
 
@@ -118,27 +122,29 @@ Norm-/Prüfhinweis (zu prüfen): Anschlusshöhe ≥ 15 cm über Substrat/Kies (�
 
 ---
 
-## 5. Balkon OG1 mit Isokorb K
+## 5. Balkon OG1 mit Isokorb K – v3: Kragplatte 2 % geneigt
 
 ![Balkon](detail_balkon.png)
 
-Skizzenbeschreibung: Vertikalschnitt an der Südwand OG1, Außen links; Bezug OKFF OG1 = ±0,00 (= +3,10). Zwei Balkone je 2,2 m tief × 11 m breit.
+Skizzenbeschreibung: Vertikalschnitt an der Südwand OG1, Außen links; Bezug OKFF OG1 = ±0,00 (= +3,10). Zwei Balkone je 2,2 m tief × 11 m breit. **Die Kragplatte (20 cm konstant) ist 2 % nach außen geneigt** (44 mm auf 2,2 m): OK +2,900 am Anschluss, +2,856 am freien Rand; UK +2,700 bzw. +2,656. Der **Belag liegt eben** auf höhenverstellbaren Stelzlagern, OK +3,07 (3 cm unter OKFF OG1); die Stelzlager gleichen das Gefälle aus (130 mm am Anschluss, 174 mm am Rand).
 
 | Bauteil | Aufbau (außen/oben → unten) | Maß | Höhe [m über OKFF EG] |
 |---|---|---|---:|
-| Belag | Feinsteinzeug 2 auf Stelzlagern | 2 | OK **+3,07** (3 cm unter OKFF OG1) |
-| Stelzlager | höhenverstellbar, Gefälleausgleich 2 % vom Haus weg | ca. 13 | +3,05 |
-| Abdichtung + Gefälleschicht | Abdichtung 0,8 auf Gefällemörtel 1,2 [A] | 2 | +2,92 |
-| Kragplatte | Stahlbeton, auskragend 2,20 m | **20** | OK +2,90, UK +2,70 |
+| Belag | Feinsteinzeug 2, eben | 20 mm | OK **+3,07** (3 cm unter OKFF OG1) |
+| Stelzlager | höhenverstellbar, gleicht das Gefälle aus | **130 mm (Anschluss) bis 174 mm (Rand)** [A] | +3,05 |
+| Abdichtung/Schutzlage | Abdichtung + Schutzlage, parallel zur Kragplatte | 20 mm [A] | +2,92 (Rand +2,876) |
+| Kragplatte | Stahlbeton, auskragend 2,20 m, **2 % geneigt** | **200 mm** konstant | OK +2,900 → **+2,856**, UK +2,700 → **+2,656** |
 | Isokorb Typ K [A] | thermische Trennung, Dämmkörper ca. 8, in der Dämmebene | 8 x 20 | |
-| Geschossdecke OG1 | Stahlbeton 28 | 28 | OKRD +2,90, UK +2,62 |
+| Geschossdecke OG1 | Stahlbeton 28, eben | 280 mm | OKRD +2,90, UK +2,62 |
 | Geländer | Stahl/Glas, Stirnbefestigung | 1,00 über Belag | OK +4,07 |
 
-Anschlussbeschreibung: Die Kragplatte (OK = OKRD OG1) ist über den Isokorb K mit der Geschossdecke OG1 verbunden; der Dämmkörper liegt in der Dämmebene des WDVS. Der WDVS läuft oberhalb ≥ 15 cm über Belag-OK als Mineralwolle (Sockelprofil), darunter XPS-Sockelplatte; die Abdichtung ist an der Wand ≥ 15 cm über Belag-OK hochgezogen und mit Klemmschiene/Blech gesichert. Unter der Kragplatte läuft das WDVS durch. An den Fenstertüren wird der Anschluss wie bei der Terrasse (Detail 3) mit Schwelle und Rinne ausgebildet (Ausnahme zu prüfen). Entwässerung: Gefälle 2 % vom Haus weg, freier Wasserablauf über die Stirn oder Rinne am Plattenrand (offen). **Offener Punkt:** 2 % Gefälle über 2,2 m ergeben 44 mm, die Gefälleschicht ist nur ca. 12 mm angesetzt; Gefälle in der Kragplatte oder variable Stelzhöhe vorsehen.
+Aufbauhöhe Belag-OK minus Platten-OK: **170 mm am Anschluss** (Belag 20 + Stelzlager 130 + Abdichtung/Schutz 20), **214 mm am Rand** (Belag 20 + Stelzlager 174 + Abdichtung/Schutz 20). Die frühere Gefälleschicht (12 mm) entfällt; das Gefälle liegt vollständig in der Platte.
 
-Wärmebrücken-Hinweis: W5, ψ ≈ 0,15 W/mK nur Annahme (0,10 bis 0,25), Herstellerwert Isokorb im Energieausweis; ohne thermische Trennung wäre ψ ca. 0,6 bis 1,0. Geländerbefestigung an der Stirn (punktuell, nicht berechnet).
+Anschlussbeschreibung: Die Kragplatte (OK am Anschluss = OKRD OG1) ist über den Isokorb K mit der Geschossdecke OG1 verbunden; der Dämmkörper liegt in der Dämmebene des WDVS. Der WDVS läuft oberhalb ≥ 15 cm über Belag-OK als Mineralwolle (Sockelprofil), darunter XPS-Sockelplatte; die Abdichtung ist an der Wand ≥ 15 cm über Belag-OK hochgezogen und mit Klemmschiene/Blech gesichert. Unter der Kragplatte läuft das WDVS durch. An den Fenstertüren wird der Anschluss wie bei der Terrasse (Detail 3) mit Schwelle und Rinne ausgebildet (Ausnahme zu prüfen). Entwässerung: Gefälle 2 % vom Haus weg, freier Wasserablauf über die Stirn oder Rinne am Plattenrand (offen). EG darunter: Terrasse mit Belag-OK −0,20 (Rand −0,244), Kragplatten-UK verläuft parallel zum Terrassenbelag, lichte Höhe überall 2,90 m.
 
-Norm-/Prüfhinweis (zu prüfen): Statik Kragplatte/Isokorb (Durchbiegung, Gegengewicht, Betondeckung, Rissbreite); Isokorb-Typ und Brandschutz (z. B. R 90 [A]); Absturzsicherung 1,00 m (OIB-RL 4); Abdichtung (ÖNORM B 7220 laut Projektunterlagen); Tropfkante und Wasserablauf Untersicht; Trittschall/Körperschall zum Geländer.
+Wärmebrücken-Hinweis: W5, ψ ≈ 0,15 W/mK nur Annahme (0,10 bis 0,25), Herstellerwert Isokorb im Energieausweis; ohne thermische Trennung ca. 0,6 bis 1,0. Die Neigung ändert den Isokorb-Anschluss nicht. Geländerbefestigung an der Stirn (punktuell, nicht berechnet).
+
+Norm-/Prüfhinweis (zu prüfen): Statik geneigte Kragplatte/Isokorb (Durchbiegung, Gegengewicht, Betondeckung, Rissbreite); Stelzlager-Bereich 130 bis 174 mm (Herstellerangaben; Alternative: Abdichtung mit Gefälle in der Platte und nicht ebener Belag, dann geringere Aufbauhöhe); Isokorb-Typ und Brandschutz (z. B. R 90 [A]); Absturzsicherung 1,00 m (OIB-RL 4); Abdichtung (ÖNORM B 7220 laut Projektunterlagen); Tropfkante und Wasserablauf Untersicht; Trittschall/Körperschall zum Geländer.
 
 ---
 
@@ -146,12 +152,12 @@ Norm-/Prüfhinweis (zu prüfen): Statik Kragplatte/Isokorb (Durchbiegung, Gegeng
 
 ![Dachdurchdringung](detail_dach_lift.png)
 
-Skizzenbeschreibung: links Schnitt durch Schachtwand und Schachtkopf (Kern), rechts eine Rohrdurchführung (Entlüftung DN 100 [A]) durch das Flachdach. Bezug OKRD Dach = +9,10, OK Substrat +9,448.
+Skizzenbeschreibung: links Schnitt durch Schachtwand und Schachtkopf (Kern), rechts eine Rohrdurchführung (Entlüftung DN 100 [A]) durch das Flachdach. Bezug OKRD Dach = +9,10, OK Substrat +9,448. **v3: Schachtkopf OK +10,35** (0,90 über Dach OK 9,45, 0,40 über Attika 9,95; v2/Ansichten: +10,00 nur 0,05 über der Attika).
 
 | Bauteil | Aufbau | Maß |
 |---|---|---|
-| Schachtwand | Stahlbeton 25 (Kernwand), läuft durch die Dachdecke | über Substrat ca. 0,80 [A] (0,6 bis 1,0) |
-| Schachtkopfdecke | Stahlbeton 20 [A] mit Entlüftungs-/Rauchabzugsöffnung (zu prüfen) | OK ca. +10,25 [A] |
+| Schachtwand | Stahlbeton 25 (Kernwand), läuft durch die Dachdecke | über Substrat **0,90** [A] (v3, Dach OK 9,45 → Schachtkopf 10,35) |
+| Schachtkopfdecke | Stahlbeton 20 [A] mit Entlüftungs-/Rauchabzugsöffnung (zu prüfen) | OK **+10,35** [A] (über Gelände an der Fassade 10,65) |
 | Außendämmung Schacht | unten (bis ≥ 15 über Substrat) XPS 16 [A], darüber Mineralwolle-WDVS 16 + Putz (A1), Abdeckblech am Kopf | 16 |
 | Dachabdichtung | hochgezogen an der Schachtdämmung, Klemmschiene/Verwahrblech | ≥ 15 über Substrat |
 | Dachaufbau | wie FD: Dampfsperre, Gefälledämmung EPS 14 bis 26, Abdichtung, Wurzelschutz, Drän, Substrat, Kiesstreifen 50 [A] | 34,8 |
@@ -159,7 +165,7 @@ Skizzenbeschreibung: links Schnitt durch Schachtwand und Schachtkopf (Kern), rec
 
 Wärmebrücken-Hinweis: W8, ψ ≈ 0,10 W/mK nur Annahme (0,05 bis 0,20) für den Schachtkopf-Umfang; Rohrdurchdringungen punktuell (χ ≈ 0,02 bis 0,10 W/K, Annahme). Dämmung muss am Schachtfuß ohne Lücke an die Dachdämmung anschließen.
 
-Norm-/Prüfhinweis (zu prüfen): Schachtkopfhöhe und Überfahrt nach Liftlieferant; Rauchabzug/Entlüftung des Schachtkopfs (OIB-RL 2, Aufzugsnorm); Anschlusshöhe ≥ 15 cm (ÖNORM B 7220/Flachdachrichtlinie); Brandschutz Durchführungen; Körperschallentkopplung Lift (Prüfbericht B4); Wartungszugang/Absturzsicherung am Dach.
+Norm-/Prüfhinweis (zu prüfen): Schachtkopfhöhe 0,90 über Dach (Annahme) und Überfahrt nach Liftlieferant; Höhenbeschränkung laut Bebauungsplan (Schachtkopf über Gelände 10,65 m); Dämmaufbau der Schachtkopfdecke (nicht festgelegt); Rauchabzug/Entlüftung des Schachtkopfs (OIB-RL 2, Aufzugsnorm); Anschlusshöhe ≥ 15 cm (ÖNORM B 7220/Flachdachrichtlinie); Brandschutz Durchführungen; Körperschallentkopplung Lift (Prüfbericht B4); Wartungszugang/Absturzsicherung am Dach.
 
 ---
 
@@ -189,7 +195,7 @@ Norm-/Prüfhinweis (zu prüfen): Bauakustik OIB-RL 5, Anforderung DnT,w ≥ 55 d
 
 ![Bodenplatte](detail_bodenplatte.png)
 
-Skizzenbeschreibung: Schnitt durch Wandfuß und Bodenplatte als WU-Konstruktion (weiße Wanne), Außen links; die Wand steht auf OKRD −0,16 mit 16 cm Aufkantung, die Arbeitsfuge liegt bei ±0,00 (OKRD + 16 [A]).
+Skizzenbeschreibung: Schnitt durch Wandfuß und Bodenplatte als WU-Konstruktion (weiße Wanne), Außen links; die Wand steht auf OKRD −0,16 mit 16 cm Aufkantung, die Arbeitsfuge liegt bei ±0,00 (OKRD + 16 [A]); Gelände an der Fassade −0,30 (v3), Sockelabdichtung bis ≥ 0,00. Gesamtaufbau Bodenplatte 1000 mm = Fußbodenaufbau 160 + Platte 400 + Unterbau 440 (XPS 140, Magerbeton 100, Kies 200).
 
 | Bauteil | Aufbau | Maß [cm] | Höhe [m] |
 |---|---|---|---:|
@@ -199,7 +205,7 @@ Skizzenbeschreibung: Schnitt durch Wandfuß und Bodenplatte als WU-Konstruktion 
 | Perimeterdämmung | XPS 16 [A] an der Wand, XPS 14 unter der Platte | 16 / 14 | UK −0,70 |
 | Sauberkeitsschicht | Magerbeton, PE-Gleitfolie darunter | 10 | UK −0,80 |
 | Rollierung | Kies | 20 | UK −1,00 |
-| Sockelabdichtung | ≥ 30 über Gelände, XPS-Sockel (siehe Detail 1) | | +0,30 |
+| Sockelabdichtung | ≥ 30 über Gelände (−0,30), XPS-Sockel (siehe Detail 1) | | ≥ 0,00 |
 | Rohrdurchführung | Mauerkragen/Dichtflansch, wasserdicht in der WU-Platte | | |
 | Liftgrube | Platte lokal vertieft, UK ca. −1,50 [A], Anschluss mit Fugenband | | −1,50 |
 
@@ -209,12 +215,33 @@ Norm-/Prüfhinweis (zu prüfen): WU-Konzept (Beanspruchungs-/Nutzungsklasse, Ris
 
 ---
 
+## 9. Eingangsschwelle mit Rinne (Haustür Nord) – v3 neu
+
+![Eingangsschwelle](detail_eingang.png)
+
+Skizzenbeschreibung: Vertikalschnitt an der Haustür Nord (E-1, Stiegenhaus), Außen (Vorplatz) links; Bezug OKFF EG = ±0,00. Barrierefreier Zugang auf Schwellenniveau: **Belag-OK außen −0,02 [A]** (Absatz außen/innen 2 cm), Eingangspodest eben, davor/unmittelbar an der Tür eine **Entwässerungsrinne** (Gitterrost ca. 10 breit, Rost-OK = Belag-OK −0,02). Der Fußweg FW-2 führt mit ≤ 5 % zum Gelände (−0,30): Höhendifferenz 0,28 m, Länge ≥ 5,6 m (vorhanden ca. 24 m).
+
+| Zone | Aufbau | Maß / Höhe |
+|---|---|---|
+| Eingangspodest außen | Belag + Bettung ca. 6 [A] auf Unterbau/Tragschicht (Aufbau offen) | Belag-OK −0,02 |
+| Rinne | Entwässerungsrinne mit Gitterrost [A], Ablauf/Notüberlauf | ca. 10 breit, ca. 8 tief |
+| Schwellenprofil | thermisch getrennt auf druckfester PIR-/XPS-Leiste [A] | Absatz zu OKFF innen 2 cm |
+| Abdichtung | am Schwellenprofil nur ca. 2 cm über Belag hochgezogen (statt 15 cm), unter Belag zur Rinne geführt | Ausnahme, zu prüfen |
+| Bodenplatte | WU-Stahlbeton 40 (OK −0,16), XPS 14 darunter, Perimeter-XPS 16 [A] an der Plattenkante | siehe Detail 8 |
+| Innen | Fußbodenaufbau 16, Randdämmstreifen | OKFF ±0,00 |
+
+Garage/Zugang Müll-/Fahrradraum (E-2, Nebengebäude): gleiches Prinzip (Schwelle −0,02 mit Rinne vor Garagentor Nord und Tür Müll-/Fahrradraum West); **Annahme:** gleicher Höhenbezug wie das Haus, Vorplatz ≤ 5 % von der Garage weg, Höhenlage zu klären.
+
+Wärmebrücken-Hinweis: W11, ψ ≈ 0,15 W/mK nur Annahme (0,10 bis 0,25). Norm-/Prüfhinweis (zu prüfen): Abdichtungsanschluss ohne 15 cm (ÖNORM B 7220/B 2209-1 im Projektkontext; Vordach/Überdachung festlegen), barrierefreie Schwelle (ÖNORM B 1600, Absatz 2 cm), Rinnenablauf, Entwässerung und Frostsicherheit des Podests, Abstimmung mit Abdichter.
+
+---
+
 ## Offene Punkte gesamt
 
-1. Terrasse TD: Geometrie Belag/Gefälle (21,2 cm bei ebenem Belag vs. 16,8 cm mit geneigtem Belag), Abdichtungsanschluss an der Tür, Schwellenabsatz 3,2 cm, PIR-Bemessungswert.
-2. Balkon: Gefälle der Kragplatte, Isokorb-Typ und Statik, Fenstertürschwelle.
-3. Sockel/Eingang: Gelände-Höhe gegenüber OKFF EG (30 cm Spritzwasserzone, barrierefreie Zugänge).
-4. Attika/Dach: Notüberlauf bemessen, Anstauhöhe, Absturzsicherung, PV.
-5. Fenster: Profil, Montage, Uw, Sonnenschutzkästen.
+1. Terrasse TD: Statik der 2 % geneigten Rohdecke (Knick y = 2,2, Überzug unter PH-Südwand), Stelzlager 20 bis 64 mm, PIR-Bemessungswert (Grenze λ 0,0237), Abdichtungsanschluss nur mit Rinne + Überdachung (Ausladung/Höhe offen), Schwellenabsatz 3,2 cm, Randanschluss Südkante.
+2. Balkon: geneigte Kragplatte (44 mm) mit Isokorb-Typ und Statik, Stelzlager 130 bis 174 mm, Fenstertürschwelle mit Rinne.
+3. Sockel/Eingang: Gelände −0,30 und Gefälle (Vermessung, Höhenbezug Bebauungsplan), Eingänge −0,02 mit Rinne, Stufe/Rampe EG-Terrassentür (Annahme Stufe 0,20), Höhenlage Garage/Zugang.
+4. Attika/Dach: Notüberlauf bemessen, Anstauhöhe, Absturzsicherung, PV; Schachtkopf Lift OK 10,35 (Höhenbeschränkung, Überfahrt, Dämmaufbau Schachtkopfdecke).
+5. Fenster: Profil, Montage, Uw, Sonnenschutzkästen; sommerlicher Wärmeschutz (offen, `bauphysik.md`).
 6. Schall: Flankennachweis an Trennwand/Decke.
 7. Alle ψ-Werte und Normhinweise: Berechnung bzw. Herstellerwerte, Normtexte prüfen.

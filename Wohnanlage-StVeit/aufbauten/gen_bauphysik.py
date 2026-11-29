@@ -239,8 +239,8 @@ A('### 3.3 Terrasse TD (Warmdach, PIR λ 0,022 [A], konstant 110 mm, Rohdecke 2 
 A(mdtab(g_td)); A('')
 A('Variante Dampfsperre sd 100 m: ' + res_txt(g_td) + '\n')
 A('Variante Dampfsperre sd 1500 m (Alu-Einlage): ' + res_txt(g_td2) + '\n')
-A('Die Neigung der Rohdecke (2 % nach Süden, v3) ändert den eindimensionalen Schichtaufbau nicht: PIR überall 110 mm, daher gilt das Ergebnis für die ganze Terrassenfläche (v2: Dämmung 110 bis 154 mm, zusätzlich Variante Mittelwert 132 mm; entfällt). Belag und Stelzlager (Luftraum, Splitt-/Drainschicht) sind nicht angesetzt.\n')
-A('Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. Am geneigten Südrand liegt der Aufbau tiefer (Rohdecke 5,956), die Wärmedämmschicht bleibt gleich dick; Wasseransammlung auf der Dampfsperre am Tiefpunkt (Baufeuchte) ist bei der Ausführung zu vermeiden. **zu prüfen** (EN 15026, Herstellerangaben PIR).\n')
+A('Die Neigung der Rohdecke (2 % nach Süden, v3) ändert den eindimensionalen Schichtaufbau nicht: PIR überall 110 mm, daher gilt das Ergebnis für die ganze Terrassenfläche (v2: Dämmung 110 bis 154 mm, zusätzlich Variante Mittelwert 132 mm; entfällt). Belag, Stelzlager (Luftraum) und Drainmatte sind nicht angesetzt.\n')
+A('Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. Am geneigten Südrand liegt der Aufbau tiefer (Rohdecke 5,956), die Dämmschicht bleibt gleich dick. **zu prüfen** (EN 15026, Herstellerangaben PIR).\n')
 A('### 3.4 Zusammenfassung Glaser (alle Ergebnisse „zu prüfen“)\n')
 A('| Bauteil | Variante | Tauebene(n) | Tauwasser [g/m²] | Verdunstung [g/m²] | Glaser-Ergebnis |\n|---|---|---|---:|---:|---|')
 def line(bt, var, g):
