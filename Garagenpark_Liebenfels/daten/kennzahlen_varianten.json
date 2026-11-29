@@ -1,0 +1,42 @@
+[
+ {
+  "variante": "A",
+  "n": 24,
+  "garage_m2": 432.0,
+  "drive_m2": 321.8,
+  "sealed_m2": 753.8,
+  "sealed_pct": 87.5,
+  "green_m2": 107.6,
+  "green_pct": 12.5
+ },
+ {
+  "variante": "B",
+  "n": 21,
+  "garage_m2": 378.0,
+  "drive_m2": 223.2,
+  "sealed_m2": 601.2,
+  "sealed_pct": 69.8,
+  "green_m2": 260.2,
+  "green_pct": 30.2
+ },
+ {
+  "variante": "C",
+  "n": 19,
+  "garage_m2": 342.0,
+  "drive_m2": 243.3,
+  "sealed_m2": 585.3,
+  "sealed_pct": 68.0,
+  "green_m2": 276.0,
+  "green_pct": 32.0
+ },
+ {
+  "variante": "D",
+  "n": 18,
+  "garage_m2": 324.0,
+  "drive_m2": 213.3,
+  "sealed_m2": 537.3,
+  "sealed_pct": 62.4,
+  "green_m2": 324.0,
+  "green_pct": 37.6
+ }
+]
