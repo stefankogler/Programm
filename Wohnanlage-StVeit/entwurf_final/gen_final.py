@@ -652,7 +652,7 @@ def build_svg(fl, SUMS, LABEL_OFF):
     sums = {k: v for k, v in SUMS.items() if k[0] == fl}
     o.append(f'<text x="{MX}" y="58" font-size="13" fill="#333">' + '   |   '.join(f'{w}: WNF {fm(v)} m²' for (f_, w), v in sums.items()) +
              f'   |   Geschoss-BGF {fm(BW * BD if fl != "PH" else BW * (BD - PHS))} m²   |   OKFF {"±0,00" if fl == "EG" else "+" + fm(OKFF[fl], 2)} m   |   Geschosshöhe 3,10 m, lichte Höhe 2,61 m</text>')
-    o.append(f'<text x="{MX}" y="77" font-size="10" fill="#555">Wände: schwarz = Außenwand 38 cm · dunkelgrau = Kern-/Trennwand 25 cm · grau = tragende Innenwand 20 cm (x = 5,5 / 20,5 und Längsachse y = 6,5; PH: x = 5,5 jetzt y 6,5–13) · hellgrau = nichttragend 11,5 cm · blauer Strich = Vorsatzschale (Schall)</text>')
+    o.append(f'<text x="{MX}" y="77" font-size="10" fill="#555">Wände: schwarz = Außenwand 38 cm · dunkelgrau = Kern-/Trennwand 25 cm · grau = tragende Innenwand 20 cm (x = 5,5 / 20,5 und Längsachse y = 6,5) · hellgrau = nichttragend 11,5 cm · blauer Strich = Vorsatzschale (Schall)</text>')
     colr = {'Whg 1': '#fff1c9', 'Whg 3': '#fff1c9', 'Whg 2': '#d8ebff', 'Whg 4': '#d8ebff', 'core': '#e4e4e4', 'PH': '#ffe3e3'}
     if fl == 'PH':
         o.append(f'<rect x="{X(0)}" y="{Y(PHS)}" width="{BW*S}" height="{PHS*S}" fill="#d4ecc9" stroke="#6a6" stroke-dasharray="6 4"/>')
@@ -661,12 +661,14 @@ def build_svg(fl, SUMS, LABEL_OFF):
         o.append(f'<text x="{X(13)}" y="{Y(PHS/2)+23}" text-anchor="middle" font-size="10" fill="#264">lichte Höhe OG1 darunter {fm(T_LICHT_TUER,2)} (Tür) / {fm(T_LICHT_SUED,3)} m (Südrand) · Entwässerungsrinne (blau) + Überdachung an der Tür (Ausnahme, zu prüfen)</text>')
         o.append(f'<line x1="{X(0.4)}" x2="{X(10.4)}" y1="{Y(PHS)+12}" y2="{Y(PHS)+12}" stroke="#1d74c8" stroke-width="4" stroke-dasharray="10 2"/>')
     else:
-        lab = f'Terrasse auf Gelände 2,2 m: Belag-OK {fm(G_TERR_BELAG_OK,2)} (Gelände −0,30 + 0,10), lichte Höhe unter Balkon {fm(G_TERR_LICHT,2)} m' if fl == 'EG' else f'Balkon 2,2 × 11 m, Kragplatte STB 20 cm, 2 % Gefälle nach Süd (OK {fm(BALKON["rohdecke_ok_m"],2)} → {fm(BALKON["rohdecke_ok_rand_m"],3)})'
-        lab2 = 'Stufe/Rampe zur Terrassentür offen (Stufe 0,20 Annahme) · Gelände fällt 2 % von der Fassade weg' if fl == 'EG' else f'therm. getrennt (Isokorb K) · Belag eben OK +3,07 (3 cm unter OKFF) · Aufbau {fm(B_AUFBAU*1000,0)}–{fm(B_AUFBAU_RAND*1000,0)} mm · Geländer 1,00'
+        labs = ['Terrasse auf Gelände 2,2 m', f'Belag-OK {fm(G_TERR_BELAG_OK,2)} (Gelände −0,30 + Aufbau 0,10)', f'lichte Höhe unter Balkon {fm(G_TERR_LICHT,2)} m',
+                'Stufe/Rampe zur Terrassentür offen (Stufe 0,20, Annahme)'] if fl == 'EG' else \
+               ['Balkon 2,2 × 11 m, Kragplatte STB 20 cm', f'2 % Gefälle nach Süd: OK {fm(BALKON["rohdecke_ok_m"],2)} → {fm(BALKON["rohdecke_ok_rand_m"],3)}', 'Belag eben OK +3,07 (3 cm unter OKFF)',
+                f'Aufbau {fm(B_AUFBAU*1000,0)}–{fm(B_AUFBAU_RAND*1000,0)} mm · Isokorb K · Geländer 1,00']
         for x0, x1 in ((0, 11), (15, 26)):
             o.append(f'<rect x="{X(x0)}" y="{Y(0)}" width="{(x1-x0)*S}" height="{PHS*S}" fill="#d9eccf" stroke="#6a6" stroke-width="2"/>')
-            o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+PHS*S/2-2}" text-anchor="middle" font-size="10.5" fill="#264">{lab}</text>')
-            if lab2: o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+PHS*S/2+13}" text-anchor="middle" font-size="9" fill="#264">{lab2}</text>')
+            for i_, t_ in enumerate(labs):
+                o.append(f'<text x="{X((x0+x1)/2)}" y="{Y(0)+22+i_*16}" text-anchor="middle" font-size="{11 if i_ == 0 else 10}" {"font-weight=\"bold\" " if i_ == 0 else ""}fill="#264">{t_}</text>')
     for r in ROOMS[fl]:
         x0, y0, x1, y1 = r['rect']
         o.append(f'<rect x="{X(x0)}" y="{Y(y1)}" width="{(x1-x0)*S}" height="{(y1-y0)*S}" fill="{colr[r["whg"]]}"/>')
@@ -978,14 +980,17 @@ def build_json(SUMS):
         bt = []
         if fl == 'PH':
             bt.append({'id': 'B-PH-01', 'name': 'Dachterrasse Süd (auf Dach 1.OG)', 'wohnung': 'PH', 'typ': 'Balkon/Terrasse', 'rect': [0, 0, 26, PHS], 'flaeche_m2': round(26 * PHS, 2), 'in_bgf': False,
-                       'rohdecke_okrd_m': round(OKRD['PH'], 3), 'deckenversprung': False, 'aufbau_hoehe_m': round(T_AUFBAU, 3), 'belag_ok_m': T_BELAG_OK,
-                       'belag_unter_okff_cm': round((OKFF['PH'] - T_BELAG_OK) * 100, 1), 'entwaesserungsrinne': True,
-                       'rinne': 'Gitterrost-Rinne ca. 10 cm vor den Fenstertüren/Hebeschiebetüren (x 0,4-10,4 m), Rost-OK = Belag-OK; Abdichtung am Türanschluss über Rinne (Annahme, ÖNORM B 7220 zu prüfen)',
-                       'gefaelle': '2 % nach Süd (Dämmung 11,0 cm an der Tür bis 15,4 cm am Südrand), Belag eben auf Stelzlagern 2,0-6,4 cm',
-                       'u_wert_w_m2k': round(T_U_MEAN, 3), 'u_wert_duennste_stelle_w_m2k': round(T_U_MIN, 3), 'u_wert_lambda_023_w_m2k': round(T_U_MIN_L023, 3),
-                       'u_wert_grenze_w_m2k': 0.20, 'u_wert_rechenweg': 'EN ISO 6946, Rsi 0,10 / Rse 0,04, nur Schichten mit lambda; mittlere PIR-Dicke 13,2 cm',
-                       'lichte_hoehe_darunter_m': LICHT['OG1'],
-                       'schichten_aussen_innen': [{'schicht': n, 'dicke_mm': round(d * 1000, 1), 'lambda': lam} for n, d, lam in terrasse_layers(PIR_MEAN)]})
+                       'rohdecke_okrd_m': round(OKRD['PH'], 3), 'rohdecke_ok_tuer_m': T_OKRD_TUER, 'rohdecke_ok_suedrand_m': T_OKRD_SUED,
+                       'rohdecke_uk_tuer_m': T_UK_TUER, 'rohdecke_uk_suedrand_m': T_UK_SUED, 'rohdecke_dicke_m': DECKE, 'rohdecke_geneigt': True,
+                       'deckenversprung': False, 'aufbau_hoehe_m': round(T_AUFBAU, 3), 'aufbau_hoehe_hinweis': 'ueber Rohdecke an der Tuer (y = 2,2); am Suedrand 168 + 44 = 212 mm bis zum ebenen Belag (Stelzlager 64)',
+                       'belag_ok_m': T_BELAG_OK, 'belag_eben': True, 'belag_unter_okff_cm': round((OKFF['PH'] - T_BELAG_OK) * 100, 1),
+                       'stelzlager_mm': [20, round(T_STELZ_MAX * 1000)], 'entwaesserungsrinne': True, 'ueberdachung_an_tuer': True,
+                       'rinne': 'Gitterrost-Rinne ca. 10 cm vor den Fenstertüren/Hebeschiebetüren (x 0,4-10,4 m), Rost-OK = Belag-OK; Abdichtung am Türanschluss nur mit Rinne + Überdachung als Ausnahme (Abdichter bestätigt, "zu prüfen"; ÖNORM B 7220 / Flachdachrichtlinie)',
+                       'gefaelle': '2 % nach Süd in der Rohdecke (28 cm konstant, OK 6,000 Tür → 5,956 Südrand = 44 mm); PIR 110 mm konstant auf der geneigten Rohdecke; Belag eben auf Stelzlagern 2,0-6,4 cm',
+                       'u_wert_w_m2k': round(T_U, 3), 'u_wert_duennste_stelle_w_m2k': round(T_U, 3), 'u_wert_lambda_023_w_m2k': round(T_U_L023, 3),
+                       'u_wert_grenze_w_m2k': 0.20, 'u_wert_rechenweg': 'EN ISO 6946, Rsi 0,10 / Rse 0,04, nur Schichten mit lambda; PIR 110 mm konstant',
+                       'lichte_hoehe_darunter_m': T_LICHT_SUED, 'lichte_hoehe_darunter_tuer_m': T_LICHT_TUER, 'lichte_hoehe_darunter_suedrand_m': T_LICHT_SUED,
+                       'schichten_aussen_innen': [{'schicht': n, 'dicke_mm': round(d * 1000, 1), 'lambda': lam} for n, d, lam in terrasse_layers(PIR_D)]})
         else:
             for k, (x0, x1) in enumerate(((0, 11), (15, 26))):
                 w_ = APT[fl][k]
@@ -993,16 +998,24 @@ def build_json(SUMS):
                      'rect': [x0, -PHS, x1, 0], 'flaeche_m2': round((x1 - x0) * PHS, 2), 'in_bgf': False}
                 if fl == 'OG1':
                     e.update({'kragplatte_cm': BALKON['kragplatte_cm'], 'thermisch_getrennt': True, 'isokorb_typ': BALKON['isokorb_typ'],
-                              'kragplatte_ok_m': BALKON['rohdecke_ok_m'], 'kragplatte_uk_m': round(BALKON['rohdecke_ok_m'] - 0.20, 3),
-                              'belag_aufbau_m': BALKON['belag_aufbau_m'], 'belag_ok_m': BALKON['belag_ok_m'], 'belag_unter_okff_cm': 3.0,
+                              'kragplatte_ok_m': BALKON['rohdecke_ok_m'], 'kragplatte_ok_rand_m': BALKON['rohdecke_ok_rand_m'],
+                              'kragplatte_uk_m': B_UK_ANSCHLUSS, 'kragplatte_uk_rand_m': B_UK_RAND, 'kragplatte_geneigt': True,
+                              'gefaelle': '2 % nach Süd (außen), 44 mm über 2,2 m, Plattendicke 20 cm konstant', 'gefaelle_mm': BALKON['gefaelle_mm'],
+                              'belag_aufbau_m': round(B_AUFBAU, 3), 'belag_aufbau_rand_m': round(B_AUFBAU_RAND, 3),
+                              'aufbau_schichten_mm': {'belag': 20, 'stelzlager_anschluss': round(B_STELZ * 1000), 'stelzlager_rand': round(B_STELZ_RAND * 1000), 'abdichtung_schutzlage': 20},
+                              'belag_eben': True, 'belag_ok_m': BALKON['belag_ok_m'], 'belag_unter_okff_cm': 3.0, 'belag_ok_bezug': 'am Anschluss (Belag eben auf Stelzlagern)',
                               'gelaender_m': BALKON['gelaender_m'], 'gelaender_ok_m': round(BALKON['belag_ok_m'] + BALKON['gelaender_m'], 2),
                               'tiefe_m': BALKON['tiefe_m'], 'breite_m': BALKON['breite_m']})
                 else:
-                    e.update({'auf_gelaende': True, 'belag_ok_m': -0.03, 'unter_balkon_lichte_hoehe_m': round(BALKON['rohdecke_ok_m'] - 0.20 + 0.03, 2),
-                              'hinweis': 'Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70'})
+                    e.update({'auf_gelaende': True, 'gelaende_ok_m': G_FASSADE, 'aufbau_m': G_TERR_AUFBAU, 'belag_ok_m': G_TERR_BELAG_OK,
+                              'belag_ok_rand_m': round(G_TERR_BELAG_OK - B_DROP, 3), 'gefaelle': '2 % von der Fassade weg (parallel zum Gelände)',
+                              'unter_balkon_lichte_hoehe_m': G_TERR_LICHT, 'stufe_zur_terrassentuer_m': G_TERR_STUFE,
+                              'hinweis': f'v3: Belag-OK {fm(G_TERR_BELAG_OK,2)} (Gelände −0,30 + Aufbau 0,10, Annahme); Kragplatte darüber UK {fm(B_UK_ANSCHLUSS,2)} → {fm(B_UK_RAND,3)} parallel, lichte Höhe {fm(G_TERR_LICHT,2)} m; OFFEN: Stufe 0,20 / Rampe zur Terrassentür'})
                 bt.append(e)
         out[fl] = {'hoehen': {'okff_m': OKFF[fl], 'okrd_m': round(OKRD[fl], 3), 'uk_rohdecke_darueber_m': UKD[fl], 'lichte_hoehe_m': LICHT[fl],
-                              'wand_z_von_m': round(OKRD[fl], 3), 'wand_z_bis_m': UKD[fl], 'fussbodenaufbau_m': AUF_EG if fl == 'EG' else AUF},
+                              'wand_z_von_m': round(OKRD[fl], 3), 'wand_z_bis_m': UKD[fl], 'fussbodenaufbau_m': AUF_EG if fl == 'EG' else AUF,
+                              **({'uk_rohdecke_darueber_suedrand_m': T_UK_SUED, 'lichte_hoehe_suedrand_m': T_LICHT_SUED, 'hinweis_suedstreifen': 'v3: im Streifen y 0-2,2 (unter der Dachterrasse) Decke 2 % nach Sueden geneigt, lichte Hoehe 2,61 -> 2,566'} if fl == 'OG1' else {}),
+                              **({'vermerke': [v for v in vermerke() if v['id'] in ('V-01', 'V-02')]} if fl == 'PH' else {})},
                    'raeume': rl, 'waende': wl, 'tueren': tl, 'fenster': fe, 'balkone_terrassen': bt,
                    'moebel': [{'art': f[0], 'raum': f[5], 'rect': [f[1], f[2], f[3], f[4]]} for f in FURN[fl]]}
     out['grundstueck'] = site_json()['grundstueck']
@@ -1012,7 +1025,7 @@ def build_json(SUMS):
 # ------------------------------------------------------------------ Hauptprogramm
 if __name__ == '__main__':
     rows, ok, SUMS = pruefung()
-    LABEL_OFF.update({('PH', 'PH:Diele'): (-0.9, -0.2), ('PH', 'PH:W_GB'): (0, 0.8), ('PH', 'PH:W_KU'): (-3.2, 0.3)})
+    LABEL_OFF.update({('PH', 'PH:Diele'): (-0.9, -0.2), ('PH', 'PH:W_GB'): (0, 0.8), ('PH', 'PH:W_KU'): (-1.25, 0.0)})
     for fl in FLOORS:
         svg, W, H = build_svg(fl, SUMS, LABEL_OFF)
         open(os.path.join(HERE, f'{fl}.svg'), 'w', encoding='utf-8').write(svg)
@@ -1025,11 +1038,13 @@ if __name__ == '__main__':
     print('\nWohnnutzfläche je Wohnung (m²):', {f'{k[1]} ({k[0]})': round(v, 1) for k, v in SUMS.items()})
     print('GESAMT:', 'ALLE PRÜFUNGEN BESTANDEN' if ok else 'FEHLER VORHANDEN')
     open(os.path.join(HERE, 'pruefung.md'), 'w', encoding='utf-8').write(
-        '# Prüfergebnisse Variante A FINAL v2\n\nErzeugt von `gen_final.py` (automatisch, aus `raumliste.json`-Daten). Flächen = Rechteckmaße bis Wandachse.\n\n' + tab +
-        f'\n\nGesamt: {"alle bestanden" if ok else "FEHLER"}\n\n## Kennzahlen v2\n\n'
-        f'* Lichte Raumhöhe {fm(LICHT["EG"],2)} m (3,10 − 0,20 − 0,28 − 0,01) in EG, OG1, PH; OKFF 0,00 / 3,10 / 6,20; Gebäudehöhe {fm(DACH_OKRD+DACH_AUFBAU,2)} m (mit Attika {fm(DACH_OKRD+DACH_AUFBAU+ATTIKA_H,2)} m)\n'
-        f'* WNF: Whg 1–4 je 148,0 m² (Entwurf A 143,0; +3,5 %), Penthouse 243,6 m²; BGF 956,8 m² (EG/OG1 338,0, PH 280,8)\n'
+        '# Prüfergebnisse Variante A FINAL v3\n\nErzeugt von `gen_final.py` (automatisch, aus `raumliste.json`-Daten). Flächen = Rechteckmaße bis Wandachse. Stand v2 liegt unter `v2/` (v2-Prüfung: `v2/pruefung.md`).\n\n' + tab +
+        f'\n\nGesamt: {"alle bestanden" if ok else "FEHLER"}\n\n## Kennzahlen v3\n\n'
+        f'* Lichte Raumhöhe {fm(LICHT["EG"],2)} m (3,10 − 0,20 − 0,28 − 0,01) in EG, OG1, PH; unter der Dachterrasse am Südrand {fm(T_LICHT_SUED,3)} m (Decke 2 % geneigt); OKFF 0,00 / 3,10 / 6,20; Gebäudehöhe {fm(DACH_OKRD+DACH_AUFBAU,2)} m (mit Attika {fm(DACH_OKRD+DACH_AUFBAU+ATTIKA_H,2)} m, Schachtkopf {fm(SCHACHT_OK,2)} m) über OKFF EG; über Gelände an der Fassade (−0,30) jeweils +0,30 m\n'
+        f'* WNF: Whg 1–4 je 148,0 m² (Entwurf A 143,0; +3,5 %), Penthouse 243,6 m² (v3 unverändert, 0,0 %); BGF 956,8 m² (EG/OG1 338,0, PH 280,8)\n'
         f'* Nebengebäude geschlossen {fm(NEBEN_GESCHLOSSEN,2)} m² (Garage {fm(area(GARAGE),2)} + Müll/Fahrrad {fm(area(MUELL),2)}); BGF gesamt {fm(956.8+NEBEN_GESCHLOSSEN,2)} m², GFZ {fm((956.8+NEBEN_GESCHLOSSEN)/2000,4)} ≤ 0,5\n'
-        f'* Terrasse PH: Belag-OK {fm(T_BELAG_OK,3)} (3,2 cm unter OKFF), U {fm(T_U_MEAN,3)} (dünnste Stelle {fm(T_U_MIN,3)}) W/m²K\n'
-        '* Änderungen gegenüber v1: siehe `BESCHREIBUNG.md` (Abschnitt Änderungsliste v1 → v2); alte Version unter `v1/`.\n')
+        f'* Terrasse PH: Rohdecke OK {fm(T_OKRD_TUER,3)} (Tür) → {fm(T_OKRD_SUED,3)} (Südrand), PIR 110 konstant, Belag eben OK {fm(T_BELAG_OK,3)} (3,2 cm unter OKFF), Stelzlager 20–64 mm, U {fm(T_U,3)} W/m²K\n'
+        f'* Balkone OG1: Kragplatte 20 cm, 2 % (44 mm): OK {fm(BALKON["rohdecke_ok_m"],2)} → {fm(BALKON["rohdecke_ok_rand_m"],3)}; Belag eben OK +3,07; Aufbau {fm(B_AUFBAU*1000,0)} mm (Anschluss) bis {fm(B_AUFBAU_RAND*1000,0)} mm (Rand)\n'
+        f'* Gelände-OK Fassade {fm(G_FASSADE,2)}; Eingänge Schwelle {fm(G_EINGANG,2)} mit Rinne; EG-Terrasse Belag-OK {fm(G_TERR_BELAG_OK,2)}\n'
+        '* Änderungen gegenüber v2: siehe `BESCHREIBUNG.md` (Abschnitt Änderungsliste v2 → v3); alte Version unter `v2/`.\n')
     sys.exit(0 if ok else 1)

@@ -1,8 +1,8 @@
 {
  "meta": {
-  "projekt": "Mehrparteienhaus St. Veit an der Glan - Variante A \"Zentralkern optimiert\" FINAL v2",
-  "version": "v2",
-  "vorgaenger": "v1/ (Stand vor Freigabe Prüfbericht Bautechnik)",
+  "projekt": "Mehrparteienhaus St. Veit an der Glan - Variante A \"Zentralkern optimiert\" FINAL v3",
+  "version": "v3",
+  "vorgaenger": "v2/ (Stand vor Korrekturrunde v3); v1/ (Stand vor Freigabe Prüfbericht Bautechnik)",
   "stand": "2026-11-29",
   "quelle_der_wahrheit": "Diese Datei wird von gen_final.py erzeugt; Pläne (SVG/PNG), pruefung.md und BESCHREIBUNG.md leiten sich daraus ab.",
   "koordinaten": "Lokale Meter, x West->Ost (0-26), y Sued->Nord (0-13, PH ab 2,2), Raumkanten = Wandachsen; Flaechen = Rechteckmasse bis Achse (keine Nettoflaechen)",
@@ -121,39 +121,189 @@
     "ok_substrat_m": 9.448,
     "attika_h_m": 0.5,
     "ok_attika_m": 9.948,
-    "attika_dicke_m": 0.25
+    "attika_dicke_m": 0.25,
+    "liftschachtkopf": {
+     "hoehe_ueber_dach_m": 0.9,
+     "ok_m": 10.35,
+     "ueber_attika_m": 0.4,
+     "vorher_ok_m": 10.0,
+     "annahme": "ANNAHME v3: Schachtkopf 0,90 ueber Dach OK 9,45 -> OK 10,35 (v2/Ansichten: +10,00 war nur 0,05 ueber Attika 9,95); Ueberfahrt/Hersteller offen; Hoehenbeschraenkung laut Bebauungsplan pruefen (Ansicht wirkt)"
+    }
    },
    "gebaeudehoehe_m": 9.45,
    "gebaeudehoehe_mit_attika_m": 9.95,
    "gebaeudehoehe_bezug": "OK Substrat bzw. OK Attika über OKFF EG ±0,00 (Gelände = OKFF EG Annahme; zu klären)",
+   "gebaeudehoehe_ueber_gelaende_fassade_m": {
+    "dach_substrat": 9.75,
+    "attika": 10.25,
+    "schachtkopf": 10.65,
+    "hinweis": "v3: Gelaende-OK an der Fassade -0,30 -> Hoehen ueber Gelaende 0,30 m groesser als ueber OKFF EG; Bebauungsplan (max. Gebaeudehoehe, Bezugsniveau) pruefen"
+   },
    "terrasse_ph": {
+    "streifen": "y 0-2,2, x 0-26 (Dach ueber OG1)",
+    "gefaelle_prozent": 2.0,
+    "gefaelle_mm": 44,
+    "gefaelle_richtung": "nach Sueden (y = 0), Rohdecke selbst geneigt",
+    "rohdecke_dicke_m": 0.28,
+    "rohdecke_ok_tuer_m": 6.0,
+    "rohdecke_ok_suedrand_m": 5.956,
+    "rohdecke_uk_tuer_m": 5.72,
+    "rohdecke_uk_suedrand_m": 5.676,
     "rohdecke_okrd_m": 6.0,
     "aufbau_hoehe_m": 0.168,
+    "aufbau_ueber_rohdecke_tuer_mm": 168,
+    "schichten_ueber_rohdecke_mm": {
+     "belag": 20,
+     "stelzlager_tuer": 20,
+     "stelzlager_suedrand": 64,
+     "schutz_drainagematte": 5,
+     "abdichtung_bitumen": 8,
+     "pir_konstant": 110,
+     "dampfsperre": 5
+    },
+    "stelzlager_bereich_mm": [
+     20,
+     64
+    ],
     "belag_ok_m": 6.168,
+    "belag_eben": true,
     "belag_unter_okff_cm": 3.2,
+    "lichte_hoehe_og1_darunter_tuer_m": 2.61,
+    "lichte_hoehe_og1_darunter_suedrand_m": 2.566,
     "entwaesserungsrinne": true,
+    "ueberdachung_an_tuer": true,
+    "abdichtung_anschluss": "Ausnahme: nur mit Entwaesserungsrinne + Ueberdachung; Abdichter bestaetigt, \"zu pruefen\"",
     "deckenversprung": false,
-    "u_wert_mittel": 0.157,
-    "u_wert_duennste_stelle": 0.187
+    "u_wert_mittel": 0.187,
+    "u_wert_duennste_stelle": 0.187,
+    "u_wert_lambda_023": 0.195
    },
    "balkon_og1": {
+    "kragplatte_dicke_m": 0.2,
     "kragplatte_ok_m": 2.9,
+    "kragplatte_ok_rand_m": 2.856,
+    "kragplatte_uk_m": 2.7,
+    "kragplatte_uk_rand_m": 2.656,
+    "gefaelle_prozent": 2.0,
+    "gefaelle_mm": 44,
     "belag_ok_m": 3.07,
+    "belag_eben": true,
+    "aufbau_anschluss_mm": 170,
+    "aufbau_rand_mm": 214,
+    "schichten_mm": {
+     "belag": 20,
+     "stelzlager_anschluss": 130,
+     "stelzlager_rand": 174,
+     "abdichtung_schutzlage": 20
+    },
     "gelaender_ok_m": 4.07
    }
   },
+  "gelaende": {
+   "einheit": "m, bezogen auf OKFF EG = +-0,00",
+   "ok_an_fassade_m": -0.3,
+   "spritzwasserzone_m": 0.3,
+   "sockel": {
+    "abdichtung_ok_min_m": 0.0,
+    "wdvs_sockelprofil_ok_min_m": 0.0,
+    "perimeter_xps_uk_min_m": -0.6,
+    "hinweis": "Sockelabdichtung/Spritzwasserzone bis >= 0,00 (30 cm ueber Gelaende -0,30); Perimeter-XPS >= 30 cm unter Gelaende (bis -0,70 durchgehend, ok); aufbauten/DETAILS.md Sockel (Gelaende +-0,00, Sockel +0,30) ist nachzuziehen"
+   },
+   "gefaelle_von_fassade_weg": {
+    "annahme_prozent": 2.0,
+    "max_prozent": 5.0,
+    "richtung": "Gelaende faellt von der Fassade weg zum Grundstueck (Entwaesserung); Haus-Fassaden Sued/West/Ost",
+    "gelaende_ok_an_grundstuecksgrenze_m": {
+     "Sued": -0.46,
+     "West": -0.54,
+     "Ost": -0.54
+    },
+    "annahme": "ANNAHME v3: konstant 2 % (<= 5 %), Vermessung/Hoehenbezug des Grundstuecks und Anschluss an den oeffentlichen Weg offen"
+   },
+   "eingangsbereiche": [
+    {
+     "id": "E-1",
+     "name": "Haustür Nord (Stiegenhaus)",
+     "lage_lokal": [
+      14.3,
+      13.0
+     ],
+     "barrierefrei": true,
+     "schwelle_innen_okff_m": 0.0,
+     "belag_ok_aussen_m": -0.02,
+     "rinne": "Entwaesserungsrinne (Rost) vor der Haustuer, Abdichtung am Tuerschwellenprofil (Annahme)",
+     "zufahrt_weg": "Eingangspodest (FW-1) eben, FW-2 mit <= 5 % bis Gelaende -0,30 (Laenge >= 5,6 m, FW-2 vorhanden ca. 24 m)",
+     "annahme": "Belag-OK -0,02 (Schwelle 2 cm) Annahme; Rinne/Abdichtung mit Abdichter abzustimmen"
+    },
+    {
+     "id": "E-2",
+     "name": "Garage / Zugang Müll-/Fahrradraum (Nebengebäude)",
+     "barrierefrei": true,
+     "belag_ok_aussen_m": -0.02,
+     "rinne": "Rinne vor Garagentor Nord und vor Tuer Muell-/Fahrradraum West (Annahme)",
+     "annahme": "ANNAHME: Nebengebaeude auf demselben Hoehenbezug (Schwelle -0,02 bezogen auf OKFF EG); Vorplatz faellt <= 5 % von der Garage weg; Hoehenlage Garage/Weg/Zufahrt zu klaeren"
+    }
+   ],
+   "terrassen_eg": {
+    "gelaende_ok_m": -0.3,
+    "aufbau_m": 0.1,
+    "aufbau_schichten": "Belag 20 mm + Stelzlager/Splittbett 80 mm (Annahme)",
+    "belag_ok_an_fassade_m": -0.2,
+    "gefaelle": "2 % von der Fassade weg (parallel zum Gelaende, ca. 44 mm ueber 2,2 m)",
+    "belag_ok_rand_m": -0.244,
+    "lichte_hoehe_unter_balkon_m": 2.9,
+    "stufe_zur_terrassentuer_m": 0.2,
+    "offen": "OFFENE ANNAHME: Stufe 0,20 m (oder Rampe/Podest) zwischen Terrassenbelag und Terrassentuer-Schwelle (OKFF +-0,00) ist zu klaeren (barrierefreier Zugang? Podest/Stelzenterrasse auf -0,03 waere Alternative, dann Gelaende-Anschluss/Abgrenzung pruefen)"
+   },
+   "quelle": "Entscheidung Auftraggeber/Planer v3; Werte ausser Gelaende-OK -0,30 und Grenze 5 % sind Annahmen"
+  },
+  "vermerke": [
+   {
+    "id": "V-01",
+    "bereich": "PH-Südwand y = 2,2 (x 0-26)",
+    "text": "Überzug/Unterzug unter PH-Südwand (Statiker)",
+    "detail": "PH-Aussenwand y = 2,2 steht auf der Rohdecke ueber OG1 (28 cm); darunter im OG1 keine Wand (Terrassenstreifen y 0-2,2 ist Dach ueber OG1, Rohdecke dort 2 % geneigt, Knick bei y = 2,2). Linienlast aus PH-Wand/Dach: Ueberzug/Unterzug bzw. Auflagerung der Decke durch Statiker festlegen."
+   },
+   {
+    "id": "V-02",
+    "bereich": "PH Wand x = 5,5, y 6,5-9",
+    "text": "Durchgehende Auflagerlinie x = 5,5 (PH y 6,5-13): Wandscheibe 20 cm in Küche/Essen mit Durchgang 1,3 m und Sturz",
+    "detail": "Stück y 6,5-7,8 liegt ueber dem OG1-Flur (keine Wand darunter) -> Ueberzug/Wandscheibe (Statiker); y 7,8-13 steht ueber OG1-Wand Bad 2|HWR."
+   },
+   {
+    "id": "V-03",
+    "bereich": "Rohdecke ueber OG1, Streifen y 0-2,2",
+    "text": "Rohdecke 28 cm 2 % nach Süden geneigt (OK 6,000 → 5,956, UK 5,72 → 5,676)",
+    "detail": "Knick/Versprung bei y = 2,2 gegen die waagrechte Decke im PH-Bereich; Auflager OG1-Südwand y = 0; Plattendicke konstant 28 cm; Statik, Bewehrungsfuehrung, Durchbiegung zu pruefen."
+   },
+   {
+    "id": "V-04",
+    "bereich": "Balkone OG1",
+    "text": "Kragplatte 20 cm konstant, 2 % (44 mm) nach aussen geneigt; Isokorb K und Statik offen",
+    "detail": "OK 2,90 am Anschluss, 2,856 am freien Rand."
+   },
+   {
+    "id": "V-05",
+    "bereich": "Dach / Liftschachtkopf",
+    "text": "Schachtkopf OK 10,35 (0,90 über Dach OK 9,45), Attika 9,95 – Annahme",
+    "detail": "Hoehenbeschraenkung laut Bebauungsplan pruefen; Ueberfahrt/Hersteller offen."
+   }
+  ],
   "schall_kern": "Lift, Technik und Schacht grenzen in allen Geschossen nur an Bad, HWR/Abstell (Ankleide), Flur/Diele, Stiegenhaus; im PH an die Wohnküche (Wohnen/Essen) mit Vorsatzschale (walls[].vorsatzschale = true). Lift/Technik koerperschallentkoppelt zu planen (Haustechnik/Hersteller).",
   "nebengebaeude_ref": "Top-Level-Schluessel \"grundstueck\" und \"nebengebaeude\" (absolute Grundstueckskoordinaten); Haus-lokal = abs - (12, 8)",
   "annahmen": [
    "Fensterhoehen/Bruestungen, Tuerbreiten und Aufschlag sind Entwurfsannahmen",
-   "PH: Oeffnung 2,4 m in tragender Wand y = 6,5 (Wohnen/Kueche) mit Sturz/Unterzug, vom Statiker zu bestaetigen",
+   "PH: Oeffnung 2,0 m in tragender Wand y = 6,5 (Wohnen/Kueche) und Durchgang 1,3 m in der Wandscheibe x = 5,5 (y 6,5-9) jeweils mit Sturz/Unterzug, vom Statiker zu bestaetigen",
    "Technik im Kern EG/OG1 nur noch 11 m2 (Technik 8 + Schacht 3); Haustechnik-/Muellflaeche 10 m2 entfaellt im Kern, Muell/Fahrrad jetzt im Nebengebaeude",
    "v2: tragende Innenwandachse x = 7,5 / 18,5 -> x = 5,5 / 20,5 (Spannweiten 5,5 + 5,5 statt 7,5 + 3,5; Statiker zu bestaetigen); PH: Dachdecke spannt in y, TIW nur x = 5,5 / 20,5 (y 9-13) und y = 6,5",
    "v2: Eltern liegen mittig im Suedband, Ankleide (Abstell) + Bad Eltern + Dusche/WC puffern die Kernwand; PH Ost: Kind 2 -> Ankleide (Kind 2 entfaellt, WNF unveraendert)",
-   "Terrasse PH: PIR lambda 0,022 ist Herstellerwert-Annahme (mit 0,023: U min 0,195); Gefaelle 2 % in der Daemmung, Belag auf Stelzlagern 20-64 mm; Abdichtungsanschluss an den Tueren ueber Entwaesserungsrinne (barrierefreie Ausnahme, ONORM B 7220 zu pruefen)",
-   "Balkone OG1: Kragplatte OK = OKRD OG1 (2,90), Belag-Aufbau 0,17 (Belag 2 + hoehenverstellbare Stelzlager 13 + Abdichtung/Gefaelle 2); Isokorb Typ K, Hersteller und Statik offen",
+   "v3 Terrasse PH: Rohdecke 28 cm selbst 2 % nach Sueden geneigt (44 mm; OK 6,000 Tuer -> 5,956 Suedrand, UK 5,72 -> 5,676), PIR 110 mm konstant (lambda 0,022 [A], U 0,187; mit 0,023: 0,195), Belag eben auf Stelzlagern 20-64 mm, Belag-OK 6,168 = 3,2 cm unter OKFF PH, lichte Hoehe OG1 darunter 2,61 (Tuer) / 2,566 (Suedrand) >= 2,55; Abdichtungsanschluss nur mit Entwaesserungsrinne + Ueberdachung als Ausnahme (Abdichter bestaetigt, zu pruefen)",
+   "v3 Balkone OG1: Kragplatte 20 cm konstant, 2 % (44 mm) nach aussen geneigt (OK 2,90 -> 2,856), Belag eben auf Stelzlagern, OK +3,07 (3 cm unter OKFF) am Anschluss; Aufbau 170 mm am Anschluss (Belag 20 + Stelzlager 130 + Abdichtung/Schutzlage 20 [A]) bis 214 mm am Rand; Isokorb Typ K, Hersteller und Statik offen",
+   "v3 Gelaende: Gelaende-OK an der Fassade -0,30 (Spritzwasserzone), faellt 2 % [A, max. 5 %] von der Fassade weg; nur Haustuer Nord und Garage/Zugang barrierefrei auf Schwellenniveau (-0,02 [A]) mit Rinne; EG-Terrassen Belag-OK -0,20 (Gelaende -0,30 + Aufbau 0,10 [A]), Stufe/Rampe zur Terrassentuer OFFEN (siehe meta.gelaende)",
+   "v3 PH-Grundriss: Wand x = 5,5 bis y = 6,5 verlaengert (Wandscheibe 20 cm in Kueche/Essen y 6,5-9, Durchgang 1,3 m mit Sturz [A]); Raumflaechen/WNF unveraendert (243,6 m2); Moebel angepasst (Insel nach Ost, Essplatz West); y 6,5-7,8 steht ueber dem OG1-Flur -> Ueberzug/Wandscheibe (Statiker); Vermerk Ueberzug/Unterzug unter PH-Suedwand y = 2,2 (meta.vermerke V-01)",
+   "v3 Liftschachtkopf: OK 10,35 (0,90 ueber Dach OK 9,45) statt 10,00 (nur 0,05 ueber Attika 9,95) - Annahme; Hoehenbeschraenkung laut Bebauungsplan pruefen (ueber Gelaende an der Fassade 10,65)",
    "Lichte Hoehe 2,61 m = 3,10 - 0,20 Fussbodenaufbau - 0,28 Decke - 0,01 Putz; EG: Fussbodenaufbau 0,16 auf Bodenplatte (aufbauten.json BP), Waende EG ab OKRD BP -0,16",
-   "Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf ragt ca. 0,6-1,0 m ueber das Dach (Pruefbericht B7, Annahme)",
+   "Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf siehe v3 oben (0,90 ueber Dach, Annahme)",
    "Lageplan: oeffentlicher Weg an der OSTGRENZE (Nord-Sued, x = 50-54) ist ANNAHME und vom Auftraggeber zu bestaetigen; Anfahrt aus Norden (rechts abbiegen = nach Westen); Garagenabstand 3 m statt 5 m Annahme (K-BV pruefen)"
   ]
  },
@@ -1231,6 +1381,7 @@
    {
     "id": "T-EG-01",
     "art": "Lift",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:LI",
      "K:ST"
@@ -1247,6 +1398,7 @@
    {
     "id": "T-EG-02",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:TE",
      "K:ST"
@@ -1267,6 +1419,7 @@
    {
     "id": "T-EG-03",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:TE",
      "K:SC"
@@ -1287,6 +1440,7 @@
    {
     "id": "T-EG-04",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:WK",
      "Whg 1:FL"
@@ -1307,6 +1461,7 @@
    {
     "id": "T-EG-05",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:EL",
      "Whg 1:FL"
@@ -1327,6 +1482,7 @@
    {
     "id": "T-EG-06",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:EL",
      "Whg 1:BE"
@@ -1347,6 +1503,7 @@
    {
     "id": "T-EG-07",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:BE",
      "Whg 1:DW"
@@ -1367,6 +1524,7 @@
    {
     "id": "T-EG-08",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:EL",
      "Whg 1:AK"
@@ -1387,6 +1545,7 @@
    {
     "id": "T-EG-09",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:FL",
      "Whg 1:K1"
@@ -1407,6 +1566,7 @@
    {
     "id": "T-EG-10",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:B2",
      "Whg 1:FL"
@@ -1427,6 +1587,7 @@
    {
     "id": "T-EG-11",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:HW",
      "Whg 1:FL"
@@ -1447,6 +1608,7 @@
    {
     "id": "T-EG-12",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:AB",
      "Whg 1:FL"
@@ -1467,6 +1629,7 @@
    {
     "id": "T-EG-13",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 1:K2",
      "Whg 1:FL"
@@ -1487,6 +1650,7 @@
    {
     "id": "T-EG-14",
     "art": "Wohnungstür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:ST",
      "Whg 1:FL"
@@ -1507,6 +1671,7 @@
    {
     "id": "T-EG-15",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:WK",
      "Whg 2:FL"
@@ -1527,6 +1692,7 @@
    {
     "id": "T-EG-16",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:EL",
      "Whg 2:FL"
@@ -1547,6 +1713,7 @@
    {
     "id": "T-EG-17",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:EL",
      "Whg 2:BE"
@@ -1567,6 +1734,7 @@
    {
     "id": "T-EG-18",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:BE",
      "Whg 2:DW"
@@ -1587,6 +1755,7 @@
    {
     "id": "T-EG-19",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:EL",
      "Whg 2:AK"
@@ -1607,6 +1776,7 @@
    {
     "id": "T-EG-20",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:FL",
      "Whg 2:K1"
@@ -1627,6 +1797,7 @@
    {
     "id": "T-EG-21",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:B2",
      "Whg 2:FL"
@@ -1647,6 +1818,7 @@
    {
     "id": "T-EG-22",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:HW",
      "Whg 2:FL"
@@ -1667,6 +1839,7 @@
    {
     "id": "T-EG-23",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:AB",
      "Whg 2:FL"
@@ -1687,6 +1860,7 @@
    {
     "id": "T-EG-24",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 2:K2",
      "Whg 2:FL"
@@ -1707,6 +1881,7 @@
    {
     "id": "T-EG-25",
     "art": "Wohnungstür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:ST",
      "Whg 2:FL"
@@ -1727,6 +1902,7 @@
    {
     "id": "T-EG-26",
     "art": "Haustür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:ST",
      "AUSSEN"
@@ -2035,9 +2211,14 @@
     "flaeche_m2": 24.2,
     "in_bgf": false,
     "auf_gelaende": true,
-    "belag_ok_m": -0.03,
-    "unter_balkon_lichte_hoehe_m": 2.73,
-    "hinweis": "Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70"
+    "gelaende_ok_m": -0.3,
+    "aufbau_m": 0.1,
+    "belag_ok_m": -0.2,
+    "belag_ok_rand_m": -0.244,
+    "gefaelle": "2 % von der Fassade weg (parallel zum Gelände)",
+    "unter_balkon_lichte_hoehe_m": 2.9,
+    "stufe_zur_terrassentuer_m": 0.2,
+    "hinweis": "v3: Belag-OK -0,20 (Gelände −0,30 + Aufbau 0,10, Annahme); Kragplatte darüber UK 2,70 → 2,656 parallel, lichte Höhe 2,90 m; OFFEN: Stufe 0,20 / Rampe zur Terrassentür"
    },
    {
     "id": "B-EG-2",
@@ -2053,9 +2234,14 @@
     "flaeche_m2": 24.2,
     "in_bgf": false,
     "auf_gelaende": true,
-    "belag_ok_m": -0.03,
-    "unter_balkon_lichte_hoehe_m": 2.73,
-    "hinweis": "Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70"
+    "gelaende_ok_m": -0.3,
+    "aufbau_m": 0.1,
+    "belag_ok_m": -0.2,
+    "belag_ok_rand_m": -0.244,
+    "gefaelle": "2 % von der Fassade weg (parallel zum Gelände)",
+    "unter_balkon_lichte_hoehe_m": 2.9,
+    "stufe_zur_terrassentuer_m": 0.2,
+    "hinweis": "v3: Belag-OK -0,20 (Gelände −0,30 + Aufbau 0,10, Annahme); Kragplatte darüber UK 2,70 → 2,656 parallel, lichte Höhe 2,90 m; OFFEN: Stufe 0,20 / Rampe zur Terrassentür"
    }
   ],
   "moebel": [
@@ -2649,7 +2835,10 @@
    "lichte_hoehe_m": 2.61,
    "wand_z_von_m": 2.9,
    "wand_z_bis_m": 5.72,
-   "fussbodenaufbau_m": 0.2
+   "fussbodenaufbau_m": 0.2,
+   "uk_rohdecke_darueber_suedrand_m": 5.676,
+   "lichte_hoehe_suedrand_m": 2.566,
+   "hinweis_suedstreifen": "v3: im Streifen y 0-2,2 (unter der Dachterrasse) Decke 2 % nach Sueden geneigt, lichte Hoehe 2,61 -> 2,566"
   },
   "raeume": [
    {
@@ -3141,7 +3330,8 @@
     "laenge_m": 26.0,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.676,
+    "z_bis_hinweis": "v3: Rohdecke ueber OG1 im Streifen y 0-2,2 mit 2 % nach Sueden geneigt, UK 5,72 (y 2,2) -> 5,676 (y 0); Wandkopf an der Suedkante"
    },
    {
     "id": "W-OG1-02",
@@ -3372,7 +3562,9 @@
     "laenge_m": 13,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-13",
@@ -3414,7 +3606,9 @@
     "laenge_m": 6.5,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-15",
@@ -3498,7 +3692,9 @@
     "laenge_m": 6.5,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-19",
@@ -3519,7 +3715,9 @@
     "laenge_m": 13,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-20",
@@ -3540,7 +3738,9 @@
     "laenge_m": 6.5,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-21",
@@ -3561,7 +3761,9 @@
     "laenge_m": 13,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-22",
@@ -3582,7 +3784,9 @@
     "laenge_m": 6.5,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-23",
@@ -3645,7 +3849,9 @@
     "laenge_m": 6.5,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    },
    {
     "id": "W-OG1-26",
@@ -3708,13 +3914,16 @@
     "laenge_m": 13,
     "vorsatzschale": false,
     "z_von_m": 2.9,
-    "z_bis_m": 5.72
+    "z_bis_m": 5.72,
+    "z_bis_bei_y0_m": 5.676,
+    "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)"
    }
   ],
   "tueren": [
    {
     "id": "T-OG1-01",
     "art": "Lift",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:LI",
      "K:ST"
@@ -3731,6 +3940,7 @@
    {
     "id": "T-OG1-02",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:TE",
      "K:ST"
@@ -3751,6 +3961,7 @@
    {
     "id": "T-OG1-03",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:TE",
      "K:SC"
@@ -3771,6 +3982,7 @@
    {
     "id": "T-OG1-04",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:WK",
      "Whg 3:FL"
@@ -3791,6 +4003,7 @@
    {
     "id": "T-OG1-05",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:EL",
      "Whg 3:FL"
@@ -3811,6 +4024,7 @@
    {
     "id": "T-OG1-06",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:EL",
      "Whg 3:BE"
@@ -3831,6 +4045,7 @@
    {
     "id": "T-OG1-07",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:BE",
      "Whg 3:DW"
@@ -3851,6 +4066,7 @@
    {
     "id": "T-OG1-08",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:EL",
      "Whg 3:AK"
@@ -3871,6 +4087,7 @@
    {
     "id": "T-OG1-09",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:FL",
      "Whg 3:K1"
@@ -3891,6 +4108,7 @@
    {
     "id": "T-OG1-10",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:B2",
      "Whg 3:FL"
@@ -3911,6 +4129,7 @@
    {
     "id": "T-OG1-11",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:HW",
      "Whg 3:FL"
@@ -3931,6 +4150,7 @@
    {
     "id": "T-OG1-12",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:AB",
      "Whg 3:FL"
@@ -3951,6 +4171,7 @@
    {
     "id": "T-OG1-13",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 3:K2",
      "Whg 3:FL"
@@ -3971,6 +4192,7 @@
    {
     "id": "T-OG1-14",
     "art": "Wohnungstür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:ST",
      "Whg 3:FL"
@@ -3991,6 +4213,7 @@
    {
     "id": "T-OG1-15",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:WK",
      "Whg 4:FL"
@@ -4011,6 +4234,7 @@
    {
     "id": "T-OG1-16",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:EL",
      "Whg 4:FL"
@@ -4031,6 +4255,7 @@
    {
     "id": "T-OG1-17",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:EL",
      "Whg 4:BE"
@@ -4051,6 +4276,7 @@
    {
     "id": "T-OG1-18",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:BE",
      "Whg 4:DW"
@@ -4071,6 +4297,7 @@
    {
     "id": "T-OG1-19",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:EL",
      "Whg 4:AK"
@@ -4091,6 +4318,7 @@
    {
     "id": "T-OG1-20",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:FL",
      "Whg 4:K1"
@@ -4111,6 +4339,7 @@
    {
     "id": "T-OG1-21",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:B2",
      "Whg 4:FL"
@@ -4131,6 +4360,7 @@
    {
     "id": "T-OG1-22",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:HW",
      "Whg 4:FL"
@@ -4151,6 +4381,7 @@
    {
     "id": "T-OG1-23",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:AB",
      "Whg 4:FL"
@@ -4171,6 +4402,7 @@
    {
     "id": "T-OG1-24",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "Whg 4:K2",
      "Whg 4:FL"
@@ -4191,6 +4423,7 @@
    {
     "id": "T-OG1-25",
     "art": "Wohnungstür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:ST",
      "Whg 4:FL"
@@ -4502,10 +4735,24 @@
     "thermisch_getrennt": true,
     "isokorb_typ": "K (Annahme, Hersteller offen)",
     "kragplatte_ok_m": 2.9,
+    "kragplatte_ok_rand_m": 2.856,
     "kragplatte_uk_m": 2.7,
+    "kragplatte_uk_rand_m": 2.656,
+    "kragplatte_geneigt": true,
+    "gefaelle": "2 % nach Süd (außen), 44 mm über 2,2 m, Plattendicke 20 cm konstant",
+    "gefaelle_mm": 44,
     "belag_aufbau_m": 0.17,
+    "belag_aufbau_rand_m": 0.214,
+    "aufbau_schichten_mm": {
+     "belag": 20,
+     "stelzlager_anschluss": 130,
+     "stelzlager_rand": 174,
+     "abdichtung_schutzlage": 20
+    },
+    "belag_eben": true,
     "belag_ok_m": 3.07,
     "belag_unter_okff_cm": 3.0,
+    "belag_ok_bezug": "am Anschluss (Belag eben auf Stelzlagern)",
     "gelaender_m": 1.0,
     "gelaender_ok_m": 4.07,
     "tiefe_m": 2.2,
@@ -4528,10 +4775,24 @@
     "thermisch_getrennt": true,
     "isokorb_typ": "K (Annahme, Hersteller offen)",
     "kragplatte_ok_m": 2.9,
+    "kragplatte_ok_rand_m": 2.856,
     "kragplatte_uk_m": 2.7,
+    "kragplatte_uk_rand_m": 2.656,
+    "kragplatte_geneigt": true,
+    "gefaelle": "2 % nach Süd (außen), 44 mm über 2,2 m, Plattendicke 20 cm konstant",
+    "gefaelle_mm": 44,
     "belag_aufbau_m": 0.17,
+    "belag_aufbau_rand_m": 0.214,
+    "aufbau_schichten_mm": {
+     "belag": 20,
+     "stelzlager_anschluss": 130,
+     "stelzlager_rand": 174,
+     "abdichtung_schutzlage": 20
+    },
+    "belag_eben": true,
     "belag_ok_m": 3.07,
     "belag_unter_okff_cm": 3.0,
+    "belag_ok_bezug": "am Anschluss (Belag eben auf Stelzlagern)",
     "gelaender_m": 1.0,
     "gelaender_ok_m": 4.07,
     "tiefe_m": 2.2,
@@ -5129,7 +5390,21 @@
    "lichte_hoehe_m": 2.61,
    "wand_z_von_m": 6.0,
    "wand_z_bis_m": 8.82,
-   "fussbodenaufbau_m": 0.2
+   "fussbodenaufbau_m": 0.2,
+   "vermerke": [
+    {
+     "id": "V-01",
+     "bereich": "PH-Südwand y = 2,2 (x 0-26)",
+     "text": "Überzug/Unterzug unter PH-Südwand (Statiker)",
+     "detail": "PH-Aussenwand y = 2,2 steht auf der Rohdecke ueber OG1 (28 cm); darunter im OG1 keine Wand (Terrassenstreifen y 0-2,2 ist Dach ueber OG1, Rohdecke dort 2 % geneigt, Knick bei y = 2,2). Linienlast aus PH-Wand/Dach: Ueberzug/Unterzug bzw. Auflagerung der Decke durch Statiker festlegen."
+    },
+    {
+     "id": "V-02",
+     "bereich": "PH Wand x = 5,5, y 6,5-9",
+     "text": "Durchgehende Auflagerlinie x = 5,5 (PH y 6,5-13): Wandscheibe 20 cm in Küche/Essen mit Durchgang 1,3 m und Sturz",
+     "detail": "Stück y 6,5-7,8 liegt ueber dem OG1-Flur (keine Wand darunter) -> Ueberzug/Wandscheibe (Statiker); y 7,8-13 steht ueber OG1-Wand Bad 2|HWR."
+    }
+   ]
   },
   "raeume": [
    {
@@ -5242,7 +5517,7 @@
    },
    {
     "id": "PH:W_KU",
-    "name": "Küche",
+    "name": "Küche / Essen",
     "wohnung": "PH",
     "typ": "Wohnen",
     "nutzung": "WK",
@@ -5695,14 +5970,14 @@
     "linienzug": [
      [
       5.5,
-      9
+      6.5
      ],
      [
       5.5,
       13
      ]
     ],
-    "laenge_m": 4,
+    "laenge_m": 6.5,
     "vorsatzschale": false,
     "z_von_m": 6.0,
     "z_bis_m": 8.82
@@ -5964,6 +6239,7 @@
    {
     "id": "T-PH-01",
     "art": "Wohnungstür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:ST",
      "PH:Diele"
@@ -5984,6 +6260,7 @@
    {
     "id": "T-PH-02",
     "art": "Lift",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:LI",
      "PH:Diele"
@@ -6000,6 +6277,7 @@
    {
     "id": "T-PH-03",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "K:TE",
      "PH:Diele"
@@ -6020,6 +6298,7 @@
    {
     "id": "T-PH-04",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:Diele",
      "PH:W_KU"
@@ -6040,6 +6319,7 @@
    {
     "id": "T-PH-05",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:Diele",
      "PH:E_FL"
@@ -6060,6 +6340,7 @@
    {
     "id": "T-PH-06",
     "art": "Öffnung",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:W_WO",
      "PH:W_KU"
@@ -6067,15 +6348,33 @@
     "wand_richtung": "x (waagrecht)",
     "wand_koordinate": 6.5,
     "position_mitte": [
-     4.2,
+     3.9,
      6.5
     ],
-    "breite_m": 2.4,
+    "breite_m": 2.0,
     "aufschlag": null
    },
    {
     "id": "T-PH-07",
+    "art": "Öffnung",
+    "intern_in_wandscheibe": true,
+    "verbindung": [
+     "PH:W_KU",
+     "PH:W_KU"
+    ],
+    "wand_richtung": "y (senkrecht)",
+    "wand_koordinate": 5.5,
+    "position_mitte": [
+     5.5,
+     7.55
+    ],
+    "breite_m": 1.3,
+    "aufschlag": null
+   },
+   {
+    "id": "T-PH-08",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:W_KU",
      "PH:W_AR"
@@ -6094,8 +6393,9 @@
     }
    },
    {
-    "id": "T-PH-08",
+    "id": "T-PH-09",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:W_KU",
      "PH:W_GB"
@@ -6114,8 +6414,9 @@
     }
    },
    {
-    "id": "T-PH-09",
+    "id": "T-PH-10",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:W_KU",
      "PH:W_BI"
@@ -6134,8 +6435,9 @@
     }
    },
    {
-    "id": "T-PH-10",
+    "id": "T-PH-11",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_EL",
      "PH:E_FL"
@@ -6154,8 +6456,9 @@
     }
    },
    {
-    "id": "T-PH-11",
+    "id": "T-PH-12",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_EL",
      "PH:E_BE"
@@ -6174,8 +6477,9 @@
     }
    },
    {
-    "id": "T-PH-12",
+    "id": "T-PH-13",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_K3",
      "PH:E_FL"
@@ -6194,8 +6498,9 @@
     }
    },
    {
-    "id": "T-PH-13",
+    "id": "T-PH-14",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_FL",
      "PH:E_K1"
@@ -6214,8 +6519,9 @@
     }
    },
    {
-    "id": "T-PH-14",
+    "id": "T-PH-15",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_B2",
      "PH:E_FL"
@@ -6234,8 +6540,9 @@
     }
    },
    {
-    "id": "T-PH-15",
+    "id": "T-PH-16",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_HW",
      "PH:E_FL"
@@ -6254,8 +6561,9 @@
     }
    },
    {
-    "id": "T-PH-16",
+    "id": "T-PH-17",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_AB",
      "PH:E_FL"
@@ -6274,8 +6582,9 @@
     }
    },
    {
-    "id": "T-PH-17",
+    "id": "T-PH-18",
     "art": "Tür",
+    "intern_in_wandscheibe": false,
     "verbindung": [
      "PH:E_K2",
      "PH:E_FL"
@@ -6545,19 +6854,34 @@
     "flaeche_m2": 57.2,
     "in_bgf": false,
     "rohdecke_okrd_m": 6.0,
+    "rohdecke_ok_tuer_m": 6.0,
+    "rohdecke_ok_suedrand_m": 5.956,
+    "rohdecke_uk_tuer_m": 5.72,
+    "rohdecke_uk_suedrand_m": 5.676,
+    "rohdecke_dicke_m": 0.28,
+    "rohdecke_geneigt": true,
     "deckenversprung": false,
     "aufbau_hoehe_m": 0.168,
+    "aufbau_hoehe_hinweis": "ueber Rohdecke an der Tuer (y = 2,2); am Suedrand 168 + 44 = 212 mm bis zum ebenen Belag (Stelzlager 64)",
     "belag_ok_m": 6.168,
+    "belag_eben": true,
     "belag_unter_okff_cm": 3.2,
+    "stelzlager_mm": [
+     20,
+     64
+    ],
     "entwaesserungsrinne": true,
-    "rinne": "Gitterrost-Rinne ca. 10 cm vor den Fenstertüren/Hebeschiebetüren (x 0,4-10,4 m), Rost-OK = Belag-OK; Abdichtung am Türanschluss über Rinne (Annahme, ÖNORM B 7220 zu prüfen)",
-    "gefaelle": "2 % nach Süd (Dämmung 11,0 cm an der Tür bis 15,4 cm am Südrand), Belag eben auf Stelzlagern 2,0-6,4 cm",
-    "u_wert_w_m2k": 0.157,
+    "ueberdachung_an_tuer": true,
+    "rinne": "Gitterrost-Rinne ca. 10 cm vor den Fenstertüren/Hebeschiebetüren (x 0,4-10,4 m), Rost-OK = Belag-OK; Abdichtung am Türanschluss nur mit Rinne + Überdachung als Ausnahme (Abdichter bestätigt, \"zu prüfen\"; ÖNORM B 7220 / Flachdachrichtlinie)",
+    "gefaelle": "2 % nach Süd in der Rohdecke (28 cm konstant, OK 6,000 Tür → 5,956 Südrand = 44 mm); PIR 110 mm konstant auf der geneigten Rohdecke; Belag eben auf Stelzlagern 2,0-6,4 cm",
+    "u_wert_w_m2k": 0.187,
     "u_wert_duennste_stelle_w_m2k": 0.187,
     "u_wert_lambda_023_w_m2k": 0.195,
     "u_wert_grenze_w_m2k": 0.2,
-    "u_wert_rechenweg": "EN ISO 6946, Rsi 0,10 / Rse 0,04, nur Schichten mit lambda; mittlere PIR-Dicke 13,2 cm",
-    "lichte_hoehe_darunter_m": 2.61,
+    "u_wert_rechenweg": "EN ISO 6946, Rsi 0,10 / Rse 0,04, nur Schichten mit lambda; PIR 110 mm konstant",
+    "lichte_hoehe_darunter_m": 2.566,
+    "lichte_hoehe_darunter_tuer_m": 2.61,
+    "lichte_hoehe_darunter_suedrand_m": 2.566,
     "schichten_aussen_innen": [
      {
       "schicht": "Feinsteinzeugplatte",
@@ -6580,8 +6904,8 @@
       "lambda": 0.17
      },
      {
-      "schicht": "Gefaelledaemmung PIR lambda 0,022 (Annahme Herstellerwert), d = 13 cm",
-      "dicke_mm": 132.0,
+      "schicht": "Daemmung PIR lambda 0,022 (Annahme Herstellerwert), konstant d = 110 mm, folgt der geneigten Rohdecke",
+      "dicke_mm": 110.0,
       "lambda": 0.022
      },
      {
@@ -6590,7 +6914,7 @@
       "lambda": 0.17
      },
      {
-      "schicht": "Stahlbeton Rohdecke",
+      "schicht": "Stahlbeton Rohdecke 28 cm, 2 % nach Sueden geneigt (Dicke konstant)",
       "dicke_mm": 280.0,
       "lambda": 2.5
      },
@@ -6667,10 +6991,20 @@
     "art": "Insel",
     "raum": "PH:W_KU",
     "rect": [
-     3.9,
-     7.3,
-     6.5,
-     8.0
+     6.7,
+     7.2,
+     9.1,
+     7.9
+    ]
+   },
+   {
+    "art": "Esstisch",
+    "raum": "PH:W_KU",
+    "rect": [
+     0.9,
+     7.1,
+     2.9,
+     7.9
     ]
    },
    {

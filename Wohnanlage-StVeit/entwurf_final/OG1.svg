@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="877" viewBox="0 0 1128 877" font-family="Arial, Helvetica, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="70" y="34" font-size="22" font-weight="bold">Variante A „Zentralkern optimiert“ FINAL v2 – 1. Obergeschoss  (M ≈ 1:100, Raster 1 m)</text>
+<text x="70" y="34" font-size="22" font-weight="bold">Variante A „Zentralkern optimiert“ FINAL v3 – 1. Obergeschoss  (M ≈ 1:100, Raster 1 m)</text>
 <text x="70" y="58" font-size="13" fill="#333">Whg 3: WNF 148,0 m²   |   Whg 4: WNF 148,0 m²   |   Geschoss-BGF 338,0 m²   |   OKFF +3,10 m   |   Geschosshöhe 3,10 m, lichte Höhe 2,61 m</text>
 <text x="70" y="77" font-size="10" fill="#555">Wände: schwarz = Außenwand 38 cm · dunkelgrau = Kern-/Trennwand 25 cm · grau = tragende Innenwand 20 cm (x = 5,5 / 20,5 und Längsachse y = 6,5) · hellgrau = nichttragend 11,5 cm · blauer Strich = Vorsatzschale (Schall)</text>
 <rect x="70" y="644.0" width="418" height="83.60000000000001" fill="#d9eccf" stroke="#6a6" stroke-width="2"/>
-<text x="279.0" y="689.8" text-anchor="middle" font-size="11" fill="#264">Balkon 2,2 × 11 m, Kragplatte STB 20 cm</text>
-<text x="279.0" y="704.8" text-anchor="middle" font-size="10" fill="#264">therm. getrennt (Isokorb K) · Belag-OK +3,07 · Geländer 1,00</text>
+<text x="279.0" y="666.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#264">Balkon 2,2 × 11 m, Kragplatte STB 20 cm</text>
+<text x="279.0" y="682.0" text-anchor="middle" font-size="10" fill="#264">2 % Gefälle nach Süd: OK 2,90 → 2,856</text>
+<text x="279.0" y="698.0" text-anchor="middle" font-size="10" fill="#264">Belag eben OK +3,07 (3 cm unter OKFF)</text>
+<text x="279.0" y="714.0" text-anchor="middle" font-size="10" fill="#264">Aufbau 170–214 mm · Isokorb K · Geländer 1,00</text>
 <rect x="640" y="644.0" width="418" height="83.60000000000001" fill="#d9eccf" stroke="#6a6" stroke-width="2"/>
-<text x="849.0" y="689.8" text-anchor="middle" font-size="11" fill="#264">Balkon 2,2 × 11 m, Kragplatte STB 20 cm</text>
-<text x="849.0" y="704.8" text-anchor="middle" font-size="10" fill="#264">therm. getrennt (Isokorb K) · Belag-OK +3,07 · Geländer 1,00</text>
+<text x="849.0" y="666.0" text-anchor="middle" font-size="11" font-weight="bold" fill="#264">Balkon 2,2 × 11 m, Kragplatte STB 20 cm</text>
+<text x="849.0" y="682.0" text-anchor="middle" font-size="10" fill="#264">2 % Gefälle nach Süd: OK 2,90 → 2,856</text>
+<text x="849.0" y="698.0" text-anchor="middle" font-size="10" fill="#264">Belag eben OK +3,07 (3 cm unter OKFF)</text>
+<text x="849.0" y="714.0" text-anchor="middle" font-size="10" fill="#264">Aufbau 170–214 mm · Isokorb K · Geländer 1,00</text>
 <rect x="488" y="150.0" width="152" height="247.0" fill="#e4e4e4"/>
 <rect x="564" y="397.0" width="76" height="95.0" fill="#e4e4e4"/>
 <rect x="488" y="397.0" width="76" height="152.0" fill="#e4e4e4"/>
@@ -499,5 +503,5 @@
 <g font-size="11" fill="#333"><line x1="70" x2="1058" y1="102.0" y2="102.0" stroke="#333"/><text x="564" y="98.0" text-anchor="middle">26,00 m</text><line x1="488" x2="488" y1="96.0" y2="108.0" stroke="#333"/><line x1="640" x2="640" y1="96.0" y2="108.0" stroke="#333"/><text x="564" y="118.0" text-anchor="middle" font-size="10">Kern 4,00 m</text></g>
 <g transform="translate(1088,160.0)"><path d="M0 28 L0 0 M0 0 l-5 9 m5 -9 l5 9" stroke="#000" fill="none" stroke-width="2"/><text x="-4" y="44" font-size="13" font-weight="bold">N</text></g>
 <text x="70" y="755.6" font-size="13" font-weight="bold">SÜD ↓ (Hauptorientierung)</text>
-<g font-size="11" fill="#222" transform="translate(70,769.6)"><line x1="0" x2="30" y1="6" y2="6" stroke="#2a8cff" stroke-width="3"/><text x="36" y="10">Fenster (Brüstung 0,90 / H 1,50)</text><line x1="200" x2="230" y1="6" y2="6" stroke="#0b5fd0" stroke-width="3"/><text x="236" y="10">Fenstertür / Hebeschiebetür</text><line x1="400" x2="430" y1="6" y2="6" stroke="#00a6d6" stroke-width="4"/><text x="436" y="10">Eckverglasung / raumhoch</text><path d="M600 10 A12 12 0 0 1 612 -2" fill="none" stroke="#444"/><line x1="600" x2="600" y1="10" y2="-2" stroke="#111" stroke-width="2"/><text x="620" y="10">Tür mit Schwingbogen (Aufschlag)</text><text x="0" y="28">Möblierung schematisch. Flächen = Rechteckmaße bis Wandachse (Konvention wie gen2.py), keine Nettoflächen. Fensterhöhen/Brüstungen sind Annahmen.</text></g>
+<g font-size="11" fill="#222" transform="translate(70,769.6)"><line x1="0" x2="30" y1="6" y2="6" stroke="#2a8cff" stroke-width="3"/><text x="36" y="10">Fenster (Brüstung 0,90 / H 1,50)</text><line x1="200" x2="230" y1="6" y2="6" stroke="#0b5fd0" stroke-width="3"/><text x="236" y="10">Fenstertür / Hebeschiebetür</text><line x1="400" x2="430" y1="6" y2="6" stroke="#00a6d6" stroke-width="4"/><text x="436" y="10">Eckverglasung / raumhoch</text><path d="M600 10 A12 12 0 0 1 612 -2" fill="none" stroke="#444"/><line x1="600" x2="600" y1="10" y2="-2" stroke="#111" stroke-width="2"/><text x="620" y="10">Tür mit Schwingbogen (Aufschlag)</text><text x="0" y="46" fill="#264">Balkone: Kragplatte 20 cm konstant, 2 % (44 mm) nach Süd geneigt; Belag eben auf Stelzlagern, OK +3,07 am Anschluss (3 cm unter OKFF); darunter EG-Terrasse Belag-OK -0,20.</text><text x="0" y="28">Möblierung schematisch. Flächen = Rechteckmaße bis Wandachse (Konvention wie gen2.py), keine Nettoflächen. Fensterhöhen/Brüstungen sind Annahmen.</text></g>
 </svg>
