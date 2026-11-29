@@ -1,0 +1,291 @@
+[
+ {
+  "name": "AW 38 STB-WDVS",
+  "beschreibung": "Außenwand 38 cm (Stahlbeton + WDVS Mineralwolle)",
+  "richtung": "außen -> innen",
+  "gesamtdicke_mm": 380.0,
+  "schichten": [
+   {
+    "baustoff": "Außenputz (Silikonharz, armiert)",
+    "dicke_mm": 5.0,
+    "lambda": 0.8
+   },
+   {
+    "baustoff": "Mineralwolle-Fassadendämmplatte (WDVS)",
+    "dicke_mm": 160.0,
+    "lambda": 0.036
+   },
+   {
+    "baustoff": "Stahlbeton",
+    "dicke_mm": 200.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "Innenputz Kalk-Gips",
+    "dicke_mm": 15.0,
+    "lambda": 0.7
+   }
+  ],
+  "u_wert": 0.212
+ },
+ {
+  "name": "WTW 34 STB-VS",
+  "beschreibung": "Wohnungstrennwand (Stahlbeton + Vorsatzschale)",
+  "richtung": "Wohnung A -> Wohnung B",
+  "gesamtdicke_mm": 340.0,
+  "schichten": [
+   {
+    "baustoff": "Innenputz Kalk-Gips",
+    "dicke_mm": 15.0,
+    "lambda": 0.7
+   },
+   {
+    "baustoff": "Stahlbeton",
+    "dicke_mm": 250.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "Mineralwolle-Dämmplatte",
+    "dicke_mm": 50.0,
+    "lambda": 0.04
+   },
+   {
+    "baustoff": "Gipskartonplatte 2 x 1,25 cm",
+    "dicke_mm": 25.0,
+    "lambda": 0.25
+   }
+  ],
+  "u_wert": 0.578
+ },
+ {
+  "name": "STW 37 STB-MW",
+  "beschreibung": "Stiegenhauswand (Wohnung zu Stiegenhaus)",
+  "richtung": "Wohnung -> Stiegenhaus (unbeheizt angenommen)",
+  "gesamtdicke_mm": 370.0,
+  "schichten": [
+   {
+    "baustoff": "Innenputz Kalk-Gips",
+    "dicke_mm": 15.0,
+    "lambda": 0.7
+   },
+   {
+    "baustoff": "Stahlbeton",
+    "dicke_mm": 250.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "Mineralwolle-Dämmplatte A1 (Fluchtweg)",
+    "dicke_mm": 100.0,
+    "lambda": 0.036
+   },
+   {
+    "baustoff": "Dünnputz/Spachtel",
+    "dicke_mm": 5.0,
+    "lambda": 0.8
+   }
+  ],
+  "u_wert": 0.316
+ },
+ {
+  "name": "GD 49 STB-FBH",
+  "beschreibung": "Geschossdecke EG/1.OG mit Fußbodenheizung",
+  "richtung": "Wohnung oben -> Wohnung unten",
+  "gesamtdicke_mm": 490.0,
+  "schichten": [
+   {
+    "baustoff": "Parkett",
+    "dicke_mm": 15.0,
+    "lambda": 0.13
+   },
+   {
+    "baustoff": "Heizestrich Zement",
+    "dicke_mm": 65.0,
+    "lambda": 1.4
+   },
+   {
+    "baustoff": "PE-Folie",
+    "dicke_mm": 0.2,
+    "lambda": null
+   },
+   {
+    "baustoff": "EPS-T Trittschalldämmung (s' <= 10 MN/m3)",
+    "dicke_mm": 30.0,
+    "lambda": 0.04
+   },
+   {
+    "baustoff": "EPS-W 20 Heizrohrdämmung",
+    "dicke_mm": 40.0,
+    "lambda": 0.038
+   },
+   {
+    "baustoff": "Ausgleichsschüttung gebunden",
+    "dicke_mm": 50.0,
+    "lambda": 0.16
+   },
+   {
+    "baustoff": "Stahlbeton",
+    "dicke_mm": 280.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "Spachtel/Deckenputz",
+    "dicke_mm": 10.0,
+    "lambda": 0.7
+   }
+  ],
+  "u_wert": 0.365
+ },
+ {
+  "name": "FD 64 STB-Gruendach",
+  "beschreibung": "Flachdach Penthouse (Gründach, Warmdach)",
+  "richtung": "außen (oben) -> innen (unten)",
+  "gesamtdicke_mm": 638.0,
+  "schichten": [
+   {
+    "baustoff": "Extensive Begrünung (Substrat, Vegetation)",
+    "dicke_mm": 100.0,
+    "lambda": null
+   },
+   {
+    "baustoff": "Filtervlies + Drän-/Speicherschicht",
+    "dicke_mm": 30.0,
+    "lambda": null
+   },
+   {
+    "baustoff": "Wurzelfeste Schutzlage",
+    "dicke_mm": 5.0,
+    "lambda": null
+   },
+   {
+    "baustoff": "Abdichtung Bitumen 2-lagig, wurzelfest",
+    "dicke_mm": 8.0,
+    "lambda": 0.17
+   },
+   {
+    "baustoff": "Gefälledämmung EPS-W 25, mittlere Dicke 20 (14 bis 26, 2 % Gefälle)",
+    "dicke_mm": 200.0,
+    "lambda": 0.038
+   },
+   {
+    "baustoff": "Dampfsperre Bitumen",
+    "dicke_mm": 5.0,
+    "lambda": 0.17
+   },
+   {
+    "baustoff": "Stahlbeton",
+    "dicke_mm": 280.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "Spachtel/Deckenputz",
+    "dicke_mm": 10.0,
+    "lambda": 0.7
+   }
+  ],
+  "u_wert": 0.178
+ },
+ {
+  "name": "TD 53 STB-Terrasse",
+  "beschreibung": "Terrasse auf Dach 1.OG (Warmdach, Plattenbelag)",
+  "richtung": "außen (oben) -> innen (unten)",
+  "gesamtdicke_mm": 533.0,
+  "schichten": [
+   {
+    "baustoff": "Feinsteinzeugplatte",
+    "dicke_mm": 20.0,
+    "lambda": 1.3
+   },
+   {
+    "baustoff": "Stelzlager (Luftschicht, offene Fugen)",
+    "dicke_mm": 40.0,
+    "lambda": null
+   },
+   {
+    "baustoff": "Schutz-/Drainagematte",
+    "dicke_mm": 10.0,
+    "lambda": null
+   },
+   {
+    "baustoff": "Abdichtung Bitumen 2-lagig",
+    "dicke_mm": 8.0,
+    "lambda": 0.17
+   },
+   {
+    "baustoff": "Gefälledämmung PIR druckfest, mittlere Dicke 16 (12 bis 20)",
+    "dicke_mm": 160.0,
+    "lambda": 0.026
+   },
+   {
+    "baustoff": "Dampfsperre Bitumen",
+    "dicke_mm": 5.0,
+    "lambda": 0.17
+   },
+   {
+    "baustoff": "Stahlbeton",
+    "dicke_mm": 280.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "Spachtel/Deckenputz",
+    "dicke_mm": 10.0,
+    "lambda": 0.7
+   }
+  ],
+  "u_wert": 0.154
+ },
+ {
+  "name": "BP 80 WU-XPS",
+  "beschreibung": "Bodenplatte gegen Erdreich (EG, Fußbodenheizung)",
+  "richtung": "innen (oben) -> Erdreich (unten)",
+  "gesamtdicke_mm": 800.0,
+  "schichten": [
+   {
+    "baustoff": "Parkett",
+    "dicke_mm": 15.0,
+    "lambda": 0.13
+   },
+   {
+    "baustoff": "Heizestrich Zement",
+    "dicke_mm": 65.0,
+    "lambda": 1.4
+   },
+   {
+    "baustoff": "PE-Folie",
+    "dicke_mm": 0.2,
+    "lambda": null
+   },
+   {
+    "baustoff": "EPS-T Trittschalldämmung (s' <= 10 MN/m3)",
+    "dicke_mm": 30.0,
+    "lambda": 0.04
+   },
+   {
+    "baustoff": "EPS-W 20 Heizrohrdämmung",
+    "dicke_mm": 50.0,
+    "lambda": 0.038
+   },
+   {
+    "baustoff": "WU-Beton-Bodenplatte 40 (weiße Wanne)",
+    "dicke_mm": 400.0,
+    "lambda": 2.5
+   },
+   {
+    "baustoff": "XPS Perimeterdämmung unter Platte, druckfest",
+    "dicke_mm": 140.0,
+    "lambda": 0.036
+   },
+   {
+    "baustoff": "Sauberkeitsschicht Magerbeton",
+    "dicke_mm": 100.0,
+    "lambda": null
+   },
+   {
+    "baustoff": "Rollierung/Tragschicht Kies",
+    "dicke_mm": 200.0,
+    "lambda": null
+   }
+  ],
+  "u_wert": 0.155,
+  "hinweis": "U-Wert ohne Erdreichwirkung (Rse = 0)"
+ }
+]

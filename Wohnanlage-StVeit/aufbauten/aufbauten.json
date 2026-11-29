@@ -69,7 +69,9 @@
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von außen nach innen; nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von außen nach innen; nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "AW 38 STB-WDVS",
+   "U_2stellig": 0.21
   },
   {
    "id": "WTW",
@@ -91,7 +93,7 @@
     {
      "nr": 2,
      "material": "Stahlbeton",
-     "dicke_mm": 220.0,
+     "dicke_mm": 250.0,
      "lambda_": 2.5,
      "rho": 2400,
      "kategorie": "beton",
@@ -119,17 +121,19 @@
      "anmerkung": ""
     }
    ],
-   "gesamtdicke_mm": 310.0,
-   "R_schichten": 1.459,
-   "R_T": 1.719,
-   "U": 0.582,
+   "gesamtdicke_mm": 340.0,
+   "R_schichten": 1.471,
+   "R_T": 1.731,
+   "U": 0.578,
    "oib_rl6": {
     "u_max": 0.9,
     "bauteil": "Wand zwischen Wohn-/Betriebseinheiten",
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von Wohnung A nach Wohnung B; nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von Wohnung A nach Wohnung B; nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "WTW 34 STB-VS",
+   "U_2stellig": 0.58
   },
   {
    "id": "STW",
@@ -151,7 +155,7 @@
     {
      "nr": 2,
      "material": "Stahlbeton",
-     "dicke_mm": 220.0,
+     "dicke_mm": 250.0,
      "lambda_": 2.5,
      "rho": 2400,
      "kategorie": "beton",
@@ -179,17 +183,19 @@
      "anmerkung": ""
     }
    ],
-   "gesamtdicke_mm": 340.0,
-   "R_schichten": 2.893,
-   "R_T": 3.153,
-   "U": 0.317,
+   "gesamtdicke_mm": 370.0,
+   "R_schichten": 2.905,
+   "R_T": 3.165,
+   "U": 0.316,
    "oib_rl6": {
     "u_max": 0.4,
     "bauteil": "Wand gegen unbeheizte Gebäudeteile (bei beheiztem Stiegenhaus 0,90)",
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von Wohnung nach Stiegenhaus (unbeheizt angenommen); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von Wohnung nach Stiegenhaus (unbeheizt angenommen); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "STW 37 STB-MW",
+   "U_2stellig": 0.32
   },
   {
    "id": "GD",
@@ -279,7 +285,7 @@
      "anmerkung": ""
     }
    ],
-   "gesamtdicke_mm": 490.2,
+   "gesamtdicke_mm": 490.0,
    "R_schichten": 2.403,
    "R_T": 2.743,
    "U": 0.365,
@@ -289,7 +295,9 @@
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von Wohnung oben nach Wohnung unten; nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von Wohnung oben nach Wohnung unten; nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "GD 49 STB-FBH",
+   "U_2stellig": 0.36
   },
   {
    "id": "FD",
@@ -389,7 +397,9 @@
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von außen (oben) nach innen (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von außen (oben) nach innen (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "FD 64 STB-Gruendach",
+   "U_2stellig": 0.18
   },
   {
    "id": "TD",
@@ -489,7 +499,9 @@
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von außen (oben) nach innen (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von außen (oben) nach innen (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "TD 53 STB-Terrasse",
+   "U_2stellig": 0.15
   },
   {
    "id": "BP",
@@ -550,8 +562,8 @@
     },
     {
      "nr": 6,
-     "material": "WU-Beton-Bodenplatte 30 (weiße Wanne)",
-     "dicke_mm": 300.0,
+     "material": "WU-Beton-Bodenplatte 40 (weiße Wanne)",
+     "dicke_mm": 400.0,
      "lambda_": 2.5,
      "rho": 2400,
      "kategorie": "beton",
@@ -589,17 +601,21 @@
      "anmerkung": "Erdreich"
     }
    ],
-   "gesamtdicke_mm": 700.2,
-   "R_schichten": 6.236,
-   "R_T": 6.406,
-   "U": 0.156,
+   "gesamtdicke_mm": 800.0,
+   "R_schichten": 6.276,
+   "R_T": 6.446,
+   "U": 0.155,
    "oib_rl6": {
     "u_max": 0.4,
     "bauteil": "Fußboden/Bodenplatte gegen Erdreich",
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil: Schichten von innen (oben) nach Erdreich (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit"
+   "archicad_hinweis": "Bauteilprofil: Schichten von innen (oben) nach Erdreich (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
+   "archicad_name": "BP 80 WU-XPS",
+   "erdreichwirkung": "nicht berücksichtigt (Rse = 0, Bauteil-U-Wert ohne Erdreich; Nachweis nach EN ISO 13370 zu prüfen)",
+   "U_2stellig": 0.16
   }
- ]
+ ],
+ "bezug": "Angeglichen an ../wandtypen.md: WTW/STW Stahlbeton 25 cm, Bodenplatte 40 cm, Dach (FD 63,8 cm) und Fußboden (GD 20 cm Aufbau) unverändert laut Wandtypen"
 }

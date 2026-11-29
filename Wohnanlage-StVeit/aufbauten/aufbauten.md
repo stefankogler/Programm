@@ -1,6 +1,7 @@
 # Bauteilaufbauten - Wohnanlage St. Veit an der Glan
 
 Stand 2026-11-29 | Vorentwurf | Mehrparteienhaus 5 WE (EG 2, 1.OG 2, Penthouse 1), ca. 480 m Seehöhe, Kärnten.
+Abgeglichen mit `../wandtypen.md` (verbindlich): Wohnungstrenn-/Stiegenhauswand Stahlbeton 25 cm, Bodenplatte WU-Beton 40 cm, Dach FD 63,8 cm und Geschossdecke/Fußboden (Aufbau 20 cm) unverändert. Skript: `gen_aufbauten.py` (Rechnung, JSON, SVG, Tabellen) + `render_png.js` (PNG).
 Grundlage: `../geruest.json` (Außenwand 0,38 m, Decke 0,28 m, Flachdach, Bodenplatte, Penthouse-Terrasse auf Dach 1.OG; Baukörper 26 x 13 m, Geschoßhöhe 3,0 m).
 
 > **ALLE WERTE SIND ANNAHME/RICHTWERT (Vorentwurf).** Wärmeleitfähigkeiten (λ) und Rohdichten sind typische Bemessungswerte aus Erfahrung und nicht aus Herstellerdatenblättern oder ÖNORM B 8110-7 abgeglichen: **zu prüfen**. Die Anforderungswerte der OIB-Richtlinien konnten nur teilweise per Websuche bestätigt werden (Original-PDFs waren nicht abrufbar), alles andere ist als „zu prüfen" markiert. Rechenweg: R_T = Rsi + Σ(d/λ) + Rse nach ÖNORM EN ISO 6946, Berechnung per Python (`aufbauten.json` enthält alle Werte). Nicht berücksichtigt: Korrekturen nach EN ISO 6946 Anhang F (Befestiger, Umkehrdach), Ständer-/Federschienenanteile, Wärmebrücken, Erdreichwirkung nach EN ISO 13370.
@@ -10,12 +11,12 @@ Grundlage: `../geruest.json` (Außenwand 0,38 m, Decke 0,28 m, Flachdach, Bodenp
 | Bauteil | Gesamtdicke [cm] | U [W/m²K] | OIB-RL 6 Richtwert (zu prüfen) | Ergebnis |
 |---|---:|---:|---:|---|
 | Außenwand 38 cm (Stahlbeton + WDVS Mineralwolle) | 38,0 | **0,21** | ≤ 0,35 | ok |
-| Wohnungstrennwand (Stahlbeton + Vorsatzschale) | 31,0 | **0,58** | ≤ 0,90 | ok |
-| Stiegenhauswand (Wohnung zu Stiegenhaus) | 34,0 | **0,32** | ≤ 0,40 | ok |
+| Wohnungstrennwand (Stahlbeton + Vorsatzschale) | 34,0 | **0,58** | ≤ 0,90 | ok |
+| Stiegenhauswand (Wohnung zu Stiegenhaus) | 37,0 | **0,32** | ≤ 0,40 | ok |
 | Geschossdecke EG/1.OG mit Fußbodenheizung | 49,0 | **0,36** | ≤ 0,90 | ok |
 | Flachdach Penthouse (Gründach, Warmdach) | 63,8 | **0,18** | ≤ 0,20 | ok |
 | Terrasse auf Dach 1.OG (Warmdach, Plattenbelag) | 53,3 | **0,15** | ≤ 0,20 | ok |
-| Bodenplatte gegen Erdreich (EG, Fußbodenheizung) | 70,0 | **0,16** | ≤ 0,40 | ok |
+| Bodenplatte gegen Erdreich (EG, Fußbodenheizung) | 80,0 | **0,16** | ≤ 0,40 | ok |
 
 Randbedingungen: Rsi/Rse nach ÖNORM EN ISO 6946 (waagrechter Wärmestrom 0,13/0,04; nach oben 0,10/0,04; nach unten 0,17; Bauteile zu Innenräumen beidseitig Rsi). Bodenplatte: Rse = 0 gesetzt (Bauteil-U-Wert ohne Erdreich, Konvention **zu prüfen**; Nachweis HWB mit Erdreichwirkung nach EN ISO 13370 und Gebäudegeometrie B' ist separat zu führen). Dachbegrünung und Plattenbelag auf Stelzlager werden bei Warmdach nicht angerechnet (übliche Konvention, zu prüfen).
 
@@ -35,6 +36,8 @@ Randbedingungen: Rsi/Rse nach ÖNORM EN ISO 6946 (waagrechter Wärmestrom 0,13/0
 
 **U = 1 / R_T = 1 / 4,72 = 0,21 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,35 (Wand gegen Außenluft): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
+Archicad-Bauteilbezeichnung: **`AW 38 STB-WDVS`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohbau 20 cm STB (Wandtyp AW 38)).
+
 Brand: Mineralwolle A1 als WDVS-Dämmung ist die brandschutztechnisch günstige Lösung. Bei EPS-WDVS wären je nach Gebäudeklasse Brandriegel/Sturzschutz erforderlich (OIB-RL 2, zu prüfen). Alternative Ziegelwand (z. B. 25 cm Hochlochziegel + WDVS) bei gleicher Gesamtstärke möglich, nicht berechnet. Bei Flächenheizung/Niedertemperatursystemen nennt eine Sekundärquelle (klimaaktiv Factsheet U-Wert, Suchergebnis, Kontext nicht geklärt) für Außenwände 0,24 W/m²K: Aufbau läge mit 0,21 darunter (zu prüfen).
 
 ### Wohnungstrennwand (Stahlbeton + Vorsatzschale)
@@ -44,14 +47,16 @@ Brand: Mineralwolle A1 als WDVS-Dämmung ist die brandschutztechnisch günstige 
 |---|---|---:|---:|---:|
 | | Rsi / Rse (EN ISO 6946) | | | 0,13 / 0,13 |
 | 1 | Innenputz Kalk-Gips | 1,5 | 0,700 | 0,021 |
-| 2 | Stahlbeton | 22,0 | 2,500 | 0,088 |
+| 2 | Stahlbeton | 25,0 | 2,500 | 0,100 |
 | 3 | Mineralwolle-Dämmplatte (in Federschiene/Ständer, Ständeranteil nicht berücksichtigt) | 5,0 | 0,040 | 1,250 |
 | 4 | Gipskartonplatte 2 x 1,25 cm | 2,5 | 0,250 | 0,100 |
-| | **Summe** | **31,0** | | **R_T = 1,72** |
+| | **Summe** | **34,0** | | **R_T = 1,73** |
 
-**U = 1 / R_T = 1 / 1,72 = 0,58 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,90 (Wand zwischen Wohn-/Betriebseinheiten): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+**U = 1 / R_T = 1 / 1,73 = 0,58 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,90 (Wand zwischen Wohn-/Betriebseinheiten): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
-Flächenmasse tragende Schicht: ca. 528 kg/m² (22 cm Stahlbeton, ρ 2400 angenommen). Luftschall: Näherung nach Massegesetz grob 58 bis 62 dB R_w (nur Orientierung, ANNAHME). Der Nachweis DnT,w ≥ 55 dB inkl. Flankenübertragung (OIB-RL 5) ist bauakustisch zu führen, **zu prüfen**. Die Vorsatzschale dient hier primär der Wärmedämmung (U ≤ 0,90 zwischen Nutzungseinheiten, zu prüfen); sie kann bei schlechter Abstimmung die Schalldämmung verschlechtern (Resonanz): Schalltechnisch geeignete Federschiene und Mineralwolle verwenden, zu prüfen. Brand: tragende, raumabschließende Wand, Anforderung siehe Abschnitt 3.
+Archicad-Bauteilbezeichnung: **`WTW 34 STB-VS`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohbau 25 cm STB (Wandtyp WTW/KW 25)).
+
+Flächenmasse tragende Schicht: ca. 600 kg/m² (25 cm Stahlbeton, ρ 2400 angenommen). Luftschall: Näherung nach Massegesetz grob 58 bis 62 dB R_w (nur Orientierung, ANNAHME). Der Nachweis DnT,w ≥ 55 dB inkl. Flankenübertragung (OIB-RL 5) ist bauakustisch zu führen, **zu prüfen**. Die Vorsatzschale dient hier primär der Wärmedämmung (U ≤ 0,90 zwischen Nutzungseinheiten, zu prüfen); sie kann bei schlechter Abstimmung die Schalldämmung verschlechtern (Resonanz): Schalltechnisch geeignete Federschiene und Mineralwolle verwenden, zu prüfen. Brand: tragende, raumabschließende Wand, Anforderung siehe Abschnitt 3.
 
 ### Stiegenhauswand (Wohnung zu Stiegenhaus)
 ![STW](aufbau_STW.png)
@@ -60,12 +65,14 @@ Flächenmasse tragende Schicht: ca. 528 kg/m² (22 cm Stahlbeton, ρ 2400 angeno
 |---|---|---:|---:|---:|
 | | Rsi / Rse (EN ISO 6946) | | | 0,13 / 0,13 |
 | 1 | Innenputz Kalk-Gips | 1,5 | 0,700 | 0,021 |
-| 2 | Stahlbeton | 22,0 | 2,500 | 0,088 |
+| 2 | Stahlbeton | 25,0 | 2,500 | 0,100 |
 | 3 | Mineralwolle-Dämmplatte A1 (Fluchtweg) | 10,0 | 0,036 | 2,778 |
 | 4 | Dünnputz/Spachtel | 0,5 | 0,800 | 0,006 |
-| | **Summe** | **34,0** | | **R_T = 3,15** |
+| | **Summe** | **37,0** | | **R_T = 3,17** |
 
-**U = 1 / R_T = 1 / 3,15 = 0,32 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,40 (Wand gegen unbeheizte Gebäudeteile (bei beheiztem Stiegenhaus 0,90)): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+**U = 1 / R_T = 1 / 3,17 = 0,32 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,40 (Wand gegen unbeheizte Gebäudeteile (bei beheiztem Stiegenhaus 0,90)): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+
+Archicad-Bauteilbezeichnung: **`STW 37 STB-MW`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohbau 25 cm STB (Wandtyp WTW/KW 25)).
 
 Annahme: Stiegenhaus unbeheizt/nicht gedämmte Hülle. Ist das Stiegenhaus beheizt (innerhalb der thermischen Hülle), entfällt die Dämmung bis auf den Wohnungstrenn-Anspruch (Richtwert 0,90), zu prüfen. Dämmung und Putz im Fluchtweg: mindestens nichtbrennbar/schwer entflammbar nach OIB-RL 2 (zu prüfen). Schall: Wand zum Stiegenhaus ebenfalls schalltechnisch nach OIB-RL 5 nachzuweisen (zu prüfen).
 
@@ -87,6 +94,8 @@ Annahme: Stiegenhaus unbeheizt/nicht gedämmte Hülle. Ist das Stiegenhaus behei
 
 **U = 1 / R_T = 1 / 2,74 = 0,36 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,90 (Decke zwischen Wohn-/Betriebseinheiten): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
+Archicad-Bauteilbezeichnung: **`GD 49 STB-FBH`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohdecke 28 cm STB (Wandtyp GD 28)).
+
 Flächenmasse STB-Decke 28 cm: ca. 672 kg/m² (ρ 2400 angenommen). Schwimmender Heizestrich auf Trittschall-Dämmung EPS-T (s' ≤ 10 MN/m³ angenommen, nach Herstellerdaten prüfen) und Heizrohrdämmung; R der Dämmlagen unter dem Estrich = 1,80 m²K/W (Mindestwert nach ÖNORM EN 1264-4 bei Wohnungstrenndecke aus Erinnerung ca. 0,75, zu prüfen). Anforderung OIB-RL 5: Trittschall L'nT,w ≤ 48 dB, Luftschall DnT,w ≥ 55 dB (Websuche, Ausgabe 2023, zu prüfen). Der Nachweis ist per Berechnung (ÖNORM B 8115-4) oder Messung zu führen, hier **nicht erbracht**. Ränder: Randdämmstreifen, keine Schallbrücken durch Estrich oder Rohre.
 
 ### Flachdach Penthouse (Gründach, Warmdach)
@@ -106,6 +115,8 @@ Flächenmasse STB-Decke 28 cm: ca. 672 kg/m² (ρ 2400 angenommen). Schwimmender
 | | **Summe** | **63,8** | | **R_T = 5,61** |
 
 **U = 1 / R_T = 1 / 5,61 = 0,18 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,20 (Decke/Dach gegen Außenluft): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+
+Archicad-Bauteilbezeichnung: **`FD 64 STB-Gruendach`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohdecke 28 cm STB).
 
 Flachdach Penthouse als Warmdach mit extensivem Gründach. Gefälle 2 % durch Gefälledämmung (Mindestdicke am Tiefpunkt 14 cm angenommen; U am Tiefpunkt mit 14 cm EPS: 0,25 W/m²K, mittlere Dicke ist für den U-Wert maßgebend, zu prüfen). Auflast Gründach (extensiv, wassergesättigt grob 1,0 bis 1,5 kN/m², ANNAHME) und Schneelast bei 480 m Seehöhe sind in der Statik zu prüfen. Brand: Dachfläche auf Brandverhalten/Funkenflug (Gründach gilt als harte Bedachung bei ausreichender Substratdicke bzw. Kiesstreifen an Anschlüssen, zu prüfen). Kiesstreifen/Attika und Anschlusshöhen ≥ 15 cm (ÖNORM B 7220/Flachdachrichtlinie, zu prüfen).
 
@@ -127,6 +138,8 @@ Flachdach Penthouse als Warmdach mit extensivem Gründach. Gefälle 2 % durch Ge
 
 **U = 1 / R_T = 1 / 6,51 = 0,15 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,20 (Decke gegen Außenluft (Terrasse)): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
+Archicad-Bauteilbezeichnung: **`TD 53 STB-Terrasse`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohdecke 28 cm STB).
+
 Terrasse (Rücksprung Süd ca. 2,2 m laut geruest.json) auf dem Dach des 1.OG über beheizter Wohnung. Warmdach mit druckfester Gefälledämmung (PIR, λ 0,026 angenommen; Hersteller prüfen, Alterung/Bemessungswert), Plattenbelag auf Stelzlagern. Schwellenhöhen und Anschluss Fenstertür barrierefrei (Anschlusshöhe ≥ 15 cm bzw. Ausnahme mit Rinne, ÖNORM B 7220, zu prüfen). Trittschall der Terrasse gegenüber der darunterliegenden Wohnung (OIB-RL 5), Brand (Dämmstoff PIR B/C: Abschottung am Fassadenanschluss, OIB-RL 2) jeweils zu prüfen. Schneelast Terrasse inkl. Verkehrslast in der Statik zu prüfen.
 
 ### Bodenplatte gegen Erdreich (EG, Fußbodenheizung)
@@ -140,15 +153,17 @@ Terrasse (Rücksprung Süd ca. 2,2 m laut geruest.json) auf dem Dach des 1.OG ü
 | 3 | *PE-Folie* - nicht angerechnet | 0,02 | - | - |
 | 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 3,0 | 0,040 | 0,750 |
 | 5 | EPS-W 20 Heizrohrdämmung | 5,0 | 0,038 | 1,316 |
-| 6 | WU-Beton-Bodenplatte 30 (weiße Wanne) | 30,0 | 2,500 | 0,120 |
+| 6 | WU-Beton-Bodenplatte 40 (weiße Wanne) | 40,0 | 2,500 | 0,160 |
 | 7 | XPS Perimeterdämmung unter Platte, druckfest | 14,0 | 0,036 | 3,889 |
 | 8 | *Sauberkeitsschicht Magerbeton* - nicht angerechnet (nicht angerechnet (gegen Erdreich)) | 10,0 | - | - |
 | 9 | *Rollierung/Tragschicht Kies* - nicht angerechnet (Erdreich) | 20,0 | - | - |
-| | **Summe** | **70,0** | | **R_T = 6,41** |
+| | **Summe** | **80,0** | | **R_T = 6,45** |
 
-**U = 1 / R_T = 1 / 6,41 = 0,16 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,40 (Fußboden/Bodenplatte gegen Erdreich): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+**U = 1 / R_T = 1 / 6,45 = 0,16 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,40 (Fußboden/Bodenplatte gegen Erdreich): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
-Bodenplatte als WU-Beton (weiße Wanne) mit Perimeterdämmung XPS unter der Platte; Sockel: Perimeterdämmung XPS 12 bis 14 cm an der erdberührten Außenwand (ca. 1,0 m unter GOK bzw. bis Frosttiefe, nicht berechnet). Frosttiefe St. Veit (ca. 480 m) lokal prüfen (Fundamentgründung ≥ Frosttiefe, Gemeinde/Geotechnik, zu prüfen). Baugrund, Grundwasserstand, Radonvorsorge (Kärnten: Radonpotenzial zu prüfen) und Tragfähigkeit sind **nicht bekannt, zu prüfen**. XPS unter Platte: Zulassung für Lastabtrag/Setzung (Druckspannung) beachten. Fundamentdimensionierung (Streifenfundamente, Platte) nur über Statik.
+Archicad-Bauteilbezeichnung: **`BP 80 WU-XPS`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Bodenplatte 40 cm WU-STB (Wandtyp BP 40)).
+
+Plattendicke 40 cm laut `wandtypen.md` (Tragwerk-Empfehlung Plattengründung, Statik bestätigt noch nicht, zu prüfen). U-Wert ohne Erdreichwirkung (Rse = 0), kein Nachweis nach EN ISO 13370. Bodenplatte als WU-Beton (weiße Wanne) mit Perimeterdämmung XPS unter der Platte; Sockel: Perimeterdämmung XPS 12 bis 14 cm an der erdberührten Außenwand (ca. 1,0 m unter GOK bzw. bis Frosttiefe, nicht berechnet). Frosttiefe St. Veit (ca. 480 m) lokal prüfen (Fundamentgründung ≥ Frosttiefe, Gemeinde/Geotechnik, zu prüfen). Baugrund, Grundwasserstand, Radonvorsorge (Kärnten: Radonpotenzial zu prüfen) und Tragfähigkeit sind **nicht bekannt, zu prüfen**. XPS unter Platte: Zulassung für Lastabtrag/Setzung (Druckspannung) beachten. Fundamentdimensionierung (Streifenfundamente, Platte) nur über Statik.
 
 ## 3. Vergleich mit OIB-Richtlinien (Ausgabe Mai 2023, aktuell; Umsetzung in Kärnten zu prüfen)
 
@@ -165,7 +180,7 @@ Die U-Wert-Anforderungen stehen in Punkt 4.4 der OIB-RL 6 (Ausgabe Mai 2023, Wie
 | TD Decke gegen Außenluft (Terrasse) | 0,15 | ≤ 0,20 | 0,05 |
 | BP Fußboden/Bodenplatte gegen Erdreich | 0,16 | ≤ 0,40 | 0,24 |
 
-Hinweis: Die Wohnungstrenn-Bauteile (WTW, GD) erfüllen die Richtwerte nur mit der angegebenen Zusatzdämmung/Trittschallschicht; ohne Vorsatzschale läge U der Trennwand bei ca. 2,56 W/m²K.
+Hinweis: Die Wohnungstrenn-Bauteile (WTW, GD) erfüllen die Richtwerte nur mit der angegebenen Zusatzdämmung/Trittschallschicht; ohne Vorsatzschale läge U der Trennwand bei ca. 2,49 W/m²K.
 
 ### OIB-RL 2 - Brandschutz (Gebäudeklasse prüfen)
 - **Gebäudeklasse:** Das Gebäude hat 3 oberirdische Geschoße (EG, 1.OG, Penthouse), 5 Wohnungen, Grundfläche 338 m², Fluchtniveau des Penthouses ca. 6,3 bis 6,5 m (abgeleitet aus 3 x 3,0 m Geschoßhöhe plus Deckenaufbauten, Annahme). Damit ist nach OIB-RL 2 voraussichtlich **GK 2 oder GK 3** einschlägig, **nicht GK 4/5** (GK 4 und 5 beginnen erst ab 4 oberirdischen Geschoßen bzw. Fluchtniveau > 11 m, Definition nicht im Wortlaut abgerufen, zu prüfen). Die genaue Einstufung (Unterschied GK 2/3 hängt von Zahl der Wohnungen, Grundfläche und Fluchtniveau ab) ist **zu prüfen**.
@@ -191,10 +206,110 @@ Anmerkung: DnT,w (Bau-Schalldämm-Maß am Bau) und R'w sind nicht gleichzusetzen
 5. Stiegenhaus beheizt oder unbeheizt (Auswirkung auf STW).
 6. Bodenplatte: Baugrund, Grundwasser, Frosttiefe, Radon, Setzung unter XPS, U mit Erdreichwirkung (EN ISO 13370).
 7. Dach/Terrasse: Schneelast (Seehöhe 480 m, Kärnten), Auflast Gründach, Gefälle/Entwässerung, Anschlusshöhen ÖNORM B 7220.
-8. Statik: Betondeckung/Achsabstand für REI 60 bzw. REI 90, Bauteilstärken 38 cm Außenwand / 28 cm Decke bestätigen.
+8. Statik: Betondeckung/Achsabstand für REI 60 bzw. REI 90, Bauteilstärken 38 cm Außenwand / 25 cm Wohnungstrenn- und Stiegenhauswand / 28 cm Decke / 40 cm Bodenplatte bestätigen.
 
 ## 5. Dateien
+- `archicad_aufbauten.json` - Liste für die Archicad-Sitzung (name, schichten [baustoff, dicke_mm, lambda], u_wert)
+- `gen_aufbauten.py`, `render_png.js` - Rechnung/Diagramme reproduzierbar erzeugen
 - `aufbauten.json` - maschinenlesbar (Schichten, Dicken in mm, λ, ρ, U-Werte, OIB-Richtwert) für Archicad-Bauteilprofile und andere Gewerke
 - `aufbau_AW/WTW/STW/GD/FD/TD/BP.svg|png` - Schichtdiagramme
 
 Quellen (Websuche, Original-PDFs nicht abrufbar): OIB-Richtlinien Ausgabe Mai 2023 (oib.or.at; Textstellen über Landesveröffentlichungen, z. B. RIS Tirol Anlage 5/6/2, Wiener Leitfaden Bauphysik OIB 2023, Rigips Technik Aktuell REI 90 und A2 2023-09), klimaaktiv Factsheet U-Wert 2023.
+
+## 6. Archicad-Aufbauten
+
+Verbundbauteile für die lokale Archicad-Sitzung (Tapir/Python). Schichtfolge wie im Diagramm, Dicken in mm, Baustoff wie in `archicad_aufbauten.json`. Alle Werte Vorentwurfsannahmen. Schichten mit λ "-" sind in Archicad als Skin ohne Wärmeleitfähigkeit anzulegen (nicht in U angerechnet). Die PE-Folie (0,2 mm) ist keine eigene Skin-Dicke von Belang, Umgang in Archicad (eigene Skin oder weglassen) ist **zu prüfen**. Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Kies unter der Bodenplatte ist in der Gesamtdicke nicht enthalten.
+
+### AW 38 STB-WDVS - Außenwand 38 cm (Stahlbeton + WDVS Mineralwolle)
+
+Schichtfolge von außen nach innen; U = 0,21 W/(m²K); Gesamtdicke 380,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Außenputz (Silikonharz, armiert) | 5 | 0,800 |  |
+| 2 | Mineralwolle-Fassadendämmplatte (WDVS) | 160 | 0,036 | Brandschutz: A1; Brandriegel bei EPS nicht nötig |
+| 3 | Stahlbeton | 200 | 2,500 |  |
+| 4 | Innenputz Kalk-Gips | 15 | 0,700 |  |
+
+### WTW 34 STB-VS - Wohnungstrennwand (Stahlbeton + Vorsatzschale)
+
+Schichtfolge von Wohnung A nach Wohnung B; U = 0,58 W/(m²K); Gesamtdicke 340,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Innenputz Kalk-Gips | 15 | 0,700 |  |
+| 2 | Stahlbeton | 250 | 2,500 |  |
+| 3 | Mineralwolle-Dämmplatte | 50 | 0,040 | in Federschiene/Ständer, Ständeranteil nicht berücksichtigt |
+| 4 | Gipskartonplatte 2 x 1,25 cm | 25 | 0,250 |  |
+
+### STW 37 STB-MW - Stiegenhauswand (Wohnung zu Stiegenhaus)
+
+Schichtfolge von Wohnung nach Stiegenhaus; U = 0,32 W/(m²K); Gesamtdicke 370,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Innenputz Kalk-Gips | 15 | 0,700 |  |
+| 2 | Stahlbeton | 250 | 2,500 |  |
+| 3 | Mineralwolle-Dämmplatte A1 (Fluchtweg) | 100 | 0,036 |  |
+| 4 | Dünnputz/Spachtel | 5 | 0,800 |  |
+
+### GD 49 STB-FBH - Geschossdecke EG/1.OG mit Fußbodenheizung
+
+Schichtfolge von oben (Wohnung oben) nach unten; U = 0,36 W/(m²K); Gesamtdicke 490,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Parkett | 15 | 0,130 |  |
+| 2 | Heizestrich Zement | 65 | 1,400 | inkl. Heizrohre, Fußbodenheizung |
+| 3 | PE-Folie | 0,2 | - | nicht angerechnet |
+| 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 30 | 0,040 |  |
+| 5 | EPS-W 20 Heizrohrdämmung | 40 | 0,038 |  |
+| 6 | Ausgleichsschüttung gebunden | 50 | 0,160 |  |
+| 7 | Stahlbeton | 280 | 2,500 |  |
+| 8 | Spachtel/Deckenputz | 10 | 0,700 |  |
+
+### FD 64 STB-Gruendach - Flachdach Penthouse (Gründach, Warmdach)
+
+Schichtfolge von außen (oben) nach innen (unten); U = 0,18 W/(m²K); Gesamtdicke 638,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Extensive Begrünung (Substrat, Vegetation) | 100 | - | nicht angerechnet; nicht angerechnet (Konvention, zu prüfen) |
+| 2 | Filtervlies + Drän-/Speicherschicht | 30 | - | nicht angerechnet |
+| 3 | Wurzelfeste Schutzlage | 5 | - | nicht angerechnet |
+| 4 | Abdichtung Bitumen 2-lagig, wurzelfest | 8 | 0,170 |  |
+| 5 | Gefälledämmung EPS-W 25, mittlere Dicke 20 (14 bis 26, 2 % Gefälle) | 200 | 0,038 |  |
+| 6 | Dampfsperre Bitumen | 5 | 0,170 |  |
+| 7 | Stahlbeton | 280 | 2,500 |  |
+| 8 | Spachtel/Deckenputz | 10 | 0,700 |  |
+
+### TD 53 STB-Terrasse - Terrasse auf Dach 1.OG (Warmdach, Plattenbelag)
+
+Schichtfolge von außen (oben) nach innen (unten); U = 0,15 W/(m²K); Gesamtdicke 533,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Feinsteinzeugplatte | 20 | 1,300 |  |
+| 2 | Stelzlager (Luftschicht, offene Fugen) | 40 | - | nicht angerechnet |
+| 3 | Schutz-/Drainagematte | 10 | - | nicht angerechnet |
+| 4 | Abdichtung Bitumen 2-lagig | 8 | 0,170 |  |
+| 5 | Gefälledämmung PIR druckfest, mittlere Dicke 16 (12 bis 20) | 160 | 0,026 |  |
+| 6 | Dampfsperre Bitumen | 5 | 0,170 |  |
+| 7 | Stahlbeton | 280 | 2,500 |  |
+| 8 | Spachtel/Deckenputz | 10 | 0,700 |  |
+
+### BP 80 WU-XPS - Bodenplatte gegen Erdreich (EG, Fußbodenheizung)
+
+Schichtfolge von innen (oben) nach Erdreich (unten); U = 0,16 W/(m²K) (ohne Erdreichwirkung); Gesamtdicke 800,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
+|---|---|---:|---:|---|
+| 1 | Parkett | 15 | 0,130 |  |
+| 2 | Heizestrich Zement | 65 | 1,400 | inkl. Heizrohre |
+| 3 | PE-Folie | 0,2 | - | nicht angerechnet |
+| 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 30 | 0,040 |  |
+| 5 | EPS-W 20 Heizrohrdämmung | 50 | 0,038 |  |
+| 6 | WU-Beton-Bodenplatte 40 (weiße Wanne) | 400 | 2,500 |  |
+| 7 | XPS Perimeterdämmung unter Platte, druckfest | 140 | 0,036 |  |
+| 8 | Sauberkeitsschicht Magerbeton | 100 | - | nicht angerechnet; nicht angerechnet (gegen Erdreich) |
+| 9 | Rollierung/Tragschicht Kies | 200 | - | nicht angerechnet; Erdreich |
