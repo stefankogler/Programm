@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tragwerks-Vorbemessung v2 (Wohnanlage St. Veit) - ENTWURF fuer den Statiker, keine Statik im rechtlichen Sinn.
+"""Tragwerks-Vorbemessung v3 (Wohnanlage St. Veit) - ENTWURF fuer den Statiker, keine Statik im rechtlichen Sinn.
 
 Liest AUSSCHLIESSLICH entwurf_final/raumliste.json (Waende, Tueren, Fenster, Raeume, Balkone/Terrassen, Hoehen) und
 aufbauten/aufbauten.json (Schichten/Rohdichten). Schreibt nur nach tragwerk/: tragwerk.json, tragwerk_EG|OG1|PH.svg.
@@ -42,11 +42,11 @@ S_EQ, Q_EQ, GAM_I = 1.5, 1.5, 1.0                                            # [
 SIG_R = 250.0                    # kN/m2 Bemessungswert Sohlwiderstand - PLATZHALTER (Baugrundgutachten)
 ES_RANGE = (20.0, 50.0)          # MN/m2 Steifemodul                           [A]
 FROST_T = 1.00                   # m Frosttiefe unter Gelaende                 [A]
-GELAENDE = 0.0                   # OKFF EG = Gelaende (Annahme aus HOEHEN.md)
+GELAENDE = RL['meta']['gelaende']['ok_an_fassade_m']   # v3: Gelaende-OK an der Fassade -0,30 (Spritzwasserzone), Entscheidung Planung
 GW_SZEN = (-0.5, -1.0, -2.0)     # Grundwasserstand rel. OKFF EG                [A, Szenarien]
 BP_UEBERSTAND = 0.5              # m Bodenplattenueberstand ueber AW-Aussenkante [A]
-UEBERFAHRT = 3.6                 # m Lift-Ueberfahrt ab OKFF PH bis UK Schachtdecke [A]
 SCHACHTDECKE = 0.20              # m                                           [A]
+UEBERFAHRT = round(HO['dach']['liftschachtkopf']['ok_m'] - SCHACHTDECKE - HO['okff_m']['PH'], 2)   # m ab OKFF PH bis UK Schachtdecke: aus Schachtkopf OK 10,35 (v3, Annahme Planung) abgeleitet; Hersteller offen
 KRAG_D, KRAG_L = 0.20, 2.2       # Kragplatte aus raumliste (kragplatte_cm, tiefe)
 GELAENDER_G, GELAENDER_Q = 0.5, 0.5   # kN/m Eigengewicht / Holmlast Balkon    [A]
 BALKON_G_BELAG = 0.7             # kN/m2 Belag/Stelzlager/Abdichtung (0,17 m)  [A]
@@ -105,7 +105,7 @@ def load_walls():
             if abs(y1 - y0) < EPS: o, c, a, b = 'h', y0, min(x0, x1), max(x0, x1)
             else: o, c, a, b = 'v', x0, min(y0, y1), max(y0, y1)
             lst.append(dict(id=w['id'], typ=w['typ'], t=w['dicke_cm'] / 100, tragend=bool(w['tragend']), o=o, c=c, a=a, b=b,
-                            L=b - a, vs=bool(w['vorsatzschale']), z0=w['z_von_m'], z1=w['z_bis_m'], ops=[]))
+                            L=b - a, vs=bool(w['vorsatzschale']), z0=w['z_von_m'], z1=w['z_bis_m'], z1_y0=w.get('z_bis_bei_y0_m'), ops=[]))
         W[f] = lst
     return W
 W = load_walls()
@@ -150,6 +150,15 @@ BW = FP['EG'][2] - FP['EG'][0]; BD = FP['EG'][3] - FP['EG'][1]
 PH_Y0 = FP['PH'][1]
 
 def hnet(f): return RL[f]['hoehen']['wand_z_bis_m'] - RL[f]['hoehen']['wand_z_von_m']
+Y_KNICK = RL['PH']['balkone_terrassen'][0]['rect'][3]      # 2,2: Knick der geneigten Terrassen-Rohdecke (v3)
+def wh(f, w):
+    """Wandhoehe netto [m] der Wand w: z_bis - z_von; v3: Waende unter der geneigten Terrassen-Rohdecke (UK 5,72 ab y = 2,2, 5,676 bei y = 0)
+    werden ueber den Neigungsbereich gemittelt (z_bis_bei_y0_m bzw. z_bis der Suedwand)."""
+    h = w['z1'] - w['z0']
+    if w.get('z1_y0') is not None and w['o'] == 'v':
+        dz = w['z1'] - w['z1_y0']; part = max(0.0, min(Y_KNICK, w['b']) - max(w['a'], 0.0))
+        h -= 0.5 * dz * part / w['L']
+    return h
 def union(iv):
     out = []
     for a, b in sorted(iv):
@@ -318,7 +327,7 @@ def analyse(f, p):
     if f != 'PH':
         above = 'OG1' if f == 'EG' else 'PH'
         for w in W[above]:
-            if not w['tragend']: g_niw += clip_len(w, p['rect']) * hnet(above) * NIW_AREA
+            if not w['tragend']: g_niw += clip_len(w, p['rect']) * wh(above, w) * NIW_AREA
         g_niw /= a_used
     L['g'] += g_niw; L['qd'] += 1.35 * g_niw; L['qk'] += g_niw; L['qqp'] += g_niw
     p['last'] = {k: round(v, 3) for k, v in L.items()}; p['last']['g_niw'] = round(g_niw, 3); p['last']['qd_max_zone'] = round(qd_max, 2)
@@ -391,7 +400,7 @@ for f in FL:
 # =============================================================== Wandlasten
 def wall_self(f, w, with_ops=True):
     """Eigengewicht Wand kN/m (char.), Wandhoehe netto zwischen den Rohdecken."""
-    h = hnet(f)
+    h = wh(f, w)
     if w['typ'] == 'AW': return G_AW_FACE * h
     if not w['tragend']: return NIW_AREA * h
     return (w['t'] * GAM_B + PUTZ_W) * h
@@ -476,7 +485,7 @@ PFEILER.sort(key=lambda r: -r['ausn'])
 
 # =============================================================== Oeffnungen / Stuerze in tragenden Waenden
 def sturz(op, w):
-    f = op['f']; hs_w = RL[f]['hoehen']['wand_z_bis_m'] - op['head']
+    f = op['f']; hs_w = w['z1'] - op['head']      # v3: Wandkopf je Wand (OG1-Suedwand unter der geneigten Rohdecke 5,676)
     h = hs_w + 0.28                            # Sturz + Deckenscheibe (monolithisch) [A]
     l = op['b'] + 0.4                          # Auflager 0,2 m je Seite [A]
     t = w['t'] if w['typ'] != 'AW' else TA
@@ -693,7 +702,7 @@ def gruendung():
             G += p['last']['g_niw'] * a
         # Waende
         for w in W[f]:
-            h = hnet(f)
+            h = wh(f, w)
             if w['typ'] == 'AW':
                 open_a = sum((op['head'] - op['sill']) * op['b'] for op in w['ops'] if op['kind'] == 'Fenster')
                 G += G_AW_FACE * h * w['L'] - (G_AW_FACE - G_GLAS) * open_a
@@ -790,9 +799,9 @@ def horizontal():
                 Lz = LOADS[z['kind']]; g += Lz['g'] * aa; q += Lz['q'] * aa
             g += p['last']['g_niw'] * (p['rect'][2] - p['rect'][0]) * (p['rect'][3] - p['rect'][1])
         for w in W[f]:
-            h = hnet(f) / 2                   # halbe Wandhoehe ueber, halbe unter Decke
+            h = wh(f, w) / 2                  # halbe Wandhoehe ueber, halbe unter Decke
             if w['typ'] == 'AW': g += G_AW_FACE * h * w['L'] * 1.0
-            else: g += wall_self(f, w) / hnet(f) * h * w['L']
+            else: g += wall_self(f, w) / wh(f, w) * h * w['L']
         Wg[f] = g + PSI2_Q * q
     Wg['EG'] += 0.0
     # Wandhaelfte unter EG-Decke (obere Haelfte EG + untere Haelfte OG1) ist oben enthalten; Dach: + Attika

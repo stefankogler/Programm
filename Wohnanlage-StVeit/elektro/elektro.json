@@ -3,7 +3,7 @@
   "projekt": "Mehrparteienhaus St. Veit an der Glan – Elektro-Grundplanung (ENTWURF, vom Elektroplaner zu prüfen)",
   "stand": "2026-11-29",
   "quelle": [
-   "entwurf_final/raumliste.json (v2)",
+   "entwurf_final/raumliste.json (v3)",
    "lageplan/lageplan.json (v3)"
   ],
   "erzeugt_von": "gen_elektro.py",
@@ -328,9 +328,9 @@
    "Whg 2": 3,
    "Whg 3": 3,
    "Whg 4": 3,
-   "PH": 3,
+   "PH": 4,
    "Allgemein": 0,
-   "gesamt": 15
+   "gesamt": 16
   },
   "LW": {
    "Whg 1": 4,
@@ -347,8 +347,8 @@
    "Whg 3": 2,
    "Whg 4": 2,
    "PH": 5,
-   "Allgemein": 7,
-   "gesamt": 20
+   "Allgemein": 8,
+   "gesamt": 21
   },
   "LM": {
    "Whg 1": 0,
@@ -391,18 +391,18 @@
    "Whg 2": 29,
    "Whg 3": 29,
    "Whg 4": 29,
-   "PH": 41,
+   "PH": 44,
    "Allgemein": 17,
-   "gesamt": 174
+   "gesamt": 177
   },
   "SK": {
    "Whg 1": 3,
    "Whg 2": 3,
    "Whg 3": 3,
    "Whg 4": 3,
-   "PH": 6,
+   "PH": 4,
    "Allgemein": 0,
-   "gesamt": 18
+   "gesamt": 16
   },
   "SI": {
    "Whg 1": 1,
@@ -1789,16 +1789,17 @@
   {
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "flaeche_m2": 27.5,
    "rolle": "Küche",
    "stueckzahlen": {
     "L": 2,
-    "LP": 2,
+    "LP": 3,
     "LW": 2,
     "S": 2,
-    "SK": 6,
+    "ST": 3,
+    "SK": 4,
     "SI": 1,
     "H": 1,
     "GSP": 1,
@@ -1806,7 +1807,7 @@
     "DA": 1,
     "RT": 1
    },
-   "summe": 20
+   "summe": 22
   },
   {
    "geschoss": "PH",
@@ -2067,6 +2068,18 @@
   },
   {
    "geschoss": "Lageplan",
+   "raum_id": "A-MT",
+   "raum": "Zugang Müll-/Fahrradraum (FW-4)",
+   "wohnung": "Allgemein",
+   "flaeche_m2": null,
+   "rolle": "Außen",
+   "stueckzahlen": {
+    "LA": 1
+   },
+   "summe": 1
+  },
+  {
+   "geschoss": "Lageplan",
    "raum_id": "A-CP",
    "raum": "Carport (4 Stellplätze)",
    "wohnung": "Allgemein",
@@ -2109,15 +2122,15 @@
  ],
  "stueckzahlen_gesamt": {
   "L": 120,
-  "LP": 15,
+  "LP": 16,
   "LW": 21,
-  "LA": 20,
+  "LA": 21,
   "LM": 14,
   "LN": 3,
   "S": 116,
   "BM": 9,
-  "ST": 174,
-  "SK": 18,
+  "ST": 177,
+  "SK": 16,
   "SI": 5,
   "SA": 12,
   "SF": 4,
@@ -2234,15 +2247,15 @@
    "MV": 1,
    "GS": 1,
    "TOE": 1,
-   "ST": 45,
-   "LP": 3,
+   "ST": 48,
+   "LP": 4,
    "D": 12,
    "TV": 4,
    "RT": 11,
    "LW": 5,
    "KS": 1,
    "GSP": 1,
-   "SK": 6,
+   "SK": 4,
    "H": 1,
    "DA": 1,
    "SI": 1,
@@ -2269,7 +2282,7 @@
    "UVN": 1,
    "LV": 1,
    "SF": 4,
-   "LA": 6,
+   "LA": 7,
    "SA": 1,
    "LM": 14,
    "HE": 1,
@@ -2290,7 +2303,7 @@
    "Whg 2": 26.6,
    "Whg 3": 26.6,
    "Whg 4": 26.6,
-   "PH": 32.6,
+   "PH": 32.4,
    "Allgemein": 34.6
   },
   "bedarf_wohnung_kw": {
@@ -2298,13 +2311,13 @@
    "Whg 2": 16.0,
    "Whg 3": 16.0,
    "Whg 4": 16.0,
-   "PH": 19.6
+   "PH": 19.4
   },
-  "bedarf_wohnungen_gleichzeitig_kw": 46.0,
+  "bedarf_wohnungen_gleichzeitig_kw": 45.9,
   "bedarf_allgemein_kw": 24.2,
   "ev_installiert_kw": 132.0,
   "ev_bedarf_lastmanagement_kw": 33.0,
-  "bedarf_gesamt_kw": 103.2,
+  "bedarf_gesamt_kw": 103.1,
   "hausanschluss_grob_kw": "ca. 110 kW (≈ 150 A bei 3~ 400 V), Annahme"
  },
  "pruefung": {
@@ -2318,11 +2331,11 @@
     "verstoesse": []
    },
    "PH": {
-    "symbole": 183,
+    "symbole": 185,
     "verstoesse": []
    },
    "LP": {
-    "symbole": 59,
+    "symbole": 60,
     "verstoesse": []
    }
   },
@@ -3313,19 +3326,19 @@
     "detail": "6"
    },
    {
-    "pruefung": "PH PH:W_KU Küche: Lichtauslass ≥ 1",
+    "pruefung": "PH PH:W_KU Küche / Essen: Lichtauslass ≥ 1",
     "ok": true,
-    "detail": "4"
+    "detail": "5"
    },
    {
-    "pruefung": "PH PH:W_KU Küche: Schalter/Melder ≥ 1",
+    "pruefung": "PH PH:W_KU Küche / Essen: Schalter/Melder ≥ 1",
     "ok": true,
     "detail": "2"
    },
    {
-    "pruefung": "PH PH:W_KU Küche: Steckdose ≥ 1",
+    "pruefung": "PH PH:W_KU Küche / Essen: Steckdose ≥ 1",
     "ok": true,
-    "detail": "6"
+    "detail": "7"
    },
    {
     "pruefung": "PH PH:W_AR Arbeiten: Lichtauslass ≥ 1",
@@ -3751,6 +3764,29 @@
    ]
   }
  ],
+ "offene_punkte_v3": [
+  {
+   "id": "OP-1",
+   "punkt": "Gehtür/Zugang zur Garage",
+   "status": "offen",
+   "hinweis": "Raumliste/Lageplan unverändert (nur 2 Sektionaltore, keine Gehtür); Torsteuertaster/Beleuchtung/Notentriegelung/Fluchtweg nach Festlegung",
+   "plan": "Lageplan (rot gestrichelt)"
+  },
+  {
+   "id": "OP-2",
+   "punkt": "Revisionszugang Schacht PH",
+   "status": "offen",
+   "hinweis": "PH-Schacht (K:SC) ohne Tür in Raumliste; Zugänglichkeit SL/PVL und Wartungsleuchte hängt davon ab",
+   "plan": "Plan PH (rot gestrichelt)"
+  },
+  {
+   "id": "OP-3",
+   "punkt": "Wärmepumpen-Außeneinheit",
+   "status": "offene Position",
+   "hinweis": "Im Lageplan nicht verortet (Schall/Abstand, Leitungsweg zur Technik EG); rot gestrichelte Fläche ohne Symbol, nicht gezählt",
+   "plan": "Lageplan (grobe Zone südlich Haus, unverbindlich)"
+  }
+ ],
  "pv_vorbereitung": {
   "felder_haus_lokal": [
    [
@@ -3783,6 +3819,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -3799,6 +3836,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -3815,6 +3853,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -3831,6 +3870,7 @@
    "wand": null,
    "variante": "Esstisch",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -3847,6 +3887,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -3863,6 +3904,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -3882,6 +3924,7 @@
    },
    "variante": "Arbeitsplatte",
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -3901,6 +3944,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -3920,6 +3964,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 2.0
@@ -3939,6 +3984,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -3958,6 +4004,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 9.0
@@ -3977,6 +4024,7 @@
    },
    "variante": null,
    "hoehe": "2,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -3996,6 +4044,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -4015,6 +4064,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort) (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -4031,6 +4081,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Insel",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Inselsteckdose",
    "ausnahme": "Möbel-Anschluss (Insel)",
    "leistung_kw": 0.3
@@ -4050,6 +4101,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-04",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4069,6 +4121,7 @@
    },
    "variante": "Schalter Außenleuchte",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "neben F-EG-03",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4088,6 +4141,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4107,6 +4161,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4126,6 +4181,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Esstisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4145,6 +4201,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4164,6 +4221,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4183,6 +4241,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -4202,6 +4261,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -4221,6 +4281,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -4240,6 +4301,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -4256,6 +4318,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4272,6 +4335,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4291,6 +4355,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-05",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4310,6 +4375,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4329,6 +4395,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4348,6 +4415,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4367,6 +4435,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4386,6 +4455,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4405,6 +4475,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4424,6 +4495,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -4443,6 +4515,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -4459,6 +4532,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4478,6 +4552,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -4494,6 +4569,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4513,6 +4589,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-06",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4532,6 +4609,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4551,6 +4629,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4567,6 +4646,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -4586,6 +4666,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -4602,6 +4683,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4621,6 +4703,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-07",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4640,6 +4723,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4659,6 +4743,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4675,6 +4760,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -4694,6 +4780,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -4710,6 +4797,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4729,6 +4817,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-08",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4748,6 +4837,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4767,6 +4857,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -4783,6 +4874,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4799,6 +4891,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4815,6 +4908,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -4831,6 +4925,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4847,6 +4942,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4866,6 +4962,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-14 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4885,6 +4982,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4904,6 +5002,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4923,6 +5022,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4942,6 +5042,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -4961,6 +5062,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.05
@@ -4980,6 +5082,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -4999,6 +5102,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5018,6 +5122,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5037,6 +5142,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5056,6 +5162,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -5072,6 +5179,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5088,6 +5196,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5107,6 +5216,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-09",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5126,6 +5236,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5145,6 +5256,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5164,6 +5276,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5183,6 +5296,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5202,6 +5316,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5221,6 +5336,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -5240,6 +5356,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -5256,6 +5373,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5275,6 +5393,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -5291,6 +5410,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5307,6 +5427,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5326,6 +5447,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-10",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5345,6 +5467,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5364,6 +5487,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5383,6 +5507,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5399,6 +5524,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -5418,6 +5544,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -5434,6 +5561,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5453,6 +5581,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-11 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5472,6 +5601,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 2.2
@@ -5491,6 +5621,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 1.0
@@ -5510,6 +5641,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5529,6 +5661,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5545,6 +5678,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -5561,6 +5695,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5580,6 +5715,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-12 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5599,6 +5735,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5615,6 +5752,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5634,6 +5772,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-13",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5653,6 +5792,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5672,6 +5812,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5691,6 +5832,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5710,6 +5852,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5729,6 +5872,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -5748,6 +5892,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -5767,6 +5912,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -5783,6 +5929,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -5802,6 +5949,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -5818,6 +5966,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5834,6 +5983,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5850,6 +6000,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5866,6 +6017,7 @@
    "wand": null,
    "variante": "Esstisch",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -5882,6 +6034,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -5898,6 +6051,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -5917,6 +6071,7 @@
    },
    "variante": "Arbeitsplatte",
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -5936,6 +6091,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -5955,6 +6111,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 2.0
@@ -5974,6 +6131,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -5993,6 +6151,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 9.0
@@ -6012,6 +6171,7 @@
    },
    "variante": null,
    "hoehe": "2,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -6031,6 +6191,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -6050,6 +6211,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort) (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -6066,6 +6228,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Insel",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Inselsteckdose",
    "ausnahme": "Möbel-Anschluss (Insel)",
    "leistung_kw": 0.3
@@ -6085,6 +6248,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-15",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6104,6 +6268,7 @@
    },
    "variante": "Schalter Außenleuchte",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "neben F-EG-13",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6123,6 +6288,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6142,6 +6308,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6161,6 +6328,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Esstisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6180,6 +6348,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6199,6 +6368,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6218,6 +6388,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -6237,6 +6408,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -6256,6 +6428,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -6275,6 +6448,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -6291,6 +6465,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6307,6 +6482,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6326,6 +6502,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-16",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6345,6 +6522,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6364,6 +6542,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6383,6 +6562,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6402,6 +6582,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6421,6 +6602,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6440,6 +6622,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6459,6 +6642,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -6478,6 +6662,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -6494,6 +6679,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6513,6 +6699,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -6529,6 +6716,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6548,6 +6736,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-17",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6567,6 +6756,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6586,6 +6776,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6602,6 +6793,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -6621,6 +6813,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -6637,6 +6830,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6656,6 +6850,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-18",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6675,6 +6870,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6694,6 +6890,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6710,6 +6907,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -6729,6 +6927,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -6745,6 +6944,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6764,6 +6964,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-19",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6783,6 +6984,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6802,6 +7004,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -6818,6 +7021,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6834,6 +7038,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6850,6 +7055,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -6866,6 +7072,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6882,6 +7089,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6901,6 +7109,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-25 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6920,6 +7129,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6939,6 +7149,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6958,6 +7169,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6977,6 +7189,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -6996,6 +7209,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.05
@@ -7015,6 +7229,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -7034,6 +7249,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7053,6 +7269,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7072,6 +7289,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7091,6 +7309,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -7107,6 +7326,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7123,6 +7343,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7142,6 +7363,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-20",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7161,6 +7383,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7180,6 +7403,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7199,6 +7423,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7218,6 +7443,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7237,6 +7463,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7256,6 +7483,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -7275,6 +7503,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -7291,6 +7520,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7310,6 +7540,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -7326,6 +7557,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7342,6 +7574,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7361,6 +7594,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-21",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7380,6 +7614,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7399,6 +7634,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7418,6 +7654,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7434,6 +7671,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -7453,6 +7691,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -7469,6 +7708,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7488,6 +7728,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-22 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7507,6 +7748,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 2.2
@@ -7526,6 +7768,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 1.0
@@ -7545,6 +7788,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7564,6 +7808,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7580,6 +7825,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -7596,6 +7842,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7615,6 +7862,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-23 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7634,6 +7882,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7650,6 +7899,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7669,6 +7919,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-24",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7688,6 +7939,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7707,6 +7959,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7726,6 +7979,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7745,6 +7999,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7764,6 +8019,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -7783,6 +8039,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -7802,6 +8059,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -7818,6 +8076,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7837,6 +8096,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -7853,6 +8113,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7869,6 +8130,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7885,6 +8147,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -7901,6 +8164,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bewegungsmelder Stiegenhaus",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -7917,6 +8181,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bewegungsmelder Stiegenhaus",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -7933,6 +8198,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Stiegenhaus (brandschutzrechtlich zu prüfen)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7949,6 +8215,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Erfordernis zu prüfen",
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -7968,6 +8235,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-02",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -7987,6 +8255,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-14",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8006,6 +8275,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-25",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8025,6 +8295,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-26 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8044,6 +8315,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klingel T-EG-14",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8063,6 +8335,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klingel T-EG-25",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8082,6 +8355,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Reinigungssteckdose",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8098,6 +8372,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Türrahmen",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Haustür T-EG-26",
    "ausnahme": "Türbeschlag am Türrahmen",
    "leistung_kw": 0.02
@@ -8117,6 +8392,7 @@
    },
    "variante": null,
    "hoehe": "Hersteller",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schachtgrube -1,50: Leuchte/Steckdose/Revision (Annahme)",
    "ausnahme": null,
    "leistung_kw": 7.5
@@ -8136,6 +8412,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Revisionssteckdose",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8155,6 +8432,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Hauseinführung über Bodenplatte (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8174,6 +8452,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "5 Whg + Allgemein + WP + Lift + Reserve",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8193,6 +8472,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8212,6 +8492,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Glasfaser-Übergabe/Datenverteiler",
    "ausnahme": null,
    "leistung_kw": 0.05
@@ -8228,6 +8509,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Boden",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wärmepumpe-Inneneinheit (Annahme), Platz knapp",
    "ausnahme": null,
    "leistung_kw": 8.0
@@ -8244,6 +8526,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Technik",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8260,6 +8543,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Technik",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8279,6 +8563,7 @@
    },
    "variante": "Wechselschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-02",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8298,6 +8583,7 @@
    },
    "variante": "Wechselschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-03",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8317,6 +8603,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8336,6 +8623,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8355,6 +8643,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Steigleitung (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8371,6 +8660,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wartungsleuchte",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8390,6 +8680,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-EG-03 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8409,6 +8700,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 0.3,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8428,6 +8720,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 0.3,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8447,6 +8740,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 2.0,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8466,6 +8760,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 2.0,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8485,6 +8780,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 0.3,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8504,6 +8800,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 0.3,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8523,6 +8820,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 2.0,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8542,6 +8840,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 2.0,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8558,6 +8857,7 @@
    "wand": null,
    "variante": null,
    "hoehe": 1.5,
+   "hoehe_ueber_belag_bezug_okff_m": 1.48,
    "bemerkung": "neben Haustür, Fensterlaibung ausgespart (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8574,6 +8874,7 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": 2.38,
    "bemerkung": "über Haustür",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8590,6 +8891,7 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": 2.38,
    "bemerkung": "Bewegungsmelder Eingang",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -8606,6 +8908,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8622,6 +8925,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8638,6 +8942,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8654,6 +8959,7 @@
    "wand": null,
    "variante": "Esstisch",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8670,6 +8976,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8686,6 +8993,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -8705,6 +9013,7 @@
    },
    "variante": "Arbeitsplatte",
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -8724,6 +9033,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -8743,6 +9053,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 2.0
@@ -8762,6 +9073,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -8781,6 +9093,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 9.0
@@ -8800,6 +9113,7 @@
    },
    "variante": null,
    "hoehe": "2,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -8819,6 +9133,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -8838,6 +9153,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort) (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -8854,6 +9170,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Insel",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Inselsteckdose",
    "ausnahme": "Möbel-Anschluss (Insel)",
    "leistung_kw": 0.3
@@ -8873,6 +9190,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-04",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8892,6 +9210,7 @@
    },
    "variante": "Schalter Außenleuchte",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "neben F-OG1-03",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -8911,6 +9230,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8930,6 +9250,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8949,6 +9270,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Esstisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8968,6 +9290,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -8987,6 +9310,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9006,6 +9330,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -9025,6 +9350,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -9044,6 +9370,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -9063,6 +9390,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -9079,6 +9407,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9095,6 +9424,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9114,6 +9444,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-05",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9133,6 +9464,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9152,6 +9484,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9171,6 +9504,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9190,6 +9524,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9209,6 +9544,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9228,6 +9564,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9247,6 +9584,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -9266,6 +9604,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -9282,6 +9621,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9301,6 +9641,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -9317,6 +9658,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9336,6 +9678,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-06",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9355,6 +9698,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9374,6 +9718,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9390,6 +9735,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -9409,6 +9755,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -9425,6 +9772,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9444,6 +9792,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-07",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9463,6 +9812,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9482,6 +9832,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9498,6 +9849,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -9517,6 +9869,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -9533,6 +9886,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9552,6 +9906,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-08",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9571,6 +9926,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9590,6 +9946,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9606,6 +9963,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9622,6 +9980,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9638,6 +9997,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9654,6 +10014,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9670,6 +10031,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9689,6 +10051,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-14 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9708,6 +10071,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9727,6 +10091,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9746,6 +10111,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9765,6 +10131,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9784,6 +10151,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.05
@@ -9803,6 +10171,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -9822,6 +10191,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9841,6 +10211,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9860,6 +10231,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9879,6 +10251,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -9895,6 +10268,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9911,6 +10285,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -9930,6 +10305,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-09",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9949,6 +10325,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -9968,6 +10345,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -9987,6 +10365,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10006,6 +10385,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10025,6 +10405,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10044,6 +10425,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -10063,6 +10445,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -10079,6 +10462,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10098,6 +10482,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -10114,6 +10499,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10130,6 +10516,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10149,6 +10536,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-10",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10168,6 +10556,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10187,6 +10576,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10206,6 +10596,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10222,6 +10613,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -10241,6 +10633,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -10257,6 +10650,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10276,6 +10670,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-11 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10295,6 +10690,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 2.2
@@ -10314,6 +10710,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 1.0
@@ -10333,6 +10730,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10352,6 +10750,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10368,6 +10767,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -10384,6 +10784,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10403,6 +10804,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-12 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10422,6 +10824,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10438,6 +10841,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10457,6 +10861,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-13",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10476,6 +10881,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10495,6 +10901,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10514,6 +10921,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10533,6 +10941,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10552,6 +10961,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10571,6 +10981,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -10590,6 +11001,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -10606,6 +11018,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10625,6 +11038,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -10641,6 +11055,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10657,6 +11072,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10673,6 +11089,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10689,6 +11106,7 @@
    "wand": null,
    "variante": "Esstisch",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -10705,6 +11123,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -10721,6 +11140,7 @@
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -10740,6 +11160,7 @@
    },
    "variante": "Arbeitsplatte",
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -10759,6 +11180,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -10778,6 +11200,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 2.0
@@ -10797,6 +11220,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -10816,6 +11240,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 9.0
@@ -10835,6 +11260,7 @@
    },
    "variante": null,
    "hoehe": "2,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
@@ -10854,6 +11280,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -10873,6 +11300,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort) (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.6
@@ -10889,6 +11317,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Insel",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Inselsteckdose",
    "ausnahme": "Möbel-Anschluss (Insel)",
    "leistung_kw": 0.3
@@ -10908,6 +11337,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-15",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10927,6 +11357,7 @@
    },
    "variante": "Schalter Außenleuchte",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "neben F-OG1-13",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -10946,6 +11377,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10965,6 +11397,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -10984,6 +11417,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Esstisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11003,6 +11437,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11022,6 +11457,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11041,6 +11477,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -11060,6 +11497,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -11079,6 +11517,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -11098,6 +11537,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -11114,6 +11554,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11130,6 +11571,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11149,6 +11591,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-16",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11168,6 +11611,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11187,6 +11631,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11206,6 +11651,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11225,6 +11671,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11244,6 +11691,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11263,6 +11711,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11282,6 +11731,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -11301,6 +11751,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -11317,6 +11768,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11336,6 +11788,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -11352,6 +11805,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11371,6 +11825,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-17",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11390,6 +11845,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11409,6 +11865,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11425,6 +11882,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -11444,6 +11902,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -11460,6 +11919,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11479,6 +11939,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-18",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11498,6 +11959,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11517,6 +11979,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11533,6 +11996,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -11552,6 +12016,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -11568,6 +12033,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11587,6 +12053,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-19",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11606,6 +12073,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11625,6 +12093,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11641,6 +12110,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11657,6 +12127,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11673,6 +12144,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11689,6 +12161,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11705,6 +12178,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11724,6 +12198,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-25 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11743,6 +12218,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11762,6 +12238,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11781,6 +12258,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11800,6 +12278,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11819,6 +12298,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.05
@@ -11838,6 +12318,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -11857,6 +12338,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11876,6 +12358,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11895,6 +12378,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -11914,6 +12398,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -11930,6 +12415,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11946,6 +12432,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -11965,6 +12452,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-20",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -11984,6 +12472,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12003,6 +12492,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12022,6 +12512,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12041,6 +12532,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12060,6 +12552,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12079,6 +12572,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -12098,6 +12592,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -12114,6 +12609,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12133,6 +12629,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -12149,6 +12646,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12165,6 +12663,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12184,6 +12683,7 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-21",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12203,6 +12703,7 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12222,6 +12723,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12241,6 +12743,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12257,6 +12760,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -12276,6 +12780,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -12292,6 +12797,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12311,6 +12817,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-22 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12330,6 +12837,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 2.2
@@ -12349,6 +12857,7 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 1.0
@@ -12368,6 +12877,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12387,6 +12897,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12403,6 +12914,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -12419,6 +12931,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12438,6 +12951,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-23 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12457,6 +12971,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12473,6 +12988,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12492,6 +13008,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-24",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12511,6 +13028,7 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12530,6 +13048,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12549,6 +13068,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12568,6 +13088,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12587,6 +13108,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12606,6 +13128,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -12625,6 +13148,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -12641,6 +13165,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12660,6 +13185,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -12676,6 +13202,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12692,6 +13219,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12708,6 +13236,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12724,6 +13253,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bewegungsmelder Stiegenhaus",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -12740,6 +13270,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bewegungsmelder Stiegenhaus",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -12756,6 +13287,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Stiegenhaus (brandschutzrechtlich zu prüfen)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12772,6 +13304,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Erfordernis zu prüfen",
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -12791,6 +13324,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-02",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12810,6 +13344,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-14",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12829,6 +13364,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-25",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12848,6 +13384,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klingel T-OG1-14",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12867,6 +13404,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klingel T-OG1-25",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12886,6 +13424,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Reinigungssteckdose",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -12902,6 +13441,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Boden",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pufferspeicher ca. 500 l (Annahme) - Reserveflaeche",
    "ausnahme": null,
    "leistung_kw": 3.0
@@ -12918,6 +13458,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Technik",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12934,6 +13475,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Technik",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -12953,6 +13495,7 @@
    },
    "variante": "Wechselschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-02",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12972,6 +13515,7 @@
    },
    "variante": "Wechselschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-03",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -12991,6 +13535,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13010,6 +13555,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13029,6 +13575,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Steigleitung (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13045,6 +13592,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wartungsleuchte",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13064,6 +13612,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-OG1-03 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13083,6 +13632,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 3.57,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13102,6 +13652,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 3.57,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13121,6 +13672,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 5.27,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -13140,6 +13692,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 5.27,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -13159,6 +13712,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 3.57,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13178,6 +13732,7 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 3.57,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13197,6 +13752,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 5.27,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -13216,6 +13772,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 5.27,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -13232,6 +13789,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13248,6 +13806,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13264,6 +13823,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13283,6 +13843,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-01",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13302,6 +13863,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-05 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13321,6 +13883,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13340,6 +13903,7 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13359,6 +13923,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13378,6 +13943,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.05
@@ -13397,6 +13963,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -13416,6 +13983,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wohnungseingang",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13435,6 +14003,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13451,6 +14020,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13467,6 +14037,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13483,6 +14054,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13499,6 +14071,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13515,6 +14088,7 @@
    "wand": null,
    "variante": "Esstisch",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -13526,14 +14100,15 @@
    "raum_id": "PH:W_WO",
    "raum": "Wohnen / Essen",
    "wohnung": "PH",
-   "x": 5.59,
+   "x": 5.09,
    "y": 6.25,
    "wand": {
     "seite": "N",
-    "pos": 5.59
+    "pos": 5.09
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-06",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13553,6 +14128,7 @@
    },
    "variante": "Schalter Außenleuchte",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "neben F-PH-03",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -13572,6 +14148,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13591,6 +14168,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Sofa",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13610,6 +14188,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Esstisch",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13629,6 +14208,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13648,6 +14228,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13659,14 +14240,15 @@
    "raum_id": "PH:W_WO",
    "raum": "Wohnen / Essen",
    "wohnung": "PH",
-   "x": 5.99,
+   "x": 5.49,
    "y": 6.25,
    "wand": {
     "seite": "N",
-    "pos": 5.99
+    "pos": 5.49
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -13686,6 +14268,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -13705,6 +14288,7 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -13712,25 +14296,6 @@
   {
    "id": "PH-0028",
    "typ": "D",
-   "geschoss": "PH",
-   "raum_id": "PH:W_WO",
-   "raum": "Wohnen / Essen",
-   "wohnung": "PH",
-   "x": 2.84,
-   "y": 6.25,
-   "wand": {
-    "seite": "N",
-    "pos": 2.84
-   },
-   "variante": null,
-   "hoehe": "0,30",
-   "bemerkung": null,
-   "ausnahme": null,
-   "leistung_kw": 0.01
-  },
-  {
-   "id": "PH-0029",
-   "typ": "TV",
    "geschoss": "PH",
    "raum_id": "PH:W_WO",
    "raum": "Wohnen / Essen",
@@ -13743,12 +14308,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0030",
+   "id": "PH-0029",
    "typ": "TV",
    "geschoss": "PH",
    "raum_id": "PH:W_WO",
@@ -13762,6 +14328,27 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": null,
+   "ausnahme": null,
+   "leistung_kw": 0.01
+  },
+  {
+   "id": "PH-0030",
+   "typ": "TV",
+   "geschoss": "PH",
+   "raum_id": "PH:W_WO",
+   "raum": "Wohnen / Essen",
+   "wohnung": "PH",
+   "x": 0.74,
+   "y": 6.25,
+   "wand": {
+    "seite": "N",
+    "pos": 0.74
+   },
+   "variante": null,
+   "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
@@ -13773,14 +14360,15 @@
    "raum_id": "PH:W_WO",
    "raum": "Wohnen / Essen",
    "wohnung": "PH",
-   "x": 6.39,
+   "x": 5.89,
    "y": 6.25,
    "wand": {
     "seite": "N",
-    "pos": 6.39
+    "pos": 5.89
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
@@ -13790,13 +14378,14 @@
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 2.861,
    "y": 7.771,
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13806,13 +14395,14 @@
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 8.204,
    "y": 7.771,
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -13822,13 +14412,14 @@
    "typ": "LP",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
-   "x": 4.767,
-   "y": 7.65,
+   "x": 1.9,
+   "y": 7.5,
    "wand": null,
-   "variante": "Insel",
+   "variante": "Esstisch",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -13838,23 +14429,41 @@
    "typ": "LP",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
-   "x": 5.633,
-   "y": 7.65,
+   "x": 7.5,
+   "y": 7.55,
    "wand": null,
    "variante": "Insel",
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
    "id": "PH-0036",
+   "typ": "LP",
+   "geschoss": "PH",
+   "raum_id": "PH:W_KU",
+   "raum": "Küche / Essen",
+   "wohnung": "PH",
+   "x": 8.5,
+   "y": 7.35,
+   "wand": null,
+   "variante": "Insel",
+   "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": null,
+   "ausnahme": null,
+   "leistung_kw": 0.02
+  },
+  {
+   "id": "PH-0037",
    "typ": "LW",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 1.79,
    "y": 8.793,
@@ -13864,16 +14473,17 @@
    },
    "variante": "Arbeitsplatte",
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0037",
+   "id": "PH-0038",
    "typ": "LW",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 8.09,
    "y": 8.793,
@@ -13883,16 +14493,17 @@
    },
    "variante": "Arbeitsplatte",
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0038",
+   "id": "PH-0039",
    "typ": "KS",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 0.69,
    "y": 8.793,
@@ -13902,16 +14513,17 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
   },
   {
-   "id": "PH-0039",
+   "id": "PH-0040",
    "typ": "GSP",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 1.39,
    "y": 8.793,
@@ -13921,16 +14533,17 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 2.0
   },
   {
-   "id": "PH-0040",
+   "id": "PH-0041",
    "typ": "SK",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 2.19,
    "y": 8.793,
@@ -13940,16 +14553,17 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
   },
   {
-   "id": "PH-0041",
+   "id": "PH-0042",
    "typ": "SK",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 2.94,
    "y": 8.793,
@@ -13959,16 +14573,17 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
   },
   {
-   "id": "PH-0042",
+   "id": "PH-0043",
    "typ": "H",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 7.69,
    "y": 8.793,
@@ -13978,16 +14593,17 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 9.0
   },
   {
-   "id": "PH-0043",
+   "id": "PH-0044",
    "typ": "DA",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 8.49,
    "y": 8.793,
@@ -13997,16 +14613,17 @@
    },
    "variante": null,
    "hoehe": "2,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.15
   },
   {
-   "id": "PH-0044",
+   "id": "PH-0045",
    "typ": "SK",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 8.94,
    "y": 8.793,
@@ -14016,16 +14633,17 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort)",
    "ausnahme": null,
    "leistung_kw": 0.6
   },
   {
-   "id": "PH-0045",
+   "id": "PH-0046",
    "typ": "SK",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 6.14,
    "y": 8.793,
@@ -14035,32 +14653,34 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Küchenzeile (Möbel-Standort) (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.6
   },
   {
-   "id": "PH-0046",
+   "id": "PH-0047",
    "typ": "SI",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
-   "x": 5.2,
-   "y": 7.65,
+   "x": 7.9,
+   "y": 7.55,
    "wand": null,
    "variante": null,
    "hoehe": "Insel",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Inselsteckdose",
    "ausnahme": "Möbel-Anschluss (Insel)",
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0047",
+   "id": "PH-0048",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 10.725,
    "y": 7.85,
@@ -14070,73 +14690,97 @@
    },
    "variante": "Wechselschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-04",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0048",
+   "id": "PH-0049",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
-   "x": 5.59,
+   "x": 5.09,
    "y": 6.75,
    "wand": {
     "seite": "S",
-    "pos": 5.59
+    "pos": 5.09
    },
    "variante": "Wechselschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-06",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0049",
-   "typ": "SK",
-   "geschoss": "PH",
-   "raum_id": "PH:W_KU",
-   "raum": "Küche",
-   "wohnung": "PH",
-   "x": 1.79,
-   "y": 6.75,
-   "wand": {
-    "seite": "S",
-    "pos": 1.79
-   },
-   "variante": null,
-   "hoehe": 1.1,
-   "bemerkung": "Küchenzeile",
-   "ausnahme": null,
-   "leistung_kw": 0.6
-  },
-  {
    "id": "PH-0050",
-   "typ": "SK",
+   "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
-   "x": 2.19,
+   "x": 1.89,
    "y": 6.75,
    "wand": {
     "seite": "S",
-    "pos": 2.19
+    "pos": 1.89
    },
    "variante": null,
-   "hoehe": 1.1,
-   "bemerkung": "Küchenzeile",
+   "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Esstisch",
    "ausnahme": null,
-   "leistung_kw": 0.6
+   "leistung_kw": 0.3
   },
   {
    "id": "PH-0051",
+   "typ": "ST",
+   "geschoss": "PH",
+   "raum_id": "PH:W_KU",
+   "raum": "Küche / Essen",
+   "wohnung": "PH",
+   "x": 2.29,
+   "y": 6.75,
+   "wand": {
+    "seite": "S",
+    "pos": 2.29
+   },
+   "variante": null,
+   "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Esstisch",
+   "ausnahme": null,
+   "leistung_kw": 0.3
+  },
+  {
+   "id": "PH-0052",
+   "typ": "ST",
+   "geschoss": "PH",
+   "raum_id": "PH:W_KU",
+   "raum": "Küche / Essen",
+   "wohnung": "PH",
+   "x": 7.54,
+   "y": 6.75,
+   "wand": {
+    "seite": "S",
+    "pos": 7.54
+   },
+   "variante": null,
+   "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": null,
+   "ausnahme": null,
+   "leistung_kw": 0.3
+  },
+  {
+   "id": "PH-0053",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:W_KU",
-   "raum": "Küche",
+   "raum": "Küche / Essen",
    "wohnung": "PH",
    "x": 10.725,
    "y": 8.25,
@@ -14146,12 +14790,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0052",
+   "id": "PH-0054",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14162,12 +14807,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0053",
+   "id": "PH-0055",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14178,12 +14824,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0054",
+   "id": "PH-0056",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14197,12 +14844,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-07",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-08",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0055",
+   "id": "PH-0057",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14216,12 +14864,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0056",
+   "id": "PH-0058",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14235,12 +14884,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0057",
+   "id": "PH-0059",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14254,12 +14904,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0058",
+   "id": "PH-0060",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14273,12 +14924,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0059",
+   "id": "PH-0061",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14292,12 +14944,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0060",
+   "id": "PH-0062",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14311,12 +14964,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0061",
+   "id": "PH-0063",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14330,12 +14984,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0062",
+   "id": "PH-0064",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14349,12 +15004,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0063",
+   "id": "PH-0065",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:W_AR",
@@ -14368,12 +15024,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0064",
+   "id": "PH-0066",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14384,12 +15041,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0065",
+   "id": "PH-0067",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14400,12 +15058,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0066",
+   "id": "PH-0068",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14419,12 +15078,13 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-08",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-09",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0067",
+   "id": "PH-0069",
    "typ": "LW",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14438,12 +15098,13 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0068",
+   "id": "PH-0070",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14457,12 +15118,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0069",
+   "id": "PH-0071",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14476,12 +15138,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0070",
+   "id": "PH-0072",
    "typ": "LF",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14492,12 +15155,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
   },
   {
-   "id": "PH-0071",
+   "id": "PH-0073",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:W_GB",
@@ -14511,12 +15175,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0072",
+   "id": "PH-0074",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14527,12 +15192,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0073",
+   "id": "PH-0075",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14546,12 +15212,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-09",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-10",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0074",
+   "id": "PH-0076",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14565,12 +15232,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0075",
+   "id": "PH-0077",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14584,12 +15252,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0076",
+   "id": "PH-0078",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14603,12 +15272,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0077",
+   "id": "PH-0079",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14622,12 +15292,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0078",
+   "id": "PH-0080",
    "typ": "TV",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14641,12 +15312,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0079",
+   "id": "PH-0081",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:W_BI",
@@ -14660,12 +15332,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0080",
+   "id": "PH-0082",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14676,12 +15349,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0081",
+   "id": "PH-0083",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14695,12 +15369,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-10",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-11",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0082",
+   "id": "PH-0084",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14714,12 +15389,13 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0083",
+   "id": "PH-0085",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14733,12 +15409,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0084",
+   "id": "PH-0086",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14752,12 +15429,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0085",
+   "id": "PH-0087",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14771,12 +15449,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0086",
+   "id": "PH-0088",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14790,12 +15469,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0087",
+   "id": "PH-0089",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14809,12 +15489,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0088",
+   "id": "PH-0090",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14828,12 +15509,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0089",
+   "id": "PH-0091",
    "typ": "TV",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14847,12 +15529,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0090",
+   "id": "PH-0092",
    "typ": "RM",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14863,12 +15546,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0091",
+   "id": "PH-0093",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:E_EL",
@@ -14882,12 +15566,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0092",
+   "id": "PH-0094",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -14898,12 +15583,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0093",
+   "id": "PH-0095",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -14914,12 +15600,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0094",
+   "id": "PH-0096",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -14933,12 +15620,13 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-11",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-12",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0095",
+   "id": "PH-0097",
    "typ": "LW",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -14952,12 +15640,13 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0096",
+   "id": "PH-0098",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -14971,12 +15660,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0097",
+   "id": "PH-0099",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -14990,12 +15680,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0098",
+   "id": "PH-0100",
    "typ": "LF",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -15006,12 +15697,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
   },
   {
-   "id": "PH-0099",
+   "id": "PH-0101",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:E_BE",
@@ -15025,12 +15717,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0100",
+   "id": "PH-0102",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_K3",
@@ -15041,12 +15734,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0101",
+   "id": "PH-0103",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_K3",
@@ -15060,12 +15754,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-12",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-13",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0102",
+   "id": "PH-0104",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K3",
@@ -15079,12 +15774,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0103",
+   "id": "PH-0105",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K3",
@@ -15098,12 +15794,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0104",
+   "id": "PH-0106",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15114,12 +15811,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0105",
+   "id": "PH-0107",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15130,12 +15828,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0106",
+   "id": "PH-0108",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15146,12 +15845,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0107",
+   "id": "PH-0109",
    "typ": "RM",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15162,12 +15862,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0108",
+   "id": "PH-0110",
    "typ": "RM",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15178,12 +15879,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0109",
+   "id": "PH-0111",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15197,12 +15899,13 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-05 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0110",
+   "id": "PH-0112",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15216,12 +15919,13 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0111",
+   "id": "PH-0113",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15235,12 +15939,13 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0112",
+   "id": "PH-0114",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15254,12 +15959,13 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Flurende/-mitte",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0113",
+   "id": "PH-0115",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15273,12 +15979,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0114",
+   "id": "PH-0116",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15292,12 +15999,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0115",
+   "id": "PH-0117",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:E_FL",
@@ -15311,12 +16019,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0116",
+   "id": "PH-0118",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15327,12 +16036,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0117",
+   "id": "PH-0119",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15343,12 +16053,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0118",
+   "id": "PH-0120",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15362,12 +16073,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-13",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-14",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0119",
+   "id": "PH-0121",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15381,12 +16093,13 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0120",
+   "id": "PH-0122",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15400,12 +16113,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0121",
+   "id": "PH-0123",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15419,12 +16133,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0122",
+   "id": "PH-0124",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15438,12 +16153,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0123",
+   "id": "PH-0125",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15457,12 +16173,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0124",
+   "id": "PH-0126",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15476,12 +16193,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0125",
+   "id": "PH-0127",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15495,12 +16213,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0126",
+   "id": "PH-0128",
    "typ": "RM",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15511,12 +16230,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0127",
+   "id": "PH-0129",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:E_K1",
@@ -15530,12 +16250,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0128",
+   "id": "PH-0130",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15546,12 +16267,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0129",
+   "id": "PH-0131",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15562,12 +16284,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0130",
+   "id": "PH-0132",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15581,12 +16304,13 @@
    },
    "variante": "Serienschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-14",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-15",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0131",
+   "id": "PH-0133",
    "typ": "LW",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15600,12 +16324,13 @@
    },
    "variante": "Spiegelleuchte",
    "hoehe": 1.9,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0132",
+   "id": "PH-0134",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15619,12 +16344,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Waschtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0133",
+   "id": "PH-0135",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15638,12 +16364,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0134",
+   "id": "PH-0136",
    "typ": "LF",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15654,12 +16381,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
   },
   {
-   "id": "PH-0135",
+   "id": "PH-0137",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:E_B2",
@@ -15673,12 +16401,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0136",
+   "id": "PH-0138",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15689,12 +16418,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0137",
+   "id": "PH-0139",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15708,12 +16438,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-15 (Ausweichposition)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-16 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0138",
+   "id": "PH-0140",
    "typ": "WM",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15727,12 +16458,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 2.2
   },
   {
-   "id": "PH-0139",
+   "id": "PH-0141",
    "typ": "TR",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15746,12 +16478,13 @@
    },
    "variante": null,
    "hoehe": 1.1,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Geräte-Standort",
    "ausnahme": null,
    "leistung_kw": 1.0
   },
   {
-   "id": "PH-0140",
+   "id": "PH-0142",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15765,12 +16498,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0141",
+   "id": "PH-0143",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15784,12 +16518,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0142",
+   "id": "PH-0144",
    "typ": "LF",
    "geschoss": "PH",
    "raum_id": "PH:E_HW",
@@ -15800,12 +16535,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke/Wand",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Ventilatoranschluss",
    "ausnahme": null,
    "leistung_kw": 0.03
   },
   {
-   "id": "PH-0143",
+   "id": "PH-0145",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_AB",
@@ -15816,12 +16552,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0144",
+   "id": "PH-0146",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_AB",
@@ -15835,12 +16572,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-16 (Ausweichposition)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-17 (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0145",
+   "id": "PH-0147",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_AB",
@@ -15854,12 +16592,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0146",
+   "id": "PH-0148",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15870,12 +16609,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0147",
+   "id": "PH-0149",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15889,12 +16629,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
-   "bemerkung": "Klinkenseite T-PH-17",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Klinkenseite T-PH-18",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0148",
+   "id": "PH-0150",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15908,12 +16649,13 @@
    },
    "variante": "Wechselschalter Bett",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0149",
+   "id": "PH-0151",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15927,12 +16669,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bett",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0150",
+   "id": "PH-0152",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15946,12 +16689,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0151",
+   "id": "PH-0153",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15965,12 +16709,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Schreibtisch",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0152",
+   "id": "PH-0154",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -15984,12 +16729,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0153",
+   "id": "PH-0155",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -16003,12 +16749,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0154",
+   "id": "PH-0156",
    "typ": "D",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -16022,12 +16769,13 @@
    },
    "variante": null,
    "hoehe": "0,30",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.01
   },
   {
-   "id": "PH-0155",
+   "id": "PH-0157",
    "typ": "RM",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -16038,12 +16786,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0156",
+   "id": "PH-0158",
    "typ": "RT",
    "geschoss": "PH",
    "raum_id": "PH:E_K2",
@@ -16057,12 +16806,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0157",
+   "id": "PH-0159",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16073,12 +16823,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0158",
+   "id": "PH-0160",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16089,12 +16840,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0159",
+   "id": "PH-0161",
    "typ": "BM",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16105,12 +16857,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Bewegungsmelder Stiegenhaus",
    "ausnahme": null,
    "leistung_kw": 0.002
   },
   {
-   "id": "PH-0160",
+   "id": "PH-0162",
    "typ": "RM",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16121,12 +16874,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Stiegenhaus (brandschutzrechtlich zu prüfen)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0161",
+   "id": "PH-0163",
    "typ": "LN",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16137,12 +16891,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Erfordernis zu prüfen",
    "ausnahme": null,
    "leistung_kw": 0.005
   },
   {
-   "id": "PH-0162",
+   "id": "PH-0164",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16156,12 +16911,13 @@
    },
    "variante": "Taster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-01",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0163",
+   "id": "PH-0165",
    "typ": "KL",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16175,12 +16931,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klingel T-PH-01",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0164",
+   "id": "PH-0166",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "K:ST",
@@ -16194,12 +16951,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Reinigungssteckdose",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0165",
+   "id": "PH-0167",
    "typ": "LI",
    "geschoss": "PH",
    "raum_id": "K:LI",
@@ -16213,12 +16971,13 @@
    },
    "variante": null,
    "hoehe": "Hersteller",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Antrieb/Steuerung Schachtkopf (Annahme, Hersteller)",
    "ausnahme": null,
    "leistung_kw": 7.5
   },
   {
-   "id": "PH-0166",
+   "id": "PH-0168",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "K:LI",
@@ -16232,12 +16991,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Revisionssteckdose",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0167",
+   "id": "PH-0169",
    "typ": "WR",
    "geschoss": "PH",
    "raum_id": "K:TE",
@@ -16251,12 +17011,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "PV-Wechselrichter/Speicher (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0168",
+   "id": "PH-0170",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "K:TE",
@@ -16267,12 +17028,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Technik",
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0169",
+   "id": "PH-0171",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "K:TE",
@@ -16283,12 +17045,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Technik",
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0170",
+   "id": "PH-0172",
    "typ": "S",
    "geschoss": "PH",
    "raum_id": "K:TE",
@@ -16302,12 +17065,13 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-PH-03",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0171",
+   "id": "PH-0173",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "K:TE",
@@ -16321,12 +17085,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0172",
+   "id": "PH-0174",
    "typ": "ST",
    "geschoss": "PH",
    "raum_id": "K:TE",
@@ -16340,12 +17105,13 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0173",
+   "id": "PH-0175",
    "typ": "SL",
    "geschoss": "PH",
    "raum_id": "K:SC",
@@ -16359,12 +17125,13 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Steigleitung (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0174",
+   "id": "PH-0176",
    "typ": "PVL",
    "geschoss": "PH",
    "raum_id": "K:SC",
@@ -16378,12 +17145,13 @@
    },
    "variante": null,
    "hoehe": "Schacht",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "2 DC-Leerrohre Dach -> Technik PH (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "PH-0175",
+   "id": "PH-0177",
    "typ": "L",
    "geschoss": "PH",
    "raum_id": "K:SC",
@@ -16394,12 +17162,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wartungsleuchte",
    "ausnahme": null,
    "leistung_kw": 0.015
   },
   {
-   "id": "PH-0176",
+   "id": "PH-0178",
    "typ": "SA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16413,12 +17182,13 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 6.668,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0177",
+   "id": "PH-0179",
    "typ": "SA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16432,12 +17202,13 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 6.668,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0178",
+   "id": "PH-0180",
    "typ": "SA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16451,12 +17222,13 @@
    },
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": 6.668,
    "bemerkung": "Terrasse/Balkon, schaltbar (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "PH-0179",
+   "id": "PH-0181",
    "typ": "LA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16470,12 +17242,13 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 8.368,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "PH-0180",
+   "id": "PH-0182",
    "typ": "LA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16489,12 +17262,13 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 8.368,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "PH-0181",
+   "id": "PH-0183",
    "typ": "LA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16508,12 +17282,13 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 8.368,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "PH-0182",
+   "id": "PH-0184",
    "typ": "LA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16527,12 +17302,13 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 8.368,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "PH-0183",
+   "id": "PH-0185",
    "typ": "LA",
    "geschoss": "PH",
    "raum_id": "B-PH-01",
@@ -16546,6 +17322,7 @@
    },
    "variante": null,
    "hoehe": 2.2,
+   "hoehe_ueber_belag_bezug_okff_m": 8.368,
    "bemerkung": "Wandleuchte Terrasse/Balkon",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -16562,6 +17339,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wannenleuchte LED",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -16578,6 +17356,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Wannenleuchte LED",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -16594,6 +17373,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Präsenzmelder",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -16610,6 +17390,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Antrieb TOR-G1",
    "ausnahme": null,
    "leistung_kw": 0.5
@@ -16626,6 +17407,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Antrieb TOR-G2",
    "ausnahme": null,
    "leistung_kw": 0.5
@@ -16645,6 +17427,7 @@
    },
    "variante": "Torsteuertaster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Tor/Licht",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -16664,6 +17447,7 @@
    },
    "variante": "Torsteuertaster",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Tor/Licht",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -16683,6 +17467,7 @@
    },
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-G1",
    "ausnahme": null,
    "leistung_kw": 11.0
@@ -16702,6 +17487,7 @@
    },
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-G2",
    "ausnahme": null,
    "leistung_kw": 11.0
@@ -16721,6 +17507,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16740,6 +17527,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16759,6 +17547,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16778,6 +17567,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16794,6 +17584,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Feuchtraumleuchte",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -16810,6 +17601,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Feuchtraumleuchte",
    "ausnahme": null,
    "leistung_kw": 0.015
@@ -16826,6 +17618,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Decke",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Präsenzmelder",
    "ausnahme": null,
    "leistung_kw": 0.002
@@ -16845,6 +17638,7 @@
    },
    "variante": "Ausschalter",
    "hoehe": "1,05",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Klinkenseite T-MR (Ausweichposition)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -16864,6 +17658,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Garage, Carport, Außen",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -16883,6 +17678,7 @@
    },
    "variante": null,
    "hoehe": "1,50",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Lastmanagement 12 Ladepunkte (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0
@@ -16902,6 +17698,7 @@
    },
    "variante": null,
    "hoehe": "1,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "E-Bike-Laden (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16921,6 +17718,7 @@
    },
    "variante": null,
    "hoehe": "1,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "E-Bike-Laden (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16940,6 +17738,7 @@
    },
    "variante": null,
    "hoehe": "1,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "E-Bike-Laden (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16959,6 +17758,7 @@
    },
    "variante": null,
    "hoehe": "1,00",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "E-Bike-Laden (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16978,6 +17778,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -16997,6 +17798,7 @@
    },
    "variante": null,
    "hoehe": "0,30 (Bad 1,10)",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": null,
    "ausnahme": null,
    "leistung_kw": 0.3
@@ -17013,6 +17815,7 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": 2.38,
    "bemerkung": "über TOR-G1",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -17029,6 +17832,7 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": 2.38,
    "bemerkung": "über TOR-G2",
    "ausnahme": null,
    "leistung_kw": 0.02
@@ -17037,20 +17841,38 @@
    "id": "LP-0028",
    "typ": "LA",
    "geschoss": "Lageplan",
-   "raum_id": "A-CP",
-   "raum": "Carport (4 Stellplätze)",
+   "raum_id": "A-MT",
+   "raum": "Zugang Müll-/Fahrradraum (FW-4)",
    "wohnung": "Allgemein",
-   "x": 37.0,
-   "y": 25.25,
+   "x": 41.125,
+   "y": 7.45,
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
-   "bemerkung": "Carport-Deckenleuchte SP-C1",
+   "hoehe_ueber_belag_bezug_okff_m": 2.38,
+   "bemerkung": "Zugangsbeleuchtung neben T-MR (Belag -0,02, Rinne vor Tür)",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
    "id": "LP-0029",
+   "typ": "LA",
+   "geschoss": "Lageplan",
+   "raum_id": "A-CP",
+   "raum": "Carport (4 Stellplätze)",
+   "wohnung": "Allgemein",
+   "x": 37.0,
+   "y": 25.25,
+   "wand": null,
+   "variante": null,
+   "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Carport-Deckenleuchte SP-C1",
+   "ausnahme": null,
+   "leistung_kw": 0.02
+  },
+  {
+   "id": "LP-0030",
    "typ": "EV",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17061,12 +17883,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-C1",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
   {
-   "id": "LP-0030",
+   "id": "LP-0031",
    "typ": "LA",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17077,12 +17900,13 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Carport-Deckenleuchte SP-C2",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "LP-0031",
+   "id": "LP-0032",
    "typ": "EV",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17093,12 +17917,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-C2",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
   {
-   "id": "LP-0032",
+   "id": "LP-0033",
    "typ": "LA",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17109,12 +17934,13 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Carport-Deckenleuchte SP-C3",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "LP-0033",
+   "id": "LP-0034",
    "typ": "EV",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17125,12 +17951,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-C3",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
   {
-   "id": "LP-0034",
+   "id": "LP-0035",
    "typ": "LA",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17141,12 +17968,13 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Carport-Deckenleuchte SP-C4",
    "ausnahme": null,
    "leistung_kw": 0.02
   },
   {
-   "id": "LP-0035",
+   "id": "LP-0036",
    "typ": "EV",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17157,12 +17985,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-C4",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
   {
-   "id": "LP-0036",
+   "id": "LP-0037",
    "typ": "BM",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17173,12 +18002,13 @@
    "wand": null,
    "variante": null,
    "hoehe": 2.4,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Präsenzmelder Carport",
    "ausnahme": null,
    "leistung_kw": 0.002
   },
   {
-   "id": "LP-0037",
+   "id": "LP-0038",
    "typ": "SA",
    "geschoss": "Lageplan",
    "raum_id": "A-CP",
@@ -17189,12 +18019,13 @@
    "wand": null,
    "variante": null,
    "hoehe": 0.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Carport-Steckdose Pfosten",
    "ausnahme": null,
    "leistung_kw": 0.3
   },
   {
-   "id": "LP-0038",
+   "id": "LP-0039",
    "typ": "EV",
    "geschoss": "Lageplan",
    "raum_id": "A-VP",
@@ -17205,23 +18036,8 @@
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Leerrohr SP-V1",
-   "ausnahme": null,
-   "leistung_kw": 11.0
-  },
-  {
-   "id": "LP-0039",
-   "typ": "EV",
-   "geschoss": "Lageplan",
-   "raum_id": "A-VP",
-   "raum": "Offene Stellplätze V1-V6",
-   "wohnung": "Allgemein",
-   "x": 45.3,
-   "y": 27.75,
-   "wand": null,
-   "variante": null,
-   "hoehe": "1,20",
-   "bemerkung": "Leerrohr SP-V2",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
@@ -17233,11 +18049,12 @@
    "raum": "Offene Stellplätze V1-V6",
    "wohnung": "Allgemein",
    "x": 45.3,
-   "y": 30.25,
+   "y": 27.75,
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
-   "bemerkung": "Leerrohr SP-V3",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Leerrohr SP-V2",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
@@ -17249,11 +18066,12 @@
    "raum": "Offene Stellplätze V1-V6",
    "wohnung": "Allgemein",
    "x": 45.3,
-   "y": 32.75,
+   "y": 30.25,
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
-   "bemerkung": "Leerrohr SP-V4",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Leerrohr SP-V3",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
@@ -17265,11 +18083,12 @@
    "raum": "Offene Stellplätze V1-V6",
    "wohnung": "Allgemein",
    "x": 45.3,
-   "y": 35.25,
+   "y": 32.75,
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
-   "bemerkung": "Leerrohr SP-V5",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Leerrohr SP-V4",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
@@ -17281,16 +18100,34 @@
    "raum": "Offene Stellplätze V1-V6",
    "wohnung": "Allgemein",
    "x": 45.3,
-   "y": 37.75,
+   "y": 35.25,
    "wand": null,
    "variante": null,
    "hoehe": "1,20",
-   "bemerkung": "Leerrohr SP-V6",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Leerrohr SP-V5",
    "ausnahme": null,
    "leistung_kw": 11.0
   },
   {
    "id": "LP-0044",
+   "typ": "EV",
+   "geschoss": "Lageplan",
+   "raum_id": "A-VP",
+   "raum": "Offene Stellplätze V1-V6",
+   "wohnung": "Allgemein",
+   "x": 45.3,
+   "y": 37.75,
+   "wand": null,
+   "variante": null,
+   "hoehe": "1,20",
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Leerrohr SP-V6",
+   "ausnahme": null,
+   "leistung_kw": 11.0
+  },
+  {
+   "id": "LP-0045",
    "typ": "LM",
    "geschoss": "Lageplan",
    "raum_id": "A-AUSSEN",
@@ -17301,22 +18138,7 @@
    "wand": null,
    "variante": null,
    "hoehe": 3.5,
-   "bemerkung": "Mastleuchte 3,5 m (Annahme)",
-   "ausnahme": null,
-   "leistung_kw": 0.03
-  },
-  {
-   "id": "LP-0045",
-   "typ": "LM",
-   "geschoss": "Lageplan",
-   "raum_id": "A-AUSSEN",
-   "raum": "Außenanlage (Grundstueck)",
-   "wohnung": "Allgemein",
-   "x": 39.8,
-   "y": 21.2,
-   "wand": null,
-   "variante": null,
-   "hoehe": 3.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Mastleuchte 3,5 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17328,11 +18150,12 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 48.6,
+   "x": 39.8,
    "y": 21.2,
    "wand": null,
    "variante": null,
    "hoehe": 3.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Mastleuchte 3,5 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17344,11 +18167,12 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 44.7,
-   "y": 27.5,
+   "x": 48.6,
+   "y": 21.2,
    "wand": null,
    "variante": null,
    "hoehe": 3.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Mastleuchte 3,5 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17361,10 +18185,11 @@
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
    "x": 44.7,
-   "y": 33.5,
+   "y": 27.5,
    "wand": null,
    "variante": null,
    "hoehe": 3.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Mastleuchte 3,5 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17377,10 +18202,11 @@
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
    "x": 44.7,
-   "y": 38.2,
+   "y": 33.5,
    "wand": null,
    "variante": null,
    "hoehe": 3.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Mastleuchte 3,5 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17392,12 +18218,13 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 38.8,
-   "y": 9.5,
+   "x": 44.7,
+   "y": 38.2,
    "wand": null,
    "variante": null,
-   "hoehe": 0.8,
-   "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
+   "hoehe": 3.5,
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Mastleuchte 3,5 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
   },
@@ -17409,10 +18236,11 @@
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
    "x": 38.8,
-   "y": 13.5,
+   "y": 9.5,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17425,10 +18253,11 @@
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
    "x": 38.8,
-   "y": 17.5,
+   "y": 13.5,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17440,11 +18269,12 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 29.0,
-   "y": 21.8,
+   "x": 38.8,
+   "y": 17.5,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17456,11 +18286,12 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 33.0,
+   "x": 29.0,
    "y": 21.8,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17472,11 +18303,12 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 37.0,
+   "x": 33.0,
    "y": 21.8,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17488,11 +18320,12 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 27.4,
-   "y": 21.5,
+   "x": 37.0,
+   "y": 21.8,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
@@ -17504,17 +18337,35 @@
    "raum_id": "A-AUSSEN",
    "raum": "Außenanlage (Grundstueck)",
    "wohnung": "Allgemein",
-   "x": 40.3,
-   "y": 6.0,
+   "x": 27.4,
+   "y": 21.5,
    "wand": null,
    "variante": null,
    "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.03
   },
   {
    "id": "LP-0058",
+   "typ": "LM",
+   "geschoss": "Lageplan",
+   "raum_id": "A-AUSSEN",
+   "raum": "Außenanlage (Grundstueck)",
+   "wohnung": "Allgemein",
+   "x": 40.3,
+   "y": 6.0,
+   "wand": null,
+   "variante": null,
+   "hoehe": 0.8,
+   "hoehe_ueber_belag_bezug_okff_m": null,
+   "bemerkung": "Pollerleuchte 0,8 m (Annahme)",
+   "ausnahme": null,
+   "leistung_kw": 0.03
+  },
+  {
+   "id": "LP-0059",
    "typ": "HE",
    "geschoss": "Lageplan",
    "raum_id": "A-AUSSEN",
@@ -17525,12 +18376,13 @@
    "wand": null,
    "variante": null,
    "hoehe": "unter BP",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Hauseinführung Sued (Annahme) -> Technik EG",
    "ausnahme": null,
    "leistung_kw": 0.0
   },
   {
-   "id": "LP-0059",
+   "id": "LP-0060",
    "typ": "NAP",
    "geschoss": "Lageplan",
    "raum_id": "A-AUSSEN",
@@ -17541,6 +18393,7 @@
    "wand": null,
    "variante": null,
    "hoehe": "Grenze",
+   "hoehe_ueber_belag_bezug_okff_m": null,
    "bemerkung": "Netzanschlusspunkt Ostgrenze (Annahme)",
    "ausnahme": null,
    "leistung_kw": 0.0

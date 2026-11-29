@@ -198,7 +198,7 @@
      0.059
     ]
    ],
-   "aufbau_Terrasse_PH": 0.77,
+   "aufbau_Terrasse_PH": 0.76,
    "aufbau_BP": 1.39,
    "aussenwand_flaeche": 5.16,
    "trennwand_niw_flaeche": 1.5
@@ -254,8 +254,8 @@
     "g": 7.9,
     "q": 4.0,
     "s": 3.17,
-    "qd": 19.63,
-    "qk": 13.49,
+    "qd": 19.62,
+    "qk": 13.48,
     "qqp": 9.1
    },
    "dach": {
@@ -991,7 +991,7 @@
     "bis": 26.0,
     "vorsatzschale": false,
     "z_von": 2.9,
-    "z_bis": 5.72,
+    "z_bis": 5.676,
     "oeffnungen": [
      {
       "id": "F-OG1-02",
@@ -1769,9 +1769,9 @@
      {
       "id": "T-PH-06",
       "art": "Öffnung",
-      "b": 2.4,
-      "von": 3.0,
-      "bis": 5.4
+      "b": 2.0,
+      "von": 2.9,
+      "bis": 4.9
      }
     ]
    },
@@ -1788,14 +1788,14 @@
     "z_bis": 8.82,
     "oeffnungen": [
      {
-      "id": "T-PH-10",
+      "id": "T-PH-11",
       "art": "Tür",
       "b": 0.9,
       "von": 21.55,
       "bis": 22.45
      },
      {
-      "id": "T-PH-12",
+      "id": "T-PH-13",
       "art": "Tür",
       "b": 0.9,
       "von": 15.95,
@@ -1844,28 +1844,28 @@
     "z_bis": 8.82,
     "oeffnungen": [
      {
-      "id": "T-PH-14",
+      "id": "T-PH-15",
       "art": "Tür",
       "b": 0.8,
       "von": 21.1,
       "bis": 21.9
      },
      {
-      "id": "T-PH-15",
+      "id": "T-PH-16",
       "art": "Tür",
       "b": 0.9,
       "von": 19.4,
       "bis": 20.3
      },
      {
-      "id": "T-PH-16",
+      "id": "T-PH-17",
       "art": "Tür",
       "b": 0.9,
       "von": 18.15,
       "bis": 19.05
      },
      {
-      "id": "T-PH-17",
+      "id": "T-PH-18",
       "art": "Tür",
       "b": 0.9,
       "von": 15.95,
@@ -1907,21 +1907,21 @@
     "z_bis": 8.82,
     "oeffnungen": [
      {
-      "id": "T-PH-07",
+      "id": "T-PH-08",
       "art": "Tür",
       "b": 0.9,
       "von": 3.35,
       "bis": 4.25
      },
      {
-      "id": "T-PH-08",
+      "id": "T-PH-09",
       "art": "Tür",
       "b": 0.9,
       "von": 6.3,
       "bis": 7.2
      },
      {
-      "id": "T-PH-09",
+      "id": "T-PH-10",
       "art": "Tür",
       "b": 0.9,
       "von": 9.35,
@@ -2033,12 +2033,20 @@
     "t": 0.2,
     "tragend": true,
     "achse": "x=5.5",
-    "von": 9,
+    "von": 6.5,
     "bis": 13,
     "vorsatzschale": false,
     "z_von": 6.0,
     "z_bis": 8.82,
-    "oeffnungen": []
+    "oeffnungen": [
+     {
+      "id": "T-PH-07",
+      "art": "Öffnung",
+      "b": 1.3,
+      "von": 6.9,
+      "bis": 8.2
+     }
+    ]
    },
    {
     "id": "W-PH-12",
@@ -2186,7 +2194,7 @@
     "z_bis": 8.82,
     "oeffnungen": [
      {
-      "id": "T-PH-11",
+      "id": "T-PH-12",
       "art": "Tür",
       "b": 0.8,
       "von": 5.2,
@@ -2207,7 +2215,7 @@
     "z_bis": 8.82,
     "oeffnungen": [
      {
-      "id": "T-PH-13",
+      "id": "T-PH-14",
       "art": "Tür",
       "b": 0.9,
       "von": 6.7,
@@ -3610,14 +3618,14 @@
    "lx": 5.5,
    "ly": 6.5,
    "last": {
-    "g": 8.641,
+    "g": 8.638,
     "q": 2.677,
     "s": 1.073,
-    "qd": 16.681,
-    "qk": 11.854,
-    "qqp": 9.444,
+    "qd": 16.678,
+    "qk": 11.852,
+    "qqp": 9.441,
     "g_niw": 0.0,
-    "qd_max_zone": 19.63
+    "qd_max_zone": 19.62
    },
    "streifen": {
     "x": {
@@ -3676,7 +3684,7 @@
    "R": {
     "W": {
      "Ed": 30.3,
-     "k": 21.6
+     "k": 21.5
     },
     "E": {
      "Ed": 36.4,
@@ -3696,7 +3704,7 @@
     "terrasse": 12.1
    },
    "w_qp_mm": 3.1,
-   "l_durch_w": 1778,
+   "l_durch_w": 1779,
    "w_ref_mm": 6,
    "h_erf_max": 0.241,
    "nicht_rechteckig": false
@@ -3714,14 +3722,14 @@
    "lx": 5.5,
    "ly": 6.5,
    "last": {
-    "g": 8.641,
+    "g": 8.638,
     "q": 2.677,
     "s": 1.073,
-    "qd": 16.681,
-    "qk": 11.854,
-    "qqp": 9.444,
+    "qd": 16.678,
+    "qk": 11.852,
+    "qqp": 9.441,
     "g_niw": 0.0,
-    "qd_max_zone": 19.63
+    "qd_max_zone": 19.62
    },
    "streifen": {
     "x": {
@@ -3800,7 +3808,7 @@
     "terrasse": 12.1
    },
    "w_qp_mm": 2.3,
-   "l_durch_w": 2433,
+   "l_durch_w": 2434,
    "w_ref_mm": 6,
    "h_erf_max": 0.214,
    "nicht_rechteckig": false
@@ -3818,12 +3826,12 @@
    "lx": 2,
    "ly": 2.5,
    "last": {
-    "g": 8.037,
+    "g": 8.03,
     "q": 4.12,
     "s": 2.791,
-    "qd": 19.632,
-    "qk": 13.552,
-    "qqp": 9.273,
+    "qd": 19.624,
+    "qk": 13.546,
+    "qqp": 9.266,
     "g_niw": 0.0,
     "qd_max_zone": 19.67
    },
@@ -3904,7 +3912,7 @@
     "terrasse": 4.4
    },
    "w_qp_mm": 0.0,
-   "l_durch_w": 47272,
+   "l_durch_w": 47303,
    "w_ref_mm": 2,
    "h_erf_max": 0.1,
    "nicht_rechteckig": false
@@ -3922,14 +3930,14 @@
    "lx": 2,
    "ly": 2.5,
    "last": {
-    "g": 8.037,
+    "g": 8.03,
     "q": 3.76,
     "s": 2.791,
-    "qd": 19.092,
-    "qk": 13.192,
-    "qqp": 9.165,
+    "qd": 19.084,
+    "qk": 13.186,
+    "qqp": 9.158,
     "g_niw": 0.0,
-    "qd_max_zone": 19.63
+    "qd_max_zone": 19.62
    },
    "streifen": {
     "x": {
@@ -3940,7 +3948,7 @@
      "M_stuetz": 5.4,
      "As_feld": 0.4,
      "As_stuetz": 0.5,
-     "V_Ed": 16.3,
+     "V_Ed": 16.2,
      "V_Rdc": 123.3,
      "ld": 8.2,
      "ld_grenz": 30.8,
@@ -3987,11 +3995,11 @@
    },
    "R": {
     "W": {
-     "Ed": 16.3,
+     "Ed": 16.2,
      "k": 11.2
     },
     "E": {
-     "Ed": 16.3,
+     "Ed": 16.2,
      "k": 11.2
     },
     "S": {
@@ -4008,7 +4016,7 @@
     "terrasse": 4.4
    },
    "w_qp_mm": 0.0,
-   "l_durch_w": 47829,
+   "l_durch_w": 47861,
    "w_ref_mm": 2,
    "h_erf_max": 0.1,
    "nicht_rechteckig": false
@@ -4026,14 +4034,14 @@
    "lx": 5.5,
    "ly": 6.5,
    "last": {
-    "g": 9.149,
+    "g": 9.147,
     "q": 2.677,
     "s": 1.073,
-    "qd": 17.368,
-    "qk": 12.363,
-    "qqp": 9.952,
+    "qd": 17.365,
+    "qk": 12.361,
+    "qqp": 9.95,
     "g_niw": 0.509,
-    "qd_max_zone": 19.63
+    "qd_max_zone": 19.62
    },
    "streifen": {
     "x": {
@@ -4130,14 +4138,14 @@
    "lx": 5.5,
    "ly": 6.5,
    "last": {
-    "g": 9.149,
+    "g": 9.147,
     "q": 2.677,
     "s": 1.073,
-    "qd": 17.368,
-    "qk": 12.363,
-    "qqp": 9.952,
+    "qd": 17.365,
+    "qk": 12.361,
+    "qqp": 9.95,
     "g_niw": 0.509,
-    "qd_max_zone": 19.63
+    "qd_max_zone": 19.62
    },
    "streifen": {
     "x": {
@@ -4216,7 +4224,7 @@
     "terrasse": 12.1
    },
    "w_qp_mm": 3.3,
-   "l_durch_w": 1687,
+   "l_durch_w": 1688,
    "w_ref_mm": 6,
    "h_erf_max": 0.241,
    "nicht_rechteckig": false
@@ -5487,7 +5495,7 @@
     },
     "E": {
      "status": "W",
-     "cov": 0.615,
+     "cov": 1.0,
      "rand": false
     },
     "S": {
@@ -5585,7 +5593,7 @@
    "seiten": {
     "W": {
      "status": "W",
-     "cov": 0.615,
+     "cov": 1.0,
      "rand": false
     },
     "E": {
@@ -5996,19 +6004,6 @@
   },
   {
    "geschoss": "PH",
-   "achse": "x=5.5",
-   "von": 6.5,
-   "bis": 9,
-   "laenge": 2.5,
-   "R_Ed": 65.6,
-   "M_Ed": 69.0,
-   "V_Ed": 95.1,
-   "As_cm2": 7.2,
-   "V_Rdc_06": 82.2,
-   "bs": 0.6
-  },
-  {
-   "geschoss": "PH",
    "achse": "x=20.5",
    "von": 6.5,
    "bis": 7.8,
@@ -6031,6 +6026,16 @@
    "von": 0,
    "bis": 26.0,
    "laenge": 26.0
+  },
+  {
+   "geschoss": "PH",
+   "wand": "W-PH-11",
+   "typ": "TIW",
+   "o": "v",
+   "c": 5.5,
+   "von": 6.5,
+   "bis": 7.8,
+   "laenge": 1.3
   }
  ],
  "schmale_pfeiler_an_waenden": [
@@ -6057,6 +6062,13 @@
   },
   {
    "geschoss": "PH",
+   "wand": "W-PH-11",
+   "von": 6.5,
+   "bis": 6.9,
+   "breite": 0.4
+  },
+  {
+   "geschoss": "PH",
    "wand": "W-PH-13",
    "von": 6.5,
    "bis": 6.65,
@@ -6064,7 +6076,7 @@
   }
  ],
  "stuerze_oeffnungen_tragende_waende": {
-  "anzahl": 90,
+  "anzahl": 91,
   "schub_ohne_buegel_ok": 74,
   "kritisch": [
    {
@@ -6299,27 +6311,6 @@
     "l_h": 6.8
    },
    {
-    "id": "T-PH-06",
-    "geschoss": "PH",
-    "art": "Öffnung",
-    "wand": "W-PH-03",
-    "typ": "TIW",
-    "achse": "y=6.5",
-    "lage": 4.2,
-    "b": 2.4,
-    "kopf": 2.1,
-    "h_sturz": 0.8,
-    "l_eff": 2.8,
-    "w_Ed": 64.1,
-    "M_Ed": 62.8,
-    "V_Ed": 89.7,
-    "As_cm2": 2.1,
-    "V_Rdc": 53.7,
-    "schub_ok": false,
-    "Buegel_cm2_m": 3.1,
-    "l_h": 3.5
-   },
-   {
     "id": "F-PH-07",
     "geschoss": "PH",
     "art": "F",
@@ -6402,6 +6393,27 @@
     "schub_ok": false,
     "Buegel_cm2_m": 2.5,
     "l_h": 5.0
+   },
+   {
+    "id": "T-PH-06",
+    "geschoss": "PH",
+    "art": "Öffnung",
+    "wand": "W-PH-03",
+    "typ": "TIW",
+    "achse": "y=6.5",
+    "lage": 3.9,
+    "b": 2.0,
+    "kopf": 2.1,
+    "h_sturz": 0.8,
+    "l_eff": 2.4,
+    "w_Ed": 64.1,
+    "M_Ed": 46.2,
+    "V_Ed": 76.9,
+    "As_cm2": 1.6,
+    "V_Rdc": 53.7,
+    "schub_ok": false,
+    "Buegel_cm2_m": 2.6,
+    "l_h": 3.0
    },
    {
     "id": "F-OG1-02",
@@ -6822,6 +6834,27 @@
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
     "l_h": 5.2
+   },
+   {
+    "id": "T-PH-07",
+    "geschoss": "PH",
+    "art": "Öffnung",
+    "wand": "W-PH-11",
+    "typ": "TIW",
+    "achse": "x=5.5",
+    "lage": 7.55,
+    "b": 1.3,
+    "kopf": 2.1,
+    "h_sturz": 0.8,
+    "l_eff": 1.7,
+    "w_Ed": 71.0,
+    "M_Ed": 25.6,
+    "V_Ed": 60.3,
+    "As_cm2": 0.9,
+    "V_Rdc": 53.7,
+    "schub_ok": false,
+    "Buegel_cm2_m": 2.1,
+    "l_h": 2.13
    },
    {
     "id": "F-PH-05",
@@ -8160,9 +8193,9 @@
     "kopf": 2.1,
     "h_sturz": 0.8,
     "l_eff": 1.2,
-    "w_Ed": 61.0,
+    "w_Ed": 60.8,
     "M_Ed": 11.0,
-    "V_Ed": 36.6,
+    "V_Ed": 36.5,
     "As_cm2": 0.4,
     "V_Rdc": 67.1,
     "schub_ok": true,
@@ -8365,22 +8398,22 @@
     "wand": "W-PH-03",
     "typ": "TIW",
     "achse": "y=6.5",
-    "lage": 4.2,
-    "b": 2.4,
+    "lage": 3.9,
+    "b": 2.0,
     "kopf": 2.1,
     "h_sturz": 0.8,
-    "l_eff": 2.8,
+    "l_eff": 2.4,
     "w_Ed": 64.1,
-    "M_Ed": 62.8,
-    "V_Ed": 89.7,
-    "As_cm2": 2.1,
+    "M_Ed": 46.2,
+    "V_Ed": 76.9,
+    "As_cm2": 1.6,
     "V_Rdc": 53.7,
     "schub_ok": false,
-    "Buegel_cm2_m": 3.1,
-    "l_h": 3.5
+    "Buegel_cm2_m": 2.6,
+    "l_h": 3.0
    },
    {
-    "id": "T-PH-10",
+    "id": "T-PH-11",
     "geschoss": "PH",
     "art": "Tür",
     "wand": "W-PH-04",
@@ -8401,7 +8434,7 @@
     "l_h": 1.63
    },
    {
-    "id": "T-PH-12",
+    "id": "T-PH-13",
     "geschoss": "PH",
     "art": "Tür",
     "wand": "W-PH-04",
@@ -8672,6 +8705,27 @@
     "schub_ok": false,
     "Buegel_cm2_m": 2.4,
     "l_h": 5.6
+   },
+   {
+    "id": "T-PH-07",
+    "geschoss": "PH",
+    "art": "Öffnung",
+    "wand": "W-PH-11",
+    "typ": "TIW",
+    "achse": "x=5.5",
+    "lage": 7.55,
+    "b": 1.3,
+    "kopf": 2.1,
+    "h_sturz": 0.8,
+    "l_eff": 1.7,
+    "w_Ed": 71.0,
+    "M_Ed": 25.6,
+    "V_Ed": 60.3,
+    "As_cm2": 0.9,
+    "V_Rdc": 53.7,
+    "schub_ok": false,
+    "Buegel_cm2_m": 2.1,
+    "l_h": 2.13
    },
    {
     "id": "T-PH-04",
@@ -9408,7 +9462,7 @@
    "von": 7.8,
    "bis": 13,
    "t_m": 0.2,
-   "stelle": 9.36,
+   "stelle": 8.32,
    "N_Ed": 273,
    "N_Rd": 1947,
    "phi": 0.61,
@@ -9647,9 +9701,9 @@
   ],
   "flaeche_m2": 393.7,
   "ueberstand_m": 0.5,
-  "G_k_gesamt_kN": 20434,
+  "G_k_gesamt_kN": 20462,
   "Q_k_kN": 2051,
-  "N_k_kN": 22485,
+  "N_k_kN": 22513,
   "sig_k_kN_m2": 57,
   "sig_d_kN_m2": 78,
   "sig_Rd_platzhalter": 250.0,
@@ -9662,7 +9716,7 @@
   "frostschuerze_uk_m": -1.0,
   "frostschuerze_h_ueber_plattenuk_m": 0.44,
   "platte_feld": {
-   "p_net_Ed": 59.5,
+   "p_net_Ed": 59.6,
    "l": 5.5,
    "M_Ed": 150,
    "As_cm2_m": 10.6,
@@ -9675,7 +9729,7 @@
     "gw_m": -0.5,
     "h_platte_m": 0.06,
     "auftrieb_platte_kN_m2": 0.7,
-    "stab_gebaeude_kN_m2": 46.7,
+    "stab_gebaeude_kN_m2": 46.8,
     "h_grube_m": 1.4,
     "auftrieb_grube_kN_m2": 15.4,
     "stab_grube_kN_m2": 9.9,
@@ -9686,7 +9740,7 @@
     "gw_m": -1.0,
     "h_platte_m": 0.0,
     "auftrieb_platte_kN_m2": 0.0,
-    "stab_gebaeude_kN_m2": 46.7,
+    "stab_gebaeude_kN_m2": 46.8,
     "h_grube_m": 0.9,
     "auftrieb_grube_kN_m2": 9.9,
     "stab_grube_kN_m2": 9.9,
@@ -9697,7 +9751,7 @@
     "gw_m": -2.0,
     "h_platte_m": 0.0,
     "auftrieb_platte_kN_m2": 0.0,
-    "stab_gebaeude_kN_m2": 46.7,
+    "stab_gebaeude_kN_m2": 46.8,
     "h_grube_m": 0.0,
     "auftrieb_grube_kN_m2": 0.0,
     "stab_grube_kN_m2": 9.9,
@@ -9705,7 +9759,7 @@
     "grube_ok": true
    }
   ],
-  "G_gesamt_ohne_BP_kN": 16026
+  "G_gesamt_ohne_BP_kN": 16054
  },
  "aussteifung": {
   "EG": {
@@ -9746,21 +9800,21 @@
   },
   "PH": {
    "x": {
-    "summe_laenge_m": 47.7,
-    "summe_t_l_m2": 9.84,
-    "steifigkeitsmitte": 6.32
+    "summe_laenge_m": 48.1,
+    "summe_t_l_m2": 9.92,
+    "steifigkeitsmitte": 6.33
    },
    "y": {
-    "summe_laenge_m": 42.8,
-    "summe_t_l_m2": 9.86,
-    "steifigkeitsmitte": 14.33
+    "summe_laenge_m": 45.3,
+    "summe_t_l_m2": 10.36,
+    "steifigkeitsmitte": 13.6
    },
    "masse_mitte": [
     13.0,
     7.6
    ],
-   "ex_m": 1.33,
-   "ey_m": -1.28
+   "ex_m": 0.6,
+   "ey_m": -1.27
   }
  },
  "horizontal": {
@@ -9775,21 +9829,21 @@
   "W_geschosse": {
    "EG": 4904,
    "OG1": 4840,
-   "PH": 4037
+   "PH": 4056
   },
-  "W_ges_kN": 13781,
-  "Fb_kN": 2985,
+  "W_ges_kN": 13800,
+  "Fb_kN": 2989,
   "F_geschoss": {
-   "EG": 531,
-   "OG1": 1084,
-   "PH": 1371
+   "EG": 530,
+   "OG1": 1083,
+   "PH": 1376
   },
-  "M_EQ_kNm": 20516,
-  "N_stab_kN": 18391,
+  "M_EQ_kNm": 20559,
+  "N_stab_kN": 18416,
   "e_EQ_m": 1.12,
   "kern_B_6": 2.17,
   "tau_EQ_x": 0.267,
-  "tau_EQ_y": 0.204,
+  "tau_EQ_y": 0.205,
   "tau_wind_x": 0.022,
   "tau_wind_y": 0.009,
   "f_ctd": 1.33,
@@ -9815,7 +9869,7 @@
    "prio": "K",
    "bezug": "PH Küche/Arbeiten",
    "frage": "Tragende Wand x = 5,5 beginnt im PH erst bei y = 9 (OG1/EG: ab y = 7,8). Lücke in der Auflagerlinie über der Küche: deckengleicher Unterzug oder Wand verlängern (Planänderung)?",
-   "basis": "Lücke 2,5 m: M_Ed 69,0 kNm, V_Ed 95,1 kN > V_Rd,c 82,2 kN"
+   "basis": "Lücke n. a."
   },
   {
    "nr": 4,
@@ -9843,7 +9897,7 @@
    "prio": "K",
    "bezug": "Aussteifung/Erdbeben",
    "frage": "Erdbebenzone, Baugrundklasse, Verhaltensbeiwert und Duktilitätsklasse für St. Veit a. d. Glan? Reicht die Aussteifung durch Wandscheiben/Kern (Wände überwiegend unbewehrt gerechnet) und ist die Torsion im PH (Steifigkeitsmitte versetzt) zu berücksichtigen?",
-   "basis": "Platzhalter agR 1,0 m/s²: F_b ≈ 2985 kN (Wind nur 250 kN); PH e_x 1,33 m, e_y -1,28 m; τ_EQ 0,27 N/mm²"
+   "basis": "Platzhalter agR 1,0 m/s²: F_b ≈ 2989 kN (Wind nur 250 kN); PH e_x 0,6 m, e_y -1,27 m; τ_EQ 0,27 N/mm²"
   },
   {
    "nr": 8,
@@ -9857,7 +9911,7 @@
    "prio": "W",
    "bezug": "Türen in tragenden Wänden",
    "frage": "Sturz über Türen = Wand über Öffnung (0,52 m) + Decke; Öffnung 2,4 m im PH (T-PH-06, Wand y = 6,5, x 3,0–5,4) mit Sturz 20/80 cm und Bügel ok? Pfeiler 0,15–0,30 m neben Lifttüren/Wohnungstüren (Wandecken) konstruktiv?",
-   "basis": "29 Türöffnungen in tragenden Wänden, alle ≤ 0,7 cm²/Sturz außer T-PH-06 (2,1 cm², V_Ed 89,7 kN > 53,7 kN)"
+   "basis": "29 Türöffnungen in tragenden Wänden, alle ≤ 0,7 cm²/Sturz außer T-PH-06 (1,6 cm², V_Ed 76,9 kN > 53,7 kN)"
   },
   {
    "nr": 10,
@@ -9892,7 +9946,7 @@
    "prio": "W",
    "bezug": "Bodenplatte",
    "frage": "Plattendicke 40 cm bei 5,5 m Wandabstand: Schub an den Wandlinien, Bettungsmodul, Fugenplan WU-Konzept, Rissbreitenbegrenzung.",
-   "basis": "p_net 59,5 kN/m², M_Ed 150 kNm/m, As 10,6 cm²/m, V_Ed 164 kN/m vs V_Rd,c 153 kN/m"
+   "basis": "p_net 59,6 kN/m², M_Ed 150 kNm/m, As 10,6 cm²/m, V_Ed 164 kN/m vs V_Rd,c 153 kN/m"
   },
   {
    "nr": 15,

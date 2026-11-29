@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Aufbauten v2 (Höhensystem entwurf_final/HOEHEN.md): rechnet U-Werte nach EN ISO 6946 neu,
+"""Aufbauten v3 (Höhensystem entwurf_final/HOEHEN.md, Korrekturrunde v3: geneigte Terrassen-Rohdecke, geneigte Balkon-Kragplatte): rechnet U-Werte nach EN ISO 6946 neu,
 schreibt aufbauten.json, archicad_aufbauten.json, die Schichtdiagramme (SVG) und gleicht die Tabellen in
-aufbauten.md ab. PNG: render_png.js (Playwright). Der Lauf ist idempotent (v2-Änderungen werden per ID gesetzt).
+aufbauten.md ab. PNG: render_png.js (Playwright). Der Lauf ist idempotent (Änderungen werden per ID gesetzt).
 Alle Werte ANNAHME ([A]) bzw. Vorentwurf, zu prüfen."""
 import json, re, html, os
 from decimal import Decimal, ROUND_HALF_UP
@@ -37,44 +37,50 @@ A['BP']['hoehen'] = {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': -0.16,
 A['FD']['hoehen'] = {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 9.10, 'hinweis': 'OKRD Dach +9,10; Dachaufbau 0,348; OK Substrat +9,448; OK Attika +9,948 (H 0,50 über Substrat)'}
 
 TD = {
-    'id': 'TD', 'name': 'Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR)',
+    'id': 'TD', 'name': 'Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR, Rohdecke 2 % geneigt)',
     'richtung': 'außen (oben) -> innen (unten)', 'rsi': 0.10, 'rse': 0.04,
     'schichten': [
-        L(1, 'Feinsteinzeugplatte', 20, 1.3, 'belag', rho=2300),
-        L(2, 'Stelzlager niedrig, höhenverstellbar (Luft)', 20, None, 'luft', False, 'Höhe 20 mm an der Tür'),
+        L(1, 'Feinsteinzeugplatte, eben', 20, 1.3, 'belag', rho=2300),
+        L(2, 'Stelzlager höhenverstellbar (Luft)', 20, None, 'luft', False, 'Höhe 20 mm an der Tür, 64 mm am Südrand (Belag eben)', dicke_rand_mm=64.0),
         L(3, 'Schutz-/Drainagematte', 5, None, 'drain', False, 'nicht angerechnet'),
         L(4, 'Abdichtung Bitumen 2-lagig', 8, 0.17, 'abd', rho=1200),
-        L(5, 'Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel)', 132, 0.022, 'daemm',
-          anm='[A] Herstellerwert zu prüfen; 110 mm an der Tür (Rinne, tiefste Stelle), 154 mm am Südrand; Mittel 132 mm',
-          rho=32, dicke_hoehe_mm=110.0, dicke_min_mm=110.0, dicke_max_mm=154.0),
+        L(5, 'Dämmung PIR λ 0,022 [A], konstant 110 mm (parallel zur geneigten Rohdecke)', 110, 0.022, 'daemm',
+          anm='[A] Herstellerwert zu prüfen; Dicke überall 110 mm', rho=32),
         L(6, 'Dampfsperre Bitumen', 5, 0.17, 'abd', rho=1200),
-        L(7, 'Stahlbeton', 280, 2.5, 'beton', rho=2400),
+        L(7, 'Stahlbeton-Rohdecke, 2 % geneigt, Dicke konstant', 280, 2.5, 'beton', rho=2400, anm='OK 6,000 an der Tür, 5,956 am Südrand'),
         L(8, 'Spachtel/Deckenputz', 10, 0.7, 'putz', rho=1400)],
     'oib_rl6': {'u_max': 0.2, 'bauteil': 'Decke gegen Außenluft (Terrasse)', 'eingehalten': True, 'status': 'nicht verifiziert'},
-    'archicad_hinweis': 'Bauteilprofil an der Tür (PIR 110 mm); Dämmung variiert 110 bis 154 mm (Gefälle 2 % zur Rinne), Belag mit Gefälle',
-    'hoehen': {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 6.00, 'okff_m': 6.20,
-               'aufbau_ueber_rohdecke_tuer_m': 0.168, 'belag_ok_tuer_m': 6.168, 'belag_unter_okff_cm': 3.2,
-               'belag_ok_suedrand_m': 6.212, 'lichte_hoehe_darunter_m': 2.61,
-               'hinweis': 'Belag folgt dem Gefälle (2 % zur Rinne an der Tür): Tür 6,168, Südrand 6,212 (Stelzlager konstant 20 mm). '
-                          'Ein ebener Belag bei Gefälle in der Dämmung bräuchte 20 bis 64 mm Stelzlager: Aufbau 21,2 cm, Belag +1,2 cm über OKFF (siehe aufbauten.md).'},
+    'archicad_hinweis': 'Verbund auf geneigter Rohdecke (2 % nach Süd, Plattendicke 280 konstant); Schichten parallel zur Rohdecke; Belag eben auf Stelzlagern 20 bis 64 mm',
+    'hoehen': {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 6.00, 'z_ok_tragschicht_rand_m': 5.956, 'okff_m': 6.20,
+               'gefaelle_prozent': 2.0, 'gefaelle_mm': 44, 'rohdecke_geneigt': True,
+               'rohdecke_ok_tuer_m': 6.000, 'rohdecke_ok_suedrand_m': 5.956, 'rohdecke_uk_tuer_m': 5.720, 'rohdecke_uk_suedrand_m': 5.676,
+               'aufbau_ueber_rohdecke_tuer_mm': 168, 'aufbau_ueber_rohdecke_suedrand_mm': 212,
+               'stelzlager_mm': [20, 64], 'belag_eben': True,
+               'belag_ok_m': 6.168, 'belag_unter_okff_cm': 3.2,
+               'lichte_hoehe_darunter_tuer_m': 2.61, 'lichte_hoehe_darunter_suedrand_m': 2.566,
+               'hinweis': 'Rohdecke 28 cm mit 2 % Gefälle nach Süden (OK 6,000 → 5,956, UK 5,720 → 5,676), PIR 110 mm konstant, Belag eben OK 6,168 auf Stelzlagern 20 → 64 mm. '
+                          'Aufbau über Rohdecke 168 mm (Tür) bzw. 212 mm (Südrand). Lichte Höhe OG1 darunter 2,61 m (Tür) bzw. 2,566 m (Südrand, ≥ 2,55).'},
 }
 BA = {
-    'id': 'BA', 'name': 'Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])',
+    'id': 'BA', 'name': 'Balkon OG1 (Kragplatte 20 cm, 2 % geneigt, Isokorb K [A])',
     'richtung': 'außen (oben) -> unten (Kragplatte, kalt/unbeheizt)', 'rsi': 0.0, 'rse': 0.0, 'u_nicht_erforderlich': True,
     'schichten': [
-        L(1, 'Feinsteinzeugplatte', 20, 1.3, 'belag', rho=2300),
-        L(2, 'Stelzlager höhenverstellbar (Luft, Gefälleausgleich)', 130, None, 'luft', False, 'ca. 13 cm laut HOEHEN.md'),
-        L(3, 'Abdichtung (Bitumen/Flüssigkunststoff)', 8, 0.17, 'abd', anm='[A] Aufteilung Abdichtung/Gefälle 8 + 12 mm Annahme'),
-        L(4, 'Gefälleschicht (Gefällemörtel) 2 %', 12, 1.4, 'estrich', anm='[A] 2 % über 2,2 m = 44 mm: Gefälle in Kragplatte oder Stelzhöhe, zu klären'),
-        L(5, 'Stahlbeton-Kragplatte 20 cm (Isokorb K [A])', 200, 2.5, 'beton', rho=2400)],
+        L(1, 'Feinsteinzeugplatte, eben', 20, 1.3, 'belag', rho=2300),
+        L(2, 'Stelzlager höhenverstellbar (Luft, gleicht das Gefälle der Kragplatte aus)', 130, None, 'luft', False, 'Höhe 130 mm am Anschluss, 174 mm am freien Rand [A]', dicke_rand_mm=174.0),
+        L(3, 'Abdichtung/Schutzlage (Bitumen/Flüssigkunststoff)', 20, 0.17, 'abd', anm='[A] Abdichtung + Schutzlage zusammen 20 mm, parallel zur Kragplatte'),
+        L(4, 'Stahlbeton-Kragplatte 20 cm, 2 % geneigt (Isokorb K [A])', 200, 2.5, 'beton', rho=2400, anm='OK 2,900 am Anschluss, 2,856 am freien Rand')],
     'oib_rl6': None,
-    'archicad_hinweis': 'Auskragende Platte, thermisch getrennt (Isokorb K [A], Dämmkörper ca. 80 mm, Herstellerwert zu prüfen); U-Wert nicht erforderlich',
+    'archicad_hinweis': 'Auskragende Platte, 2 % nach außen geneigt (Plattendicke 200 konstant), thermisch getrennt (Isokorb K [A], Dämmkörper ca. 80 mm, Herstellerwert zu prüfen); U-Wert nicht erforderlich',
     'anschluss': {'isokorb': 'Typ K (Annahme), Dämmkörper ca. 80 mm, in der Dämmebene (Herstellerangaben zu prüfen)',
                   'psi_annahme_w_mk': 0.15, 'psi_status': 'Annahme [A], Herstellerwert/Energieausweis',
                   'detail': 'siehe DETAILS.md, Detail Balkon-Isokorb (detail_balkon.svg)'},
-    'hoehen': {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 2.90, 'okff_m': 3.10, 'uk_tragschicht_m': 2.70,
-               'belag_ok_m': 3.07, 'belag_unter_okff_cm': 3.0, 'gelaender_ok_m': 4.07,
-               'hinweis': 'Kragplatte OK = OKRD OG1 +2,90, UK +2,70; Belagaufbau 0,17 m; Belag-OK +3,07 (3 cm unter OKFF OG1); 2 Balkone je 2,2 x 11 m'},
+    'hoehen': {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 2.90, 'z_ok_tragschicht_rand_m': 2.856, 'okff_m': 3.10,
+               'uk_tragschicht_m': 2.70, 'uk_tragschicht_rand_m': 2.656,
+               'gefaelle_prozent': 2.0, 'gefaelle_mm': 44, 'kragplatte_geneigt': True,
+               'belag_eben': True, 'belag_ok_m': 3.07, 'belag_unter_okff_cm': 3.0, 'gelaender_ok_m': 4.07,
+               'aufbau_anschluss_mm': 170, 'aufbau_rand_mm': 214,
+               'hinweis': 'Kragplatte 20 cm konstant, 2 % (44 mm) nach außen geneigt: OK +2,900 → +2,856, UK +2,700 → +2,656; Belag eben OK +3,07 (3 cm unter OKFF OG1); '
+                          'Aufbau 170 mm (Belag 20 + Stelzlager 130 + Abdichtung/Schutz 20) am Anschluss bis 214 mm (Stelzlager 174) am Rand; 2 Balkone je 2,2 x 11 m'},
 }
 d['aufbauten'] = [a for a in d['aufbauten'] if a['id'] not in ('TD', 'BA')]
 d['aufbauten'].insert([a['id'] for a in d['aufbauten']].index('BP'), TD)   # Reihenfolge ... FD, TD, BP
@@ -82,21 +88,23 @@ d['aufbauten'].append(BA)
 A = {a['id']: a for a in d['aufbauten']}
 
 ARCH = {'AW': 'AW 38 STB-WDVS', 'WTW': 'WTW 34 STB-VS', 'STW': 'STW 37 STB-MW', 'GD': 'GD 49 STB-FBH',
-        'FD': 'FD 64 STB-Gruendach', 'TD': 'TD 46 STB-Terrasse', 'BP': 'BP 80 WU-XPS', 'BA': 'BA 37 STB-Kragplatte'}
+        'FD': 'FD 64 STB-Gruendach', 'TD': 'TD 46 STB-Terrasse', 'BP': 'BP 100 FBH-WU-XPS', 'BA': 'BA 37 STB-Kragplatte'}
 ROHBAU = {'AW': 'Rohbau 20 cm STB (Wandtyp AW 38)', 'WTW': 'Rohbau 25 cm STB (Wandtyp WTW/KW 25)',
           'STW': 'Rohbau 25 cm STB (Wandtyp WTW/KW 25)', 'GD': 'Rohdecke 28 cm STB (Wandtyp GD 28)',
-          'FD': 'Rohdecke 28 cm STB', 'TD': 'Rohdecke 28 cm STB', 'BP': 'Bodenplatte 40 cm WU-STB (Wandtyp BP 40)',
-          'BA': 'Kragplatte 20 cm STB'}
+          'FD': 'Rohdecke 28 cm STB', 'TD': 'Rohdecke 28 cm STB (2 % geneigt)', 'BP': 'Bodenplatte 40 cm WU-STB (Wandtyp BP 40)',
+          'BA': 'Kragplatte 20 cm STB (2 % geneigt)'}
 
 def fmt(x, n=1):
     return f"{x:.{n}f}".replace('.', ',')
 def r2(x): return float(Decimal(x).quantize(Decimal('0.01'), ROUND_HALF_UP))
-def dh(s): return s.get('dicke_hoehe_mm', s['dicke_mm'])   # Dicke für Höhen/Gesamtdicke (TD: Tür-Dämmdicke)
+def dh(s): return s['dicke_mm']   # Dicke für Höhen/Gesamtdicke (variable Schichten: Wert an Tür/Anschluss, Rand in dicke_rand_mm)
 
 # --- Rechnung (EN ISO 6946: R_T = Rsi + Σ d/λ + Rse) -------------------------------------------
 for a in d['aufbauten']:
     a['archicad_name'] = ARCH[a['id']]
-    a['gesamtdicke_mm'] = round(sum(dh(s) for s in a['schichten'] if s['kategorie'] not in ('folie', 'erde')), 1)
+    a['gesamtdicke_mm'] = round(sum(dh(s) for s in a['schichten'] if s['kategorie'] != 'folie'), 1)   # v3: Kies (erde) zählt mit, BP = 1000 mm
+    if any('dicke_rand_mm' in s for s in a['schichten']):
+        a['gesamtdicke_rand_mm'] = round(sum(s.get('dicke_rand_mm', dh(s)) for s in a['schichten'] if s['kategorie'] != 'folie'), 1)
     if a.get('u_nicht_erforderlich'):
         for k in ('R_schichten', 'R_T', 'U', 'U_2stellig'):
             a.pop(k, None)
@@ -110,34 +118,29 @@ for a in d['aufbauten']:
     if a['id'] == 'BP':
         a['erdreichwirkung'] = 'nicht berücksichtigt (Rse = 0, Bauteil-U-Wert ohne Erdreich; Nachweis nach EN ISO 13370 zu prüfen)'
 
-def u_of(a, dpir_mm=None, lam_pir=None):
+def u_of(a, lam_pir=None):
     R = 0.0
     for s in a['schichten']:
         if not s['in_u_wert_enthalten']: continue
-        dd, ll = s['dicke_mm'], s['lambda_']
-        if s['kategorie'] == 'daemm' and 'dicke_min_mm' in s:
-            dd = dpir_mm if dpir_mm is not None else dd
-            ll = lam_pir if lam_pir is not None else ll
-        R += dd / 1000 / ll
+        ll = lam_pir if (lam_pir is not None and s['kategorie'] == 'daemm') else s['lambda_']
+        R += s['dicke_mm'] / 1000 / ll
     return 1 / (a['rsi'] + R + a['rse'])
 
-# TD: Sonderwerte (dünnste Stelle, λ-Empfindlichkeit, Flächenmittel über das Gefälle)
+# TD: PIR konstant 110 mm -> U überall gleich; Empfindlichkeit gegen λ
 td = A['TD']
-pir = [s for s in td['schichten'] if 'dicke_min_mm' in s][0]
-n = 2000
-umean = sum(u_of(td, pir['dicke_min_mm'] + (pir['dicke_max_mm'] - pir['dicke_min_mm']) * (i + .5) / n) for i in range(n)) / n
+r_ohne_pir = sum(s['dicke_mm'] / 1000 / s['lambda_'] for s in td['schichten'] if s['in_u_wert_enthalten'] and s['kategorie'] != 'daemm')
+pir = [s for s in td['schichten'] if s['kategorie'] == 'daemm'][0]
 td['U_varianten'] = {
-    'mittlere_dicke_132mm': round(u_of(td), 3),
-    'flaechenmittel_ueber_gefaelle': round(umean, 3),
-    'duennste_stelle_110mm_lambda_0022': round(u_of(td, 110), 3),
-    'duennste_stelle_110mm_lambda_0023': round(u_of(td, 110, 0.023), 3),
-    'duennste_stelle_110mm_lambda_0025': round(u_of(td, 110, 0.025), 3),
-    'dicke_fuer_u_020_bei_lambda_0022_mm': round(((1 / 0.20) - td['rsi'] - td['rse'] - sum(s['dicke_mm'] / 1000 / s['lambda_'] for s in td['schichten'] if s['in_u_wert_enthalten'] and 'dicke_min_mm' not in s)) * 0.022 * 1000, 1),
+    'pir_110mm_lambda_0022': round(u_of(td), 3),
+    'pir_110mm_lambda_0023': round(u_of(td, 0.023), 3),
+    'pir_110mm_lambda_0025': round(u_of(td, 0.025), 3),
+    'dicke_fuer_u_020_bei_lambda_0022_mm': round(((1 / 0.20) - td['rsi'] - td['rse'] - r_ohne_pir) * 0.022 * 1000, 1),
+    'lambda_grenze_u_020_bei_110mm': round(0.110 / ((1 / 0.20) - td['rsi'] - td['rse'] - r_ohne_pir), 4),
     'u_grenze': 0.20,
-    'hinweis': 'EN ISO 6946, nur Schichten mit λ; Korrekturen nach Anhang F (Befestiger) und Alterung PIR nicht berücksichtigt; λ 0,022 [A] Herstellerwert.'}
-td['U_duennste_stelle'] = td['U_varianten']['duennste_stelle_110mm_lambda_0022']
-td['zusatz'] = (f"U dünnste Stelle (PIR 110 mm an der Tür) = {fmt(td['U_duennste_stelle'],3)}; mit λ 0,023 = "
-                f"{fmt(td['U_varianten']['duennste_stelle_110mm_lambda_0023'],3)}; Mittel (132 mm) = {fmt(td['U'],3)}  |  alle ≤ 0,20")
+    'hinweis': 'EN ISO 6946, nur Schichten mit λ; PIR 110 mm konstant, daher U überall gleich (v2: Dämmung 110 bis 154 mm, Mittel 0,157). Korrekturen nach Anhang F (Befestiger) und Alterung PIR nicht berücksichtigt; λ 0,022 [A] Herstellerwert.'}
+td['zusatz'] = (f"U überall {fmt(td['U'],3)} (PIR 110 mm konstant; λ 0,023: {fmt(td['U_varianten']['pir_110mm_lambda_0023'],3)}) | Rohdecke 2 % geneigt "
+                f"(OK 6,000 → 5,956), Belag eben 6,168 | Stelzlager 20 bis 64 mm")
+A['BA']['zusatz'] = 'Kragplatte 20 cm, 2 % (44 mm) geneigt: OK 2,900 → 2,856 | Belag eben OK 3,07 | Aufbau 170 (Anschluss) bis 214 mm (Rand)'
 
 # Höhen je Schicht (Oberkante), vom Tragschicht-Niveau ausgehend
 for a in d['aufbauten']:

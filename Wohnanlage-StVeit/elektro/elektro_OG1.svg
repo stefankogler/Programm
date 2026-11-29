@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1128" height="1152" viewBox="0 0 1128 1152" font-family="Arial, Helvetica, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="70" y="32" font-size="22" font-weight="bold">Elektro-Grundplanung 1. Obergeschoss – ENTWURF (M ≈ 1:100)</text>
-<text x="70" y="54" font-size="12.5" fill="#333">Regelbasiert aus raumliste.json v2 (gen_elektro.py): 255 Symbole · Positionen indikativ, vom Elektroplaner zu prüfen · Normbezug (ÖVE/ÖNORM E 8015-1, E 8001) zu prüfen</text>
+<text x="70" y="54" font-size="12.5" fill="#333">Regelbasiert aus raumliste.json v3 (gen_elektro.py): 255 Symbole · Positionen indikativ, vom Elektroplaner zu prüfen · Normbezug (ÖVE/ÖNORM E 8015-1, E 8001) zu prüfen</text>
 <text x="70" y="73" font-size="11" fill="#555">Wandsymbole: Schalter an Türklinkenseite, Steckdosen an freien Wandabschnitten (nicht im Türschwenkbereich/vor Fenster/Möbel); Decke in Raummitte.</text>
 <rect x="70.0" y="624.0" width="418.0" height="83.6" fill="#e2f0d9" stroke="#7a7" stroke-dasharray="6 4"/>
 <text x="279.0" y="685.8" text-anchor="middle" font-size="10.5" fill="#375">Balkon (auskragend) (Whg 3)</text>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Elektro-Grundplanung (ENTWURF, vom Elektroplaner zu prüfen) - v2.
+"""Elektro-Grundplanung (ENTWURF, vom Elektroplaner zu prüfen) - v3 (Planungsstand raumliste v3).
 
 Liest ausschliesslich ../entwurf_final/raumliste.json (Raeume, Türen, Fenster, Möbel, Hoehen,
 Nebengebäude) und ../lageplan/lageplan.json und platziert Symbole regelbasiert.
@@ -20,6 +20,8 @@ WSIDE = {'Nord': 'N', 'Süd': 'S', 'Ost': 'E', 'West': 'W'}
 FLOORS = ['EG', 'OG1', 'PH']
 BW, BD, PHS = 26.0, 13.0, 2.2
 OFFX, OFFY = LPJ['nebengebaeude']['haus']['lokal_offset']
+# v3: Belag-OK der Außenzonen (Bezug OKFF EG = 0), für absolute Montagehöhen der Außensymbole (Außenmontage = Höhe über Belag)
+BELAG_OK = {'B-EG-1': -0.20, 'B-EG-2': -0.20, 'B-OG1-1': 3.07, 'B-OG1-2': 3.07, 'B-PH-01': 6.168, 'A-HT': -0.02, 'A-GT': -0.02, 'A-MT': -0.02}
 fm = lambda v, d=1: f'{v:.{d}f}'.replace('.', ',')
 
 # ------------------------------------------------------------------ Symbolkatalog
@@ -101,7 +103,7 @@ def build_floor(fl):
         x0, y0, x1, y1 = R.rect
         R.t = {'S': wall_t('h', y0, x0, x1), 'N': wall_t('h', y1, x0, x1), 'W': wall_t('v', x0, y0, y1), 'E': wall_t('v', x1, y0, y1)}
         R.ri = (x0 + R.t['W'] / 2, y0 + R.t['S'] / 2, x1 - R.t['E'] / 2, y1 - R.t['N'] / 2)
-        R.furn = []; R.doors = []; R.wins = []
+        R.furn = []; R.doors = []; R.wins = []; R.passages = []; R.inner = []
         R.cx, R.cy = (R.ri[0] + R.ri[2]) / 2, (R.ri[1] + R.ri[3]) / 2
         R.role = None
         rooms[R.id] = R
@@ -115,6 +117,10 @@ def build_floor(fl):
         lo, hi = mid - w / 2, mid + w / 2
         auf = t['aufschlag']
         hinge_lo = ('kleiner' in auf['angel']) if auf else None
+        if len(set(t['verbindung'])) == 1:
+            # v3: Durchgang innerhalb eines Raumes (Wandscheibe PH x=5,5): kein Türsymbol, Durchgang wird als Lücke der Innenwand geführt
+            rooms[t['verbindung'][0]].passages.append(dict(id=t['id'], orient=orient, c=c, lo=lo, hi=hi))
+            continue
         for rid in t['verbindung']:
             if rid == 'AUSSEN': continue
             R = rooms[rid]; x0, y0, x1, y1 = R.rect; side = None
@@ -133,6 +139,23 @@ def build_floor(fl):
             else:
                 d['hinge'] = lo; d['latch'] = hi
             R.doors.append(d)
+    # v3: Innenwände, die im Rauminneren enden (Wandscheibe), als Hindernis (Lücken = Durchgänge)
+    for R in rooms.values():
+        x0, y0, x1, y1 = R.rect
+        for w in walls:
+            (a, b), (c_, d_) = w['linienzug']; th = w['dicke_cm'] / 100
+            if abs(a - c_) < EPS and x0 + 0.05 < a < x1 - 0.05:
+                lo, hi = sorted((b, d_)); lo, hi = max(lo, y0), min(hi, y1)
+                if hi - lo < 0.3 or (lo <= y0 + EPS and hi >= y1 - EPS): continue
+                segs = [(lo, hi)]
+                for p in R.passages:
+                    if p['orient'] == 'v' and abs(p['c'] - a) < EPS:
+                        segs = [q for s0, s1 in segs for q in ((s0, min(s1, p['lo'])), (max(s0, p['hi']), s1)) if q[1] - q[0] > 0.02]
+                for s0, s1 in segs: R.inner.append((a - th / 2, s0, a + th / 2, s1))
+            elif abs(b - d_) < EPS and y0 + 0.05 < b < y1 - 0.05:
+                lo, hi = sorted((a, c_)); lo, hi = max(lo, x0), min(hi, x1)
+                if hi - lo < 0.3 or (lo <= x0 + EPS and hi >= x1 - EPS): continue
+                R.inner.append((lo, b - th / 2, hi, b + th / 2))
     for R in rooms.values():
         if R.id.startswith('K:') and R.nutz == 'Stiegenhaus':
             R.furn.append(dict(art='Treppe', rect=(11.15, 9.4, 13.55, R.rect[3])))
@@ -172,6 +195,8 @@ class Plan:
             if sector(d, pos, 0.12) or sector(d, face, 0.12): return True
         for w in R.wins:
             if w['side'] == side and w['lo'] - mw <= s <= w['hi'] + mw: return True
+        for ir in R.inner:
+            if in_rect(pos, ir, 0.17) or in_rect(face, ir, 0.17): return True
         for f in R.furn:
             if f['art'] in allow: continue
             fx0, fy0, fx1, fy1 = f['rect']
@@ -272,6 +297,7 @@ class Plan:
                 P = (wish[0] + ix * 0.1, wish[1] + iy * 0.1)
                 if not (x0 + mg <= P[0] <= x1 - mg and y0 + mg <= P[1] <= y1 - mg): continue
                 if any(sector(d, P, sw) for d in R.doors): continue
+                if any(in_rect(P, ir, 0.30) for ir in R.inner): continue
                 if any(math.hypot(P[0] - q['x'], P[1] - q['y']) < sep for q in others): continue
                 if any(math.hypot(P[0] - q['x'], P[1] - q['y']) < 0.38 for q in allq): continue
                 dd = math.hypot(P[0] - wish[0], P[1] - wish[1])
@@ -418,7 +444,9 @@ def eq_rooms(P):
                 for _ in range(nd): P.place(R, 'D', pref=c, maxd=4.0, r=0.14)
                 for _ in range(ntv): P.place(R, 'TV', pref=c, maxd=4.0, r=0.14)
             else:
-                for _ in range(2): P.place(R, 'SK', pref=rect_center(kit[0]['rect']), side=None, allow=('Küche',), maxd=3.0, r=0.16, note='Küchenzeile', h=1.10)
+                # v3: Esstisch West (PH Küche/Essen) -> Steckdosen am Esstisch statt zusätzlicher Arbeitsplattendosen an freien Wänden
+                for f in ess[:1]: P.place(R, 'ST', pref=rect_center(f['rect']), maxd=3.5, note='Esstisch')
+                P.spread(R, 'ST', 1)
             P.place(R, 'RT', pref=door_pt(entry_doors(P, R)[0]) if entry_doors(P, R) else (R.cx, R.cy), maxd=3.0, r=0.14, mw=0.05)
         elif r in ('Schlafzimmer', 'Kinderzimmer', 'Gastzimmer'):
             lights(P, R, max(1, round(A / 14)))
@@ -610,7 +638,7 @@ def mk_room(P, rid, name, rect, role_, t=0.25):
     R = Room(); R.fl = 'LP'; R.id = rid; R.name = name; R.whg = 'Allgemein'; R.typ = 'Nebengebäude'; R.nutz = role_
     R.rect = tuple(rect); x0, y0, x1, y1 = rect; R.A = (x1 - x0) * (y1 - y0)
     R.t = {k: t for k in 'SNWE'}; R.ri = (x0 + t / 2, y0 + t / 2, x1 - t / 2, y1 - t / 2)
-    R.furn = []; R.doors = []; R.wins = []; R.cx, R.cy = (R.ri[0] + R.ri[2]) / 2, (R.ri[1] + R.ri[3]) / 2; R.role = role_
+    R.furn = []; R.doors = []; R.wins = []; R.passages = []; R.inner = []; R.cx, R.cy = (R.ri[0] + R.ri[2]) / 2, (R.ri[1] + R.ri[3]) / 2; R.role = role_
     P.rooms[rid] = R
     return R
 
@@ -649,6 +677,8 @@ def build_site():
     def ext(id_, name, rect, kind='außen'): P.ext.append(dict(id=id_, name=name, rect=tuple(rect), whg='Allgemein', kind=kind, wins=[])); return id_
     ext('A-GT', 'Garagentor-Vorzone', (ga[0], ga[3] + 0.125, ga[2], ga[3] + 1.6))
     for d in G.doors: P.add('LA', 'A-GT', d['mid'], ga[3] + 0.125 + 0.15, r=0.17, note='über ' + d['id'], h=2.4)
+    ext('A-MT', 'Zugang Müll-/Fahrradraum (FW-4)', (39.4, 5.6, 41.4, 7.9))
+    P.add('LA', 'A-MT', 41.4 - 0.125 - 0.15, 7.45, r=0.17, note='Zugangsbeleuchtung neben T-MR (Belag -0,02, Rinne vor Tür)', h=2.4)
     cp = NB['carport']['rect']; ext('A-CP', 'Carport (4 Stellplätze)', cp)
     ext('A-VP', 'Offene Stellplätze V1-V6', (45.0, 24.0, 50.0, 39.0))
     ext('A-AUSSEN', 'Außenanlage (Grundstueck)', GR_RECT)
@@ -685,6 +715,8 @@ def verify(P):
         if S['raum'] in P.rooms:
             R = P.rooms[S['raum']]
             if not in_rect(pt, R.ri, 0.001): viol.append((S['id'], 'außerhalb Raum ' + R.id))
+            for ir in R.inner:
+                if in_rect(pt, ir, 0.03): viol.append((S['id'], 'in Innenwand (Wandscheibe)'))
             if not ex:
                 for d in R.doors:
                     if sector(d, pt, 0.05): viol.append((S['id'], 'Türschwenkbereich ' + d['id']))
@@ -855,7 +887,7 @@ def svg_floor(P):
     H = int(plan_bottom + 60 + rows * 21 + 70)
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, Helvetica, sans-serif">', '<rect width="100%" height="100%" fill="#fff"/>']
     o.append(f'<text x="{MX}" y="32" font-size="22" font-weight="bold">Elektro-Grundplanung {titel} – ENTWURF (M ≈ 1:100)</text>')
-    o.append(f'<text x="{MX}" y="54" font-size="12.5" fill="#333">Regelbasiert aus raumliste.json v2 (gen_elektro.py): {len(P.syms)} Symbole · Positionen indikativ, vom Elektroplaner zu prüfen · Normbezug (ÖVE/ÖNORM E 8015-1, E 8001) zu prüfen</text>')
+    o.append(f'<text x="{MX}" y="54" font-size="12.5" fill="#333">Regelbasiert aus raumliste.json {RL['meta']['version']} (gen_elektro.py): {len(P.syms)} Symbole · Positionen indikativ, vom Elektroplaner zu prüfen · Normbezug (ÖVE/ÖNORM E 8015-1, E 8001) zu prüfen</text>')
     o.append(f'<text x="{MX}" y="73" font-size="11" fill="#555">Wandsymbole: Schalter an Türklinkenseite, Steckdosen an freien Wandabschnitten (nicht im Türschwenkbereich/vor Fenster/Möbel); Decke in Raummitte.</text>')
     # Terrassen
     for T in G['balkone_terrassen']:
@@ -902,6 +934,15 @@ def svg_floor(P):
         o.append(f'<text x="{X(13.0):.1f}" y="{Y(3.1)+0:.1f}" text-anchor="middle" font-size="9" fill="#b88700" stroke="#fff" stroke-width="2.5" paint-order="stroke">DC-Trasse Dach → Schacht</text>')
     # Symbole: zuerst Boxen/Boden, dann Rest
     for S in sorted(P.syms, key=lambda s: 0 if K[s['kind']]['shape'] in ('box', 'floor', 'floorR') else 1): o.append(sym_svg(S, X, Y))
+    if fl == 'EG':
+        ht = [d for R in P.rooms.values() for d in R.doors if d['art'] == 'Haustür'][0]
+        o.append(f'<line x1="{X(ht["lo"]):.1f}" x2="{X(ht["hi"]):.1f}" y1="{Y(13.19+0.5):.1f}" y2="{Y(13.19+0.5):.1f}" stroke="#4aa3df" stroke-width="3" stroke-dasharray="5 2"/>')
+        o.append(f'<text x="{X(ht["lo"])-4:.1f}" y="{Y(13.19+0.5)+3:.1f}" text-anchor="end" font-size="9" fill="#2a6fa0" stroke="#fff" stroke-width="2.5" paint-order="stroke">Rinne (kein E-Teil im Rinnenbereich)</text>')
+    if fl == 'PH':
+        sc = [R for R in P.rooms.values() if R.id == 'K:SC'][0]; a, b, c_, d_ = sc.rect
+        o.append(f'<rect x="{X(a):.1f}" y="{Y(d_):.1f}" width="{(c_-a)*S_:.1f}" height="{(d_-b)*S_:.1f}" fill="none" stroke="#c00000" stroke-width="2" stroke-dasharray="6 3"/>')
+        o.append(f'<line x1="{X((a+c_)/2):.1f}" y1="{Y(b):.1f}" x2="{X((a+c_)/2):.1f}" y2="{Y(1.75):.1f}" stroke="#c00000" stroke-width="1.2"/>')
+        o.append(f'<text x="{X((a+c_)/2):.1f}" y="{Y(1.55):.1f}" text-anchor="middle" font-size="10" font-weight="bold" fill="#c00000" stroke="#fff" stroke-width="3" paint-order="stroke">Revisionszugang Schacht PH: OFFEN (Lage/Tür nicht festgelegt)</text>')
     # Nordpfeil + Masse
     o.append(f'<g transform="translate({X(26)+22},{Y(BD)+6})"><path d="M0 28 L0 0 M0 0 l-5 9 m5 -9 l5 9" stroke="#000" fill="none" stroke-width="2"/><text x="-4" y="44" font-size="13" font-weight="bold">N</text></g>')
     ly = plan_bottom + 28
@@ -932,7 +973,7 @@ def svg_site(PL):
         return f'<text x="{X(x):.1f}" y="{Y(y):.1f}" font-size="{fs}" text-anchor="{anchor}" fill="{fill}"{" font-weight=\"bold\"" if bold else ""}{tr}>{esc(t)}</text>'
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="Arial, Helvetica, sans-serif">', '<rect width="100%" height="100%" fill="#fff"/>']
     o.append(f'<text x="{MXs}" y="32" font-size="22" font-weight="bold">Elektro-Lageplan (Garage, Carport, Außenanlage) – ENTWURF (M 1:200)</text>')
-    o.append(f'<text x="{MXs}" y="54" font-size="12.5" fill="#333">Grundlage lageplan.json v3 / raumliste.json v2. {len(P.syms)} Symbole außerhalb des Hauses (Zählung: Plan Lageplan). Positionen indikativ, vom Elektroplaner zu prüfen.</text>')
+    o.append(f'<text x="{MXs}" y="54" font-size="12.5" fill="#333">Grundlage lageplan.json v3 / raumliste.json {RL['meta']['version']}. {len(P.syms)} Symbole außerhalb des Hauses (Zählung: Plan Lageplan). Positionen indikativ, vom Elektroplaner zu prüfen.</text>')
     o.append(f'<text x="{MXs}" y="76" font-size="12.5" font-weight="bold" fill="#b00000">ANNAHMEN: Weg an der Ostgrenze (vom Auftraggeber zu bestätigen), Netzanschlusspunkt Ostgrenze y = 4 m, Trassen schematisch.</text>')
     o.append(f'<text x="{MXs}" y="96" font-size="11" fill="#555">Garage-/Müllraum-Innenausstattung siehe Detail rechts (M ≈ 1:75). Hauseinführung Süd (Bodenplatte) → Technikraum EG. E-Ladeinfrastruktur nur Leerverrohrung (12 Stellplätze).</text>')
     N = NB
@@ -947,6 +988,16 @@ def svg_site(PL):
     o.append(rect(N['carport']['rect'], fill='none', stroke='#2a7a2a', stroke_width=2, stroke_dasharray='10 3'))
     o.append(rect(N['garage']['rect'], fill='#f4d9a8', stroke='#000', stroke_width=3)); o.append(rect(N['muell_fahrradraum']['rect'], fill='#e8e0c8', stroke='#000', stroke_width=3))
     o.append(tx_(43.7, 10.2, 'Garage', 11, bold=True)); o.append(tx_(44.2, 6.4, 'Müll/Fahrrad', 9))
+    o.append(rect((41.2, 7.5, 47.2, 13.15), fill='none', stroke='#c00000', stroke_width=1.6, stroke_dasharray='6 3'))
+    o.append(tx_(44.2, 9.0, 'Gehtür/Zugang', 9, fill='#c00000', bold=True)); o.append(tx_(44.2, 8.55, 'Garage: OFFEN', 9, fill='#c00000', bold=True))
+    o.append(rect((12.2, 2.3, 19.8, 4.9), fill='none', stroke='#c00000', stroke_width=1.8, stroke_dasharray='7 4'))
+    o.append(tx_(16.0, 3.45, 'Wärmepumpen-Außeneinheit', 10, fill='#c00000', bold=True))
+    o.append(tx_(16.0, 2.95, 'Position OFFEN (Schall/Abstand)', 9, fill='#c00000'))
+    o.append(tx_(16.0, 2.5, 'kein Symbol gezählt', 9, fill='#c00000'))
+    gy = N['garage']['rect'][3] + 0.125 + 0.22
+    o.append(f'<line x1="{X(N["garage"]["rect"][0]):.1f}" x2="{X(N["garage"]["rect"][2]):.1f}" y1="{Y(gy):.1f}" y2="{Y(gy):.1f}" stroke="#4aa3df" stroke-width="3" stroke-dasharray="5 2"/>')
+    o.append(f'<line x1="{X(41.4-0.125-0.25):.1f}" x2="{X(41.4-0.125-0.25):.1f}" y1="{Y(6.2):.1f}" y2="{Y(7.2):.1f}" stroke="#4aa3df" stroke-width="3" stroke-dasharray="5 2"/>')
+    o.append(tx_(44.2, 13.9, 'Rinne vor Garagentor (v3, kein E-Teil im Rinnenbereich)', 8.5, fill='#2a6fa0'))
     o.append(rect(HAUS, fill='#f0d4b8', stroke='#000', stroke_width=3))
     o.append(tx_(25, 15.0, 'Wohnhaus 26 × 13 m', 15, bold=True))
     # PV
@@ -1009,7 +1060,8 @@ def svg_site(PL):
     o.append(f'<text x="{Xi(44.2):.1f}" y="{Yi(8.4):.1f}" text-anchor="middle" font-size="10" fill="#555">Garage 2 Stellplätze 5,6 × 5,4 m</text>')
     o.append(f'<text x="{Xi(44.2):.1f}" y="{Yi(5.85):.1f}" text-anchor="middle" font-size="10" fill="#555">Müll-/Fahrradraum 5,6 × 2,2 m</text>')
     o.append(f'<text x="{inset_x0}" y="{Yi(gy0)+20:.1f}" font-size="10" fill="#555">Wandstärke Nebengebäude 0,25 m, Tor- und Türmaße = Annahme.</text>')
-    o.append(f'<text x="{inset_x0}" y="{Yi(gy0)+34:.1f}" font-size="10" fill="#a00">Garage ohne Gehtür laut Lageplan: Zugang/Fluchtweg zu klären.</text>')
+    o.append(f'<text x="{inset_x0}" y="{Yi(gy0)+34:.1f}" font-size="10" fill="#a00">Garage ohne Gehtür laut Lageplan: Zugang/Fluchtweg OFFEN</text>')
+    o.append(f'<text x="{inset_x0}" y="{Yi(gy0)+48:.1f}" font-size="10" fill="#a00">(offener Punkt; Raumliste/Lageplan unverändert).</text>')
     o.append('</svg>')
     return '\n'.join(o), W, H
 
@@ -1034,6 +1086,8 @@ def all_syms(PL):
         for S in P.syms:
             Q = dict(S); Q['wohnung'] = whg_of(P, S); Q['raum_name'] = raum_name(P, S); Q['kw'] = K[S['kind']]['kw']
             Q['hoehe'] = S['h'] if S['h'] is not None else K[S['kind']]['h']
+            Q['ok_belag'] = BELAG_OK.get(S['raum']) if isinstance(S['h'], (int, float)) else None
+            Q['ok_okff'] = round(Q['ok_belag'] + S['h'], 3) if Q['ok_belag'] is not None else None
             out.append(Q)
     return out
 
@@ -1093,7 +1147,7 @@ def build_stats(PL, syms):
 HOEHEN_TXT = [('Deckenauslass/-melder', 'lichte Höhe 2,61 m über OKFF (EG ±0,00 / OG1 +3,10 / PH +6,20; HOEHEN.md)'),
               ('Schalter/Taster', '1,05 m über OKFF (Annahme)'), ('Steckdosen Wohnräume', '0,30 m'), ('Steckdosen Bad/Küche (Arbeitsplatte)', '1,10 m'),
               ('Gegensprechstelle, Türöffner-Taster, Raumthermostat, Verteiler-Oberkante', '1,50 m'), ('Wandauslass Spiegel / Arbeitsplatte', '1,90 m / 0,50 m'),
-              ('Außensteckdose / Außenleuchte Fassade', '0,50 m / 2,20 m über Belag'), ('Liftgrube', '−1,50 m unter OKFF EG (Annahme, Hersteller)'),
+              ('Außensteckdose / Außenleuchte Fassade', '0,50 m / 2,20 m über Belag-OK (v3: Terrasse EG −0,20, Balkon OG1 +3,07, Dachterrasse PH +6,168, Haustür/Garage/Müllraum-Zugang −0,02; Gelände an der Fassade −0,30)'), ('Liftgrube', '−1,50 m unter OKFF EG (Annahme, Hersteller)'),
               ('Hauseinführung', 'unter Bodenplatte (OKRD −0,16, Unterkante BP −0,56), Annahme')]
 
 def write_json(PL, syms, stats, comp, ver, leist):
@@ -1112,10 +1166,14 @@ def write_json(PL, syms, stats, comp, ver, leist):
     D['leistung_annahme'] = leist_dict(per, ev, syms)
     D['pruefung'] = OrderedDict(automatisch=ver, vollstaendigkeit=comp)
     D['trassen_lageplan'] = [dict(typ=t['typ'], punkte_abs=t['pts']) for t in PL['LP'].trassen] + [dict(typ='EV-Stichleitung', punkte_abs=st) for st in PL['LP'].stubs]
+    D['offene_punkte_v3'] = [
+        dict(id='OP-1', punkt='Gehtür/Zugang zur Garage', status='offen', hinweis='Raumliste/Lageplan unverändert (nur 2 Sektionaltore, keine Gehtür); Torsteuertaster/Beleuchtung/Notentriegelung/Fluchtweg nach Festlegung', plan='Lageplan (rot gestrichelt)'),
+        dict(id='OP-2', punkt='Revisionszugang Schacht PH', status='offen', hinweis='PH-Schacht (K:SC) ohne Tür in Raumliste; Zugänglichkeit SL/PVL und Wartungsleuchte hängt davon ab', plan='Plan PH (rot gestrichelt)'),
+        dict(id='OP-3', punkt='Wärmepumpen-Außeneinheit', status='offene Position', hinweis='Im Lageplan nicht verortet (Schall/Abstand, Leitungsweg zur Technik EG); rot gestrichelte Fläche ohne Symbol, nicht gezählt', plan='Lageplan (grobe Zone südlich Haus, unverbindlich)')]
     D['pv_vorbereitung'] = dict(felder_haus_lokal=[[1.0, 3.4, 10.0, 12.0], [16.0, 3.4, 25.0, 12.0]], flaeche_m2_gesamt=round(2 * 9.0 * 8.6, 1), leistung_kwp_annahme=20,
                                 hinweis='Aufständerung O/W auf Flachdach/Substrat (Annahme), Statik/Gründach/Attika/Absturzsicherung zu prüfen; DC-Leerrohre Dach → Schacht → Technik PH')
     D['symbole'] = [OrderedDict(id=s['id'], typ=s['kind'], geschoss=s['geschoss'] if s['geschoss'] != 'LP' else 'Lageplan', raum_id=s['raum'], raum=s['raum_name'], wohnung=s['wohnung'], x=s['x'], y=s['y'],
-                                wand=(dict(seite=s['wall']['side'], pos=s['wall']['s']) if s['wall'] else None), variante=s['sub'] or None, hoehe=s['hoehe'], bemerkung=s['note'] or None,
+                                wand=(dict(seite=s['wall']['side'], pos=s['wall']['s']) if s['wall'] else None), variante=s['sub'] or None, hoehe=s['hoehe'], hoehe_ueber_belag_bezug_okff_m=s['ok_okff'], bemerkung=s['note'] or None,
                                 ausnahme=s['ausnahme'] or None, leistung_kw=s['kw']) for s in syms]
     json.dump(D, open(os.path.join(HERE, 'elektro.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -1140,7 +1198,7 @@ def write_md(PL, syms, stats, comp, ver, leist):
     o = []
     o.append('# Elektro-Grundplanung – Mehrparteienhaus St. Veit an der Glan (ENTWURF)\n')
     o.append('> **Status: Entwurf, vom Elektroplaner/Elektriker zu prüfen und zu dimensionieren – nicht ausführungsreif.** Alles mit **(Annahme)** ist aus den Unterlagen nicht belegt. Normbezüge (ÖVE/ÖNORM E 8015-1, E 8001 bzw. Nachfolgenormen, OIB-Richtlinien) sind durchgehend **zu prüfen**; es werden keine Normwerte behauptet. Die Mindestausstattung in Abschnitt 3 ist eine Planungsannahme, kein Normnachweis.\n')
-    o.append('Verbindliche Quellen: `entwurf_final/raumliste.json` (v2: Räume, Türen mit Aufschlag, Fenster, Möbel, Höhen, Nebengebäude), `HOEHEN.md`, `BESCHREIBUNG.md`, Pläne EG/OG1/PH und `lageplan/lageplan.json` (Garage, Carport, Stellplätze). Außerhalb von `elektro/` wurde nichts verändert.\n')
+    o.append('Verbindliche Quellen: `entwurf_final/raumliste.json` (v3: Räume, Türen mit Aufschlag, Fenster, Möbel, Höhen, Nebengebäude), `HOEHEN.md`, `BESCHREIBUNG.md`, Pläne EG/OG1/PH und `lageplan/lageplan.json` (Garage, Carport, Stellplätze). Außerhalb von `elektro/` wurde nichts verändert. **Stand v3** (Änderungen gegenüber v2 siehe Abschnitt 10).\n')
     o.append('Dateien: `elektro_EG|OG1|PH.svg/png`, `elektro_Lageplan.svg/png`, `elektro.json` (alle Symbole mit Koordinaten, Zählung, Prüfung), `gen_elektro.py` (Generator), `render.js` (PNG via Playwright).\n')
     o.append('## 1 Methode\n')
     o.append('`gen_elektro.py` liest alle Geometrie aus `raumliste.json` / `lageplan.json` und platziert Symbole regelbasiert:\n')
@@ -1151,8 +1209,8 @@ def write_md(PL, syms, stats, comp, ver, leist):
     o.append(f'- **Automatische Prüfung** je Symbol (Abschnitt 8): innerhalb des Raumes (lichte Fläche abzüglich halber Wanddicke), nicht im Türschwenkbereich, nicht in Türlaibung, nicht vor Fenstern, nicht in/hinter Möbeln (Ausnahme: Anschlüsse, die zum Möbel gehören), Mindestabstand zu Nachbarsymbolen. Ergebnis: **{tot} Symbole geprüft, {nviol} Verstöße**.\n')
     o.append('## 2 Konzept\n')
     o.append('**Einspeisung (Annahme):** Netzanschlusspunkt an der Ostgrenze (der öffentliche Weg an der Ostgrenze ist laut Lageplan selbst eine Annahme), Erdkabel/Leerrohr entlang der Südseite zur **Hauseinführung** in der Südfassade bei x = 25 m (Kerngasse zwischen den Terrassen), durch die Bodenplatte unter Dusche/WC in den **Technikraum EG**. Netzbetreiber, Anschlusspunkt, Leistung und Zählerplatzvorgabe sind anzufragen.\n')
-    o.append('**Technikraum EG (8,0 m², Achsmaß; lichte Fläche ca. 6,6 m²):** Hausanschlusskasten, Zählerverteiler (5 Wohnungen + Allgemein + Wärmepumpe + Lift + Reserve), Hauptverteiler Allgemeinstrom, Datenverteiler/Glasfaser-Übergabe und **Wärmepumpe-Inneneinheit** (nur elektrischer Anschluss, 8 kW Annahme). Die Aufstellung ist sehr knapp (Bedienbereich vor ZV/HV ca. 0,8 m nur mit Verzicht auf weiteres Gerät): **Pufferspeicher (ca. 500 l, Annahme) ist deshalb in der Technik OG1 vorgesehen**, Wechselrichter/Speicher der PV in der Technik PH. Die Wärmepumpen-Außeneinheit bzw. Erdsonde ist im Lageplan nicht verortet (offen).\n')
-    o.append('**Steigleitung:** im Schacht (3,0 m², x 13–15, y 2,5–4,0) über alle Geschosse; je Geschoss Abzweigkasten (SL) auf der Ostwand. Von dort Kabeltrasse im Stiegenhaus/Flur zu den Wohnungsverteilern. PH-Schacht hat laut Raumliste keine Tür (Revisionsöffnung nötig, offen).\n')
+    o.append('**Technikraum EG (8,0 m², Achsmaß; lichte Fläche ca. 6,6 m²):** Hausanschlusskasten, Zählerverteiler (5 Wohnungen + Allgemein + Wärmepumpe + Lift + Reserve), Hauptverteiler Allgemeinstrom, Datenverteiler/Glasfaser-Übergabe und **Wärmepumpe-Inneneinheit** (nur elektrischer Anschluss, 8 kW Annahme). Die Aufstellung ist sehr knapp (Bedienbereich vor ZV/HV ca. 0,8 m nur mit Verzicht auf weiteres Gerät): **Pufferspeicher (ca. 500 l, Annahme) ist deshalb in der Technik OG1 vorgesehen**, Wechselrichter/Speicher der PV in der Technik PH. Die Wärmepumpen-Außeneinheit bzw. Erdsonde ist im Lageplan nicht verortet: **offene Position** (im Lageplan als rot gestrichelte Fläche ohne Symbol vermerkt, nicht mitgezählt).\n')
+    o.append('**Steigleitung:** im Schacht (3,0 m², x 13–15, y 2,5–4,0) über alle Geschosse; je Geschoss Abzweigkasten (SL) auf der Ostwand. Von dort Kabeltrasse im Stiegenhaus/Flur zu den Wohnungsverteilern. PH-Schacht hat laut Raumliste keine Tür: **Revisionszugang Schacht PH ist ein offener Punkt** (im Plan PH rot markiert, Raumliste unverändert).\n')
     o.append('**Wohnungsverteiler (UV) + Medienverteiler (MV):** je Wohnung im Flur bzw. in der PH-Diele nahe der Wohnungstür, daneben **Gegensprechstelle (GS)** und **Türöffner-Taster (TÖ)**. Vor der Wohnungstür im Stiegenhaus Klingeltaster (K). **Haustür** (EG, Nordseite): Außensprechstelle/Klingeltableau, elektrischer Türöffner, Außenleuchte und Melder.\n')
     o.append('**Stiegenhaus/Lift:** LED-Leuchten mit Bewegungsmeldern (1 Melder je ca. 12 m², Annahme), Taster an den Türen, 1 Sicherheitsleuchte je Geschoss (Erfordernis zu prüfen), Rauchmelder (brandschutzrechtlich zu prüfen), Reinigungssteckdose. Lift: Schachtgrube EG (Leuchte/Steckdose, −1,50 m) und Antrieb/Steuerung im Schachtkopf PH (Annahme, Herstellerangabe maßgebend).\n')
     o.append('**Stromkreisaufteilung je Wohnung (Vorschlag, Annahme):** Licht (2 Kreise), Steckdosen Wohnen / Schlafen / Kind-Arbeiten, Küche Arbeitsfläche, Küche Kühlschrank-Dunstabzug, Herd (Kraft), Geschirrspüler, Waschmaschine, Trockner, Bad (FI), Medienverteiler, Reserve – Kreisanzahl, Schutzeinrichtungen und Selektivität vom Elektroplaner.\n')
@@ -1200,7 +1258,8 @@ def write_md(PL, syms, stats, comp, ver, leist):
     for t in [
         'Netzanschlusspunkt, Hauseinführung Süd, Leitungstrassen: Annahme; Lage des öffentlichen Weges (Ostgrenze) laut Lageplan ebenfalls Annahme.',
         'Technik EG 8 m² ist für HAK, ZV, HV, DV, Wärmepumpe-Inneneinheit knapp; Puffer in OG1 (Annahme). Wärmepumpe-Außeneinheit/Erdsonde und deren Schall (K-BV) nicht verortet. Prüfen, ob die 11 m² Technikzone (mit Schacht) für Zählerplätze, Bedienbereiche und Entflechtung reicht.',
-        'Schacht 3 m²: Trennung Elektro/Wasser/Heizung/Lüftung, Brandabschottung je Geschoss (Schottung) zu prüfen; PH-Schacht ohne Tür.',
+        'Schacht 3 m²: Trennung Elektro/Wasser/Heizung/Lüftung, Brandabschottung je Geschoss (Schottung) zu prüfen; PH-Schacht ohne Tür: Revisionszugang offen.',
+        'OFFEN (v3): Gehtür/Zugang zur Garage fehlt in Raumliste/Lageplan (nur 2 Sektionaltore); Elektro: Torsteuertaster, Beleuchtung und Notentriegelung/Fluchtweg erst nach Festlegung. OFFEN (v3): Revisionszugang Schacht PH (Tür/Klappe, Lage, Seite) – SL/PVL-Zugänglichkeit hängt davon ab. OFFEN (v3): Wärmepumpen-Außeneinheit nicht im Lageplan verortet (Position, Schall, Leitungsweg zur Technik EG).',
         'Garage laut Lageplan ohne Gehtür; Torbreite/Torart und Müllraumtür (1,0 m, Angel Süd) sind Annahmen; Zugang/Fluchtweg und Torschlupf zu klären.',
         'Möbelstellung ist schematisch (Raumliste); Steckdosen/Datendosen sind nach Detailmöblierung und Küchenplanung nachzuziehen. Brüstungsfenster blockieren Wandabschnitte pauschal.',
         'Sicherheitsbeleuchtung, Rauchmelder im Stiegenhaus, Blitzschutz, Erdung/Fundamenterder, Potentialausgleich, Überspannungsschutz, Fluchtwegbeleuchtung: Erfordernis und Ausführung zu prüfen, nicht geplant.',
@@ -1210,6 +1269,15 @@ def write_md(PL, syms, stats, comp, ver, leist):
         'E-Ladeinfrastruktur: Leerrohr-Nennweite, Last-/Zählerkonzept, Förderung/gesetzliche Vorgaben zu prüfen; Ladepunkt-Lage am Stellplatz Annahme.',
         'PV: Statik, Gründach (Substrat), Absturzsicherung, Brandschutz, Netzbetreiberanforderungen, Speicher offen; Leistung 20 kWp Annahme.',
         'Anschlusswerte/Bedarf sind Größenordnungen, keine Berechnung; Hausanschlussleistung mit Netzbetreiber klären.',
+    ]: o.append('- ' + t)
+    o.append('\n## 10 Änderungen gegenüber v2 (Planungsstand v3, Elektro nachgezogen)\n')
+    for t in [
+        '**PH-Wand x = 5,5 durchgehend y 6,5–13, Durchgang 1,3 m (T-PH-07, Sturz):** Der Durchgang liegt innerhalb des Raumes „Küche / Essen“ und ist kein Türsymbol; der Generator führt die Wandscheibe (y 6,5–9) als Hindernis. Keine Wandsymbole an der Wandscheibe und keine Deckenauslässe in der Wand (Abstand 0,30 m); Kabelführung durch Sturz/Wandscheibe mit Statiker abzustimmen (Leerrohr im Beton nur nach Freigabe).',
+        '**Öffnung Wohnen|Küche in y = 6,5 nur noch 2,0 m (T-PH-06):** Schalter (Klinkenseite/Öffnungskante) und Steckdosenstellen entlang der Wand neu verteilt, Pfeilerseite frei.',
+        '**Möbel PH:** Insel Ost (x 6,7–9,1), Esstisch West (x 0,9–2,9) in Küche/Essen: Pendelleuchten über Insel/Esstisch und Inselsteckdose am neuen Standort, Steckdosen am Esstisch West statt zwei zusätzlicher Arbeitsplattendosen an freien Wänden (SK 6 → 4 in PH).',
+        '**Gelände/Eingänge:** Gelände-OK −0,30 an der Fassade; Haustür Nord und Garage/Zugang Müll-/Fahrradraum barrierefrei auf Schwellenniveau (Belag −0,02) mit Entwässerungsrinne: im Rinnenbereich keine E-Teile, Außenleuchten/Melder/Sprechstelle über Belag montiert (2,4 / 1,5 m); neu **Zugangsbeleuchtung** neben der Tür Müll-/Fahrradraum (LA im Lageplan). Rinnen im Plan blau gestrichelt (Annahme).',
+        '**Balkone/Terrassen Höhen:** Außensteckdose 0,50 m und Außenleuchte 2,20 m **über Belag-OK**: Terrasse EG −0,20 (Stufe/Rampe zur Terrassentür offen: Steckdosen/Leuchten im Spritzwasserbereich, Belag-OK kann sich ändern), Balkon OG1 +3,07, Dachterrasse PH +6,168 (Rohdecke 2 % geneigt, Belag eben: Höhen am Belag gleich). Absolute Höhe je Außensymbol in `elektro.json` (`hoehe_ueber_belag_bezug_okff_m`).',
+        '**Offene Punkte v3 (Raumliste unverändert):** Gehtür/Zugang Garage; Revisionszugang Schacht PH; Position Wärmepumpen-Außeneinheit (Lageplan).',
     ]: o.append('- ' + t)
     open(os.path.join(HERE, 'elektro.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
 

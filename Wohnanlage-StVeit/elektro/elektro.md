@@ -2,7 +2,7 @@
 
 > **Status: Entwurf, vom Elektroplaner/Elektriker zu prüfen und zu dimensionieren – nicht ausführungsreif.** Alles mit **(Annahme)** ist aus den Unterlagen nicht belegt. Normbezüge (ÖVE/ÖNORM E 8015-1, E 8001 bzw. Nachfolgenormen, OIB-Richtlinien) sind durchgehend **zu prüfen**; es werden keine Normwerte behauptet. Die Mindestausstattung in Abschnitt 3 ist eine Planungsannahme, kein Normnachweis.
 
-Verbindliche Quellen: `entwurf_final/raumliste.json` (v2: Räume, Türen mit Aufschlag, Fenster, Möbel, Höhen, Nebengebäude), `HOEHEN.md`, `BESCHREIBUNG.md`, Pläne EG/OG1/PH und `lageplan/lageplan.json` (Garage, Carport, Stellplätze). Außerhalb von `elektro/` wurde nichts verändert.
+Verbindliche Quellen: `entwurf_final/raumliste.json` (v3: Räume, Türen mit Aufschlag, Fenster, Möbel, Höhen, Nebengebäude), `HOEHEN.md`, `BESCHREIBUNG.md`, Pläne EG/OG1/PH und `lageplan/lageplan.json` (Garage, Carport, Stellplätze). Außerhalb von `elektro/` wurde nichts verändert. **Stand v3** (Änderungen gegenüber v2 siehe Abschnitt 10).
 
 Dateien: `elektro_EG|OG1|PH.svg/png`, `elektro_Lageplan.svg/png`, `elektro.json` (alle Symbole mit Koordinaten, Zählung, Prüfung), `gen_elektro.py` (Generator), `render.js` (PNG via Playwright).
 
@@ -14,15 +14,15 @@ Dateien: `elektro_EG|OG1|PH.svg/png`, `elektro_Lageplan.svg/png`, `elektro.json`
 - **Steckdosen** an freien Wandabschnitten: ausgeschlossen sind Türlaibung (+0,12 m), Türschwenkbereich (Viertelkreis + 0,12 m), Fenster (+0,10 m, auch Brüstungsfenster), Wandabschnitte hinter Möbeln (+0,15 m), Ecken (< 0,20 m) und im Bad der Bereich < 0,60 m um Wanne/Dusche (Annahme, Schutzbereiche zu prüfen). Verteilung nach „größter Abstand“ plus Bindung an Sofa, Esstisch, Bett, Schreibtisch, Waschtisch.
 - **Geräteanschlüsse** (Herd, Geschirrspüler, Kühlschrank, Dunstabzug, Arbeitsplatten-/Inselsteckdosen, Waschmaschine, Trockner) am Möbelstandort aus der Raumliste (Möbel „Küche“, „Insel“, „Waschmaschine“, „Trockner“).
 - **Deckenauslässe/Melder** im Raster, verschoben aus Türschwenkbereichen und mit Mindestabstand zu anderen Symbolen.
-- **Automatische Prüfung** je Symbol (Abschnitt 8): innerhalb des Raumes (lichte Fläche abzüglich halber Wanddicke), nicht im Türschwenkbereich, nicht in Türlaibung, nicht vor Fenstern, nicht in/hinter Möbeln (Ausnahme: Anschlüsse, die zum Möbel gehören), Mindestabstand zu Nachbarsymbolen. Ergebnis: **763 Symbole geprüft, 0 Verstöße**.
+- **Automatische Prüfung** je Symbol (Abschnitt 8): innerhalb des Raumes (lichte Fläche abzüglich halber Wanddicke), nicht im Türschwenkbereich, nicht in Türlaibung, nicht vor Fenstern, nicht in/hinter Möbeln (Ausnahme: Anschlüsse, die zum Möbel gehören), Mindestabstand zu Nachbarsymbolen. Ergebnis: **766 Symbole geprüft, 0 Verstöße**.
 
 ## 2 Konzept
 
 **Einspeisung (Annahme):** Netzanschlusspunkt an der Ostgrenze (der öffentliche Weg an der Ostgrenze ist laut Lageplan selbst eine Annahme), Erdkabel/Leerrohr entlang der Südseite zur **Hauseinführung** in der Südfassade bei x = 25 m (Kerngasse zwischen den Terrassen), durch die Bodenplatte unter Dusche/WC in den **Technikraum EG**. Netzbetreiber, Anschlusspunkt, Leistung und Zählerplatzvorgabe sind anzufragen.
 
-**Technikraum EG (8,0 m², Achsmaß; lichte Fläche ca. 6,6 m²):** Hausanschlusskasten, Zählerverteiler (5 Wohnungen + Allgemein + Wärmepumpe + Lift + Reserve), Hauptverteiler Allgemeinstrom, Datenverteiler/Glasfaser-Übergabe und **Wärmepumpe-Inneneinheit** (nur elektrischer Anschluss, 8 kW Annahme). Die Aufstellung ist sehr knapp (Bedienbereich vor ZV/HV ca. 0,8 m nur mit Verzicht auf weiteres Gerät): **Pufferspeicher (ca. 500 l, Annahme) ist deshalb in der Technik OG1 vorgesehen**, Wechselrichter/Speicher der PV in der Technik PH. Die Wärmepumpen-Außeneinheit bzw. Erdsonde ist im Lageplan nicht verortet (offen).
+**Technikraum EG (8,0 m², Achsmaß; lichte Fläche ca. 6,6 m²):** Hausanschlusskasten, Zählerverteiler (5 Wohnungen + Allgemein + Wärmepumpe + Lift + Reserve), Hauptverteiler Allgemeinstrom, Datenverteiler/Glasfaser-Übergabe und **Wärmepumpe-Inneneinheit** (nur elektrischer Anschluss, 8 kW Annahme). Die Aufstellung ist sehr knapp (Bedienbereich vor ZV/HV ca. 0,8 m nur mit Verzicht auf weiteres Gerät): **Pufferspeicher (ca. 500 l, Annahme) ist deshalb in der Technik OG1 vorgesehen**, Wechselrichter/Speicher der PV in der Technik PH. Die Wärmepumpen-Außeneinheit bzw. Erdsonde ist im Lageplan nicht verortet: **offene Position** (im Lageplan als rot gestrichelte Fläche ohne Symbol vermerkt, nicht mitgezählt).
 
-**Steigleitung:** im Schacht (3,0 m², x 13–15, y 2,5–4,0) über alle Geschosse; je Geschoss Abzweigkasten (SL) auf der Ostwand. Von dort Kabeltrasse im Stiegenhaus/Flur zu den Wohnungsverteilern. PH-Schacht hat laut Raumliste keine Tür (Revisionsöffnung nötig, offen).
+**Steigleitung:** im Schacht (3,0 m², x 13–15, y 2,5–4,0) über alle Geschosse; je Geschoss Abzweigkasten (SL) auf der Ostwand. Von dort Kabeltrasse im Stiegenhaus/Flur zu den Wohnungsverteilern. PH-Schacht hat laut Raumliste keine Tür: **Revisionszugang Schacht PH ist ein offener Punkt** (im Plan PH rot markiert, Raumliste unverändert).
 
 **Wohnungsverteiler (UV) + Medienverteiler (MV):** je Wohnung im Flur bzw. in der PH-Diele nahe der Wohnungstür, daneben **Gegensprechstelle (GS)** und **Türöffner-Taster (TÖ)**. Vor der Wohnungstür im Stiegenhaus Klingeltaster (K). **Haustür** (EG, Nordseite): Außensprechstelle/Klingeltableau, elektrischer Türöffner, Außenleuchte und Melder.
 
@@ -70,7 +70,7 @@ Dateien: `elektro_EG|OG1|PH.svg/png`, `elektro_Lageplan.svg/png`, `elektro.json`
 | Steckdosen Bad/Küche (Arbeitsplatte) | 1,10 m |
 | Gegensprechstelle, Türöffner-Taster, Raumthermostat, Verteiler-Oberkante | 1,50 m |
 | Wandauslass Spiegel / Arbeitsplatte | 1,90 m / 0,50 m |
-| Außensteckdose / Außenleuchte Fassade | 0,50 m / 2,20 m über Belag |
+| Außensteckdose / Außenleuchte Fassade | 0,50 m / 2,20 m über Belag-OK (v3: Terrasse EG −0,20, Balkon OG1 +3,07, Dachterrasse PH +6,168, Haustür/Garage/Müllraum-Zugang −0,02; Gelände an der Fassade −0,30) |
 | Liftgrube | −1,50 m unter OKFF EG (Annahme, Hersteller) |
 | Hauseinführung | unter Bodenplatte (OKRD −0,16, Unterkante BP −0,56), Annahme |
 
@@ -81,15 +81,15 @@ Ein Symbol = eine Stelle (Steckdose: Stelle 1–3fach). „Allgemein/Außen“ =
 | Code | Bezeichnung | Whg 1 (EG) | Whg 2 (EG) | Whg 3 (OG1) | Whg 4 (OG1) | Penthouse | Allgemein/Außen | **Gesamt** |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | L | Lichtauslass Decke | 18 | 18 | 18 | 18 | 27 | 21 | **120** |
-| LP | Pendel-/Hängeleuchte (Auslass) | 3 | 3 | 3 | 3 | 3 | – | **15** |
+| LP | Pendel-/Hängeleuchte (Auslass) | 3 | 3 | 3 | 3 | 4 | – | **16** |
 | LW | Wandauslass (Spiegel-/Arbeitsplatten-/Wandleuchte) | 4 | 4 | 4 | 4 | 5 | – | **21** |
-| LA | Außenleuchte Fassade/Terrasse/Balkon | 2 | 2 | 2 | 2 | 5 | 7 | **20** |
+| LA | Außenleuchte Fassade/Terrasse/Balkon | 2 | 2 | 2 | 2 | 5 | 8 | **21** |
 | LM | Mast-/Pollerleuchte Außenanlage | – | – | – | – | – | 14 | **14** |
 | LN | Sicherheitsleuchte (Erfordernis zu prüfen) | – | – | – | – | – | 3 | **3** |
 | S | Schalter/Taster (Aus/Wechsel/Serie) | 18 | 18 | 18 | 18 | 26 | 18 | **116** |
 | BM | Bewegungs-/Präsenzmelder | – | – | – | – | – | 9 | **9** |
-| ST | Steckdose (Schuko, Stelle 1-3fach) | 29 | 29 | 29 | 29 | 41 | 17 | **174** |
-| SK | Steckdose Arbeitsplatte Küche | 3 | 3 | 3 | 3 | 6 | – | **18** |
+| ST | Steckdose (Schuko, Stelle 1-3fach) | 29 | 29 | 29 | 29 | 44 | 17 | **177** |
+| SK | Steckdose Arbeitsplatte Küche | 3 | 3 | 3 | 3 | 4 | – | **16** |
 | SI | Steckdose Kücheninsel (Insel/Bodendose) | 1 | 1 | 1 | 1 | 1 | – | **5** |
 | SA | Außensteckdose Terrasse/Balkon/Carport (spritzwassergeschuetzt) | 2 | 2 | 2 | 2 | 3 | 1 | **12** |
 | SF | Ladesteckdose E-Bike (Fahrradraum) | – | – | – | – | – | 4 | **4** |
@@ -127,9 +127,9 @@ Ein Symbol = eine Stelle (Steckdose: Stelle 1–3fach). „Allgemein/Außen“ =
 | PVL | PV-DC-Leerrohr Dachdurchfuehrung | – | – | – | – | – | 1 | **1** |
 | HE | Hauseinführung Mehrspartenhaus (Bodenplatte) | – | – | – | – | – | 1 | **1** |
 | NAP | Netzanschlusspunkt (Annahme, Ostgrenze) | – | – | – | – | – | 1 | **1** |
-| | **Summe Symbole** | **116** | **116** | **116** | **116** | **164** | **135** | **763** |
+| | **Summe Symbole** | **116** | **116** | **116** | **116** | **166** | **136** | **766** |
 
-Je Geschoss: EG 266; OG1 255; PH 183; Lageplan 59.
+Je Geschoss: EG 266; OG1 255; PH 185; Lageplan 60.
 
 ## 6 Stückzahlen je Raum
 
@@ -197,7 +197,7 @@ Je Geschoss: EG 266; OG1 255; PH 183; Lageplan 59.
 | PH | Schacht (`K:SC`) | Allgemein/Außen | 3,6 | Schacht | L 1, SL 1, PVL 1 |
 | PH | Diele (privat) (`PH:Diele`) | Penthouse | 6,0 | Flur | L 2, S 4, ST 1, MV 1, GS 1, TOE 1, RM 1, UV 1 |
 | PH | Wohnen / Essen (`PH:W_WO`) | Penthouse | 47,3 | Wohnen | L 4, LP 1, S 2, ST 6, RT 1, D 3, TV 2 |
-| PH | Küche (`PH:W_KU`) | Penthouse | 27,5 | Küche | L 2, LP 2, LW 2, S 2, SK 6, SI 1, H 1, GSP 1, KS 1, DA 1, RT 1 |
+| PH | Küche / Essen (`PH:W_KU`) | Penthouse | 27,5 | Küche | L 2, LP 3, LW 2, S 2, ST 3, SK 4, SI 1, H 1, GSP 1, KS 1, DA 1, RT 1 |
 | PH | Arbeiten (`PH:W_AR`) | Penthouse | 22,0 | Arbeiten | L 2, S 1, ST 5, RT 1, D 3 |
 | PH | Gästebad (`PH:W_GB`) | Penthouse | 10,0 | Bad | L 2, LW 1, S 1, ST 2, LF 1, RT 1 |
 | PH | Bibliothek (`PH:W_BI`) | Penthouse | 12,0 | Bibliothek | L 1, S 1, ST 3, RT 1, D 1, TV 1 |
@@ -214,6 +214,7 @@ Je Geschoss: EG 266; OG1 255; PH 183; Lageplan 59.
 | Lageplan | Garage (2 Stellplätze) (`N:GA`) | Allgemein/Außen | 30,2 | Garage | L 2, S 2, BM 1, ST 4, GT 2, EV 2 |
 | Lageplan | Müll-/Fahrradraum (`N:MR`) | Allgemein/Außen | 12,3 | Müll | L 2, S 1, BM 1, ST 2, SF 4, UVN 1, LV 1 |
 | Lageplan | Garagentor-Vorzone (`A-GT`) | Allgemein/Außen | – | Außen | LA 2 |
+| Lageplan | Zugang Müll-/Fahrradraum (FW-4) (`A-MT`) | Allgemein/Außen | – | Außen | LA 1 |
 | Lageplan | Carport (4 Stellplätze) (`A-CP`) | Allgemein/Außen | – | Außen | LA 4, BM 1, SA 1, EV 4 |
 | Lageplan | Offene Stellplätze V1-V6 (`A-VP`) | Allgemein/Außen | – | Außen | EV 6 |
 | Lageplan | Außenanlage (Grundstueck) (`A-AUSSEN`) | Allgemein/Außen | – | Außen | LM 14, HE 1, NAP 1 |
@@ -226,24 +227,24 @@ Je Geschoss: EG 266; OG1 255; PH 183; Lageplan 59.
 | Whg 2 (EG) | 26.6 | 16.0 |
 | Whg 3 (OG1) | 26.6 | 16.0 |
 | Whg 4 (OG1) | 26.6 | 16.0 |
-| Penthouse | 32.6 | 19.6 |
-| Wohnungen gleichzeitig (Faktor 0.55) | 139.0 | **46.0** |
+| Penthouse | 32.4 | 19.4 |
+| Wohnungen gleichzeitig (Faktor 0.55) | 138.8 | **45.9** |
 | Allgemein/Außen (Wärmepumpe 8, Puffer 3, Lift 7,5, Garagentore, Beleuchtung; ohne EV) | 34.6 | 24.2 |
 | E-Ladeinfrastruktur 12 × 11 kW (Endausbau, nur Leerrohr jetzt) | 132 | 33.0 (Lastmanagement 25 %) |
-| **Summe Bedarf** | | **103.2** |
+| **Summe Bedarf** | | **103.1** |
 
 Daraus grob **ca. 110 kW (≈ 150 A bei 3~ 400 V), Annahme**. Annahmen: Anschlusswerte je Symbol pauschal (siehe symbolkatalog.leistung_kw_annahme), Steckdosen 0,3 kW je Stelle pauschal (nicht 3,68 kW Nennwert); Wohnungsbedarf = 0.6 × Anschlusswert; Gleichzeitigkeit 5 Wohnungen 0.55 (Annahme); Allgemein/Außen: 0,7 × Anschlusswert; E-Ladeinfrastruktur: 12 × 11 kW = 132 kW im Endausbau, mit Lastmanagement 25 % gleichzeitig (Annahme); PV 20 kWp ist Einspeiser, nicht im Bezug enthalten; Alle Werte nur Größenordnung; Netzanfrage und Berechnung durch Elektroplaner. PV-Einspeisung ca. 20 kWp (Annahme) nicht enthalten.
 
 ## 8 Automatische Prüfung
 
-Geprüft werden alle 763 Symbole (`elektro.json` → `pruefung`). Kriterien: Symbol im Raum bzw. in der Außenzone; kein Symbol im Türschwenkbereich oder in der Türlaibung; keine Wandsymbole vor Fenstern; keine Symbole in/hinter Möbeln (Ausnahme Möbelanschlüsse: SK, SI, H, GP, WM, TR, KS, DA, LW am Möbel, Geräte/Verteiler); Deckenauslässe dürfen über Möbeln liegen; Bad-Steckdosen ≥ 0,60 m von Wanne/Dusche; Mindestabstand 0,25 m; Außensymbole nicht im Haus/Garage/Zufahrt.
+Geprüft werden alle 766 Symbole (`elektro.json` → `pruefung`). Kriterien: Symbol im Raum bzw. in der Außenzone; kein Symbol im Türschwenkbereich oder in der Türlaibung; keine Wandsymbole vor Fenstern; keine Symbole in/hinter Möbeln (Ausnahme Möbelanschlüsse: SK, SI, H, GP, WM, TR, KS, DA, LW am Möbel, Geräte/Verteiler); Deckenauslässe dürfen über Möbeln liegen; Bad-Steckdosen ≥ 0,60 m von Wanne/Dusche; Mindestabstand 0,25 m; Außensymbole nicht im Haus/Garage/Zufahrt.
 
 | Plan | Symbole | Verstöße |
 |---|---:|---:|
 | EG | 266 | 0 |
 | OG1 | 255 | 0 |
-| PH | 183 | 0 |
-| Lageplan | 59 | 0 |
+| PH | 185 | 0 |
+| Lageplan | 60 | 0 |
 
 Vollständigkeitsprüfung (Soll/Ist, 247 Prüfpunkte): **247 erfüllt, 0 nicht erfüllt**.
 
@@ -253,7 +254,8 @@ Hinweis: Die Prüfung belegt nur die geometrische Plausibilität im Entwurf; sie
 
 - Netzanschlusspunkt, Hauseinführung Süd, Leitungstrassen: Annahme; Lage des öffentlichen Weges (Ostgrenze) laut Lageplan ebenfalls Annahme.
 - Technik EG 8 m² ist für HAK, ZV, HV, DV, Wärmepumpe-Inneneinheit knapp; Puffer in OG1 (Annahme). Wärmepumpe-Außeneinheit/Erdsonde und deren Schall (K-BV) nicht verortet. Prüfen, ob die 11 m² Technikzone (mit Schacht) für Zählerplätze, Bedienbereiche und Entflechtung reicht.
-- Schacht 3 m²: Trennung Elektro/Wasser/Heizung/Lüftung, Brandabschottung je Geschoss (Schottung) zu prüfen; PH-Schacht ohne Tür.
+- Schacht 3 m²: Trennung Elektro/Wasser/Heizung/Lüftung, Brandabschottung je Geschoss (Schottung) zu prüfen; PH-Schacht ohne Tür: Revisionszugang offen.
+- OFFEN (v3): Gehtür/Zugang zur Garage fehlt in Raumliste/Lageplan (nur 2 Sektionaltore); Elektro: Torsteuertaster, Beleuchtung und Notentriegelung/Fluchtweg erst nach Festlegung. OFFEN (v3): Revisionszugang Schacht PH (Tür/Klappe, Lage, Seite) – SL/PVL-Zugänglichkeit hängt davon ab. OFFEN (v3): Wärmepumpen-Außeneinheit nicht im Lageplan verortet (Position, Schall, Leitungsweg zur Technik EG).
 - Garage laut Lageplan ohne Gehtür; Torbreite/Torart und Müllraumtür (1,0 m, Angel Süd) sind Annahmen; Zugang/Fluchtweg und Torschlupf zu klären.
 - Möbelstellung ist schematisch (Raumliste); Steckdosen/Datendosen sind nach Detailmöblierung und Küchenplanung nachzuziehen. Brüstungsfenster blockieren Wandabschnitte pauschal.
 - Sicherheitsbeleuchtung, Rauchmelder im Stiegenhaus, Blitzschutz, Erdung/Fundamenterder, Potentialausgleich, Überspannungsschutz, Fluchtwegbeleuchtung: Erfordernis und Ausführung zu prüfen, nicht geplant.
@@ -263,3 +265,12 @@ Hinweis: Die Prüfung belegt nur die geometrische Plausibilität im Entwurf; sie
 - E-Ladeinfrastruktur: Leerrohr-Nennweite, Last-/Zählerkonzept, Förderung/gesetzliche Vorgaben zu prüfen; Ladepunkt-Lage am Stellplatz Annahme.
 - PV: Statik, Gründach (Substrat), Absturzsicherung, Brandschutz, Netzbetreiberanforderungen, Speicher offen; Leistung 20 kWp Annahme.
 - Anschlusswerte/Bedarf sind Größenordnungen, keine Berechnung; Hausanschlussleistung mit Netzbetreiber klären.
+
+## 10 Änderungen gegenüber v2 (Planungsstand v3, Elektro nachgezogen)
+
+- **PH-Wand x = 5,5 durchgehend y 6,5–13, Durchgang 1,3 m (T-PH-07, Sturz):** Der Durchgang liegt innerhalb des Raumes „Küche / Essen“ und ist kein Türsymbol; der Generator führt die Wandscheibe (y 6,5–9) als Hindernis. Keine Wandsymbole an der Wandscheibe und keine Deckenauslässe in der Wand (Abstand 0,30 m); Kabelführung durch Sturz/Wandscheibe mit Statiker abzustimmen (Leerrohr im Beton nur nach Freigabe).
+- **Öffnung Wohnen|Küche in y = 6,5 nur noch 2,0 m (T-PH-06):** Schalter (Klinkenseite/Öffnungskante) und Steckdosenstellen entlang der Wand neu verteilt, Pfeilerseite frei.
+- **Möbel PH:** Insel Ost (x 6,7–9,1), Esstisch West (x 0,9–2,9) in Küche/Essen: Pendelleuchten über Insel/Esstisch und Inselsteckdose am neuen Standort, Steckdosen am Esstisch West statt zwei zusätzlicher Arbeitsplattendosen an freien Wänden (SK 6 → 4 in PH).
+- **Gelände/Eingänge:** Gelände-OK −0,30 an der Fassade; Haustür Nord und Garage/Zugang Müll-/Fahrradraum barrierefrei auf Schwellenniveau (Belag −0,02) mit Entwässerungsrinne: im Rinnenbereich keine E-Teile, Außenleuchten/Melder/Sprechstelle über Belag montiert (2,4 / 1,5 m); neu **Zugangsbeleuchtung** neben der Tür Müll-/Fahrradraum (LA im Lageplan). Rinnen im Plan blau gestrichelt (Annahme).
+- **Balkone/Terrassen Höhen:** Außensteckdose 0,50 m und Außenleuchte 2,20 m **über Belag-OK**: Terrasse EG −0,20 (Stufe/Rampe zur Terrassentür offen: Steckdosen/Leuchten im Spritzwasserbereich, Belag-OK kann sich ändern), Balkon OG1 +3,07, Dachterrasse PH +6,168 (Rohdecke 2 % geneigt, Belag eben: Höhen am Belag gleich). Absolute Höhe je Außensymbol in `elektro.json` (`hoehe_ueber_belag_bezug_okff_m`).
+- **Offene Punkte v3 (Raumliste unverändert):** Gehtür/Zugang Garage; Revisionszugang Schacht PH; Position Wärmepumpen-Außeneinheit (Lageplan).
