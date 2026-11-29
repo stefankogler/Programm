@@ -432,32 +432,35 @@
   },
   {
    "id": "TD",
-   "name": "Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR)",
+   "name": "Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR, Rohdecke 2 % geneigt)",
    "richtung": "außen (oben) -> innen (unten)",
    "rsi": 0.1,
    "rse": 0.04,
    "schichten": [
     {
      "nr": 1,
-     "material": "Feinsteinzeugplatte",
+     "material": "Feinsteinzeugplatte, eben",
      "dicke_mm": 20.0,
      "lambda_": 1.3,
      "rho": 2300,
      "kategorie": "belag",
      "in_u_wert_enthalten": true,
      "anmerkung": "",
-     "ok_m": 6.168
+     "ok_m": 6.168,
+     "ok_rand_m": 6.168
     },
     {
      "nr": 2,
-     "material": "Stelzlager niedrig, höhenverstellbar (Luft)",
+     "material": "Stelzlager höhenverstellbar (Luft)",
      "dicke_mm": 20.0,
      "lambda_": null,
      "rho": null,
      "kategorie": "luft",
      "in_u_wert_enthalten": false,
-     "anmerkung": "Höhe 20 mm an der Tür",
-     "ok_m": 6.148
+     "anmerkung": "Höhe 20 mm an der Tür, 64 mm am Südrand (Belag eben)",
+     "dicke_rand_mm": 64.0,
+     "ok_m": 6.148,
+     "ok_rand_m": 6.148
     },
     {
      "nr": 3,
@@ -468,7 +471,8 @@
      "kategorie": "drain",
      "in_u_wert_enthalten": false,
      "anmerkung": "nicht angerechnet",
-     "ok_m": 6.128
+     "ok_m": 6.128,
+     "ok_rand_m": 6.084
     },
     {
      "nr": 4,
@@ -479,21 +483,20 @@
      "kategorie": "abd",
      "in_u_wert_enthalten": true,
      "anmerkung": "",
-     "ok_m": 6.123
+     "ok_m": 6.123,
+     "ok_rand_m": 6.079
     },
     {
      "nr": 5,
-     "material": "Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel)",
-     "dicke_mm": 132.0,
+     "material": "Dämmung PIR [A], konstant 110 mm, parallel zur Rohdecke",
+     "dicke_mm": 110.0,
      "lambda_": 0.022,
      "rho": 32,
      "kategorie": "daemm",
      "in_u_wert_enthalten": true,
-     "anmerkung": "[A] Herstellerwert zu prüfen; 110 mm an der Tür (Rinne, tiefste Stelle), 154 mm am Südrand; Mittel 132 mm",
-     "dicke_hoehe_mm": 110.0,
-     "dicke_min_mm": 110.0,
-     "dicke_max_mm": 154.0,
-     "ok_m": 6.115
+     "anmerkung": "[A] Herstellerwert zu prüfen; Dicke überall 110 mm",
+     "ok_m": 6.115,
+     "ok_rand_m": 6.071
     },
     {
      "nr": 6,
@@ -504,18 +507,20 @@
      "kategorie": "abd",
      "in_u_wert_enthalten": true,
      "anmerkung": "",
-     "ok_m": 6.005
+     "ok_m": 6.005,
+     "ok_rand_m": 5.961
     },
     {
      "nr": 7,
-     "material": "Stahlbeton",
+     "material": "Stahlbeton-Rohdecke, 2 % geneigt (Dicke konstant)",
      "dicke_mm": 280.0,
      "lambda_": 2.5,
      "rho": 2400,
      "kategorie": "beton",
      "in_u_wert_enthalten": true,
-     "anmerkung": "",
-     "ok_m": 6.0
+     "anmerkung": "OK 6,000 an der Tür, 5,956 am Südrand",
+     "ok_m": 6.0,
+     "ok_rand_m": 5.956
     },
     {
      "nr": 8,
@@ -526,7 +531,8 @@
      "kategorie": "putz",
      "in_u_wert_enthalten": true,
      "anmerkung": "",
-     "ok_m": 5.72
+     "ok_m": 5.72,
+     "ok_rand_m": 5.676
     }
    ],
    "oib_rl6": {
@@ -535,36 +541,49 @@
     "eingehalten": true,
     "status": "nicht verifiziert"
    },
-   "archicad_hinweis": "Bauteilprofil an der Tür (PIR 110 mm); Dämmung variiert 110 bis 154 mm (Gefälle 2 % zur Rinne), Belag mit Gefälle",
+   "archicad_hinweis": "Verbund auf geneigter Rohdecke (2 % nach Süd, Plattendicke 280 konstant); Schichten parallel zur Rohdecke; Belag eben auf Stelzlagern 20 bis 64 mm",
    "hoehen": {
     "bezug": "OKFF EG = ±0,00 m",
     "z_ok_tragschicht_m": 6.0,
+    "z_ok_tragschicht_rand_m": 5.956,
     "okff_m": 6.2,
-    "aufbau_ueber_rohdecke_tuer_m": 0.168,
-    "belag_ok_tuer_m": 6.168,
+    "gefaelle_prozent": 2.0,
+    "gefaelle_mm": 44,
+    "rohdecke_geneigt": true,
+    "rohdecke_ok_tuer_m": 6.0,
+    "rohdecke_ok_suedrand_m": 5.956,
+    "rohdecke_uk_tuer_m": 5.72,
+    "rohdecke_uk_suedrand_m": 5.676,
+    "aufbau_ueber_rohdecke_tuer_mm": 168,
+    "aufbau_ueber_rohdecke_suedrand_mm": 212,
+    "stelzlager_mm": [
+     20,
+     64
+    ],
+    "belag_eben": true,
+    "belag_ok_m": 6.168,
     "belag_unter_okff_cm": 3.2,
-    "belag_ok_suedrand_m": 6.212,
-    "lichte_hoehe_darunter_m": 2.61,
-    "hinweis": "Belag folgt dem Gefälle (2 % zur Rinne an der Tür): Tür 6,168, Südrand 6,212 (Stelzlager konstant 20 mm). Ein ebener Belag bei Gefälle in der Dämmung bräuchte 20 bis 64 mm Stelzlager: Aufbau 21,2 cm, Belag +1,2 cm über OKFF (siehe aufbauten.md)."
+    "lichte_hoehe_darunter_tuer_m": 2.61,
+    "lichte_hoehe_darunter_suedrand_m": 2.566,
+    "hinweis": "Rohdecke 28 cm mit 2 % Gefälle nach Süden (OK 6,000 → 5,956, UK 5,720 → 5,676), PIR 110 mm konstant, Belag eben OK 6,168 auf Stelzlagern 20 → 64 mm. Aufbau über Rohdecke 168 mm (Tür) bzw. 212 mm (Südrand). Lichte Höhe OG1 darunter 2,61 m (Tür) bzw. 2,566 m (Südrand, ≥ 2,55)."
    },
    "archicad_name": "TD 46 STB-Terrasse",
    "gesamtdicke_mm": 458.0,
-   "R_schichten": 6.218,
-   "R_T": 6.358,
-   "U": 0.157,
-   "U_2stellig": 0.16,
+   "gesamtdicke_rand_mm": 502.0,
+   "R_schichten": 5.218,
+   "R_T": 5.358,
+   "U": 0.187,
+   "U_2stellig": 0.19,
    "U_varianten": {
-    "mittlere_dicke_132mm": 0.157,
-    "flaechenmittel_ueber_gefaelle": 0.159,
-    "duennste_stelle_110mm_lambda_0022": 0.187,
-    "duennste_stelle_110mm_lambda_0023": 0.195,
-    "duennste_stelle_110mm_lambda_0025": 0.21,
+    "pir_110mm_lambda_0022": 0.187,
+    "pir_110mm_lambda_0023": 0.195,
+    "pir_110mm_lambda_0025": 0.21,
     "dicke_fuer_u_020_bei_lambda_0022_mm": 102.1,
+    "lambda_grenze_u_020_bei_110mm": 0.0237,
     "u_grenze": 0.2,
-    "hinweis": "EN ISO 6946, nur Schichten mit λ; Korrekturen nach Anhang F (Befestiger) und Alterung PIR nicht berücksichtigt; λ 0,022 [A] Herstellerwert."
+    "hinweis": "EN ISO 6946, nur Schichten mit λ; PIR 110 mm konstant, daher U überall gleich (v2: Dämmung 110 bis 154 mm, Mittel 0,157). Korrekturen nach Anhang F (Befestiger) und Alterung PIR nicht berücksichtigt; λ 0,022 [A] Herstellerwert."
    },
-   "U_duennste_stelle": 0.187,
-   "zusatz": "U dünnste Stelle (PIR 110 mm an der Tür) = 0,187; mit λ 0,023 = 0,195; Mittel (132 mm) = 0,157  |  alle ≤ 0,20"
+   "zusatz": "U überall 0,187 (PIR 110 mm konstant; λ 0,023: 0,195) | Rohdecke 2 % geneigt (OK 6,000 → 5,956), Belag eben 6,168 | Stelzlager 20 bis 64 mm"
   },
   {
    "id": "BP",
@@ -673,7 +692,7 @@
      "ok_m": -0.8
     }
    ],
-   "gesamtdicke_mm": 800.0,
+   "gesamtdicke_mm": 1000.0,
    "R_schichten": 6.276,
    "R_T": 6.446,
    "U": 0.155,
@@ -684,7 +703,7 @@
     "status": "nicht verifiziert"
    },
    "archicad_hinweis": "Bauteilprofil: Schichten von innen (oben) nach Erdreich (unten); nicht angerechnete Schichten ggf. als eigene Komponenten ohne Wärmeleitfähigkeit",
-   "archicad_name": "BP 80 WU-XPS",
+   "archicad_name": "BP 100 FBH-WU-XPS",
    "erdreichwirkung": "nicht berücksichtigt (Rse = 0, Bauteil-U-Wert ohne Erdreich; Nachweis nach EN ISO 13370 zu prüfen)",
    "U_2stellig": 0.16,
    "hoehen": {
@@ -697,7 +716,7 @@
   },
   {
    "id": "BA",
-   "name": "Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])",
+   "name": "Balkon OG1 (Kragplatte 20 cm, 2 % geneigt, Isokorb K [A])",
    "richtung": "außen (oben) -> unten (Kragplatte, kalt/unbeheizt)",
    "rsi": 0.0,
    "rse": 0.0,
@@ -705,14 +724,15 @@
    "schichten": [
     {
      "nr": 1,
-     "material": "Feinsteinzeugplatte",
+     "material": "Feinsteinzeugplatte, eben",
      "dicke_mm": 20.0,
      "lambda_": 1.3,
      "rho": 2300,
      "kategorie": "belag",
      "in_u_wert_enthalten": true,
      "anmerkung": "",
-     "ok_m": 3.07
+     "ok_m": 3.07,
+     "ok_rand_m": 3.07
     },
     {
      "nr": 2,
@@ -722,45 +742,38 @@
      "rho": null,
      "kategorie": "luft",
      "in_u_wert_enthalten": false,
-     "anmerkung": "ca. 13 cm laut HOEHEN.md",
-     "ok_m": 3.05
+     "anmerkung": "Höhe 130 mm am Anschluss, 174 mm am freien Rand [A]",
+     "dicke_rand_mm": 174.0,
+     "ok_m": 3.05,
+     "ok_rand_m": 3.05
     },
     {
      "nr": 3,
-     "material": "Abdichtung (Bitumen/Flüssigkunststoff)",
-     "dicke_mm": 8.0,
+     "material": "Abdichtung/Schutzlage (Bitumen/Flüssigkunststoff)",
+     "dicke_mm": 20.0,
      "lambda_": 0.17,
      "rho": null,
      "kategorie": "abd",
      "in_u_wert_enthalten": true,
-     "anmerkung": "[A] Aufteilung Abdichtung/Gefälle 8 + 12 mm Annahme",
-     "ok_m": 2.92
+     "anmerkung": "[A] Abdichtung + Schutzlage zusammen 20 mm, parallel zur Kragplatte",
+     "ok_m": 2.92,
+     "ok_rand_m": 2.876
     },
     {
      "nr": 4,
-     "material": "Gefälleschicht (Gefällemörtel) 2 %",
-     "dicke_mm": 12.0,
-     "lambda_": 1.4,
-     "rho": null,
-     "kategorie": "estrich",
-     "in_u_wert_enthalten": true,
-     "anmerkung": "[A] 2 % über 2,2 m = 44 mm: Gefälle in Kragplatte oder Stelzhöhe, zu klären",
-     "ok_m": 2.912
-    },
-    {
-     "nr": 5,
-     "material": "Stahlbeton-Kragplatte 20 cm (Isokorb K [A])",
+     "material": "Stahlbeton-Kragplatte 20 cm, 2 % geneigt (Isokorb K [A])",
      "dicke_mm": 200.0,
      "lambda_": 2.5,
      "rho": 2400,
      "kategorie": "beton",
      "in_u_wert_enthalten": true,
-     "anmerkung": "",
-     "ok_m": 2.9
+     "anmerkung": "OK 2,900 am Anschluss, 2,856 am freien Rand",
+     "ok_m": 2.9,
+     "ok_rand_m": 2.856
     }
    ],
    "oib_rl6": null,
-   "archicad_hinweis": "Auskragende Platte, thermisch getrennt (Isokorb K [A], Dämmkörper ca. 80 mm, Herstellerwert zu prüfen); U-Wert nicht erforderlich",
+   "archicad_hinweis": "Auskragende Platte, 2 % nach außen geneigt (Plattendicke 200 konstant), thermisch getrennt (Isokorb K [A], Dämmkörper ca. 80 mm, Herstellerwert zu prüfen); U-Wert nicht erforderlich",
    "anschluss": {
     "isokorb": "Typ K (Annahme), Dämmkörper ca. 80 mm, in der Dämmebene (Herstellerangaben zu prüfen)",
     "psi_annahme_w_mk": 0.15,
@@ -770,16 +783,26 @@
    "hoehen": {
     "bezug": "OKFF EG = ±0,00 m",
     "z_ok_tragschicht_m": 2.9,
+    "z_ok_tragschicht_rand_m": 2.856,
     "okff_m": 3.1,
     "uk_tragschicht_m": 2.7,
+    "uk_tragschicht_rand_m": 2.656,
+    "gefaelle_prozent": 2.0,
+    "gefaelle_mm": 44,
+    "kragplatte_geneigt": true,
+    "belag_eben": true,
     "belag_ok_m": 3.07,
     "belag_unter_okff_cm": 3.0,
     "gelaender_ok_m": 4.07,
-    "hinweis": "Kragplatte OK = OKRD OG1 +2,90, UK +2,70; Belagaufbau 0,17 m; Belag-OK +3,07 (3 cm unter OKFF OG1); 2 Balkone je 2,2 x 11 m"
+    "aufbau_anschluss_mm": 170,
+    "aufbau_rand_mm": 214,
+    "hinweis": "Kragplatte 20 cm konstant, 2 % (44 mm) nach außen geneigt: OK +2,900 → +2,856, UK +2,700 → +2,656; Belag eben OK +3,07 (3 cm unter OKFF OG1); Aufbau 170 mm (Belag 20 + Stelzlager 130 + Abdichtung/Schutz 20) am Anschluss bis 214 mm (Stelzlager 174) am Rand; 2 Balkone je 2,2 x 11 m"
    },
    "archicad_name": "BA 37 STB-Kragplatte",
-   "gesamtdicke_mm": 370.0
+   "gesamtdicke_mm": 370.0,
+   "gesamtdicke_rand_mm": 414.0,
+   "zusatz": "Kragplatte 20 cm, 2 % (44 mm) geneigt: OK 2,900 → 2,856 | Belag eben OK 3,07 | Aufbau 170 (Anschluss) bis 214 mm (Rand)"
   }
  ],
- "bezug": "Höhensystem v2 (entwurf_final/HOEHEN.md): BP Fußbodenaufbau 16 cm (OKRD −0,16), GD 20 cm, Terrasse TD neu (PIR λ 0,022 [A], Aufbau 16,8 cm), Balkon BA neu, lichte Höhe 2,61 m; Wandtypen laut ../wandtypen.md. [A] = Annahme."
+ "bezug": "Höhensystem v3 (entwurf_final/HOEHEN.md): BP Fußbodenaufbau 16 cm (OKRD −0,16), GD 20 cm, Terrasse TD mit 2 % geneigter Rohdecke (PIR 110 mm konstant, λ 0,022 [A], U 0,187, Belag eben auf Stelzlagern 20 bis 64 mm), Balkon BA mit 2 % geneigter Kragplatte (Aufbau 170 bis 214 mm), lichte Höhe 2,61 m (Terrasse Südrand OG1 2,566 m); Wandtypen laut ../wandtypen.md. [A] = Annahme."
 }

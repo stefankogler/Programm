@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="903" viewBox="0 0 1024 903" font-family="Arial, Helvetica, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="948" viewBox="0 0 1024 948" font-family="Arial, Helvetica, sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d8fb8" stroke-width="2"/></pattern><pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.5"/></pattern></defs>
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="70.0" y="28.0" font-size="18" fill="#111" text-anchor="start" font-weight="bold" >Tragwerk EG – Wände EG, Decke über EG (Boden OG1) mit Balkon-Kragplatten, Gründung</text>
 <text x="70.0" y="48.0" font-size="11" fill="#b00020" text-anchor="start" font-weight="bold" >VORBEMESSUNG – ENTWURF FÜR DEN STATIKER. Keine Statik im rechtlichen Sinn; Annahmen [A], Platzhalter (Schnee/Wind/Erdbeben/Baugrund) sind zu prüfen.</text>
-<text x="70.0" y="66.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Konvention: Plan zeigt die Wände des Geschosses (z_von … z_bis laut raumliste.json) und die darüberliegende Decke. Quelle: entwurf_final/raumliste.json v2 · Koordinaten lokal in m (x Ost, y Nord), Wandachsen.</text>
-<text x="70.0" y="82.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Decke 28 cm (Spannfelder aus tragenden Wänden berechnet) · Geschosshöhe 3,10 m · lichte Höhe 2,61 m · Raster 1 m · Stand 2026-11-29</text>
+<text x="70.0" y="66.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Konvention: Plan zeigt die Wände des Geschosses (z_von … z_bis laut raumliste.json) und die darüberliegende Decke. Quelle: entwurf_final/raumliste.json v3 · Koordinaten lokal in m (x Ost, y Nord), Wandachsen.</text>
+<text x="70.0" y="82.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Decke 28 cm (Spannfelder aus tragenden Wänden berechnet) · Geschosshöhe 3,10 m · lichte Höhe 2,61 m · Raster 1 m · Stand v3 2026-11-29 · Gelände an der Fassade -0,30 · Sockel/Abdichtung ab ≥ 0,00</text>
 <line x1="70" y1="133.29999999999998" x2="70" y2="575.3" stroke="#eee" stroke-width="1.2"/>
 <text x="70.0" y="128.3" font-size="9" fill="#888" text-anchor="middle" font-weight="normal" >0</text>
 <line x1="104" y1="133.29999999999998" x2="104" y2="575.3" stroke="#eee" stroke-width="0.6"/>
@@ -53,13 +53,13 @@
 <rect x="580" y="133.29999999999998" width="187.0" height="221.0" fill="#f2f7fc" stroke="#9db4cc" stroke-width=".8" stroke-dasharray="4 3" opacity=".9"/>
 <rect x="767.0" y="133.29999999999998" width="187.0" height="221.0" fill="#f2f7fc" stroke="#9db4cc" stroke-width=".8" stroke-dasharray="4 3" opacity=".9"/>
 <rect x="70" y="575.3" width="374" height="74.80000000000001" fill="url(#hatch)" opacity=".55" stroke="#3b6aa6" stroke-width="1.5"/>
-<rect x="107.0" y="596.7" width="300" height="38" fill="#fff" opacity=".88"/>
-<text x="257.0" y="611.7" font-size="10.5" fill="#1a3f73" text-anchor="middle" font-weight="bold" >Balkon OG1: Kragplatte d = 20 cm, l = 2,2 m, Isokorb K [A]</text>
-<text x="257.0" y="626.7" font-size="10" fill="#1a3f73" text-anchor="middle" font-weight="normal" >m_Ed 38,3 kNm/m · v_Ed 33,4 kN/m · Kippsicherheit 5,6</text>
+<rect x="57.0" y="596.7" width="400" height="38" fill="#fff" opacity=".88"/>
+<text x="257.0" y="611.7" font-size="10.5" fill="#1a3f73" text-anchor="middle" font-weight="bold" >Balkon OG1: Kragplatte d = 20 cm konstant, 2 % geneigt, l = 2,2 m, Isokorb K [A]</text>
+<text x="257.0" y="626.7" font-size="10" fill="#1a3f73" text-anchor="middle" font-weight="normal" >OK 2,900 → 2,856 · m_Ed 38,3 kNm/m · v_Ed 33,4 kN/m · Kippsicherheit 5,6</text>
 <rect x="580" y="575.3" width="374" height="74.80000000000001" fill="url(#hatch)" opacity=".55" stroke="#3b6aa6" stroke-width="1.5"/>
-<rect x="617.0" y="596.7" width="300" height="38" fill="#fff" opacity=".88"/>
-<text x="767.0" y="611.7" font-size="10.5" fill="#1a3f73" text-anchor="middle" font-weight="bold" >Balkon OG1: Kragplatte d = 20 cm, l = 2,2 m, Isokorb K [A]</text>
-<text x="767.0" y="626.7" font-size="10" fill="#1a3f73" text-anchor="middle" font-weight="normal" >m_Ed 38,3 kNm/m · v_Ed 33,4 kN/m · Kippsicherheit 5,6</text>
+<rect x="567.0" y="596.7" width="400" height="38" fill="#fff" opacity=".88"/>
+<text x="767.0" y="611.7" font-size="10.5" fill="#1a3f73" text-anchor="middle" font-weight="bold" >Balkon OG1: Kragplatte d = 20 cm konstant, 2 % geneigt, l = 2,2 m, Isokorb K [A]</text>
+<text x="767.0" y="626.7" font-size="10" fill="#1a3f73" text-anchor="middle" font-weight="normal" >OK 2,900 → 2,856 · m_Ed 38,3 kNm/m · v_Ed 33,4 kN/m · Kippsicherheit 5,6</text>
 <rect x="46.540000000000006" y="109.83999999999999" width="930.92" height="488.91999999999996" fill="none" stroke="#8a5a00" stroke-width="1.6" stroke-dasharray="9 4"/>
 <text x="447.0" y="143.3" font-size="8" fill="#b0b0b0" text-anchor="start" font-weight="normal" >Stiegenhaus</text>
 <text x="515.0" y="364.3" font-size="8" fill="#b0b0b0" text-anchor="start" font-weight="normal" >Lift</text>
@@ -244,7 +244,9 @@
 <line x1="510" y1="746.8" x2="550" y2="746.8" stroke="#e8710a" stroke-width="7"/><text x="558.0" y="750.8" font-size="10" fill="#222" text-anchor="start" font-weight="normal" >Überzug / Wandträger</text>
 <rect x="70" y="760.8" width="34" height="10" fill="#fff" stroke="#888"/><text x="112.0" y="769.8" font-size="10" fill="#222" text-anchor="start" font-weight="normal" >Öffnung in tragender Wand (blau = Fenster)</text>
 <rect x="70" y="778.8" width="34" height="10" fill="url(#hatch)" stroke="#3b6aa6"/><text x="112.0" y="787.8" font-size="10" fill="#222" text-anchor="start" font-weight="normal" >Kragplatte Balkon OG1 / Liftgrube</text>
-<line x1="510" y1="764.8" x2="550" y2="764.8" stroke="#8a5a00" stroke-width="1.8" stroke-dasharray="9 4"/><text x="558.0" y="768.8" font-size="10" fill="#222" text-anchor="start" font-weight="normal" >Bodenplatte WU 40 cm (OKRD -0,16), Überstand 0,5 m, Frostschürze UK -1,00 m [A]</text>
+<line x1="510" y1="764.8" x2="550" y2="764.8" stroke="#8a5a00" stroke-width="1.8" stroke-dasharray="9 4"/><text x="558.0" y="768.8" font-size="10" fill="#222" text-anchor="start" font-weight="normal" >Bodenplatte WU 40 cm (OKRD -0,16), Überstand 0,5 m, Frostschürze UK -1,30 m [A]</text>
 <text x="70.0" y="812.8" font-size="10" fill="#333" text-anchor="start" font-weight="bold" >Felder EG: q_d = 15,2–19,7 kN/m² · maßgebende l/d-Dicke h_erf ≤ 24 cm (&lt; 28 cm) · max. Durchbiegung (Näherung) 3,5 mm</text>
 <text x="70.0" y="828.8" font-size="10" fill="#333" text-anchor="start" font-weight="normal" >Wände sind rechnerisch gering ausgelastet (unbewehrt, ≤ 16 % Innenwand); maßgebend sind Öffnungen, Auflagerlücken, Lastversatz PH und Gründung/Erdbeben (Platzhalter).</text>
+<text x="70.0" y="844.8" font-size="10" fill="#333" text-anchor="start" font-weight="normal" >Gelände an der Fassade -0,30 (Sockel/Abdichtung ab ≥ 0,00) · Bodenplatte OK -0,16 = 0,14 m über Gelände · Frostschürze UK -1,30 [A]</text>
+<text x="70.0" y="860.8" font-size="10" fill="#333" text-anchor="start" font-weight="normal" >EG-Terrassen unter den Balkonen auf Gelände: Belag -0,20, Stufe zur Terrassentür 0,20 m (offene Annahme der Planung)</text>
 </svg>

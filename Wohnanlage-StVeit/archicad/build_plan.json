@@ -1,7 +1,7 @@
 {
  "meta": {
-  "projekt": "Mehrparteienhaus St. Veit an der Glan - Variante A \"Zentralkern optimiert\" FINAL v2",
-  "quelle": "entwurf_final/raumliste.json (vv2), aufbauten/archicad_aufbauten.json, wandtypen.json, entwurf_final/HOEHEN.md",
+  "projekt": "Mehrparteienhaus St. Veit an der Glan - Variante A \"Zentralkern optimiert\" FINAL v3",
+  "quelle": "entwurf_final/raumliste.json (vv3), aufbauten/archicad_aufbauten.json, wandtypen.json, entwurf_final/HOEHEN.md",
   "einheit": "Meter, Höhen bezogen auf OKFF EG = ±0,00",
   "koordinaten": "Lokale Meter, x West->Ost (0-26), y Sued->Nord (0-13, PH ab 2,2), Raumkanten = Wandachsen; Flaechen = Rechteckmasse bis Achse (keine Nettoflaechen)",
   "koordinatenursprung": "Haus-lokal (0|0) = Schnittpunkt der Wandachsen SW-Ecke Baukörper; im Archicad-Projekt als Projektnullpunkt (0|0|0) setzen",
@@ -16,6 +16,7 @@
    40.0
   ],
   "konventionen": {
+   "neigung": "Geneigte Platten (Terrassen-Rohdecke PH, Balkon-Kragplatten): Dicke vertikal konstant, 2 % nach Süden (-y); Höhenformeln je Platte im Plan",
    "wand_linienzug": "Wandachse; Dicke symmetrisch (siehe wandtypen.referenzlinie)",
    "aw_ecken": "AW-Enden um 0,19 m verlängern (Außenkante), Linienzug-Länge bleibt Achslänge",
    "raum_rect": "Raumkante = Wandachse (Achsmaß-Fläche); rect_netto = abzüglich halber Wanddicken",
@@ -24,14 +25,17 @@
   },
   "annahmen": [
    "Fensterhoehen/Bruestungen, Tuerbreiten und Aufschlag sind Entwurfsannahmen",
-   "PH: Oeffnung 2,4 m in tragender Wand y = 6,5 (Wohnen/Kueche) mit Sturz/Unterzug, vom Statiker zu bestaetigen",
+   "PH: Oeffnung 2,0 m in tragender Wand y = 6,5 (Wohnen/Kueche) und Durchgang 1,3 m in der Wandscheibe x = 5,5 (y 6,5-9) jeweils mit Sturz/Unterzug, vom Statiker zu bestaetigen",
    "Technik im Kern EG/OG1 nur noch 11 m2 (Technik 8 + Schacht 3); Haustechnik-/Muellflaeche 10 m2 entfaellt im Kern, Muell/Fahrrad jetzt im Nebengebaeude",
    "v2: tragende Innenwandachse x = 7,5 / 18,5 -> x = 5,5 / 20,5 (Spannweiten 5,5 + 5,5 statt 7,5 + 3,5; Statiker zu bestaetigen); PH: Dachdecke spannt in y, TIW nur x = 5,5 / 20,5 (y 9-13) und y = 6,5",
    "v2: Eltern liegen mittig im Suedband, Ankleide (Abstell) + Bad Eltern + Dusche/WC puffern die Kernwand; PH Ost: Kind 2 -> Ankleide (Kind 2 entfaellt, WNF unveraendert)",
-   "Terrasse PH: PIR lambda 0,022 ist Herstellerwert-Annahme (mit 0,023: U min 0,195); Gefaelle 2 % in der Daemmung, Belag auf Stelzlagern 20-64 mm; Abdichtungsanschluss an den Tueren ueber Entwaesserungsrinne (barrierefreie Ausnahme, ONORM B 7220 zu pruefen)",
-   "Balkone OG1: Kragplatte OK = OKRD OG1 (2,90), Belag-Aufbau 0,17 (Belag 2 + hoehenverstellbare Stelzlager 13 + Abdichtung/Gefaelle 2); Isokorb Typ K, Hersteller und Statik offen",
+   "v3 Terrasse PH: Rohdecke 28 cm selbst 2 % nach Sueden geneigt (44 mm; OK 6,000 Tuer -> 5,956 Suedrand, UK 5,72 -> 5,676), PIR 110 mm konstant (lambda 0,022 [A], U 0,187; mit 0,023: 0,195), Belag eben auf Stelzlagern 20-64 mm, Belag-OK 6,168 = 3,2 cm unter OKFF PH, lichte Hoehe OG1 darunter 2,61 (Tuer) / 2,566 (Suedrand) >= 2,55; Abdichtungsanschluss nur mit Entwaesserungsrinne + Ueberdachung als Ausnahme (Abdichter bestaetigt, zu pruefen)",
+   "v3 Balkone OG1: Kragplatte 20 cm konstant, 2 % (44 mm) nach aussen geneigt (OK 2,90 -> 2,856), Belag eben auf Stelzlagern, OK +3,07 (3 cm unter OKFF) am Anschluss; Aufbau 170 mm am Anschluss (Belag 20 + Stelzlager 130 + Abdichtung/Schutzlage 20 [A]) bis 214 mm am Rand; Isokorb Typ K, Hersteller und Statik offen",
+   "v3 Gelaende: Gelaende-OK an der Fassade -0,30 (Spritzwasserzone), faellt 2 % [A, max. 5 %] von der Fassade weg; nur Haustuer Nord und Garage/Zugang barrierefrei auf Schwellenniveau (-0,02 [A]) mit Rinne; EG-Terrassen Belag-OK -0,20 (Gelaende -0,30 + Aufbau 0,10 [A]), Stufe/Rampe zur Terrassentuer OFFEN (siehe meta.gelaende)",
+   "v3 PH-Grundriss: Wand x = 5,5 bis y = 6,5 verlaengert (Wandscheibe 20 cm in Kueche/Essen y 6,5-9, Durchgang 1,3 m mit Sturz [A]); Raumflaechen/WNF unveraendert (243,6 m2); Moebel angepasst (Insel nach Ost, Essplatz West); y 6,5-7,8 steht ueber dem OG1-Flur -> Ueberzug/Wandscheibe (Statiker); Vermerk Ueberzug/Unterzug unter PH-Suedwand y = 2,2 (meta.vermerke V-01)",
+   "v3 Liftschachtkopf: OK 10,35 (0,90 ueber Dach OK 9,45) statt 10,00 (nur 0,05 ueber Attika 9,95) - Annahme; Hoehenbeschraenkung laut Bebauungsplan pruefen (ueber Gelaende an der Fassade 10,65)",
    "Lichte Hoehe 2,61 m = 3,10 - 0,20 Fussbodenaufbau - 0,28 Decke - 0,01 Putz; EG: Fussbodenaufbau 0,16 auf Bodenplatte (aufbauten.json BP), Waende EG ab OKRD BP -0,16",
-   "Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf ragt ca. 0,6-1,0 m ueber das Dach (Pruefbericht B7, Annahme)",
+   "Liftgrube 1,50 m unter OKFF EG (Annahme, Hersteller/Statik); Schachtkopf siehe v3 oben (0,90 ueber Dach, Annahme)",
    "Lageplan: oeffentlicher Weg an der OSTGRENZE (Nord-Sued, x = 50-54) ist ANNAHME und vom Auftraggeber zu bestaetigen; Anfahrt aus Norden (rechts abbiegen = nach Westen); Garagenabstand 3 m statt 5 m Annahme (K-BV pruefen)"
   ]
  },
@@ -80,6 +84,7 @@
   "okrd_dach_m": 9.1,
   "ok_substrat_m": 9.448,
   "ok_attika_m": 9.948,
+  "ok_schachtkopf_m": 10.35,
   "hinweis": "optionales Archicad-Geschoss \"Dach\" bei +9,10 nur falls nötig; sonst Dachplatte im Geschoss PH mit Versatz"
  },
  "wandtypen": [
@@ -88,7 +93,7 @@
    "archicad_bauteil": "AW 38 STB-WDVS",
    "dicke_m": 0.38,
    "tragend": true,
-   "referenzlinie": "Mitte der Gesamtdicke (Linienzug = Wandachse, 19 cm je Seite)",
+   "referenzlinie": "Mitte der Gesamtdicke (Linienzug = Wandachse, 19 cm je Seite); Stahlbetonkern 20 cm liegt 75 mm von der Gesamtmitte nach innen versetzt",
    "quelle": "archicad_aufbauten.json"
   },
   {
@@ -96,7 +101,7 @@
    "archicad_bauteil": "WTW 34 STB-VS",
    "dicke_m": 0.25,
    "tragend": true,
-   "referenzlinie": "Mitte des Stahlbetonkerns (25 cm); Dämmung/Vorsatzschale liegt zusätzlich außerhalb der Raumachse",
+   "referenzlinie": "IFC/Raumliste: Linienzug = Mitte des Stahlbetonkerns (25 cm). Archicad-Verbund 340 mm: Kernmitte liegt 30 mm von der Verbundmitte entfernt -> Probewand bauen, Referenzlinie prüfen",
    "bedingung": "Wohnung <-> Wohnung sowie Kern (Technik/Lift/Schacht) <-> Wohnung",
    "quelle": "archicad_aufbauten.json"
   },
@@ -105,7 +110,7 @@
    "archicad_bauteil": "STW 37 STB-MW",
    "dicke_m": 0.25,
    "tragend": true,
-   "referenzlinie": "Mitte des Stahlbetonkerns (25 cm)",
+   "referenzlinie": "IFC/Raumliste: Linienzug = Mitte des Stahlbetonkerns (25 cm). Archicad-Verbund 370 mm: Kernmitte liegt 45 mm von der Verbundmitte entfernt -> Probewand bauen, Referenzlinie prüfen",
    "bedingung": "Stiegenhaus <-> Wohnung",
    "quelle": "archicad_aufbauten.json"
   },
@@ -115,7 +120,7 @@
    "dicke_m": 0.25,
    "tragend": true,
    "referenzlinie": "Mitte",
-   "bedingung": "Kern <-> Kern (Stiegenhaus/Lift/Technik/Schacht untereinander)",
+   "bedingung": "Kern <-> Kern (Stiegenhaus/Lift/Technik/Schacht untereinander); auch Wände, die nur innerhalb einer Wohnung stehen (Abschnittsklasse INTERN)",
    "quelle": "EXTRA (nicht in archicad_aufbauten.json)"
   },
   {
@@ -282,11 +287,11 @@
    "gesamtdicke_mm": 458.0,
    "schichten_aussen_innen": [
     [
-     "Feinsteinzeugplatte",
+     "Feinsteinzeugplatte, eben",
      20.0
     ],
     [
-     "Stelzlager niedrig, höhenverstellbar (Luft)",
+     "Stelzlager höhenverstellbar (Luft)",
      20.0
     ],
     [
@@ -298,7 +303,7 @@
      8.0
     ],
     [
-     "Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel)",
+     "Dämmung PIR [A], konstant 110 mm, parallel zur Rohdecke",
      110.0
     ],
     [
@@ -306,7 +311,7 @@
      5.0
     ],
     [
-     "Stahlbeton",
+     "Stahlbeton-Rohdecke, 2 % geneigt (Dicke konstant)",
      280.0
     ],
     [
@@ -314,10 +319,10 @@
      10.0
     ]
    ],
-   "beschreibung": "Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR)"
+   "beschreibung": "Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR, Rohdecke 2 % geneigt)"
   },
-  "BP 80 WU-XPS": {
-   "gesamtdicke_mm": 800.0,
+  "BP 100 FBH-WU-XPS": {
+   "gesamtdicke_mm": 1000.0,
    "schichten_aussen_innen": [
     [
      "Parkett",
@@ -362,7 +367,7 @@
    "gesamtdicke_mm": 370.0,
    "schichten_aussen_innen": [
     [
-     "Feinsteinzeugplatte",
+     "Feinsteinzeugplatte, eben",
      20.0
     ],
     [
@@ -370,19 +375,69 @@
      130.0
     ],
     [
-     "Abdichtung (Bitumen/Flüssigkunststoff)",
-     8.0
+     "Abdichtung/Schutzlage (Bitumen/Flüssigkunststoff)",
+     20.0
     ],
     [
-     "Gefälleschicht (Gefällemörtel) 2 %",
-     12.0
-    ],
-    [
-     "Stahlbeton-Kragplatte 20 cm (Isokorb K [A])",
+     "Stahlbeton-Kragplatte 20 cm, 2 % geneigt (Isokorb K [A])",
      200.0
     ]
    ],
-   "beschreibung": "Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])"
+   "beschreibung": "Balkon OG1 (Kragplatte 20 cm, 2 % geneigt, Isokorb K [A])"
+  },
+  "Fussbodenaufbau EG 160": {
+   "gesamtdicke_mm": 160.0,
+   "schichten_aussen_innen": [
+    [
+     "Parkett",
+     15.0
+    ],
+    [
+     "Heizestrich Zement",
+     65.0
+    ],
+    [
+     "PE-Folie",
+     0.2
+    ],
+    [
+     "EPS-T Trittschalldämmung (s' <= 10 MN/m3)",
+     30.0
+    ],
+    [
+     "EPS-W 20 Heizrohrdämmung",
+     50.0
+    ]
+   ],
+   "beschreibung": "Fußbodenaufbau auf der Bodenplatte EG (OK ±0,00, UK −0,16)"
+  },
+  "Bodenplatte-Rohbau 400": {
+   "gesamtdicke_mm": 400.0,
+   "schichten_aussen_innen": [
+    [
+     "WU-Beton-Bodenplatte 40 (weiße Wanne)",
+     400.0
+    ]
+   ],
+   "beschreibung": "WU-Stahlbeton-Bodenplatte 40 cm (OK −0,16, UK −0,56)"
+  },
+  "Unterbau 440": {
+   "gesamtdicke_mm": 440.0,
+   "schichten_aussen_innen": [
+    [
+     "XPS Perimeterdämmung unter Platte, druckfest",
+     140.0
+    ],
+    [
+     "Sauberkeitsschicht Magerbeton",
+     100.0
+    ],
+    [
+     "Rollierung/Tragschicht Kies",
+     200.0
+    ]
+   ],
+   "beschreibung": "XPS 140 + Sauberkeitsschicht Magerbeton 100 + Rollierung Kies 200 (OK −0,56, UK −1,00)"
   }
  },
  "verbundbauteile_extra_anzulegen": {
@@ -482,11 +537,11 @@
    "polygon": [
     [
      -0.19,
-     2.01
+     2.2
     ],
     [
      26.19,
-     2.01
+     2.2
     ],
     [
      26.19,
@@ -497,6 +552,7 @@
      13.19
     ]
    ],
+   "hinweis": "v3: beginnt am Knick y = 2,2 (davor Terrassen-Rohdecke geneigt)",
    "rohdecke_uk_m": 5.72,
    "rohdecke_ok_m": 6.0,
    "ok_verbund_m": 6.2,
@@ -527,9 +583,9 @@
   },
   {
    "id": "PL-TD",
-   "name": "Terrassendecke PH (Dach über OG1)",
+   "name": "Terrassendecke PH (Dach über OG1), 2 % nach Süden geneigt",
    "geschoss": "PH",
-   "archicad_bauteil": "TD 46 STB-Terrasse",
+   "archicad_bauteil": "TD 46 STB-Terrasse (v3: Verbund anpassen, siehe verbund_v3_ueberschreibung)",
    "polygon": [
     [
      -0.19,
@@ -541,18 +597,46 @@
     ],
     [
      26.19,
-     2.01
+     2.2
     ],
     [
      -0.19,
-     2.01
+     2.2
     ]
    ],
-   "rohdecke_uk_m": 5.72,
-   "rohdecke_ok_m": 6.0,
+   "geneigt": true,
+   "neigung_prozent": 2.0,
+   "neigung_richtung": "nach Süden (-y), Knick bei y = 2,2 (Fußlinie der Neigung)",
+   "rohdecke_dicke_m": 0.28,
+   "dicke_konstant": true,
+   "rohdecke_ok_tuer_m": 6.0,
+   "rohdecke_uk_tuer_m": 5.72,
+   "rohdecke_ok_suedrand_y0_m": 5.956,
+   "rohdecke_uk_suedrand_y0_m": 5.676,
+   "rohdecke_ok_aussenkante_y_minus_019_m": 5.9522,
+   "hoehen_formel": "OK(y) = 6,000 - 0,02 x (2,2 - y), UK(y) = OK(y) - 0,28 für y <= 2,2",
+   "aufbau_parallel_zur_rohdecke_mm": {
+    "dampfsperre": 5,
+    "pir": 110,
+    "abdichtung": 8,
+    "schutz_drain": 5,
+    "summe": 128
+   },
+   "stelzlager_mm": {
+    "tuer_y2,2": 20,
+    "suedrand_y0": 64
+   },
    "belag_ok_m": 6.168,
-   "aufbau_hoehe_m": 0.168,
-   "hinweis": "Verbund TD 46: Belag-OK +6,168 (3,2 cm unter OKFF PH), Rohdecke OK +6,00, Gefälle 2 % in der Dämmung, Rinne vor den Türen"
+   "belag_eben": true,
+   "belag_dicke_mm": 20,
+   "aufbau_hoehe_tuer_m": 0.168,
+   "lichte_hoehe_og1_darunter_m": {
+    "tuer": 2.61,
+    "suedrand": 2.566
+   },
+   "rinne": "Gitterrost-Rinne ca. 10 cm vor den Fenstertüren/Hebeschiebetüren (x 0,4-10,4 m), Rost-OK = Belag-OK; Abdichtung am Türanschluss nur mit Rinne + Überdachung als Ausnahme (Abdichter bestätigt, \"zu prüfen\"; ÖNORM B 7220 / Flachdachrichtlinie)",
+   "archicad_umsetzung": "Decke (Slab) mit Neigung/Ebene: Polygon y -0,19 bis 2,2, Neigungskante bei y = 2,2, Dicke 0,28; Aufbau als Verbund oder getrennte Flächen, Belag eben",
+   "hinweis": "v3: Gefälle liegt in der Rohdecke (v2: in der Dämmung); PIR 110 mm konstant, Belag OK +6,168 eben auf Stelzlagern 20 bis 64 mm; Überzug/Unterzug unter PH-Südwand y = 2,2 (Statiker)"
   },
   {
    "id": "PL-DACH",
@@ -613,13 +697,30 @@
      -0.19
     ]
    ],
-   "kragplatte_ok_m": 2.9,
-   "kragplatte_uk_m": 2.7,
+   "geneigt": true,
+   "neigung_prozent": 2.0,
+   "neigung_richtung": "nach Süden (außen, -y), Fußlinie an der Fassade y = 0",
+   "dicke_konstant_m": 0.2,
+   "kragplatte_ok_anschluss_m": 2.9,
+   "kragplatte_uk_anschluss_m": 2.7,
+   "kragplatte_ok_rand_y_minus_2,2_m": 2.856,
+   "kragplatte_uk_rand_y_minus_2,2_m": 2.656,
+   "hoehen_formel": "OK(y) = 2,900 + 0,02 x y, UK(y) = OK(y) - 0,20 für y <= 0",
    "belag_ok_m": 3.07,
+   "belag_eben": true,
+   "aufbau_schichten_mm": {
+    "belag": 20,
+    "stelzlager_anschluss": 130,
+    "stelzlager_rand": 174,
+    "abdichtung_schutzlage": 20
+   },
+   "belag_aufbau_anschluss_m": 0.17,
+   "belag_aufbau_rand_m": 0.214,
    "gelaender_hoehe_m": 1.0,
    "gelaender_ok_m": 4.07,
    "isokorb": "K (Annahme, Hersteller offen)",
-   "thermisch_getrennt": true
+   "thermisch_getrennt": true,
+   "archicad_umsetzung": "Decke (Slab) mit Neigung: Polygon y -2,2 bis -0,19, Dicke 0,20, Anschluss OK +2,90, freier Rand OK +2,856; Isokorb nur als Vermerk"
   },
   {
    "id": "B-OG1-2",
@@ -644,13 +745,30 @@
      -0.19
     ]
    ],
-   "kragplatte_ok_m": 2.9,
-   "kragplatte_uk_m": 2.7,
+   "geneigt": true,
+   "neigung_prozent": 2.0,
+   "neigung_richtung": "nach Süden (außen, -y), Fußlinie an der Fassade y = 0",
+   "dicke_konstant_m": 0.2,
+   "kragplatte_ok_anschluss_m": 2.9,
+   "kragplatte_uk_anschluss_m": 2.7,
+   "kragplatte_ok_rand_y_minus_2,2_m": 2.856,
+   "kragplatte_uk_rand_y_minus_2,2_m": 2.656,
+   "hoehen_formel": "OK(y) = 2,900 + 0,02 x y, UK(y) = OK(y) - 0,20 für y <= 0",
    "belag_ok_m": 3.07,
+   "belag_eben": true,
+   "aufbau_schichten_mm": {
+    "belag": 20,
+    "stelzlager_anschluss": 130,
+    "stelzlager_rand": 174,
+    "abdichtung_schutzlage": 20
+   },
+   "belag_aufbau_anschluss_m": 0.17,
+   "belag_aufbau_rand_m": 0.214,
    "gelaender_hoehe_m": 1.0,
    "gelaender_ok_m": 4.07,
    "isokorb": "K (Annahme, Hersteller offen)",
-   "thermisch_getrennt": true
+   "thermisch_getrennt": true,
+   "archicad_umsetzung": "Decke (Slab) mit Neigung: Polygon y -2,2 bis -0,19, Dicke 0,20, Anschluss OK +2,90, freier Rand OK +2,856; Isokorb nur als Vermerk"
   }
  ],
  "terrassen_eg": [
@@ -669,15 +787,24 @@
     ],
     [
      11,
-     -0.19
+     -0.21
     ],
     [
      0,
-     -0.19
+     -0.21
     ]
    ],
-   "belag_ok_m": -0.03,
-   "hinweis": "Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70"
+   "auf_gelaende": true,
+   "gelaende_ok_m": -0.3,
+   "aufbau_m": 0.1,
+   "belag_ok_fassade_m": -0.2,
+   "belag_ok_rand_m": -0.244,
+   "neigung_prozent": 2.0,
+   "neigung_richtung": "von der Fassade weg (parallel zum Gelände)",
+   "lichte_hoehe_unter_kragplatte_m": 2.9,
+   "stufe_zur_terrassentuer_m": 0.2,
+   "offen": "Stufe 0,20 m / Rampe zur Terrassentür offen (Planer)",
+   "hinweis": "v3: Belag-OK -0,20 (Gelände −0,30 + Aufbau 0,10, Annahme); Kragplatte darüber UK 2,70 → 2,656 parallel, lichte Höhe 2,90 m; OFFEN: Stufe 0,20 / Rampe zur Terrassentür"
   },
   {
    "id": "B-EG-2",
@@ -694,17 +821,203 @@
     ],
     [
      26,
-     -0.19
+     -0.21
     ],
     [
      15,
-     -0.19
+     -0.21
     ]
    ],
-   "belag_ok_m": -0.03,
-   "hinweis": "Belag-OK -0,03 (Annahme); Balkon darüber Kragplatte UK 2,70"
+   "auf_gelaende": true,
+   "gelaende_ok_m": -0.3,
+   "aufbau_m": 0.1,
+   "belag_ok_fassade_m": -0.2,
+   "belag_ok_rand_m": -0.244,
+   "neigung_prozent": 2.0,
+   "neigung_richtung": "von der Fassade weg (parallel zum Gelände)",
+   "lichte_hoehe_unter_kragplatte_m": 2.9,
+   "stufe_zur_terrassentuer_m": 0.2,
+   "offen": "Stufe 0,20 m / Rampe zur Terrassentür offen (Planer)",
+   "hinweis": "v3: Belag-OK -0,20 (Gelände −0,30 + Aufbau 0,10, Annahme); Kragplatte darüber UK 2,70 → 2,656 parallel, lichte Höhe 2,90 m; OFFEN: Stufe 0,20 / Rampe zur Terrassentür"
   }
  ],
+ "gelaende": {
+  "ok_an_fassade_m": -0.3,
+  "gefaelle_prozent": 2.0,
+  "gefaelle_max_prozent": 5.0,
+  "richtung": "Gelaende faellt von der Fassade weg zum Grundstueck (Entwaesserung); Haus-Fassaden Sued/West/Ost",
+  "ok_an_grundstuecksgrenze_m": {
+   "Sued": -0.46,
+   "West": -0.54,
+   "Ost": -0.54
+  },
+  "annahme": "ANNAHME v3: konstant 2 % (<= 5 %), Vermessung/Hoehenbezug des Grundstuecks und Anschluss an den oeffentlichen Weg offen",
+  "formel": "Gelände-OK(x, y) = -0,30 - 0,02 x Abstand zur Außenkante Fassade (x -0,19 ... 26,19, y -0,19 ... 13,19), haus-lokal; unter dem Haus kein Gelände",
+  "grundstueck_lokal": [
+   -12.0,
+   -8.0,
+   38.0,
+   32.0
+  ],
+  "netz_stuetzpunkte_lokal": [
+   [
+    -12.0,
+    -8.0,
+    -0.54
+   ],
+   [
+    38.0,
+    -8.0,
+    -0.54
+   ]
+  ],
+  "archicad_umsetzung": "Gelände als Netz (Mesh) oder als Decke (Slab) mit Neigung: Fassadenrand Z = -0,30, nach außen 2 % fallend; einfache Näherung ist eine Decke je Fassadenseite (Süd/West/Ost/Nord) mit Neigung 2 % weg vom Haus, Dicke z. B. 0,30 (Annahme); Nebengebäude und Wege nicht eingearbeitet",
+  "sockel": {
+   "abdichtung_ok_m": 0.0,
+   "wdvs_sockelprofil_ok_m": 0.0,
+   "perimeter_xps_uk_min_m": -0.6,
+   "perimeter_xps_uk_modelliert_m": -0.7,
+   "hoehe_ueber_gelaende_m": 0.3,
+   "dicke_modelliert_m": 0.02,
+   "hinweis": "Sockelabdichtung/Spritzwasserzone bis >= 0,00 (30 cm ueber Gelaende -0,30); Perimeter-XPS >= 30 cm unter Gelaende (bis -0,70 durchgehend, ok); aufbauten/DETAILS.md Sockel (Gelaende +-0,00, Sockel +0,30) ist nachzuziehen",
+   "ifc": "je Fassadenseite ein IfcCovering (CLADDING) z -0,70 ... 0,00"
+  },
+  "eingaenge": [
+   {
+    "id": "E-1",
+    "name": "Haustür Nord (Stiegenhaus)",
+    "lage_lokal": [
+     14.3,
+     13.0
+    ],
+    "barrierefrei": true,
+    "schwelle_innen_okff_m": 0.0,
+    "belag_ok_aussen_m": -0.02,
+    "rinne": "Entwaesserungsrinne (Rost) vor der Haustuer, Abdichtung am Tuerschwellenprofil (Annahme)",
+    "zufahrt_weg": "Eingangspodest (FW-1) eben, FW-2 mit <= 5 % bis Gelaende -0,30 (Laenge >= 5,6 m, FW-2 vorhanden ca. 24 m)",
+    "annahme": "Belag-OK -0,02 (Schwelle 2 cm) Annahme; Rinne/Abdichtung mit Abdichter abzustimmen"
+   },
+   {
+    "id": "E-2",
+    "name": "Garage / Zugang Müll-/Fahrradraum (Nebengebäude)",
+    "barrierefrei": true,
+    "belag_ok_aussen_m": -0.02,
+    "rinne": "Rinne vor Garagentor Nord und vor Tuer Muell-/Fahrradraum West (Annahme)",
+    "annahme": "ANNAHME: Nebengebaeude auf demselben Hoehenbezug (Schwelle -0,02 bezogen auf OKFF EG); Vorplatz faellt <= 5 % von der Garage weg; Hoehenlage Garage/Weg/Zufahrt zu klaeren"
+   }
+  ],
+  "terrassen_eg": {
+   "gelaende_ok_m": -0.3,
+   "aufbau_m": 0.1,
+   "aufbau_schichten": "Belag 20 mm + Stelzlager/Splittbett 80 mm (Annahme)",
+   "belag_ok_an_fassade_m": -0.2,
+   "gefaelle": "2 % von der Fassade weg (parallel zum Gelaende, ca. 44 mm ueber 2,2 m)",
+   "belag_ok_rand_m": -0.244,
+   "lichte_hoehe_unter_balkon_m": 2.9,
+   "stufe_zur_terrassentuer_m": 0.2,
+   "offen": "OFFENE ANNAHME: Stufe 0,20 m (oder Rampe/Podest) zwischen Terrassenbelag und Terrassentuer-Schwelle (OKFF +-0,00) ist zu klaeren (barrierefreier Zugang? Podest/Stelzenterrasse auf -0,03 waere Alternative, dann Gelaende-Anschluss/Abgrenzung pruefen)"
+  }
+ },
+ "verbund_v3_ueberschreibung": {
+  "hinweis": "archicad_aufbauten.json (nicht geändert, außerhalb von ifc/ und archicad/) ist für TD 46 und BA 37 noch Stand v2; für den Archicad-Aufbau gelten diese v3-Werte aus raumliste.json",
+  "TD 46 STB-Terrasse": {
+   "schichten_oben_unten_mm": [
+    [
+     "Feinsteinzeugplatte",
+     20.0
+    ],
+    [
+     "Stelzlager niedrig, Luftschicht, hoehenverstellbar (nicht angerechnet)",
+     20.0
+    ],
+    [
+     "Schutz-/Drainagematte (nicht angerechnet)",
+     5.0
+    ],
+    [
+     "Abdichtung Bitumen 2-lagig",
+     8.0
+    ],
+    [
+     "Daemmung PIR lambda 0,022 (Annahme Herstellerwert), konstant d = 110 mm, folgt der geneigten Rohdecke",
+     110.0
+    ],
+    [
+     "Dampfsperre Bitumen",
+     5.0
+    ],
+    [
+     "Stahlbeton Rohdecke 28 cm, 2 % nach Sueden geneigt (Dicke konstant)",
+     280.0
+    ],
+    [
+     "Deckenputz",
+     10.0
+    ]
+   ],
+   "stelzlager_variabel_mm": "20 (Tür) bis 64 (Südrand)",
+   "abweichung_zu_json": "archicad_aufbauten.json: Gefälledämmung PIR 110 bis 154 (Gefälle in der Dämmung); v3: PIR konstant 110, Gefälle in der Rohdecke (2 %), Belag eben"
+  },
+  "BA 37 STB-Kragplatte": {
+   "kragplatte_mm": 200,
+   "neigung_prozent": 2.0,
+   "belag_ok_m": 3.07,
+   "schichten_mm": {
+    "belag": 20,
+    "stelzlager_anschluss": 130,
+    "stelzlager_rand": 174,
+    "abdichtung_schutzlage": 20
+   },
+   "abweichung_zu_json": "archicad_aufbauten.json: Stelzlager 130 + Gefällemörtel 12 + Abdichtung 8; v3: Platte selbst geneigt (2 %), Stelzlager 130 (Anschluss) bis 174 (Rand), Abdichtung/Schutzlage 20, Belag eben"
+  }
+ },
+ "wandzuordnung_wtw_kw": {
+  "regel": "Je Raumlisten-Wand WTW/KW werden alle Abschnitte entlang der Achse (Räume beidseits) klassifiziert; die Wand erhält die höchste Klasse: STW (Stiegenhaus <-> Wohnung) > WTW (Wohnung <-> Wohnung; Technik/Lift/Schacht <-> Wohnung) > KW (Kern <-> Kern, auch Wand nur innerhalb einer Wohnung). Eine Raumlisten-Wand = eine Archicad-Wand (Anzahl!), Abschnitte stehen nur zur Information in elemente.<Geschoss>.waende[].abschnitte.",
+  "je_bauteil_und_geschoss": {
+   "WTW 34 STB-VS": {
+    "EG": [
+     "W-EG-04",
+     "W-EG-20"
+    ],
+    "OG1": [
+     "W-OG1-04",
+     "W-OG1-20"
+    ],
+    "PH": [
+     "W-PH-05",
+     "W-PH-14"
+    ]
+   },
+   "KW 25 STB": {
+    "EG": [
+     "W-EG-05",
+     "W-EG-08"
+    ],
+    "OG1": [
+     "W-OG1-05",
+     "W-OG1-08"
+    ],
+    "PH": [
+     "W-PH-02",
+     "W-PH-15"
+    ]
+   },
+   "STW 37 STB-MW": {
+    "EG": [
+     "W-EG-19",
+     "W-EG-21"
+    ],
+    "OG1": [
+     "W-OG1-19",
+     "W-OG1-21"
+    ],
+    "PH": [
+     "W-PH-13",
+     "W-PH-16"
+    ]
+   }
+  }
+ },
  "liftschacht": {
   "raum": "K:LI",
   "rect": [
@@ -714,8 +1027,10 @@
    6.5
   ],
   "grube_uk_m": -1.5,
-  "schachtkopf_ueber_dach_m": 0.8,
-  "hinweis": "Annahmen (Hersteller/Statik)"
+  "schachtkopf_ok_m": 10.35,
+  "schachtkopf_ueber_dach_m": 0.9,
+  "schachtkopf_ueber_attika_m": 0.4,
+  "hinweis": "ANNAHME v3: Schachtkopf 0,90 ueber Dach OK 9,45 -> OK 10,35 (v2/Ansichten: +10,00 war nur 0,05 ueber Attika 9,95); Ueberfahrt/Hersteller offen; Hoehenbeschraenkung laut Bebauungsplan pruefen (Ansicht wirkt)"
  },
  "stiegenhaus": {
   "raum": "K:ST",
@@ -760,6 +1075,12 @@
    "wand_hoehe_m": 2.6,
    "dach_dicke_m": 0.2
   },
+  "eingang_garage_zugang": {
+   "belag_ok_aussen_m": -0.02,
+   "rinne": "Rinne vor Garagentor Nord und vor Tuer Muell-/Fahrradraum West (Annahme)",
+   "annahme": "ANNAHME: Nebengebaeude auf demselben Hoehenbezug (Schwelle -0,02 bezogen auf OKFF EG); Vorplatz faellt <= 5 % von der Garage weg; Hoehenlage Garage/Weg/Zufahrt zu klaeren",
+   "hinweis": "Im IFC: Rinnen (Rost-OK -0,02) vor beiden Garagentoren (Nord) und vor der Tür Müll-/Fahrradraum (West); Bodenplatten/Schwellen der Nebengebäude liegen im IFC bei OK 0,00 (Annahme, Höhenlage offen)"
+  },
   "carport": {
    "rect_abs": [
     34.5,
@@ -797,17 +1118,17 @@
   },
   "PH": {
    "IfcWall": 23,
-   "IfcDoor": 17,
+   "IfcDoor": 18,
    "IfcWindow": 18,
    "IfcSpace": 19,
-   "IfcFurniture": 37
+   "IfcFurniture": 38
   },
   "gesamt": {
    "IfcWall": 79,
-   "IfcDoor": 68,
+   "IfcDoor": 69,
    "IfcWindow": 60,
    "IfcSpace": 71,
-   "IfcFurniture": 153
+   "IfcFurniture": 154
   }
  },
  "elemente": {
@@ -834,7 +1155,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-02",
@@ -857,7 +1181,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-03",
@@ -880,7 +1207,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-04",
@@ -903,7 +1233,27 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 11.0,
+       "bis_m": 13.0,
+       "seite_A": "Whg 1: Dusche/WC (Whg 1:DW)",
+       "seite_B": "Kern: Technik (K:TE)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Whg 2: Dusche/WC (Whg 2:DW)",
+       "seite_B": "Kern: Schacht (K:SC)",
+       "klasse": "WTW"
+      }
+     ]
     },
     {
      "id": "W-EG-05",
@@ -926,7 +1276,19 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Kern: Schacht (K:SC)",
+       "seite_B": "Kern: Lift (K:LI)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-EG-06",
@@ -949,7 +1311,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-07",
@@ -972,7 +1337,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-08",
@@ -995,7 +1363,27 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 11.0,
+       "bis_m": 13.0,
+       "seite_A": "Kern: Technik (K:TE)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "KW"
+      },
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Kern: Lift (K:LI)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-EG-09",
@@ -1018,7 +1406,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-10",
@@ -1041,7 +1432,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-11",
@@ -1064,7 +1458,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-12",
@@ -1087,7 +1484,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-13",
@@ -1110,7 +1510,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-14",
@@ -1133,7 +1536,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-15",
@@ -1156,7 +1562,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-16",
@@ -1179,7 +1588,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-17",
@@ -1202,7 +1614,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-18",
@@ -1225,7 +1640,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-19",
@@ -1248,7 +1666,43 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 0.0,
+       "bis_m": 2.5,
+       "seite_A": "Whg 1: Bad Eltern (Whg 1:BE)",
+       "seite_B": "Whg 1: Dusche/WC (Whg 1:DW)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 2.5,
+       "bis_m": 6.5,
+       "seite_A": "Whg 1: Ankleide (Whg 1:AK)",
+       "seite_B": "Kern: Technik (K:TE)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 6.5,
+       "bis_m": 7.8,
+       "seite_A": "Whg 1: Flur (Whg 1:FL)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "STW"
+      },
+      {
+       "achse": "y",
+       "von_m": 7.8,
+       "bis_m": 13.0,
+       "seite_A": "Whg 1: Kind 2 (Whg 1:K2)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "STW"
+      }
+     ]
     },
     {
      "id": "W-EG-20",
@@ -1271,7 +1725,35 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 0.0,
+       "bis_m": 2.5,
+       "seite_A": "Whg 1: Dusche/WC (Whg 1:DW)",
+       "seite_B": "Whg 2: Dusche/WC (Whg 2:DW)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 2.5,
+       "bis_m": 4.0,
+       "seite_A": "Kern: Technik (K:TE)",
+       "seite_B": "Kern: Schacht (K:SC)",
+       "klasse": "KW"
+      },
+      {
+       "achse": "y",
+       "von_m": 4.0,
+       "bis_m": 6.5,
+       "seite_A": "Kern: Technik (K:TE)",
+       "seite_B": "Kern: Lift (K:LI)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-EG-21",
@@ -1294,7 +1776,51 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 0.0,
+       "bis_m": 2.5,
+       "seite_A": "Whg 2: Dusche/WC (Whg 2:DW)",
+       "seite_B": "Whg 2: Bad Eltern (Whg 2:BE)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 2.5,
+       "bis_m": 4.0,
+       "seite_A": "Kern: Schacht (K:SC)",
+       "seite_B": "Whg 2: Ankleide (Whg 2:AK)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 4.0,
+       "bis_m": 6.5,
+       "seite_A": "Kern: Lift (K:LI)",
+       "seite_B": "Whg 2: Ankleide (Whg 2:AK)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 6.5,
+       "bis_m": 7.8,
+       "seite_A": "Kern: Stiegenhaus (K:ST)",
+       "seite_B": "Whg 2: Flur (Whg 2:FL)",
+       "klasse": "STW"
+      },
+      {
+       "achse": "y",
+       "von_m": 7.8,
+       "bis_m": 13.0,
+       "seite_A": "Kern: Stiegenhaus (K:ST)",
+       "seite_B": "Whg 2: Kind 2 (Whg 2:K2)",
+       "klasse": "STW"
+      }
+     ]
     },
     {
      "id": "W-EG-22",
@@ -1317,7 +1843,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-23",
@@ -1340,7 +1869,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-24",
@@ -1363,7 +1895,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-25",
@@ -1386,7 +1921,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-26",
@@ -1409,7 +1947,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-27",
@@ -1432,7 +1973,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-EG-28",
@@ -1455,7 +1999,10 @@
      "hoehe_m": 2.78,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     }
    ],
    "raeume": [
@@ -1963,6 +2510,8 @@
       "K:ST"
      ],
      "wand_id": "W-EG-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       14.2,
       6.5
@@ -1980,6 +2529,8 @@
       "K:ST"
      ],
      "wand_id": "W-EG-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       12.0,
       6.5
@@ -2005,6 +2556,8 @@
       "K:SC"
      ],
      "wand_id": "W-EG-20",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       13,
       3.25
@@ -2030,6 +2583,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       4.6,
       6.5
@@ -2055,6 +2610,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       7.25,
       6.5
@@ -2080,6 +2637,8 @@
       "Whg 1:BE"
      ],
      "wand_id": "W-EG-18",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9,
       1.85
@@ -2105,6 +2664,8 @@
       "Whg 1:DW"
      ],
      "wand_id": "W-EG-19",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       11,
       1.25
@@ -2130,6 +2691,8 @@
       "Whg 1:AK"
      ],
      "wand_id": "W-EG-18",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9,
       4.5
@@ -2155,6 +2718,8 @@
       "Whg 1:K1"
      ],
      "wand_id": "W-EG-13",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       3.5,
       7.15
@@ -2180,6 +2745,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       4.5,
       7.8
@@ -2205,6 +2772,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       6.15,
       7.8
@@ -2230,6 +2799,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       7.4,
       7.8
@@ -2255,6 +2826,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9.6,
       7.8
@@ -2280,6 +2853,8 @@
       "Whg 1:FL"
      ],
      "wand_id": "W-EG-19",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       11,
       7.15
@@ -2305,6 +2880,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-07",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       21.4,
       6.5
@@ -2330,6 +2907,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-07",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       18.75,
       6.5
@@ -2355,6 +2934,8 @@
       "Whg 2:BE"
      ],
      "wand_id": "W-EG-22",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       17.0,
       1.85
@@ -2380,6 +2961,8 @@
       "Whg 2:DW"
      ],
      "wand_id": "W-EG-21",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       15.0,
       1.25
@@ -2405,6 +2988,8 @@
       "Whg 2:AK"
      ],
      "wand_id": "W-EG-22",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       17.0,
       4.5
@@ -2430,6 +3015,8 @@
       "Whg 2:K1"
      ],
      "wand_id": "W-EG-27",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       22.5,
       7.15
@@ -2455,6 +3042,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       21.5,
       7.8
@@ -2480,6 +3069,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       19.85,
       7.8
@@ -2505,6 +3096,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       18.6,
       7.8
@@ -2530,6 +3123,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       16.4,
       7.8
@@ -2555,6 +3150,8 @@
       "Whg 2:FL"
      ],
      "wand_id": "W-EG-21",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       15,
       7.15
@@ -2580,6 +3177,8 @@
       "AUSSEN"
      ],
      "wand_id": "W-EG-11",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       14.3,
       13
@@ -3495,12 +4094,15 @@
      ],
      "laenge_m": 26.0,
      "z_von_m": 2.9,
-     "z_bis_m": 5.72,
+     "z_bis_m": 5.676,
      "basis_relativ_geschoss_m": -0.2,
-     "hoehe_m": 2.82,
+     "hoehe_m": 2.776,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": "v3: Rohdecke ueber OG1 im Streifen y 0-2,2 mit 2 % nach Sueden geneigt, UK 5,72 (y 2,2) -> 5,676 (y 0); Wandkopf an der Suedkante",
+     "abschnitte": null
     },
     {
      "id": "W-OG1-02",
@@ -3523,7 +4125,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-03",
@@ -3546,7 +4151,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-04",
@@ -3569,7 +4177,27 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 11.0,
+       "bis_m": 13.0,
+       "seite_A": "Whg 3: Dusche/WC (Whg 3:DW)",
+       "seite_B": "Kern: Technik (K:TE)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Whg 4: Dusche/WC (Whg 4:DW)",
+       "seite_B": "Kern: Schacht (K:SC)",
+       "klasse": "WTW"
+      }
+     ]
     },
     {
      "id": "W-OG1-05",
@@ -3592,7 +4220,19 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Kern: Schacht (K:SC)",
+       "seite_B": "Kern: Lift (K:LI)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-OG1-06",
@@ -3615,7 +4255,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-07",
@@ -3638,7 +4281,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-08",
@@ -3661,7 +4307,27 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 11.0,
+       "bis_m": 13.0,
+       "seite_A": "Kern: Technik (K:TE)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "KW"
+      },
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Kern: Lift (K:LI)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-OG1-09",
@@ -3684,7 +4350,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-10",
@@ -3707,7 +4376,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-11",
@@ -3730,7 +4402,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-12",
@@ -3753,7 +4428,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": null
     },
     {
      "id": "W-OG1-13",
@@ -3776,7 +4454,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-14",
@@ -3799,7 +4480,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": null
     },
     {
      "id": "W-OG1-15",
@@ -3822,7 +4506,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-16",
@@ -3845,7 +4532,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-17",
@@ -3868,7 +4558,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-18",
@@ -3891,7 +4584,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": null
     },
     {
      "id": "W-OG1-19",
@@ -3914,7 +4610,43 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 0.0,
+       "bis_m": 2.5,
+       "seite_A": "Whg 3: Bad Eltern (Whg 3:BE)",
+       "seite_B": "Whg 3: Dusche/WC (Whg 3:DW)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 2.5,
+       "bis_m": 6.5,
+       "seite_A": "Whg 3: Ankleide (Whg 3:AK)",
+       "seite_B": "Kern: Technik (K:TE)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 6.5,
+       "bis_m": 7.8,
+       "seite_A": "Whg 3: Flur (Whg 3:FL)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "STW"
+      },
+      {
+       "achse": "y",
+       "von_m": 7.8,
+       "bis_m": 13.0,
+       "seite_A": "Whg 3: Kind 2 (Whg 3:K2)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "STW"
+      }
+     ]
     },
     {
      "id": "W-OG1-20",
@@ -3937,7 +4669,35 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 0.0,
+       "bis_m": 2.5,
+       "seite_A": "Whg 3: Dusche/WC (Whg 3:DW)",
+       "seite_B": "Whg 4: Dusche/WC (Whg 4:DW)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 2.5,
+       "bis_m": 4.0,
+       "seite_A": "Kern: Technik (K:TE)",
+       "seite_B": "Kern: Schacht (K:SC)",
+       "klasse": "KW"
+      },
+      {
+       "achse": "y",
+       "von_m": 4.0,
+       "bis_m": 6.5,
+       "seite_A": "Kern: Technik (K:TE)",
+       "seite_B": "Kern: Lift (K:LI)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-OG1-21",
@@ -3960,7 +4720,51 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 0.0,
+       "bis_m": 2.5,
+       "seite_A": "Whg 4: Dusche/WC (Whg 4:DW)",
+       "seite_B": "Whg 4: Bad Eltern (Whg 4:BE)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 2.5,
+       "bis_m": 4.0,
+       "seite_A": "Kern: Schacht (K:SC)",
+       "seite_B": "Whg 4: Ankleide (Whg 4:AK)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 4.0,
+       "bis_m": 6.5,
+       "seite_A": "Kern: Lift (K:LI)",
+       "seite_B": "Whg 4: Ankleide (Whg 4:AK)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 6.5,
+       "bis_m": 7.8,
+       "seite_A": "Kern: Stiegenhaus (K:ST)",
+       "seite_B": "Whg 4: Flur (Whg 4:FL)",
+       "klasse": "STW"
+      },
+      {
+       "achse": "y",
+       "von_m": 7.8,
+       "bis_m": 13.0,
+       "seite_A": "Kern: Stiegenhaus (K:ST)",
+       "seite_B": "Whg 4: Kind 2 (Whg 4:K2)",
+       "klasse": "STW"
+      }
+     ]
     },
     {
      "id": "W-OG1-22",
@@ -3983,7 +4787,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": null
     },
     {
      "id": "W-OG1-23",
@@ -4006,7 +4813,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-24",
@@ -4029,7 +4839,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-25",
@@ -4052,7 +4865,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": null
     },
     {
      "id": "W-OG1-26",
@@ -4075,7 +4891,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-27",
@@ -4098,7 +4917,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-OG1-28",
@@ -4121,7 +4943,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": 5.676,
+     "z_bis_hinweis": "v3: z_bis_m gilt ab y = 2,2; im Streifen y 0-2,2 faellt die Deckenunterkante 2 % nach Sueden auf 5,676 (y 0)",
+     "abschnitte": null
     }
    ],
    "raeume": [
@@ -4629,6 +5454,8 @@
       "K:ST"
      ],
      "wand_id": "W-OG1-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       14.2,
       6.5
@@ -4646,6 +5473,8 @@
       "K:ST"
      ],
      "wand_id": "W-OG1-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       12.0,
       6.5
@@ -4671,6 +5500,8 @@
       "K:SC"
      ],
      "wand_id": "W-OG1-20",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       13,
       3.25
@@ -4696,6 +5527,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       4.6,
       6.5
@@ -4721,6 +5554,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       7.25,
       6.5
@@ -4746,6 +5581,8 @@
       "Whg 3:BE"
      ],
      "wand_id": "W-OG1-18",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9,
       1.85
@@ -4771,6 +5608,8 @@
       "Whg 3:DW"
      ],
      "wand_id": "W-OG1-19",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       11,
       1.25
@@ -4796,6 +5635,8 @@
       "Whg 3:AK"
      ],
      "wand_id": "W-OG1-18",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9,
       4.5
@@ -4821,6 +5662,8 @@
       "Whg 3:K1"
      ],
      "wand_id": "W-OG1-13",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       3.5,
       7.15
@@ -4846,6 +5689,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       4.5,
       7.8
@@ -4871,6 +5716,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       6.15,
       7.8
@@ -4896,6 +5743,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       7.4,
       7.8
@@ -4921,6 +5770,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-09",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9.6,
       7.8
@@ -4946,6 +5797,8 @@
       "Whg 3:FL"
      ],
      "wand_id": "W-OG1-19",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       11,
       7.15
@@ -4971,6 +5824,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-07",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       21.4,
       6.5
@@ -4996,6 +5851,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-07",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       18.75,
       6.5
@@ -5021,6 +5878,8 @@
       "Whg 4:BE"
      ],
      "wand_id": "W-OG1-22",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       17.0,
       1.85
@@ -5046,6 +5905,8 @@
       "Whg 4:DW"
      ],
      "wand_id": "W-OG1-21",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       15.0,
       1.25
@@ -5071,6 +5932,8 @@
       "Whg 4:AK"
      ],
      "wand_id": "W-OG1-22",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       17.0,
       4.5
@@ -5096,6 +5959,8 @@
       "Whg 4:K1"
      ],
      "wand_id": "W-OG1-27",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       22.5,
       7.15
@@ -5121,6 +5986,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       21.5,
       7.8
@@ -5146,6 +6013,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       19.85,
       7.8
@@ -5171,6 +6040,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       18.6,
       7.8
@@ -5196,6 +6067,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-10",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       16.4,
       7.8
@@ -5221,6 +6094,8 @@
       "Whg 4:FL"
      ],
      "wand_id": "W-OG1-21",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       15,
       7.15
@@ -6141,7 +7016,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-02",
@@ -6164,7 +7042,19 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Kern: Schacht (K:SC)",
+       "seite_B": "Kern: Lift (K:LI)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-PH-03",
@@ -6187,7 +7077,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-04",
@@ -6210,7 +7103,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-05",
@@ -6233,7 +7129,27 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "x",
+       "von_m": 11.0,
+       "bis_m": 13.0,
+       "seite_A": "Kern: Technik PH (K:TE)",
+       "seite_B": "PH: Diele (privat) (PH:Diele)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "x",
+       "von_m": 13.0,
+       "bis_m": 15.0,
+       "seite_A": "Kern: Lift (K:LI)",
+       "seite_B": "PH: Diele (privat) (PH:Diele)",
+       "klasse": "WTW"
+      }
+     ]
     },
     {
      "id": "W-PH-06",
@@ -6256,7 +7172,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-07",
@@ -6279,7 +7198,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-08",
@@ -6302,7 +7224,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-09",
@@ -6325,7 +7250,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-10",
@@ -6348,7 +7276,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-11",
@@ -6358,20 +7289,23 @@
      "tragend": true,
      "start": [
       5.5,
-      9
+      6.5
      ],
      "ende": [
       5.5,
       13
      ],
-     "laenge_m": 4,
+     "laenge_m": 6.5,
      "z_von_m": 6.0,
      "z_bis_m": 8.82,
      "basis_relativ_geschoss_m": -0.2,
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-12",
@@ -6394,7 +7328,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-13",
@@ -6417,7 +7354,35 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 6.5,
+       "bis_m": 8.0,
+       "seite_A": "PH: Küche / Essen (PH:W_KU)",
+       "seite_B": "PH: Diele (privat) (PH:Diele)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 8.0,
+       "bis_m": 9.0,
+       "seite_A": "PH: Küche / Essen (PH:W_KU)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "STW"
+      },
+      {
+       "achse": "y",
+       "von_m": 9.0,
+       "bis_m": 13.0,
+       "seite_A": "PH: Bibliothek (PH:W_BI)",
+       "seite_B": "Kern: Stiegenhaus (K:ST)",
+       "klasse": "STW"
+      }
+     ]
     },
     {
      "id": "W-PH-14",
@@ -6440,7 +7405,19 @@
      "hoehe_m": 2.82,
      "vorsatzschale": true,
      "vorsatzschale_aufbau": "Mineralwolle 50 + GKP 2 x 12,5 = 75 mm",
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 2.2,
+       "bis_m": 6.5,
+       "seite_A": "PH: Wohnen / Essen (PH:W_WO)",
+       "seite_B": "Kern: Technik PH (K:TE)",
+       "klasse": "WTW"
+      }
+     ]
     },
     {
      "id": "W-PH-15",
@@ -6463,7 +7440,27 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 2.2,
+       "bis_m": 4.0,
+       "seite_A": "Kern: Technik PH (K:TE)",
+       "seite_B": "Kern: Schacht (K:SC)",
+       "klasse": "KW"
+      },
+      {
+       "achse": "y",
+       "von_m": 4.0,
+       "bis_m": 6.5,
+       "seite_A": "Kern: Technik PH (K:TE)",
+       "seite_B": "Kern: Lift (K:LI)",
+       "klasse": "KW"
+      }
+     ]
     },
     {
      "id": "W-PH-16",
@@ -6486,7 +7483,51 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": [
+      {
+       "achse": "y",
+       "von_m": 2.2,
+       "bis_m": 4.0,
+       "seite_A": "Kern: Schacht (K:SC)",
+       "seite_B": "PH: Ankleide (PH:E_K3)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 4.0,
+       "bis_m": 6.5,
+       "seite_A": "Kern: Lift (K:LI)",
+       "seite_B": "PH: Ankleide (PH:E_K3)",
+       "klasse": "WTW"
+      },
+      {
+       "achse": "y",
+       "von_m": 6.5,
+       "bis_m": 7.8,
+       "seite_A": "PH: Diele (privat) (PH:Diele)",
+       "seite_B": "PH: Flur (PH:E_FL)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 7.8,
+       "bis_m": 8.0,
+       "seite_A": "PH: Diele (privat) (PH:Diele)",
+       "seite_B": "PH: Gast (PH:E_K2)",
+       "klasse": "INTERN"
+      },
+      {
+       "achse": "y",
+       "von_m": 8.0,
+       "bis_m": 13.0,
+       "seite_A": "Kern: Stiegenhaus (K:ST)",
+       "seite_B": "PH: Gast (PH:E_K2)",
+       "klasse": "STW"
+      }
+     ]
     },
     {
      "id": "W-PH-17",
@@ -6509,7 +7550,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-18",
@@ -6532,7 +7576,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-19",
@@ -6555,7 +7602,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-20",
@@ -6578,7 +7628,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-21",
@@ -6601,7 +7654,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-22",
@@ -6624,7 +7680,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.0
+     "aw_enden_verlaengern_um_m": 0.0,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     },
     {
      "id": "W-PH-23",
@@ -6647,7 +7706,10 @@
      "hoehe_m": 2.82,
      "vorsatzschale": false,
      "vorsatzschale_aufbau": null,
-     "aw_enden_verlaengern_um_m": 0.19
+     "aw_enden_verlaengern_um_m": 0.19,
+     "z_bis_bei_y0_m": null,
+     "z_bis_hinweis": null,
+     "abschnitte": null
     }
    ],
    "raeume": [
@@ -6767,7 +7829,7 @@
     },
     {
      "id": "PH:W_KU",
-     "name": "Küche",
+     "name": "Küche / Essen",
      "wohnung": "PH",
      "zone": "PH",
      "rect": [
@@ -7022,6 +8084,8 @@
       "PH:Diele"
      ],
      "wand_id": "W-PH-07",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       12.5,
       8
@@ -7047,6 +8111,8 @@
       "PH:Diele"
      ],
      "wand_id": "W-PH-05",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       14.2,
       6.5
@@ -7064,6 +8130,8 @@
       "PH:Diele"
      ],
      "wand_id": "W-PH-05",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       12.0,
       6.5
@@ -7089,6 +8157,8 @@
       "PH:W_KU"
      ],
      "wand_id": "W-PH-13",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       11,
       7.15
@@ -7114,6 +8184,8 @@
       "PH:E_FL"
      ],
      "wand_id": "W-PH-16",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       15,
       7.15
@@ -7139,23 +8211,46 @@
       "PH:W_KU"
      ],
      "wand_id": "W-PH-03",
+     "intern_in_wandscheibe": false,
+     "sturz": "Sturz/Überzug über der Öffnung (Statiker, Annahme)",
      "position_mitte": [
-      4.2,
+      3.9,
       6.5
      ],
-     "breite_m": 2.4,
+     "breite_m": 2.0,
      "hoehe_m": 2.1,
      "brüstung_m": 0.0,
      "aufschlag": null
     },
     {
      "id": "T-PH-07",
+     "art": "Öffnung",
+     "verbindung": [
+      "PH:W_KU",
+      "PH:W_KU"
+     ],
+     "wand_id": "W-PH-11",
+     "intern_in_wandscheibe": true,
+     "sturz": "Sturz/Überzug über der Öffnung (Statiker, Annahme)",
+     "position_mitte": [
+      5.5,
+      7.55
+     ],
+     "breite_m": 1.3,
+     "hoehe_m": 2.1,
+     "brüstung_m": 0.0,
+     "aufschlag": null
+    },
+    {
+     "id": "T-PH-08",
      "art": "Tür",
      "verbindung": [
       "PH:W_KU",
       "PH:W_AR"
      ],
      "wand_id": "W-PH-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       3.8,
       9
@@ -7174,13 +8269,15 @@
      }
     },
     {
-     "id": "T-PH-08",
+     "id": "T-PH-09",
      "art": "Tür",
      "verbindung": [
       "PH:W_KU",
       "PH:W_GB"
      ],
      "wand_id": "W-PH-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       6.75,
       9
@@ -7199,13 +8296,15 @@
      }
     },
     {
-     "id": "T-PH-09",
+     "id": "T-PH-10",
      "art": "Tür",
      "verbindung": [
       "PH:W_KU",
       "PH:W_BI"
      ],
      "wand_id": "W-PH-08",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       9.8,
       9
@@ -7224,13 +8323,15 @@
      }
     },
     {
-     "id": "T-PH-10",
+     "id": "T-PH-11",
      "art": "Tür",
      "verbindung": [
       "PH:E_EL",
       "PH:E_FL"
      ],
      "wand_id": "W-PH-04",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       22.0,
       6.5
@@ -7249,13 +8350,15 @@
      }
     },
     {
-     "id": "T-PH-11",
+     "id": "T-PH-12",
      "art": "Tür",
      "verbindung": [
       "PH:E_EL",
       "PH:E_BE"
      ],
      "wand_id": "W-PH-21",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       21.5,
       5.6
@@ -7274,13 +8377,15 @@
      }
     },
     {
-     "id": "T-PH-12",
+     "id": "T-PH-13",
      "art": "Tür",
      "verbindung": [
       "PH:E_K3",
       "PH:E_FL"
      ],
      "wand_id": "W-PH-04",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       16.4,
       6.5
@@ -7299,13 +8404,15 @@
      }
     },
     {
-     "id": "T-PH-13",
+     "id": "T-PH-14",
      "art": "Tür",
      "verbindung": [
       "PH:E_FL",
       "PH:E_K1"
      ],
      "wand_id": "W-PH-22",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       22.5,
       7.15
@@ -7324,13 +8431,15 @@
      }
     },
     {
-     "id": "T-PH-14",
+     "id": "T-PH-15",
      "art": "Tür",
      "verbindung": [
       "PH:E_B2",
       "PH:E_FL"
      ],
      "wand_id": "W-PH-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       21.5,
       7.8
@@ -7349,13 +8458,15 @@
      }
     },
     {
-     "id": "T-PH-15",
+     "id": "T-PH-16",
      "art": "Tür",
      "verbindung": [
       "PH:E_HW",
       "PH:E_FL"
      ],
      "wand_id": "W-PH-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       19.85,
       7.8
@@ -7374,13 +8485,15 @@
      }
     },
     {
-     "id": "T-PH-16",
+     "id": "T-PH-17",
      "art": "Tür",
      "verbindung": [
       "PH:E_AB",
       "PH:E_FL"
      ],
      "wand_id": "W-PH-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       18.6,
       7.8
@@ -7399,13 +8512,15 @@
      }
     },
     {
-     "id": "T-PH-17",
+     "id": "T-PH-18",
      "art": "Tür",
      "verbindung": [
       "PH:E_K2",
       "PH:E_FL"
      ],
      "wand_id": "W-PH-06",
+     "intern_in_wandscheibe": false,
+     "sturz": null,
      "position_mitte": [
       16.4,
       7.8
@@ -7743,10 +8858,20 @@
      "art": "Insel",
      "raum": "PH:W_KU",
      "rect": [
-      3.9,
-      7.3,
-      6.5,
-      8.0
+      6.7,
+      7.2,
+      9.1,
+      7.9
+     ]
+    },
+    {
+     "art": "Esstisch",
+     "raum": "PH:W_KU",
+     "rect": [
+      0.9,
+      7.1,
+      2.9,
+      7.9
      ]
     },
     {

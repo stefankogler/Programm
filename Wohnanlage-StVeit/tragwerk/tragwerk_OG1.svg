@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="827" viewBox="0 0 1024 827" font-family="Arial, Helvetica, sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6fb2"/></marker><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d8fb8" stroke-width="2"/></pattern><pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.5"/></pattern></defs>
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="70.0" y="28.0" font-size="18" fill="#111" text-anchor="start" font-weight="bold" >Tragwerk 1.OG – Wände OG1, Decke über OG1 (Boden Penthouse + Terrasse)</text>
+<text x="70.0" y="28.0" font-size="18" fill="#111" text-anchor="start" font-weight="bold" >Tragwerk 1.OG – Wände OG1, Decke über OG1 (Boden Penthouse + Terrasse, Rohdecke Süd 2 % geneigt)</text>
 <text x="70.0" y="48.0" font-size="11" fill="#b00020" text-anchor="start" font-weight="bold" >VORBEMESSUNG – ENTWURF FÜR DEN STATIKER. Keine Statik im rechtlichen Sinn; Annahmen [A], Platzhalter (Schnee/Wind/Erdbeben/Baugrund) sind zu prüfen.</text>
-<text x="70.0" y="66.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Konvention: Plan zeigt die Wände des Geschosses (z_von … z_bis laut raumliste.json) und die darüberliegende Decke. Quelle: entwurf_final/raumliste.json v2 · Koordinaten lokal in m (x Ost, y Nord), Wandachsen.</text>
-<text x="70.0" y="82.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Decke 28 cm (Spannfelder aus tragenden Wänden berechnet) · Geschosshöhe 3,10 m · lichte Höhe 2,61 m · Raster 1 m · Stand 2026-11-29</text>
+<text x="70.0" y="66.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Konvention: Plan zeigt die Wände des Geschosses (z_von … z_bis laut raumliste.json) und die darüberliegende Decke. Quelle: entwurf_final/raumliste.json v3 · Koordinaten lokal in m (x Ost, y Nord), Wandachsen.</text>
+<text x="70.0" y="82.0" font-size="10" fill="#555" text-anchor="start" font-weight="normal" >Decke 28 cm (Spannfelder aus tragenden Wänden berechnet) · Geschosshöhe 3,10 m · lichte Höhe 2,61 m · Raster 1 m · Stand v3 2026-11-29</text>
 <line x1="70" y1="133.29999999999998" x2="70" y2="575.3" stroke="#eee" stroke-width="1.2"/>
 <text x="70.0" y="128.3" font-size="9" fill="#888" text-anchor="middle" font-weight="normal" >0</text>
 <line x1="104" y1="133.29999999999998" x2="104" y2="575.3" stroke="#eee" stroke-width="0.6"/>
@@ -53,7 +53,10 @@
 <rect x="580" y="133.29999999999998" width="187.0" height="221.0" fill="#f2f7fc" stroke="#9db4cc" stroke-width=".8" stroke-dasharray="4 3" opacity=".9"/>
 <rect x="767.0" y="133.29999999999998" width="187.0" height="221.0" fill="#f2f7fc" stroke="#9db4cc" stroke-width=".8" stroke-dasharray="4 3" opacity=".9"/>
 <rect x="70" y="500.5" width="884" height="74.80000000000001" fill="#d6ecd2" opacity=".75"/>
-<text x="512.0" y="563.4" font-size="10" fill="#2e6b2e" text-anchor="middle" font-weight="normal" >Terrasse PH auf Decke über OG1 (Verwehung s ≈ 3,2 kN/m²)</text>
+<line x1="603.8" y1="534.5" x2="603.8" y2="566.8" stroke="#2e6b2e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="930.2" y1="534.5" x2="930.2" y2="566.8" stroke="#2e6b2e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="172.0" y1="534.5" x2="172.0" y2="566.8" stroke="#2e6b2e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="342.0" y1="534.5" x2="342.0" y2="566.8" stroke="#2e6b2e" stroke-width="2" marker-end="url(#ah)"/>
 <text x="447.0" y="143.3" font-size="8" fill="#b0b0b0" text-anchor="start" font-weight="normal" >Stiegenhaus</text>
 <text x="515.0" y="364.3" font-size="8" fill="#b0b0b0" text-anchor="start" font-weight="normal" >Lift</text>
 <text x="447.0" y="364.3" font-size="8" fill="#b0b0b0" text-anchor="start" font-weight="normal" >Technik</text>
@@ -222,10 +225,20 @@
 <rect x="770.0" y="325.2" width="86" height="12" fill="#fff" opacity=".85"/>
 <text x="772.0" y="335.2" font-size="8.5" fill="#d81b60" text-anchor="start" font-weight="bold" >Lücke 1,3 m (Randstreifen)</text>
 <line x1="70" x2="954" y1="500.5" y2="500.5" stroke="#c2185b" stroke-width="3.5" stroke-dasharray="12 5"/>
-<rect x="119.3" y="484.5" width="275.4" height="13" fill="#fff" opacity=".88"/>
-<text x="257.0" y="494.5" font-size="9.5" fill="#c2185b" text-anchor="middle" font-weight="bold" >Lastversatz: PH-Südwand y = 2,2 steht auf der Decke</text>
+<rect x="615.8" y="555.1" width="302.4" height="13" fill="#fff" opacity=".88"/>
+<text x="767.0" y="565.1" font-size="9.5" fill="#2e6b2e" text-anchor="middle" font-weight="normal" >Terrasse PH auf Decke über OG1 (Verwehung s ≈ 3,2 kN/m²)</text>
+<rect x="621.2" y="536.4" width="291.6" height="13" fill="#fff" opacity=".88"/>
+<text x="767.0" y="546.4" font-size="9.5" fill="#2e6b2e" text-anchor="middle" font-weight="bold" >Rohdecke 2 % nach Süd: OK 6,000 → 5,956, Knick y = 2,2</text>
+<rect x="35.6" y="484.5" width="442.8" height="13" fill="#fff" opacity=".88"/>
+<text x="257.0" y="494.5" font-size="9.5" fill="#c2185b" text-anchor="middle" font-weight="bold" >Lastversatz: PH-Südwand y = 2,2 steht auf der Decke (Knick, Überzug/Unterzug V-01)</text>
 <rect x="92.3" y="507.5" width="329.4" height="13" fill="#fff" opacity=".88"/>
 <text x="257.0" y="517.5" font-size="9.5" fill="#c2185b" text-anchor="middle" font-weight="normal" >Glasfront West: Randüberzug im Dach, Auflager Kernwand x = 11</text>
+<line x1="257.0" y1="354.29999999999995" x2="257.0" y2="310.1" stroke="#e8710a" stroke-width="8"/>
+<line x1="257.0" y1="310.1" x2="271.0" y2="286.7" stroke="#e8710a" stroke-width="1.2"/>
+<rect x="267.0" y="258.7" width="210" height="46" fill="#fff" stroke="#e8710a" stroke-width=".8" opacity=".95"/>
+<text x="271.0" y="270.7" font-size="9.5" fill="#e8710a" text-anchor="start" font-weight="bold" >Überzug unter PH-Wand x = 5,5 (über Flur)</text>
+<text x="271.0" y="282.7" font-size="9" fill="#e8710a" text-anchor="start" font-weight="normal" >l = 1,7 m · w_Ed ≈ 158 kN/m · M_Ed 57 kNm</text>
+<text x="271.0" y="294.7" font-size="9" fill="#e8710a" text-anchor="start" font-weight="normal" >V_Ed 134 &gt; V_Rd,c 53 kN (Bügel/Scheibe)</text>
 <line x1="580" y1="508.5" x2="954" y2="508.5" stroke="#e8710a" stroke-width="7"/>
 <rect x="637.4" y="484.5" width="259.2" height="13" fill="#fff" opacity=".88"/>
 <text x="767.0" y="494.5" font-size="9.5" fill="#e8710a" text-anchor="middle" font-weight="bold" >Wandscheibe/Wandträger l = 5,5 m: w_Ed ≈ 51 kN/m</text>

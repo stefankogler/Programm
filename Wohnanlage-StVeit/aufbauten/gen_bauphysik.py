@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Erzeugt bauphysik.md: Wärmebrücken-Liste (ψ nur Annahme), Glaser-Überschlag (Dampfdiffusion, Annahmen),
 sommerlicher Wärmeschutz (offener Nachweis), Schallschutz-Überschlag (Massegesetz grob).
-Eingaben: aufbauten.json, ../entwurf_final/raumliste.json. Alle Werte ANNAHME [A], Ergebnisse 'zu prüfen'."""
+Eingaben: aufbauten.json, ../entwurf_final/raumliste.json (v3). Alle Werte ANNAHME [A], Ergebnisse 'zu prüfen'."""
 import json, math, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda f: os.path.join(HERE, f)
@@ -99,7 +99,6 @@ g_fd = dach(200, 50, 0.038, 100.0, 'EPS-W 25')
 g_fd2 = dach(200, 50, 0.038, 1500.0, 'EPS-W 25')
 g_td = dach(110, 60, 0.022, 100.0, 'PIR')
 g_td2 = dach(110, 60, 0.022, 1500.0, 'PIR')
-g_tdm = dach(132, 60, 0.022, 100.0, 'PIR')
 # AW-Variante mit höherem μ Mineralwolle / STB wäre nicht kritisch; Beton μ 150 als Sensitivität
 g_aw2 = glaser([('Innenputz Kalk-Gips', 15, 0.7, 10, None), ('Stahlbeton', 200, 2.5, 70, None),
                 ('Mineralwolle-WDVS', 160, 0.036, 1, None), ('Außenputz Silikonharz', 5, 0.8, 50, None)], 0.13, 0.04, 'AW STB μ 70')
@@ -115,37 +114,73 @@ aw_area = sum(w['laenge_m'] * (w['z_bis_m'] - w['z_von_m']) for g in ('EG', 'OG1
 aw_net = aw_area - win_area
 a_fd = 26.0 * (13 - 2.2); a_td = 26.0 * 2.2; a_bp = 26.0 * 13
 dach_len = 26.0 + 2 * (13 - 2.2) + 26.0
+# Geometrie v3 (raumliste.json): Gebäude 26 x 13, PH y 2,2 bis 13, Terrassenstreifen y 0 bis 2,2 (Dach über OG1), Balkone OG1 2 x 11 m
+H = RL['meta']['hoehen']
+ok_att = H['dach']['ok_attika_m']; okrd_ph = H['okrd_m']['PH']; okrd_og1 = H['okrd_m']['OG1']
+perim = 2 * (26.0 + 13.0)
+balk_len = 2 * 11.0
+terr_rand = 26.0 + 2 * 2.2                                   # Südkante + Ost-/Westkante des Terrassenstreifens
+def tuer_len(g, arten=('FT',)):
+    return sum(w['breite_m'] for w in RL[g]['fenster'] if w['art'] in arten and w['wand'] == 'Süd')
+tue_og1, tue_eg = tuer_len('OG1'), tuer_len('EG')
+haustuer = [t for t in RL['EG']['tueren'] if t.get('art') == 'Haustür']
+haustuer_len = sum(t['breite_m'] for t in haustuer)
+lift = [r for r in RL['EG']['raeume'] if r['id'] == 'K:LI'][0]
+lift_per = 2 * ((lift['rect'][2] - lift['rect'][0]) + (lift['rect'][3] - lift['rect'][1]))
+# Außenecken: Nord-Ecken (2): Sockel 0,00 bis OK Attika; Südecken EG/OG1 (2): bis Terrassen-Rohdecke OK; Südecken PH (2): Rohdecke Terrasse bis OK Attika
+ecken = 2 * (ok_att - 0.0) + 2 * (okrd_ph - 0.0) + 2 * (ok_att - okrd_ph)
+W2_len = (perim - balk_len) + (26.0 + 2 * (13 - 2.2))
 WB = [  # (Nr, Stelle, Länge/Anzahl, Einheit, ψ-Annahme, Bandbreite, Detail, Hinweis)
-    ('W1', 'Sockel / Wandfuß EG (Perimeter bündig zum WDVS)', aw_len['EG'], 'm', 0.05, '0,00 bis 0,10', 'Sockel, Bodenplatte', 'Perimeterdämmung XPS durchgehend bis UK Platte; unterbrochene Dämmung ergäbe deutlich mehr'),
-    ('W2', 'Geschossdecken-Einbindung OG1/PH in die Außenwand (WDVS durchlaufend)', aw_len['OG1'] + aw_len['PH'] - 0, 'm', 0.02, '0,00 bis 0,05', 'Fenster, WTW', 'durchlaufende Außendämmung vor der STB-Decke (A)'),
+    ('W1', 'Sockel / Wandfuß EG: Gelände −0,30, Sockel bis ≥ 0,00 (Perimeter-/Sockeldämmung XPS im Spritzwasserbereich, bündig zum WDVS)', aw_len['EG'], 'm', 0.05, '0,00 bis 0,10', 'Sockel, Bodenplatte', 'v3: XPS-Sockel/Perimeter von −0,70 (UK Platte) bis ≥ 0,00 (30 cm über Gelände) durchgehend, darüber Mineralwolle-WDVS ab Sockelprofil; Unterbrechung am Plattenrand erhöht ψ deutlich; Türbereiche siehe W4, W10, W11'),
+    ('W2', 'Geschossdecken-Einbindung in die Außenwand (WDVS durchlaufend): Decke über EG (Umfang ohne Balkone) und Decke über OG1 (PH-Nord, -Ost, -West)', W2_len, 'm', 0.02, '0,00 bis 0,05', 'Fenster, WTW', f'Decke über EG: {f(perim - balk_len,1)} m (Umfang {f(perim,0)} m minus Balkone {f(balk_len,0)} m, dort W5); Decke über OG1: {f(26.0 + 2 * (13 - 2.2),1)} m; Südseite siehe W12; durchlaufende Außendämmung (A)'),
     ('W3', 'Fensteranschluss (Einbau in der Dämmebene, Laibungsdämmung)', win_per, 'm Umfang', 0.03, '0,01 bis 0,05', 'Fenster', 'ψ_Einbau abhängig von Profil/Montage; bei Einbau in Wandebene 0,06 bis 0,10 (nicht gewählt)'),
-    ('W4', 'Fenstertür-/Terrassenschwelle mit Rinne (PH-Terrasse)', ph_th_len, 'm', 0.15, '0,10 bis 0,25', 'Schwelle', 'PIR unter der Rinne reduziert, Abdichtung/Schwellenprofil: kritisch'),
-    ('W5', 'Balkon-Kragplatte OG1 mit Isokorb K', 22.0, 'm', 0.15, '0,10 bis 0,25', 'Balkon-Isokorb', 'Herstellerwert Isokorb im Energieausweis; ohne thermische Trennung ca. 0,6 bis 1,0'),
-    ('W6', 'Attika (gedämmt, innen und außen)', dach_len, 'm', 0.10, '0,05 bis 0,20', 'Attika', 'Attika-Innendämmung 6 cm (A) vorausgesetzt'),
-    ('W7', 'Wohnungstrenn-/Kernwand durch die Außenwand (WDVS durchlaufend)', 2 * 3 * 2.82, 'm', 0.02, '0,00 bis 0,05', 'WTW an AW', 'Annahme: 2 Wände x 3 Geschosse x 2,82 m'),
-    ('W8', 'Liftschachtkopf/Dachdurchdringung (punktuell/linear)', 4 * 2.0, 'm', 0.10, '0,05 bis 0,20', 'Dach/Lift', 'Schacht 2,0 x 2,5 (A) umlaufend, Dämmung 16 außen; Rohrdurchdringungen χ ≈ 0,02 bis 0,10 W/K'),
-    ('W9', 'Außenecken (Außenmaß bezogen)', 4 * (3.1 * 2 + 2.7), 'm', -0.05, '−0,08 bis −0,03', '-', 'geometrisch, günstig; je nach Bezugsmaß (Außenmaß/Innenmaß)'),
+    ('W4', 'Terrassentür-Schwelle mit Rinne (PH-Terrasse, Rohdecke 2 % geneigt, Knick an der Tür)', ph_th_len, 'm', 0.15, '0,10 bis 0,25', 'Schwelle', 'v3: PIR 110 mm konstant, unter der Rinne reduziert; Absatz 3,2 cm, Abdichtung nur mit Rinne + Überdachung (Ausnahme): kritisch'),
+    ('W5', 'Balkon-Kragplatte OG1 mit Isokorb K (Platte 20 cm, 2 % geneigt)', balk_len, 'm', 0.15, '0,10 bis 0,25', 'Balkon-Isokorb', 'Herstellerwert Isokorb im Energieausweis; Neigung ändert den Isokorb-Anschluss nicht; ohne thermische Trennung ca. 0,6 bis 1,0'),
+    ('W6', 'Attika PH-Dach (gedämmt, innen und außen)', dach_len, 'm', 0.10, '0,05 bis 0,20', 'Attika', 'Attika-Innendämmung 6 cm (A) vorausgesetzt'),
+    ('W7', 'Wohnungstrenn-/Kernwand durch die Außenwand (WDVS durchlaufend)', 2 * 3 * 2.82, 'm', 0.02, '0,00 bis 0,05', 'WTW an AW', 'Annahme: 2 Wände x 3 Geschosse x 2,82 m (unverändert gegenüber v2)'),
+    ('W8', 'Liftschachtkopf/Dachdurchdringung (Schachtkopf 0,90 über Dach, OK 10,35)', lift_per, 'm', 0.10, '0,05 bis 0,20', 'Dach/Lift', f'v3: Umfang Schacht {f(lift["rect"][2]-lift["rect"][0],1)} x {f(lift["rect"][3]-lift["rect"][1],1)} m (A) = {f(lift_per,1)} m (v2: 8,0 m); zusätzlich freie Schachtkopf-Hülle {f(lift_per * 0.9,1)} m² Mantel + Decke, Dämmaufbau der Schachtkopfdecke nicht festgelegt; Rohrdurchdringungen χ ≈ 0,02 bis 0,10 W/K'),
+    ('W9', 'Außenecken (Außenmaß bezogen)', ecken, 'm', -0.05, '−0,08 bis −0,03', '-', f'geometrisch, günstig; je nach Bezugsmaß; 2 Nordecken bis OK Attika {f(ok_att,2)}, 2 Südecken EG/OG1 bis Terrassen-Rohdecke {f(okrd_ph,2)}, 2 PH-Südecken {f(okrd_ph,2)} bis {f(ok_att,2)}'),
+    ('W10', 'Balkontür-/Terrassentür-Schwellen Süd (OG1 mit Rinne wie Terrasse; EG Stufe 0,20 offen), nur Fenstertüren FT', tue_og1 + tue_eg, 'm', 0.15, '0,10 bis 0,25', 'Schwelle, Balkon', f'v3 neu: OG1 {f(tue_og1,1)} m, EG {f(tue_eg,1)} m; ψ wie W4 (A); EV-Raumverglasungen nicht eingerechnet, Schwellenlösung EG offen'),
+    ('W11', 'Eingangsschwelle Haustür Nord mit Rinne (Belag außen −0,02)', haustuer_len, 'm', 0.15, '0,10 bis 0,25', 'Eingang', 'v3 neu: Absatz 2 cm, Abdichtung nur ca. 2 cm über Belag; Garage/Zugang (E-2) im Nebengebäude nicht eingerechnet'),
+    ('W12', 'Terrassenrand Südkante und Ost-/Westkante (Attika/Randanschluss der geneigten Terrassen-Rohdecke, Detail offen)', terr_rand, 'm', 0.10, '0,05 bis 0,20', 'Attika (ähnlich)', 'v3 neu: Randanschluss/Attika Südkante der Terrasse ist offen (HOEHEN.md); ψ wie Attika W6 (A); Rohdecke 5,956 am Südrand'),
 ]
 sum_psil = sum(w[2] * w[4] for w in WB)
 HT_FL = AUF['AW']['U'] * aw_net + AUF['FD']['U'] * a_fd + AUF['TD']['U'] * a_td + AUF['BP']['U'] * a_bp
 dUWB = sum_psil / (aw_net + a_fd + a_td + a_bp)
 
 # ------------------------------------------------------------------ Sommer -----------------------------------------------
+# Fensterflächenanteile aus raumliste.json (Rohbauöffnungen, keine Glasflächen; Raumfläche bis Wandachse) - KEIN Nachweis
 rooms = {r['id']: r for g in ('EG', 'OG1', 'PH') for r in RL[g]['raeume']}
-rows_s = []
+def orient_of(w):   # Außenwand-Ausrichtung aus dem Linienzug: y = const -> Nord/Süd (y = 0 bzw. PH 2,2 = Süd), x = const -> West/Ost
+    (x0, y0), (x1, y1) = w['linienzug']
+    if abs(y0 - y1) < 1e-9: return 'Süd' if y0 < 6.5 else 'Nord'
+    return 'West' if x0 < 13 else 'Ost'
+ORI = ('Süd', 'West', 'Ost', 'Nord')
+fass = {}      # (Geschoss, Ausrichtung) -> [AW-Fläche brutto, Fensterfläche]
+for g in ('EG', 'OG1', 'PH'):
+    for w in RL[g]['waende']:
+        if w['typ'] != 'AW': continue
+        o = orient_of(w); fass.setdefault((g, o), [0.0, 0.0])[0] += w['laenge_m'] * (w['z_bis_m'] - w['z_von_m'])
+    for w in RL[g]['fenster']:
+        fass.setdefault((g, w['wand']), [0.0, 0.0])[1] += w['breite_m'] * w['hoehe_m']
+rows_s = []    # je Aufenthaltsraum (Wohnen/Schlafen) mit Fenstern
 for g in ('EG', 'OG1', 'PH'):
     byroom = {}
     for w in RL[g]['fenster']:
-        if w['wand'] != 'Süd': continue
         r = rooms.get(w['raum'])
         if not r or r['typ'] not in ('Wohnen', 'Schlafen'): continue
-        byroom.setdefault(w['raum'], 0.0); byroom[w['raum']] += w['breite_m'] * w['hoehe_m']
-    for rid, a in byroom.items():
-        r = rooms[rid]; rows_s.append((g, rid, r['name'], r['flaeche_m2'], a, a / r['flaeche_m2']))
-# nur Räume mit Südfenstern: je Geschoss zusammengefasst nach Wohnung
-sum_s = {}
-for g, rid, nm, af, aw_, q in rows_s:
-    sum_s.setdefault(g, [0, 0]); sum_s[g][0] += af; sum_s[g][1] += aw_
+        d_ = byroom.setdefault(w['raum'], {o: 0.0 for o in ORI}); d_[w['wand']] += w['breite_m'] * w['hoehe_m']
+    for rid, d_ in byroom.items():
+        r = rooms[rid]; rows_s.append((g, rid, r['name'], r['flaeche_m2'], d_))
+phi = 46.77   # geografische Breite St. Veit an der Glan, ca. (A)
+dekl = 23.44
+h_som, h_eq, h_win = 90 - phi + dekl, 90 - phi, 90 - phi - dekl
+def schatten(a, d, h, hoehe):   # Überstand a [m], Abstand Fenster-OK bis Plattenunterkante d [m], Sonnenhöhe h [°], Fensterhöhe [m] -> verschatteter Anteil (Südfassade, Sonne senkrecht zur Wand)
+    return max(0.0, min(1.0, (a * math.tan(math.radians(h)) - d) / hoehe))
+kp_uk = RL['meta']['hoehen']['balkon_og1']['kragplatte_uk_m']     # UK Kragplatte am Anschluss 2,70 (am Rand 2,656)
+kp_uk_r = RL['meta']['hoehen']['balkon_og1']['kragplatte_uk_rand_m']
+# EG-Südfenster unter den Balkonen (x 0-11, 15-26): FT 2,2 m, EV 2,4 m, Brüstung 0
+eg_ft = {w['art']: w['hoehe_m'] for w in RL['EG']['fenster'] if w['wand'] == 'Süd' and w['art'] in ('FT', 'EV')}
 
 # ------------------------------------------------------------------ Schall -----------------------------------------------
 def rw_berger(m): return 32.4 * math.log10(m) - 26
@@ -164,7 +199,7 @@ now = '2026-11-29'
 md = []
 A = md.append
 A('# Bauphysik – Überschlag (Entwurfsstand ' + now + ')\n')
-A('Projekt: Mehrparteienhaus St. Veit an der Glan (480 m, Kärnten). Grundlage: `aufbauten.json` (U-Werte nach EN ISO 6946), `../entwurf_final/raumliste.json` (Geometrie, Höhensystem v2), `DETAILS.md` (Anschlussdetails). Erzeugt mit `gen_bauphysik.py` (Python).\n')
+A('Projekt: Mehrparteienhaus St. Veit an der Glan (480 m, Kärnten). Grundlage: `aufbauten.json` (U-Werte nach EN ISO 6946), `../entwurf_final/raumliste.json` (Geometrie, Höhensystem v3), `DETAILS.md` (Anschlussdetails). Erzeugt mit `gen_bauphysik.py` (Python).\n')
 A('> **Alle Werte sind Annahmen [A] bzw. grobe Überschläge und ersetzen keinen Nachweis.** ψ-Werte sind Annahmen aus der Erinnerung (typische Größenordnungen), keine Herstellerwerte und keine Wärmebrückenberechnung. Stoffwerte (μ, λ, ρ) und die Normbezüge (ÖNORM B 8110-2/-3, EN ISO 13788, EN ISO 10211, ÖNORM B 8115, OIB-RL 5/6) sind nicht am Normtext verifiziert: **zu prüfen** durch Bauphysiker.\n')
 
 A('## 1. U-Werte (neu gerechnet, EN ISO 6946)\n')
@@ -174,10 +209,8 @@ for i in ('AW', 'WTW', 'STW', 'GD', 'FD', 'TD', 'BP'):
     an = {'GD': 'Wärmestrom nach oben, Rsi = Rse = 0,10 (vorher 0,17/0,17: 0,36)', 'BP': 'ohne Erdreichwirkung (EN ISO 13370 zu prüfen)',
           'FD': 'mittlere Dämmdicke 20 cm; Tiefpunkt 14 cm: U ≈ 0,25 (lokal)'}.get(i, '')
     if i == 'TD':
-        r_o = sum(sl['dicke_mm'] / 1000 / sl['lambda_'] for sl in a['schichten'] if sl['in_u_wert_enthalten'] and 'dicke_min_mm' not in sl)
-        lam_max = 0.110 / (1 / 0.20 - a['rsi'] - a['rse'] - r_o)
-        an = (f"dünnste Stelle (PIR 110 mm) {f(a['U_duennste_stelle'],3)}, mit λ 0,023 {f(a['U_varianten']['duennste_stelle_110mm_lambda_0023'],3)}; "
-              f"Grenze 0,20 wird bei λ > {f(lam_max,4)} W/mK überschritten; Flächenmittel über das Gefälle {f(a['U_varianten']['flaechenmittel_ueber_gefaelle'],3)}")
+        an = (f"PIR 110 mm konstant, daher U überall gleich (v2: Mittel 0,157, dünnste Stelle 0,187); mit λ 0,023 {f(a['U_varianten']['pir_110mm_lambda_0023'],3)}; "
+              f"Grenze 0,20 wird bei λ > {f(a['U_varianten']['lambda_grenze_u_020_bei_110mm'],4)} W/mK überschritten (Reserve gering)")
     A(f"| {i} {a['name']} | {f(a['U'],3)} | {f(a['R_T'],2)} | {an} |")
 A('| BA Balkon OG1 (Kragplatte, Isokorb K [A]) | nicht erforderlich | - | Anschluss siehe DETAILS.md |\n')
 
@@ -187,7 +220,7 @@ A('| Nr | Wärmebrücke | Länge | ψ [W/mK] (A) | Bandbreite (A) | Detail | Hin
 for (nr, st, l, u, psi, bb, det, hin) in WB:
     A(f"| {nr} | {st} | {f(l,1)} {u} | {f(psi,2)} | {bb} | {det} | {hin} |")
 A(f"\nÜberschlag Σψ·l = **{f(sum_psil,1)} W/K** (Annahmen). Zum Vergleich der Flächen-Leitwert U·A der opaken Hülle (AW netto {f(aw_net,0)} m² abzüglich Fenster {f(win_area,0)} m², Dach FD {f(a_fd,0)} m², Terrasse TD {f(a_td,0)} m², Bodenplatte {f(a_bp,0)} m², Fenster ohne Uw nicht enthalten, Fensterfläche aus Rohbauöffnungen): {f(HT_FL,1)} W/K. Bezogen auf {f(aw_net + a_fd + a_td + a_bp,0)} m² Hüllfläche entspricht Σψ·l einem Zuschlag ΔU_WB ≈ **{f(dUWB,3)} W/m²K** (Annahme; nur Orientierung, kein Nachweis, zu prüfen). Die größten Posten sind erwartungsgemäß Balkon-Isokorb, Fensteranschlüsse und Attika; hier liegt auch der Optimierungshebel.\n")
-A('Konstruktive Hinweise: Fenster in der Dämmebene (Einbau-ψ gering), Perimeterdämmung bündig zum WDVS, thermisch getrennte Balkonplatten, gedämmte Attika, Rinne/Schwelle der Terrasse als kritischer Punkt. Nicht berechnet und **zu prüfen**: Liftgrube (Bodenplatte lokal tiefer), Rollladenkästen/Raffstorekästen (nicht festgelegt), Geländerbefestigungen, PV-Aufständerung, Haustürschwelle.\n')
+A('Konstruktive Hinweise: Fenster in der Dämmebene (Einbau-ψ gering), Perimeterdämmung bündig zum WDVS, thermisch getrennte Balkonplatten, gedämmte Attika, Rinnen/Schwellen (Terrasse, Balkon, Haustür) als kritische Punkte; Terrassenrand Südkante ist noch nicht detailliert. Nicht berechnet und **zu prüfen**: Liftgrube (Bodenplatte lokal tiefer), Rollladenkästen/Raffstorekästen (nicht festgelegt), Geländerbefestigungen, PV-Aufständerung, Dämmaufbau Schachtkopfdecke, Garage/Zugang Nebengebäude (E-2).\n')
 
 A('## 3. Tauwasser-/Glaser-Überschlag\n')
 A('Verfahren: stationäres Glaser-Verfahren, Python (`gen_bauphysik.py`), Sättigungsdampfdruck nach Magnus-Formel, Diffusionsleitkoeffizient Luft δ₀ = 2,0·10⁻¹⁰ kg/(m·s·Pa). Straffer Faden unter der Sättigungslinie, Tauwasser je Tauebene aus Dampfstromdifferenz.\n')
@@ -202,12 +235,12 @@ A(mdtab(g_fd)); A('')
 A('Variante Dampfsperre sd 100 m (Annahme Standard): ' + res_txt(g_fd) + '\n')
 A('Variante Dampfsperre sd 1500 m (Alu-Einlage, Annahme): ' + res_txt(g_fd2) + '\n')
 A('Bewertung: Beim Warmdach ist die äußere Abdichtung diffusionsdicht, das Tauwasser fällt an der Unterseite der Abdichtung an und kann nur nach innen verdunsten. Ob der Aufbau funktioniert, hängt vom Verhältnis der sd-Werte (Dampfsperre ≫ Abdichtung), der Einbaufeuchte der Dämmung und der Austrocknung der Stahlbeton-Rohdecke (Baufeuchte) ab. Ergebnis des Glaser-Überschlags: siehe oben, **zu prüfen**; ein hygrothermischer Nachweis nach EN 15026/WUFI ist empfohlen (Prüfbericht B7).\n')
-A('### 3.3 Terrasse TD (Warmdach, PIR λ 0,022 [A]), dünnste Stelle 110 mm\n')
+A('### 3.3 Terrasse TD (Warmdach, PIR λ 0,022 [A], konstant 110 mm, Rohdecke 2 % geneigt)\n')
 A(mdtab(g_td)); A('')
 A('Variante Dampfsperre sd 100 m: ' + res_txt(g_td) + '\n')
 A('Variante Dampfsperre sd 1500 m (Alu-Einlage): ' + res_txt(g_td2) + '\n')
-A('Mittlere Dämmdicke 132 mm (Dampfsperre sd 100 m): ' + res_txt(g_tdm) + '\n')
-A('Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. **zu prüfen** (EN 15026, Herstellerangaben PIR).\n')
+A('Die Neigung der Rohdecke (2 % nach Süden, v3) ändert den eindimensionalen Schichtaufbau nicht: PIR überall 110 mm, daher gilt das Ergebnis für die ganze Terrassenfläche (v2: Dämmung 110 bis 154 mm, zusätzlich Variante Mittelwert 132 mm; entfällt). Belag und Stelzlager (Luftraum, Splitt-/Drainschicht) sind nicht angesetzt.\n')
+A('Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. Am geneigten Südrand liegt der Aufbau tiefer (Rohdecke 5,956), die Wärmedämmschicht bleibt gleich dick; Wasseransammlung auf der Dampfsperre am Tiefpunkt (Baufeuchte) ist bei der Ausführung zu vermeiden. **zu prüfen** (EN 15026, Herstellerangaben PIR).\n')
 A('### 3.4 Zusammenfassung Glaser (alle Ergebnisse „zu prüfen“)\n')
 A('| Bauteil | Variante | Tauebene(n) | Tauwasser [g/m²] | Verdunstung [g/m²] | Glaser-Ergebnis |\n|---|---|---|---:|---:|---|')
 def line(bt, var, g):
@@ -221,15 +254,36 @@ line('FD', 'Dampfsperre sd 100 m', g_fd); line('FD', 'Dampfsperre sd 1500 m', g_
 line('TD', 'Dampfsperre sd 100 m, 110 mm', g_td); line('TD', 'Dampfsperre sd 1500 m, 110 mm', g_td2)
 A('')
 
-A('## 4. Sommerlicher Wärmeschutz Südverglasung – **offener Nachweis**\n')
-A('Ein Nachweis nach ÖNORM B 8110-3 ist **nicht geführt**. Eingangsdaten fehlen (g-Werte, Sonnenschutz, Fensterrahmenanteil, Lüftungskonzept, Nutzerdaten, speicherwirksame Masse je Raum, Klimadaten Kärnten). Unten stehen nur die aus der Raumliste ableitbaren Kennzahlen.\n')
-A('Aufenthaltsräume (Wohnen/Schlafen) mit Südfenstern; Fensterfläche = Rohbauöffnung (Breite x Höhe laut Raumliste, **nicht** Glasfläche), Raumfläche bis Wandachse (keine Nettofläche):\n')
-A('| Geschoss | Raum | Raumfläche [m²] | Südfenster-Öffnung [m²] | Verhältnis |\n|---|---|---:|---:|---:|')
-for g, rid, nm, af, aw_, q in rows_s:
-    A(f"| {g} | {rid} ({nm}) | {f(af,1)} | {f(aw_,1)} | {f(q*100,0)} % |")
+A('## 4. Sommerlicher Wärmeschutz – **offener Nachweis** (Fensterflächenanteile aus `raumliste.json` v3)\n')
+A('Ein Nachweis nach ÖNORM B 8110-3 ist **nicht geführt**. Eingangsdaten fehlen (g-Wert/Uw, Sonnenschutz und dessen Steuerung, Rahmenanteil, Lüftungskonzept inkl. Nachtlüftung, Nutzerdaten, speicherwirksame Masse je Raum, Klimadaten Kärnten, Anforderungswert nach OIB-RL 6/Landesrecht). Unten stehen nur die aus der Raumliste ableitbaren Flächenanteile; sie sind **keine Bewertung gegen einen Grenzwert**.\n')
+A('Fensterfläche = Rohbauöffnung (Breite x Höhe laut Raumliste, **nicht** Glasfläche), Bezugsfläche = Raumfläche bis Wandachse (größer als die Nettofläche: die Anteile sind eher unterschätzt). Gesamtfläche je Geschoss aller Fenster, auch Kern.\n')
+A('**Fassaden** (AW brutto = Länge x Höhe aus den Außenwänden, Fensterfläche = alle Fenster der Ausrichtung):\n')
+A('| Geschoss | Ausrichtung | AW brutto [m²] | Fensterfläche [m²] | Anteil |\n|---|---|---:|---:|---:|')
+for g in ('EG', 'OG1', 'PH'):
+    for o in ORI:
+        if (g, o) not in fass: continue
+        a_, w_ = fass[(g, o)]
+        A(f"| {g} | {o} | {f(a_,1)} | {f(w_,1)} | {f(100*w_/a_,0) if a_ else '-'} % |")
+tot_a = sum(v[0] for v in fass.values()); tot_w = sum(v[1] for v in fass.values())
+A(f"| gesamt | alle | {f(tot_a,1)} | {f(tot_w,1)} | {f(100*tot_w/tot_a,0)} % |")
 A('')
-A('Bewertung (qualitativ, A): Hohe Südverglasung (Wohnküchen bis ca. 27 % der Raumfläche, im PH Dachterrasse mit 5,6 m breiter Hebeschiebetür) bei Südlage und Raumhöhe 2,61 m; **günstig** die hohe speicherwirksame Masse (Stahlbeton 20 bis 28 cm, Estrich schwimmend), **ungünstig** raumhohe Verglasung ohne definierten Sonnenschutz; die Balkone OG1 überdecken die EG-Terrassen (Teilverschattung der Südfenster EG).\n')
-A('**Offene Punkte:** (1) g-Wert der Verglasung und Sonnenschutz (außenliegend, Raffstore/Markise) festlegen; (2) Nachweis nach ÖNORM B 8110-3 je kritischem Raum (Wohnküche Süd, Eltern, PH); (3) Nachtlüftung/Querlüftung (Fensteröffnung, Absturzsicherung) klären; (4) Anforderung Kärnten/OIB-RL 6 prüfen; (5) Kühlung nicht vorgesehen. Ohne Nachweis ist die Einhaltung **nicht belegt**.\n')
+A('**Aufenthaltsräume** (Wohnen/Schlafen) mit Fenstern; Anteil = Fensterfläche / Raumfläche:\n')
+A('| Geschoss | Raum | Raumfläche [m²] | Fenster S [m²] | W [m²] | O [m²] | N [m²] | Anteil Süd | Anteil gesamt |\n|---|---|---:|---:|---:|---:|---:|---:|---:|')
+for g, rid, nm, af, d_ in rows_s:
+    tot = sum(d_.values())
+    A(f"| {g} | {rid} ({nm}) | {f(af,1)} | {f(d_['Süd'],1)} | {f(d_['West'],1)} | {f(d_['Ost'],1)} | {f(d_['Nord'],1)} | {f(100*d_['Süd']/af,0)} % | {f(100*tot/af,0)} % |")
+A('')
+mxs = max(rows_s, key=lambda r_: r_[4]['Süd'] / r_[3])
+top = sorted(rows_s, key=lambda r_: -sum(r_[4].values()) / r_[3])[:4]
+A('Höchste Gesamtanteile: ' + '; '.join(f"{r_[0]} {r_[1]} ({r_[2]}) {f(100*sum(r_[4].values())/r_[3],0)} %" for r_ in top) + f"; höchster Südanteil: {mxs[0]} {mxs[1]} ({mxs[2]}) mit {f(100*mxs[4]['Süd']/mxs[3],0)} %. Die Südfenster der PH-Räume haben keinen Überstand (Ausnahme: Überdachung an der Terrassentür, `ueberdachung_an_tuer`, Ausladung/Höhe noch nicht festgelegt); die Terrasse (Dach über OG1, 2,2 m tief) verschattet nicht.\n")
+A('**Verschattung durch die Balkone (nur Überschlag [A], kein Nachweis):** Die auskragenden Balkone OG1 (Überstand 2,2 m, Kragplatte UK +2,70 am Anschluss bzw. +2,656 am Rand) überdecken die EG-Südfenster (EV 2,4 m bzw. FT 2,2 m hoch, Oberkante 2,4 bzw. 2,2 über OKFF). Geometrischer Überschlag für Sonne senkrecht zur Südwand, geografische Breite St. Veit ca. ' + f(phi,2) + ' ° N [A], Fenster-OK bis Plattenunterkante am Rand 2,656 − 2,4 = ' + f(kp_uk_r - 2.4,2) + ' m (EV) bzw. ' + f(kp_uk_r - 2.2,2) + ' m (FT):\n')
+A('| Sonnenstand (Mittag) | Sonnenhöhe | verschatteter Fensteranteil EV 2,4 m | FT 2,2 m |\n|---|---:|---:|---:|')
+for nm, h_ in (('Sommersonnenwende (21.6.)', h_som), ('Tag-und-Nacht-Gleiche', h_eq), ('Wintersonnenwende (21.12.)', h_win)):
+    A(f"| {nm} | {f(h_,1)} ° | {f(100*schatten(2.2, kp_uk_r - 2.4, h_, 2.4),0)} % | {f(100*schatten(2.2, kp_uk_r - 2.2, h_, 2.2),0)} % |")
+A('')
+A('Der Überstand schützt die EG-Südfenster im Sommer um die Mittagszeit weitgehend, im Winter kaum (günstig); Vormittags-/Nachmittagssonne aus Südost/Südwest sowie die West-/Ost-Eckverglasungen sind damit **nicht** erfasst. Die OG1-Südfenster haben keinen Überstand (Terrassendecke schließt bündig an der Fassade ab, Balkone liegen auf Fensterebene), die PH-Südfenster ebenfalls nicht.\n')
+A('Bewertung (qualitativ, A): **günstig** die hohe speicherwirksame Masse (Stahlbeton 20 bis 28 cm, Estrich schwimmend) und der Mittagsschutz der EG-Südfenster durch die Balkone; **ungünstig** raumhohe Verglasung (Eck-/West-/Südverglasung) ohne definierten Sonnenschutz in OG1 und PH. Ohne Nachweis ist die Einhaltung **nicht belegt**.\n')
+A('**Offene Punkte:** (1) g-Wert/Uw der Verglasung und außenliegenden Sonnenschutz (Raffstore/Markise) festlegen; (2) Nachweis nach ÖNORM B 8110-3 je kritischem Raum (Wohnküche Süd, Eltern, PH Wohnen/Essen und Arbeiten, Eckräume West/Ost) mit Nettoflächen; (3) Nachtlüftung/Querlüftung (Fensteröffnung, Absturzsicherung) klären; (4) Anforderung Kärnten/OIB-RL 6 prüfen; (5) Kühlung nicht vorgesehen; (6) Überdachung an der PH-Tür (Ausladung/Höhe) festlegen und im Nachweis ansetzen.\n')
 
 A('## 5. Schallschutz-Überschlag Wohnungstrennwand und Trenndecke (Massegesetz grob)\n')
 A('Nur Orientierung. Formeln aus der Erinnerung (zu prüfen): Rw ≈ 32,4·lg m′ − 26 (nach Berger), Rw ≈ 28·lg m′ − 18 (Richtwert für schwere einschalige Bauteile, DIN-4109-Beiblatt-Art), Massegesetz Rw ≈ 20·lg(m′·f) − 47 bei 500 Hz. Rohdichte Stahlbeton 2400 kg/m³ (A). Anforderung laut Aufbauten-Dokumentation (nicht verifiziert): DnT,w ≥ 55 dB, L′nT,w ≤ 48 dB (OIB-RL 5, Ausgabe 2023, zu prüfen).\n')
@@ -243,9 +297,9 @@ A(f"**Trittschall Decke:** äquivalenter Norm-Trittschallpegel der Rohdecke L′
 A('Weitere Schallpunkte aus dem Prüfbericht: Lift/Technik grenzen an Schlafräume (B4), nur einseitige Vorsatzschale an Trennwänden (B9), Balkonplatten (Körperschall über Isokorb nicht relevant, aber Geländer/Anschlüsse), Terrasse über Wohnung (Trittschall TD). Alle Anforderungswerte **zu prüfen**.\n')
 
 A('## 6. Offene Punkte (Zusammenfassung)\n')
-A('1. Glaser-Ergebnisse (FD/TD) mit Herstellerwerten μ/sd, Baufeuchte und EN 15026 bestätigen; Dampfsperre sd festlegen.\n2. TD: PIR-Bemessungswert λ (Grenze ca. 0,0237 W/mK), Brandschutz PIR, Gefälle/Belagsgeometrie (siehe aufbauten.md Abschnitt TD).\n3. Wärmebrücken: ψ-Werte rechnen (EN ISO 10211) bzw. Herstellerwerte einsetzen, besonders Balkon, Fenster, Attika, Schwelle/Rinne.\n4. Sommerlicher Wärmeschutz Südverglasung: Nachweis nach ÖNORM B 8110-3 offen.\n5. Schallschutz: DnT,w/L′nT,w mit Flankenübertragung nachweisen (Trennwand, Trenndecke, Lift/Technik).\n6. Klimarandbedingungen St. Veit (Auslegungstemperatur), OIB-RL 6/5 Ausgabe und Landesrecht Kärnten bestätigen.\n7. Erdreichwirkung Bodenplatte (EN ISO 13370) und Liftgrube.\n')
+A('1. Glaser-Ergebnisse (FD/TD) mit Herstellerwerten μ/sd, Baufeuchte und EN 15026 bestätigen; Dampfsperre sd festlegen.\n2. TD: PIR-Bemessungswert λ (Grenze ca. 0,0237 W/mK, bei 110 mm konstant nur geringe Reserve), Brandschutz PIR, Statik der geneigten Rohdecke, Stelzlager 20 bis 64 mm (siehe aufbauten.md Abschnitt TD).\n3. Wärmebrücken: ψ-Werte rechnen (EN ISO 10211) bzw. Herstellerwerte einsetzen, besonders Balkon, Fenster, Attika, Terrassenrand Südkante, Schwellen/Rinnen (Terrasse, Balkon, Haustür), Sockel im Spritzwasserbereich.\n4. Sommerlicher Wärmeschutz: Nachweis nach ÖNORM B 8110-3 offen (Fensterflächenanteile siehe Abschnitt 4; g-Wert, Sonnenschutz, Lüftung fehlen).\n5. Schallschutz: DnT,w/L′nT,w mit Flankenübertragung nachweisen (Trennwand, Trenndecke, Lift/Technik).\n6. Klimarandbedingungen St. Veit (Auslegungstemperatur), OIB-RL 6/5 Ausgabe und Landesrecht Kärnten bestätigen.\n7. Erdreichwirkung Bodenplatte (EN ISO 13370) und Liftgrube.\n')
 open(P('bauphysik.md'), 'w', encoding='utf-8').write('\n'.join(md))
 print('Σψl', round(sum_psil, 1), 'dUWB', round(dUWB, 3), 'HT_FL', round(HT_FL, 1), 'aw_net', round(aw_net, 1))
-for g in (g_aw, g_aw2, g_fd, g_fd2, g_td, g_td2, g_tdm):
+for g in (g_aw, g_aw2, g_fd, g_fd2, g_td, g_td2):
     print(g['name'], 'U', round(g['U'], 3), 'sd', round(g['sd_ges'], 1), [(p['ebene'], round(p['tau_g'], 1), round(p['verd_g'], 1)) for p in g['planes']])
 print('f0', f0, 'ln_eq', ln_eq, 'dLw', dLw, 'f0_est', f0_est)

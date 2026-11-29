@@ -1,6 +1,6 @@
 # Bauphysik – Überschlag (Entwurfsstand 2026-11-29)
 
-Projekt: Mehrparteienhaus St. Veit an der Glan (480 m, Kärnten). Grundlage: `aufbauten.json` (U-Werte nach EN ISO 6946), `../entwurf_final/raumliste.json` (Geometrie, Höhensystem v2), `DETAILS.md` (Anschlussdetails). Erzeugt mit `gen_bauphysik.py` (Python).
+Projekt: Mehrparteienhaus St. Veit an der Glan (480 m, Kärnten). Grundlage: `aufbauten.json` (U-Werte nach EN ISO 6946), `../entwurf_final/raumliste.json` (Geometrie, Höhensystem v3), `DETAILS.md` (Anschlussdetails). Erzeugt mit `gen_bauphysik.py` (Python).
 
 > **Alle Werte sind Annahmen [A] bzw. grobe Überschläge und ersetzen keinen Nachweis.** ψ-Werte sind Annahmen aus der Erinnerung (typische Größenordnungen), keine Herstellerwerte und keine Wärmebrückenberechnung. Stoffwerte (μ, λ, ρ) und die Normbezüge (ÖNORM B 8110-2/-3, EN ISO 13788, EN ISO 10211, ÖNORM B 8115, OIB-RL 5/6) sind nicht am Normtext verifiziert: **zu prüfen** durch Bauphysiker.
 
@@ -13,7 +13,7 @@ Projekt: Mehrparteienhaus St. Veit an der Glan (480 m, Kärnten). Grundlage: `au
 | STW Stiegenhauswand (Wohnung zu Stiegenhaus) | 0,316 | 3,17 |  |
 | GD Geschossdecke EG/1.OG mit Fußbodenheizung (Fußbodenaufbau 20 cm) | 0,384 | 2,60 | Wärmestrom nach oben, Rsi = Rse = 0,10 (vorher 0,17/0,17: 0,36) |
 | FD Flachdach Penthouse (Gründach, Warmdach) | 0,178 | 5,61 | mittlere Dämmdicke 20 cm; Tiefpunkt 14 cm: U ≈ 0,25 (lokal) |
-| TD Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR) | 0,157 | 6,36 | dünnste Stelle (PIR 110 mm) 0,187, mit λ 0,023 0,195; Grenze 0,20 wird bei λ > 0,0237 W/mK überschritten; Flächenmittel über das Gefälle 0,159 |
+| TD Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR, Rohdecke 2 % geneigt) | 0,187 | 5,36 | PIR 110 mm konstant, daher U überall gleich (v2: Mittel 0,157, dünnste Stelle 0,187); mit λ 0,023 0,195; Grenze 0,20 wird bei λ > 0,0237 W/mK überschritten (Reserve gering) |
 | BP Bodenplatte gegen Erdreich (EG, Fußbodenaufbau 16 cm auf der Platte) | 0,155 | 6,45 | ohne Erdreichwirkung (EN ISO 13370 zu prüfen) |
 | BA Balkon OG1 (Kragplatte, Isokorb K [A]) | nicht erforderlich | - | Anschluss siehe DETAILS.md |
 
@@ -23,19 +23,22 @@ Längen aus `raumliste.json` bzw. Annahme. ψ-Werte sind **Annahmen [A]** (Grö�
 
 | Nr | Wärmebrücke | Länge | ψ [W/mK] (A) | Bandbreite (A) | Detail | Hinweis |
 |---|---|---:|---:|---|---|---|
-| W1 | Sockel / Wandfuß EG (Perimeter bündig zum WDVS) | 78,0 m | 0,05 | 0,00 bis 0,10 | Sockel, Bodenplatte | Perimeterdämmung XPS durchgehend bis UK Platte; unterbrochene Dämmung ergäbe deutlich mehr |
-| W2 | Geschossdecken-Einbindung OG1/PH in die Außenwand (WDVS durchlaufend) | 151,6 m | 0,02 | 0,00 bis 0,05 | Fenster, WTW | durchlaufende Außendämmung vor der STB-Decke (A) |
+| W1 | Sockel / Wandfuß EG: Gelände −0,30, Sockel bis ≥ 0,00 (Perimeter-/Sockeldämmung XPS im Spritzwasserbereich, bündig zum WDVS) | 78,0 m | 0,05 | 0,00 bis 0,10 | Sockel, Bodenplatte | v3: XPS-Sockel/Perimeter von −0,70 (UK Platte) bis ≥ 0,00 (30 cm über Gelände) durchgehend, darüber Mineralwolle-WDVS ab Sockelprofil; Unterbrechung am Plattenrand erhöht ψ deutlich; Türbereiche siehe W4, W10, W11 |
+| W2 | Geschossdecken-Einbindung in die Außenwand (WDVS durchlaufend): Decke über EG (Umfang ohne Balkone) und Decke über OG1 (PH-Nord, -Ost, -West) | 103,6 m | 0,02 | 0,00 bis 0,05 | Fenster, WTW | Decke über EG: 56,0 m (Umfang 78 m minus Balkone 22 m, dort W5); Decke über OG1: 47,6 m; Südseite siehe W12; durchlaufende Außendämmung (A) |
 | W3 | Fensteranschluss (Einbau in der Dämmebene, Laibungsdämmung) | 484,4 m Umfang | 0,03 | 0,01 bis 0,05 | Fenster | ψ_Einbau abhängig von Profil/Montage; bei Einbau in Wandebene 0,06 bis 0,10 (nicht gewählt) |
-| W4 | Fenstertür-/Terrassenschwelle mit Rinne (PH-Terrasse) | 7,0 m | 0,15 | 0,10 bis 0,25 | Schwelle | PIR unter der Rinne reduziert, Abdichtung/Schwellenprofil: kritisch |
-| W5 | Balkon-Kragplatte OG1 mit Isokorb K | 22,0 m | 0,15 | 0,10 bis 0,25 | Balkon-Isokorb | Herstellerwert Isokorb im Energieausweis; ohne thermische Trennung ca. 0,6 bis 1,0 |
-| W6 | Attika (gedämmt, innen und außen) | 73,6 m | 0,10 | 0,05 bis 0,20 | Attika | Attika-Innendämmung 6 cm (A) vorausgesetzt |
-| W7 | Wohnungstrenn-/Kernwand durch die Außenwand (WDVS durchlaufend) | 16,9 m | 0,02 | 0,00 bis 0,05 | WTW an AW | Annahme: 2 Wände x 3 Geschosse x 2,82 m |
-| W8 | Liftschachtkopf/Dachdurchdringung (punktuell/linear) | 8,0 m | 0,10 | 0,05 bis 0,20 | Dach/Lift | Schacht 2,0 x 2,5 (A) umlaufend, Dämmung 16 außen; Rohrdurchdringungen χ ≈ 0,02 bis 0,10 W/K |
-| W9 | Außenecken (Außenmaß bezogen) | 35,6 m | −0,05 | −0,08 bis −0,03 | - | geometrisch, günstig; je nach Bezugsmaß (Außenmaß/Innenmaß) |
+| W4 | Terrassentür-Schwelle mit Rinne (PH-Terrasse, Rohdecke 2 % geneigt, Knick an der Tür) | 7,0 m | 0,15 | 0,10 bis 0,25 | Schwelle | v3: PIR 110 mm konstant, unter der Rinne reduziert; Absatz 3,2 cm, Abdichtung nur mit Rinne + Überdachung (Ausnahme): kritisch |
+| W5 | Balkon-Kragplatte OG1 mit Isokorb K (Platte 20 cm, 2 % geneigt) | 22,0 m | 0,15 | 0,10 bis 0,25 | Balkon-Isokorb | Herstellerwert Isokorb im Energieausweis; Neigung ändert den Isokorb-Anschluss nicht; ohne thermische Trennung ca. 0,6 bis 1,0 |
+| W6 | Attika PH-Dach (gedämmt, innen und außen) | 73,6 m | 0,10 | 0,05 bis 0,20 | Attika | Attika-Innendämmung 6 cm (A) vorausgesetzt |
+| W7 | Wohnungstrenn-/Kernwand durch die Außenwand (WDVS durchlaufend) | 16,9 m | 0,02 | 0,00 bis 0,05 | WTW an AW | Annahme: 2 Wände x 3 Geschosse x 2,82 m (unverändert gegenüber v2) |
+| W8 | Liftschachtkopf/Dachdurchdringung (Schachtkopf 0,90 über Dach, OK 10,35) | 9,0 m | 0,10 | 0,05 bis 0,20 | Dach/Lift | v3: Umfang Schacht 2,0 x 2,5 m (A) = 9,0 m (v2: 8,0 m); zusätzlich freie Schachtkopf-Hülle 8,1 m² Mantel + Decke, Dämmaufbau der Schachtkopfdecke nicht festgelegt; Rohrdurchdringungen χ ≈ 0,02 bis 0,10 W/K |
+| W9 | Außenecken (Außenmaß bezogen) | 39,8 m | −0,05 | −0,08 bis −0,03 | - | geometrisch, günstig; je nach Bezugsmaß; 2 Nordecken bis OK Attika 9,95, 2 Südecken EG/OG1 bis Terrassen-Rohdecke 6,00, 2 PH-Südecken 6,00 bis 9,95 |
+| W10 | Balkontür-/Terrassentür-Schwellen Süd (OG1 mit Rinne wie Terrasse; EG Stufe 0,20 offen), nur Fenstertüren FT | 6,4 m | 0,15 | 0,10 bis 0,25 | Schwelle, Balkon | v3 neu: OG1 3,2 m, EG 3,2 m; ψ wie W4 (A); EV-Raumverglasungen nicht eingerechnet, Schwellenlösung EG offen |
+| W11 | Eingangsschwelle Haustür Nord mit Rinne (Belag außen −0,02) | 1,2 m | 0,15 | 0,10 bis 0,25 | Eingang | v3 neu: Absatz 2 cm, Abdichtung nur ca. 2 cm über Belag; Garage/Zugang (E-2) im Nebengebäude nicht eingerechnet |
+| W12 | Terrassenrand Südkante und Ost-/Westkante (Attika/Randanschluss der geneigten Terrassen-Rohdecke, Detail offen) | 30,4 m | 0,10 | 0,05 bis 0,20 | Attika (ähnlich) | v3 neu: Randanschluss/Attika Südkante der Terrasse ist offen (HOEHEN.md); ψ wie Attika W6 (A); Rohdecke 5,956 am Südrand |
 
-Überschlag Σψ·l = **32,5 W/K** (Annahmen). Zum Vergleich der Flächen-Leitwert U·A der opaken Hülle (AW netto 392 m² abzüglich Fenster 252 m², Dach FD 281 m², Terrasse TD 57 m², Bodenplatte 338 m², Fenster ohne Uw nicht enthalten, Fensterfläche aus Rohbauöffnungen): 194,5 W/K. Bezogen auf 1068 m² Hüllfläche entspricht Σψ·l einem Zuschlag ΔU_WB ≈ **0,030 W/m²K** (Annahme; nur Orientierung, kein Nachweis, zu prüfen). Die größten Posten sind erwartungsgemäß Balkon-Isokorb, Fensteranschlüsse und Attika; hier liegt auch der Optimierungshebel.
+Überschlag Σψ·l = **35,6 W/K** (Annahmen). Zum Vergleich der Flächen-Leitwert U·A der opaken Hülle (AW netto 391 m² abzüglich Fenster 252 m², Dach FD 281 m², Terrasse TD 57 m², Bodenplatte 338 m², Fenster ohne Uw nicht enthalten, Fensterfläche aus Rohbauöffnungen): 196,0 W/K. Bezogen auf 1067 m² Hüllfläche entspricht Σψ·l einem Zuschlag ΔU_WB ≈ **0,033 W/m²K** (Annahme; nur Orientierung, kein Nachweis, zu prüfen). Die größten Posten sind erwartungsgemäß Balkon-Isokorb, Fensteranschlüsse und Attika; hier liegt auch der Optimierungshebel.
 
-Konstruktive Hinweise: Fenster in der Dämmebene (Einbau-ψ gering), Perimeterdämmung bündig zum WDVS, thermisch getrennte Balkonplatten, gedämmte Attika, Rinne/Schwelle der Terrasse als kritischer Punkt. Nicht berechnet und **zu prüfen**: Liftgrube (Bodenplatte lokal tiefer), Rollladenkästen/Raffstorekästen (nicht festgelegt), Geländerbefestigungen, PV-Aufständerung, Haustürschwelle.
+Konstruktive Hinweise: Fenster in der Dämmebene (Einbau-ψ gering), Perimeterdämmung bündig zum WDVS, thermisch getrennte Balkonplatten, gedämmte Attika, Rinnen/Schwellen (Terrasse, Balkon, Haustür) als kritische Punkte; Terrassenrand Südkante ist noch nicht detailliert. Nicht berechnet und **zu prüfen**: Liftgrube (Bodenplatte lokal tiefer), Rollladenkästen/Raffstorekästen (nicht festgelegt), Geländerbefestigungen, PV-Aufständerung, Dämmaufbau Schachtkopfdecke, Garage/Zugang Nebengebäude (E-2).
 
 ## 3. Tauwasser-/Glaser-Überschlag
 
@@ -82,7 +85,7 @@ Variante Dampfsperre sd 1500 m (Alu-Einlage, Annahme): Ergebnis: **kein Tauwasse
 
 Bewertung: Beim Warmdach ist die äußere Abdichtung diffusionsdicht, das Tauwasser fällt an der Unterseite der Abdichtung an und kann nur nach innen verdunsten. Ob der Aufbau funktioniert, hängt vom Verhältnis der sd-Werte (Dampfsperre ≫ Abdichtung), der Einbaufeuchte der Dämmung und der Austrocknung der Stahlbeton-Rohdecke (Baufeuchte) ab. Ergebnis des Glaser-Überschlags: siehe oben, **zu prüfen**; ein hygrothermischer Nachweis nach EN 15026/WUFI ist empfohlen (Prüfbericht B7).
 
-### 3.3 Terrasse TD (Warmdach, PIR λ 0,022 [A]), dünnste Stelle 110 mm
+### 3.3 Terrasse TD (Warmdach, PIR λ 0,022 [A], konstant 110 mm, Rohdecke 2 % geneigt)
 
 | Schicht (innen → außen) | d [mm] | λ [W/mK] | μ / sd [m] | sd [m] | θ nach Schicht [°C] | p_s [Pa] |
 |---|---:|---:|---:|---:|---:|---:|
@@ -98,9 +101,9 @@ Variante Dampfsperre sd 100 m: Tauebene „nach Dämmung PIR 110 mm“ (sd 134,7
 
 Variante Dampfsperre sd 1500 m (Alu-Einlage): Ergebnis: **kein Tauwasser** (Dampfdruckverlauf liegt überall unter der Sättigungslinie; sd gesamt 1634,7 m). zu prüfen.
 
-Mittlere Dämmdicke 132 mm (Dampfsperre sd 100 m): Tauebene „nach Dämmung PIR 132 mm“ (sd 136,0 m, θ −9,6 °C, p_s 269 Pa): Tauwasser 6,2 g/m² in 60 Tagen; Verdunstung 11,3 g/m² in 90 Tagen. Ergebnis: Verdunstung ≥ Tauwasser: **ja**, Tauwasser ≤ 500 g/m² (A): **ja** – insgesamt „zu prüfen“.
+Die Neigung der Rohdecke (2 % nach Süden, v3) ändert den eindimensionalen Schichtaufbau nicht: PIR überall 110 mm, daher gilt das Ergebnis für die ganze Terrassenfläche (v2: Dämmung 110 bis 154 mm, zusätzlich Variante Mittelwert 132 mm; entfällt). Belag und Stelzlager (Luftraum, Splitt-/Drainschicht) sind nicht angesetzt.
 
-Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. **zu prüfen** (EN 15026, Herstellerangaben PIR).
+Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse mit Rinne, Stelzlagern und Belag verdunstet nach außen kaum. Die Rinne (Rinnenkörper mit reduzierter Dämmung) ist eine konstruktive Schwachstelle für Tauwasser und Wärmebrücke. Am geneigten Südrand liegt der Aufbau tiefer (Rohdecke 5,956), die Wärmedämmschicht bleibt gleich dick; Wasseransammlung auf der Dampfsperre am Tiefpunkt (Baufeuchte) ist bei der Ausführung zu vermeiden. **zu prüfen** (EN 15026, Herstellerangaben PIR).
 
 ### 3.4 Zusammenfassung Glaser (alle Ergebnisse „zu prüfen“)
 
@@ -113,28 +116,73 @@ Bewertung: wie FD; PIR mit Alukaschierung ist praktisch dampfdicht, die Terrasse
 | TD | Dampfsperre sd 100 m, 110 mm | nach Dämmung PIR 110 mm | 6,3 | 11,4 | rechnerisch ok, zu prüfen |
 | TD | Dampfsperre sd 1500 m, 110 mm | keine | 0 | - | kein Tauwasser |
 
-## 4. Sommerlicher Wärmeschutz Südverglasung – **offener Nachweis**
+## 4. Sommerlicher Wärmeschutz – **offener Nachweis** (Fensterflächenanteile aus `raumliste.json` v3)
 
-Ein Nachweis nach ÖNORM B 8110-3 ist **nicht geführt**. Eingangsdaten fehlen (g-Werte, Sonnenschutz, Fensterrahmenanteil, Lüftungskonzept, Nutzerdaten, speicherwirksame Masse je Raum, Klimadaten Kärnten). Unten stehen nur die aus der Raumliste ableitbaren Kennzahlen.
+Ein Nachweis nach ÖNORM B 8110-3 ist **nicht geführt**. Eingangsdaten fehlen (g-Wert/Uw, Sonnenschutz und dessen Steuerung, Rahmenanteil, Lüftungskonzept inkl. Nachtlüftung, Nutzerdaten, speicherwirksame Masse je Raum, Klimadaten Kärnten, Anforderungswert nach OIB-RL 6/Landesrecht). Unten stehen nur die aus der Raumliste ableitbaren Flächenanteile; sie sind **keine Bewertung gegen einen Grenzwert**.
 
-Aufenthaltsräume (Wohnen/Schlafen) mit Südfenstern; Fensterfläche = Rohbauöffnung (Breite x Höhe laut Raumliste, **nicht** Glasfläche), Raumfläche bis Wandachse (keine Nettofläche):
+Fensterfläche = Rohbauöffnung (Breite x Höhe laut Raumliste, **nicht** Glasfläche), Bezugsfläche = Raumfläche bis Wandachse (größer als die Nettofläche: die Anteile sind eher unterschätzt). Gesamtfläche je Geschoss aller Fenster, auch Kern.
 
-| Geschoss | Raum | Raumfläche [m²] | Südfenster-Öffnung [m²] | Verhältnis |
+**Fassaden** (AW brutto = Länge x Höhe aus den Außenwänden, Fensterfläche = alle Fenster der Ausrichtung):
+
+| Geschoss | Ausrichtung | AW brutto [m²] | Fensterfläche [m²] | Anteil |
 |---|---|---:|---:|---:|
-| EG | Whg 1:WK (Wohnküche) | 35,8 | 9,8 | 27 % |
-| EG | Whg 1:EL (Eltern) | 22,8 | 3,6 | 16 % |
-| EG | Whg 2:WK (Wohnküche) | 35,8 | 9,8 | 27 % |
-| EG | Whg 2:EL (Eltern) | 22,8 | 3,6 | 16 % |
-| OG1 | Whg 3:WK (Wohnküche) | 35,8 | 9,8 | 27 % |
-| OG1 | Whg 3:EL (Eltern) | 22,8 | 3,6 | 16 % |
-| OG1 | Whg 4:WK (Wohnküche) | 35,8 | 9,8 | 27 % |
-| OG1 | Whg 4:EL (Eltern) | 22,8 | 3,6 | 16 % |
-| PH | PH:W_WO (Wohnen / Essen) | 47,3 | 19,0 | 40 % |
-| PH | PH:E_EL (Eltern) | 19,4 | 4,2 | 22 % |
+| EG | Süd | 72,3 | 33,3 | 46 % |
+| EG | West | 36,1 | 17,7 | 49 % |
+| EG | Ost | 36,1 | 17,7 | 49 % |
+| EG | Nord | 72,3 | 19,3 | 27 % |
+| OG1 | Süd | 72,2 | 33,3 | 46 % |
+| OG1 | West | 36,7 | 17,7 | 48 % |
+| OG1 | Ost | 36,7 | 17,7 | 48 % |
+| OG1 | Nord | 73,3 | 19,3 | 26 % |
+| PH | Süd | 73,3 | 28,4 | 39 % |
+| PH | West | 30,5 | 17,3 | 57 % |
+| PH | Ost | 30,5 | 8,7 | 29 % |
+| PH | Nord | 73,3 | 21,6 | 29 % |
+| gesamt | alle | 643,2 | 252,1 | 39 % |
 
-Bewertung (qualitativ, A): Hohe Südverglasung (Wohnküchen bis ca. 27 % der Raumfläche, im PH Dachterrasse mit 5,6 m breiter Hebeschiebetür) bei Südlage und Raumhöhe 2,61 m; **günstig** die hohe speicherwirksame Masse (Stahlbeton 20 bis 28 cm, Estrich schwimmend), **ungünstig** raumhohe Verglasung ohne definierten Sonnenschutz; die Balkone OG1 überdecken die EG-Terrassen (Teilverschattung der Südfenster EG).
+**Aufenthaltsräume** (Wohnen/Schlafen) mit Fenstern; Anteil = Fensterfläche / Raumfläche:
 
-**Offene Punkte:** (1) g-Wert der Verglasung und Sonnenschutz (außenliegend, Raffstore/Markise) festlegen; (2) Nachweis nach ÖNORM B 8110-3 je kritischem Raum (Wohnküche Süd, Eltern, PH); (3) Nachtlüftung/Querlüftung (Fensteröffnung, Absturzsicherung) klären; (4) Anforderung Kärnten/OIB-RL 6 prüfen; (5) Kühlung nicht vorgesehen. Ohne Nachweis ist die Einhaltung **nicht belegt**.
+| Geschoss | Raum | Raumfläche [m²] | Fenster S [m²] | W [m²] | O [m²] | N [m²] | Anteil Süd | Anteil gesamt |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| EG | Whg 1:WK (Wohnküche) | 35,8 | 9,8 | 13,2 | 0,0 | 0,0 | 27 % | 64 % |
+| EG | Whg 1:EL (Eltern) | 22,8 | 3,6 | 0,0 | 0,0 | 0,0 | 16 % | 16 % |
+| EG | Whg 1:K1 (Kind 1) | 22,8 | 0,0 | 4,5 | 0,0 | 3,4 | 0 % | 35 % |
+| EG | Whg 1:K2 (Kind 2) | 15,6 | 0,0 | 0,0 | 0,0 | 3,3 | 0 % | 21 % |
+| EG | Whg 2:WK (Wohnküche) | 35,8 | 9,8 | 0,0 | 13,2 | 0,0 | 27 % | 64 % |
+| EG | Whg 2:EL (Eltern) | 22,8 | 3,6 | 0,0 | 0,0 | 0,0 | 16 % | 16 % |
+| EG | Whg 2:K1 (Kind 1) | 22,8 | 0,0 | 0,0 | 4,5 | 3,4 | 0 % | 35 % |
+| EG | Whg 2:K2 (Kind 2) | 15,6 | 0,0 | 0,0 | 0,0 | 3,3 | 0 % | 21 % |
+| OG1 | Whg 3:WK (Wohnküche) | 35,8 | 9,8 | 13,2 | 0,0 | 0,0 | 27 % | 64 % |
+| OG1 | Whg 3:EL (Eltern) | 22,8 | 3,6 | 0,0 | 0,0 | 0,0 | 16 % | 16 % |
+| OG1 | Whg 3:K1 (Kind 1) | 22,8 | 0,0 | 4,5 | 0,0 | 3,4 | 0 % | 35 % |
+| OG1 | Whg 3:K2 (Kind 2) | 15,6 | 0,0 | 0,0 | 0,0 | 3,3 | 0 % | 21 % |
+| OG1 | Whg 4:WK (Wohnküche) | 35,8 | 9,8 | 0,0 | 13,2 | 0,0 | 27 % | 64 % |
+| OG1 | Whg 4:EL (Eltern) | 22,8 | 3,6 | 0,0 | 0,0 | 0,0 | 16 % | 16 % |
+| OG1 | Whg 4:K1 (Kind 1) | 22,8 | 0,0 | 0,0 | 4,5 | 3,4 | 0 % | 35 % |
+| OG1 | Whg 4:K2 (Kind 2) | 15,6 | 0,0 | 0,0 | 0,0 | 3,3 | 0 % | 21 % |
+| PH | PH:W_WO (Wohnen / Essen) | 47,3 | 19,0 | 8,9 | 0,0 | 0,0 | 40 % | 59 % |
+| PH | PH:W_KU (Küche / Essen) | 27,5 | 0,0 | 4,8 | 0,0 | 0,0 | 0 % | 17 % |
+| PH | PH:W_AR (Arbeiten) | 22,0 | 0,0 | 3,6 | 0,0 | 5,1 | 0 % | 40 % |
+| PH | PH:W_BI (Bibliothek) | 12,0 | 0,0 | 0,0 | 0,0 | 3,3 | 0 % | 28 % |
+| PH | PH:E_EL (Eltern) | 19,4 | 4,2 | 0,0 | 4,2 | 0,0 | 22 % | 43 % |
+| PH | PH:E_K1 (Kind 1) | 22,8 | 0,0 | 0,0 | 4,5 | 3,4 | 0 % | 35 % |
+| PH | PH:E_K2 (Gast) | 15,6 | 0,0 | 0,0 | 0,0 | 3,3 | 0 % | 21 % |
+
+Höchste Gesamtanteile: EG Whg 1:WK (Wohnküche) 64 %; EG Whg 2:WK (Wohnküche) 64 %; OG1 Whg 3:WK (Wohnküche) 64 %; OG1 Whg 4:WK (Wohnküche) 64 %; höchster Südanteil: PH PH:W_WO (Wohnen / Essen) mit 40 %. Die Südfenster der PH-Räume haben keinen Überstand (Ausnahme: Überdachung an der Terrassentür, `ueberdachung_an_tuer`, Ausladung/Höhe noch nicht festgelegt); die Terrasse (Dach über OG1, 2,2 m tief) verschattet nicht.
+
+**Verschattung durch die Balkone (nur Überschlag [A], kein Nachweis):** Die auskragenden Balkone OG1 (Überstand 2,2 m, Kragplatte UK +2,70 am Anschluss bzw. +2,656 am Rand) überdecken die EG-Südfenster (EV 2,4 m bzw. FT 2,2 m hoch, Oberkante 2,4 bzw. 2,2 über OKFF). Geometrischer Überschlag für Sonne senkrecht zur Südwand, geografische Breite St. Veit ca. 46,77 ° N [A], Fenster-OK bis Plattenunterkante am Rand 2,656 − 2,4 = 0,26 m (EV) bzw. 0,46 m (FT):
+
+| Sonnenstand (Mittag) | Sonnenhöhe | verschatteter Fensteranteil EV 2,4 m | FT 2,2 m |
+|---|---:|---:|---:|
+| Sommersonnenwende (21.6.) | 66,7 ° | 100 % | 100 % |
+| Tag-und-Nacht-Gleiche | 43,2 ° | 76 % | 73 % |
+| Wintersonnenwende (21.12.) | 19,8 ° | 22 % | 15 % |
+
+Der Überstand schützt die EG-Südfenster im Sommer um die Mittagszeit weitgehend, im Winter kaum (günstig); Vormittags-/Nachmittagssonne aus Südost/Südwest sowie die West-/Ost-Eckverglasungen sind damit **nicht** erfasst. Die OG1-Südfenster haben keinen Überstand (Terrassendecke schließt bündig an der Fassade ab, Balkone liegen auf Fensterebene), die PH-Südfenster ebenfalls nicht.
+
+Bewertung (qualitativ, A): **günstig** die hohe speicherwirksame Masse (Stahlbeton 20 bis 28 cm, Estrich schwimmend) und der Mittagsschutz der EG-Südfenster durch die Balkone; **ungünstig** raumhohe Verglasung (Eck-/West-/Südverglasung) ohne definierten Sonnenschutz in OG1 und PH. Ohne Nachweis ist die Einhaltung **nicht belegt**.
+
+**Offene Punkte:** (1) g-Wert/Uw der Verglasung und außenliegenden Sonnenschutz (Raffstore/Markise) festlegen; (2) Nachweis nach ÖNORM B 8110-3 je kritischem Raum (Wohnküche Süd, Eltern, PH Wohnen/Essen und Arbeiten, Eckräume West/Ost) mit Nettoflächen; (3) Nachtlüftung/Querlüftung (Fensteröffnung, Absturzsicherung) klären; (4) Anforderung Kärnten/OIB-RL 6 prüfen; (5) Kühlung nicht vorgesehen; (6) Überdachung an der PH-Tür (Ausladung/Höhe) festlegen und im Nachweis ansetzen.
 
 ## 5. Schallschutz-Überschlag Wohnungstrennwand und Trenndecke (Massegesetz grob)
 
@@ -156,9 +204,9 @@ Weitere Schallpunkte aus dem Prüfbericht: Lift/Technik grenzen an Schlafräume 
 ## 6. Offene Punkte (Zusammenfassung)
 
 1. Glaser-Ergebnisse (FD/TD) mit Herstellerwerten μ/sd, Baufeuchte und EN 15026 bestätigen; Dampfsperre sd festlegen.
-2. TD: PIR-Bemessungswert λ (Grenze ca. 0,0237 W/mK), Brandschutz PIR, Gefälle/Belagsgeometrie (siehe aufbauten.md Abschnitt TD).
-3. Wärmebrücken: ψ-Werte rechnen (EN ISO 10211) bzw. Herstellerwerte einsetzen, besonders Balkon, Fenster, Attika, Schwelle/Rinne.
-4. Sommerlicher Wärmeschutz Südverglasung: Nachweis nach ÖNORM B 8110-3 offen.
+2. TD: PIR-Bemessungswert λ (Grenze ca. 0,0237 W/mK, bei 110 mm konstant nur geringe Reserve), Brandschutz PIR, Statik der geneigten Rohdecke, Stelzlager 20 bis 64 mm (siehe aufbauten.md Abschnitt TD).
+3. Wärmebrücken: ψ-Werte rechnen (EN ISO 10211) bzw. Herstellerwerte einsetzen, besonders Balkon, Fenster, Attika, Terrassenrand Südkante, Schwellen/Rinnen (Terrasse, Balkon, Haustür), Sockel im Spritzwasserbereich.
+4. Sommerlicher Wärmeschutz: Nachweis nach ÖNORM B 8110-3 offen (Fensterflächenanteile siehe Abschnitt 4; g-Wert, Sonnenschutz, Lüftung fehlen).
 5. Schallschutz: DnT,w/L′nT,w mit Flankenübertragung nachweisen (Trennwand, Trenndecke, Lift/Technik).
 6. Klimarandbedingungen St. Veit (Auslegungstemperatur), OIB-RL 6/5 Ausgabe und Landesrecht Kärnten bestätigen.
 7. Erdreichwirkung Bodenplatte (EN ISO 13370) und Liftgrube.

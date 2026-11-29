@@ -1,7 +1,7 @@
 {
  "_hinweis": "ENTWURF / Vorbemessung für den Statiker - keine Statik im rechtlichen Sinn. Annahmen mit [A], Platzhalter (Schnee, Wind, Erdbeben, Baugrund) zu prüfen.",
  "quelle": {
-  "geometrie": "entwurf_final/raumliste.json v2 (Wände, Öffnungen, Räume, Balkone/Terrassen, Höhen)",
+  "geometrie": "entwurf_final/raumliste.json v3 (Wände, Öffnungen, Räume, Balkone/Terrassen, Höhen)",
   "aufbauten": "aufbauten/aufbauten.json",
   "skript": "gen_tragwerk.py"
  },
@@ -90,7 +90,7 @@
   {
    "id": "A07",
    "bereich": "Ständige Lasten",
-   "text": "Aufbauten aus aufbauten.json (GD 1,88 kN/m², BP 1,39, Gründach FD 1,91 + 0,3 Reserve [A], gesättigtes Substrat 1,4 und Drän 0,3 [A]); Terrasse PH nach raumliste v2 (0,77 kN/m²; aufbauten.json TD ist überholt); Deckenputz 0,14; leichte Trennwände 1,5 kN/m² Wandfläche [A], als Flächenlast je Feld aus der tatsächlichen Wandlage gerechnet."
+   "text": "Aufbauten aus aufbauten.json (GD 1,88 kN/m², BP 1,39, Gründach FD 1,91 + 0,3 Reserve [A], gesättigtes Substrat 1,4 und Drän 0,3 [A]); Terrasse PH nach raumliste v3 (PIR 110 mm konstant auf geneigter Rohdecke, Belag eben auf Stelzlagern 20–64 mm mit 0,10 kN/m² [A]; aufbauten.json TD ist überholt); Deckenputz 0,14; leichte Trennwände 1,5 kN/m² Wandfläche [A], als Flächenlast je Feld aus der tatsächlichen Wandlage gerechnet."
   },
   {
    "id": "A08",
@@ -115,22 +115,22 @@
   {
    "id": "A12",
    "bereich": "Baugrund",
-   "text": "Gelände = OKFF EG (HOEHEN.md-Annahme); Sohlwiderstand-Platzhalter 250 kN/m², Es = 20–50 MN/m²; Frosttiefe 1,00 m; Grundwasserszenarien -0,5, -1,0, -2,0 m rel. OKFF EG - Baugrundgutachten zwingend (Glantal)."
+   "text": "Gelände-OK an der Fassade -0,30 m (v3, Entscheidung Planung; Gefälle 2 % weg von der Fassade [A], Vermessung offen); Sohlwiderstand-Platzhalter 250 kN/m², Es = 20–50 MN/m²; Frosttiefe 1,00 m; Grundwasserszenarien -0,5, -1,0, -2,0 m rel. OKFF EG - Baugrundgutachten zwingend (Glantal)."
   },
   {
    "id": "A13",
    "bereich": "Gründung",
-   "text": "Plattengründung WU-Stahlbeton 40 cm (OKRD -0,16), Überstand 0,5 m über AW-Außenkante, Frostschürze bis -1,00 m; Liftgrube UK -1,90 m (Grubenboden OK −1,50 + 40 cm WU-Platte)."
+   "text": "Plattengründung WU-Stahlbeton 40 cm (OKRD -0,16), Überstand 0,5 m über AW-Außenkante, Frostschürze bis -1,30 m; Liftgrube UK -1,90 m (Grubenboden OK −1,50 + 40 cm WU-Platte)."
   },
   {
    "id": "A14",
    "bereich": "Balkon",
-   "text": "Kragplatte 20 cm, Ausladung 2,2 m, Isokorb Typ K (Hersteller offen), Belag 0,7 kN/m², Geländer 0,5 kN/m, Holmlast 0,5 kN/m [A]; Zugkraft Isokorb mit Hebelarm 0,14 m [A]."
+   "text": "Kragplatte 20 cm konstant, 2 % (44 mm) nach außen geneigt (OK 2,90 → 2,856), Ausladung 2,2 m, Isokorb Typ K (Hersteller offen), Belag/Stelzlager/Abdichtung 0,7 kN/m² (Aufbau 170–214 mm, Feinsteinzeug 0,45 + Rest [A]), Geländer 0,5 kN/m, Holmlast 0,5 kN/m [A]; Zugkraft Isokorb mit Hebelarm 0,14 m [A]; Neigung statisch vernachlässigt (cos = 0,9998)."
   },
   {
    "id": "A15",
    "bereich": "Lift",
-   "text": "Schachtlichte 1,75 × 2,25 m (aus Wandachsen und 25-cm-Wänden), Überfahrt 3,6 m ab OKFF PH + Schachtdecke 20 cm [A, Hersteller]; Liftlasten (Schienen, Puffer, Fangvorrichtung) nicht angesetzt."
+   "text": "Schachtlichte 1,75 × 2,25 m (aus Wandachsen und 25-cm-Wänden), Überfahrt 4,0 m ab OKFF PH (aus Schachtkopf OK 10,35 abgeleitet, Planungsannahme v3) + Schachtdecke 20 cm [A, Hersteller]; Liftlasten (Schienen, Puffer, Fangvorrichtung) nicht angesetzt."
   },
   {
    "id": "A16",
@@ -141,6 +141,21 @@
    "id": "A17",
    "bereich": "Wandnachweis",
    "text": "Unbewehrte Wand nach EN 1992-1-1 12.6.5 (αcc,pl = 0,8), β = 0,85, e0 = max(t/30; 2 cm); Pfeiler < 4t als Stütze zu bewehren."
+  },
+  {
+   "id": "A18",
+   "bereich": "Geneigte Terrassen-Rohdecke",
+   "text": "Rohdecke 28 cm im Streifen y 0–2,2 mit 2 % nach Süden (Dicke konstant, Knick bei y = 2,2); Rechenmodell: ebene Platte, Spannweite 6,5 m in Projektion; Eigengewicht +0,02 % vernachlässigt; Umlenkkraft am Knick = Z·Neigung; Gefälleverlust aus Durchbiegung ≈ 4·w/l (Parabel) [A]. OG1-Wandhöhen unter der Neigung gemittelt (UK 5,72 → 5,676)."
+  },
+  {
+   "id": "A19",
+   "bereich": "Überzug/Unterzug",
+   "text": "Mindest-Überzug unter PH-Wand über dem OG1-Flur (b = Wanddicke, h = Sturz 0,52 + Decke 0,28 [A]), Balkenmodell ohne Scheibenwirkung (konservativ); Unterzug PH-Südwand (Vermerk V-01) abschnittsweise: West Variante Stützen (Einfeldträger-Näherung), Kern Wandscheibe, Ost Wandträger WT-OG1-S; Dimension/Bewehrung Statiker."
+  },
+  {
+   "id": "A20",
+   "bereich": "Höhen über Gelände",
+   "text": "Gebäudehöhe für Wind/T1 ab Gelände an der Fassade (-0,30): +0,30 m gegenüber OKFF EG [A, Windbezugshöhe zu prüfen]."
   }
  ],
  "lasten": {
@@ -2370,13 +2385,13 @@
    "lx": 5.5,
    "ly": 6.5,
    "last": {
-    "g": 10.024,
+    "g": 10.022,
     "q": 2.0,
     "s": 0.0,
-    "qd": 16.532,
-    "qk": 12.024,
-    "qqp": 10.624,
-    "g_niw": 1.006,
+    "qd": 16.529,
+    "qk": 12.022,
+    "qqp": 10.622,
+    "g_niw": 1.004,
     "qd_max_zone": 15.17
    },
    "streifen": {
@@ -2403,7 +2418,7 @@
      "M_stuetz": 23.7,
      "As_feld": 2.0,
      "As_stuetz": 2.2,
-     "V_Ed": 21.9,
+     "V_Ed": 21.8,
      "V_Rdc": 123.3,
      "ld": 26.5,
      "ld_grenz": 26.7,
@@ -2447,7 +2462,7 @@
      "k": 13.2
     },
     "N": {
-     "Ed": 21.9,
+     "Ed": 21.8,
      "k": 15.9
     }
    },
@@ -2679,13 +2694,13 @@
    "lx": 5.5,
    "ly": 6.5,
    "last": {
-    "g": 10.024,
+    "g": 10.022,
     "q": 2.0,
     "s": 0.0,
-    "qd": 16.532,
-    "qk": 12.024,
-    "qqp": 10.624,
-    "g_niw": 1.006,
+    "qd": 16.529,
+    "qk": 12.022,
+    "qqp": 10.622,
+    "g_niw": 1.004,
     "qd_max_zone": 15.17
    },
    "streifen": {
@@ -2712,7 +2727,7 @@
      "M_stuetz": 23.7,
      "As_feld": 2.0,
      "As_stuetz": 2.2,
-     "V_Ed": 21.9,
+     "V_Ed": 21.8,
      "V_Rdc": 123.3,
      "ld": 26.5,
      "ld_grenz": 26.7,
@@ -2756,7 +2771,7 @@
      "k": 13.2
     },
     "N": {
-     "Ed": 21.9,
+     "Ed": 21.8,
      "k": 15.9
     }
    },
@@ -6374,6 +6389,27 @@
     "l_h": 5.6
    },
    {
+    "id": "F-OG1-12",
+    "geschoss": "OG1",
+    "art": "EV",
+    "wand": "W-OG1-01",
+    "typ": "AW",
+    "achse": "y=0",
+    "lage": 24.3,
+    "b": 2.6,
+    "kopf": 2.4,
+    "h_sturz": 0.46,
+    "l_eff": 3.0,
+    "w_Ed": 22.2,
+    "M_Ed": 25.0,
+    "V_Ed": 33.3,
+    "As_cm2": 1.6,
+    "V_Rdc": 34.6,
+    "schub_ok": true,
+    "Buegel_cm2_m": 0.0,
+    "l_h": 6.58
+   },
+   {
     "id": "F-PH-14",
     "geschoss": "PH",
     "art": "F",
@@ -6425,37 +6461,37 @@
     "lage": 1.7,
     "b": 2.6,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 3.0,
-    "w_Ed": 21.8,
-    "M_Ed": 24.5,
-    "V_Ed": 32.7,
-    "As_cm2": 1.4,
-    "V_Rdc": 37.1,
+    "w_Ed": 21.5,
+    "M_Ed": 24.2,
+    "V_Ed": 32.2,
+    "As_cm2": 1.5,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 6.0
+    "l_h": 6.58
    },
    {
-    "id": "F-OG1-12",
+    "id": "F-OG1-15",
     "geschoss": "OG1",
-    "art": "EV",
+    "art": "F",
     "wand": "W-OG1-01",
     "typ": "AW",
     "achse": "y=0",
-    "lage": 24.3,
-    "b": 2.6,
+    "lage": 18.7,
+    "b": 2.4,
     "kopf": 2.4,
-    "h_sturz": 0.5,
-    "l_eff": 3.0,
-    "w_Ed": 22.5,
-    "M_Ed": 25.3,
-    "V_Ed": 33.7,
+    "h_sturz": 0.46,
+    "l_eff": 2.8,
+    "w_Ed": 22.2,
+    "M_Ed": 21.7,
+    "V_Ed": 31.0,
     "As_cm2": 1.4,
-    "V_Rdc": 37.1,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 6.0
+    "l_h": 6.14
    },
    {
     "id": "F-EG-02",
@@ -6500,25 +6536,25 @@
     "l_h": 6.0
    },
    {
-    "id": "F-OG1-15",
+    "id": "F-OG1-05",
     "geschoss": "OG1",
     "art": "F",
     "wand": "W-OG1-01",
     "typ": "AW",
     "achse": "y=0",
-    "lage": 18.7,
+    "lage": 7.3,
     "b": 2.4,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 2.8,
-    "w_Ed": 22.5,
-    "M_Ed": 22.0,
-    "V_Ed": 31.5,
+    "w_Ed": 21.5,
+    "M_Ed": 21.0,
+    "V_Ed": 30.1,
     "As_cm2": 1.3,
-    "V_Rdc": 37.1,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 5.6
+    "l_h": 6.14
    },
    {
     "id": "F-PH-06",
@@ -6577,27 +6613,6 @@
     "w_Ed": 21.6,
     "M_Ed": 21.1,
     "V_Ed": 30.2,
-    "As_cm2": 1.2,
-    "V_Rdc": 37.1,
-    "schub_ok": true,
-    "Buegel_cm2_m": 0.0,
-    "l_h": 5.6
-   },
-   {
-    "id": "F-OG1-05",
-    "geschoss": "OG1",
-    "art": "F",
-    "wand": "W-OG1-01",
-    "typ": "AW",
-    "achse": "y=0",
-    "lage": 7.3,
-    "b": 2.4,
-    "kopf": 2.4,
-    "h_sturz": 0.5,
-    "l_eff": 2.8,
-    "w_Ed": 21.8,
-    "M_Ed": 21.3,
-    "V_Ed": 30.5,
     "As_cm2": 1.2,
     "V_Rdc": 37.1,
     "schub_ok": true,
@@ -7143,9 +7158,9 @@
     "kopf": 2.1,
     "h_sturz": 0.8,
     "l_eff": 1.3,
-    "w_Ed": 50.7,
+    "w_Ed": 50.6,
     "M_Ed": 10.7,
-    "V_Ed": 33.0,
+    "V_Ed": 32.9,
     "As_cm2": 0.4,
     "V_Rdc": 53.7,
     "schub_ok": true,
@@ -7185,9 +7200,9 @@
     "kopf": 2.1,
     "h_sturz": 0.8,
     "l_eff": 1.3,
-    "w_Ed": 50.7,
+    "w_Ed": 50.6,
     "M_Ed": 10.7,
-    "V_Ed": 33.0,
+    "V_Ed": 32.9,
     "As_cm2": 0.4,
     "V_Rdc": 53.7,
     "schub_ok": true,
@@ -7603,16 +7618,16 @@
     "lage": 1.7,
     "b": 2.6,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 3.0,
-    "w_Ed": 21.8,
-    "M_Ed": 24.5,
-    "V_Ed": 32.7,
-    "As_cm2": 1.4,
-    "V_Rdc": 37.1,
+    "w_Ed": 21.5,
+    "M_Ed": 24.2,
+    "V_Ed": 32.2,
+    "As_cm2": 1.5,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 6.0
+    "l_h": 6.58
    },
    {
     "id": "F-OG1-03",
@@ -7624,16 +7639,16 @@
     "lage": 4.3,
     "b": 1.6,
     "kopf": 2.2,
-    "h_sturz": 0.7,
+    "h_sturz": 0.66,
     "l_eff": 2.0,
-    "w_Ed": 23.1,
-    "M_Ed": 11.6,
-    "V_Ed": 23.1,
+    "w_Ed": 22.8,
+    "M_Ed": 11.4,
+    "V_Ed": 22.8,
     "As_cm2": 0.5,
-    "V_Rdc": 48.3,
+    "V_Rdc": 45.9,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 2.86
+    "l_h": 3.05
    },
    {
     "id": "F-OG1-05",
@@ -7645,16 +7660,16 @@
     "lage": 7.3,
     "b": 2.4,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 2.8,
-    "w_Ed": 21.8,
-    "M_Ed": 21.3,
-    "V_Ed": 30.5,
-    "As_cm2": 1.2,
-    "V_Rdc": 37.1,
+    "w_Ed": 21.5,
+    "M_Ed": 21.0,
+    "V_Ed": 30.1,
+    "As_cm2": 1.3,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 5.6
+    "l_h": 6.14
    },
    {
     "id": "F-OG1-06",
@@ -7666,16 +7681,16 @@
     "lage": 10.0,
     "b": 1.2,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 1.6,
-    "w_Ed": 21.8,
-    "M_Ed": 7.0,
-    "V_Ed": 17.4,
+    "w_Ed": 21.5,
+    "M_Ed": 6.9,
+    "V_Ed": 17.2,
     "As_cm2": 0.4,
-    "V_Rdc": 37.1,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 3.2
+    "l_h": 3.51
    },
    {
     "id": "F-OG1-07",
@@ -7687,16 +7702,16 @@
     "lage": 12.0,
     "b": 1.0,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 1.4,
-    "w_Ed": 10.5,
-    "M_Ed": 2.6,
-    "V_Ed": 7.3,
-    "As_cm2": 0.1,
-    "V_Rdc": 37.1,
+    "w_Ed": 10.2,
+    "M_Ed": 2.5,
+    "V_Ed": 7.1,
+    "As_cm2": 0.2,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 2.8
+    "l_h": 3.07
    },
    {
     "id": "F-OG1-12",
@@ -7708,16 +7723,16 @@
     "lage": 24.3,
     "b": 2.6,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 3.0,
-    "w_Ed": 22.5,
-    "M_Ed": 25.3,
-    "V_Ed": 33.7,
-    "As_cm2": 1.4,
-    "V_Rdc": 37.1,
+    "w_Ed": 22.2,
+    "M_Ed": 25.0,
+    "V_Ed": 33.3,
+    "As_cm2": 1.6,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 6.0
+    "l_h": 6.58
    },
    {
     "id": "F-OG1-13",
@@ -7729,16 +7744,16 @@
     "lage": 21.7,
     "b": 1.6,
     "kopf": 2.2,
-    "h_sturz": 0.7,
+    "h_sturz": 0.66,
     "l_eff": 2.0,
-    "w_Ed": 23.8,
-    "M_Ed": 11.9,
-    "V_Ed": 23.8,
+    "w_Ed": 23.5,
+    "M_Ed": 11.8,
+    "V_Ed": 23.5,
     "As_cm2": 0.5,
-    "V_Rdc": 48.3,
+    "V_Rdc": 45.9,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 2.86
+    "l_h": 3.05
    },
    {
     "id": "F-OG1-15",
@@ -7750,16 +7765,16 @@
     "lage": 18.7,
     "b": 2.4,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 2.8,
-    "w_Ed": 22.5,
-    "M_Ed": 22.0,
-    "V_Ed": 31.5,
-    "As_cm2": 1.3,
-    "V_Rdc": 37.1,
+    "w_Ed": 22.2,
+    "M_Ed": 21.7,
+    "V_Ed": 31.0,
+    "As_cm2": 1.4,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 5.6
+    "l_h": 6.14
    },
    {
     "id": "F-OG1-16",
@@ -7771,16 +7786,16 @@
     "lage": 16.0,
     "b": 1.2,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 1.6,
-    "w_Ed": 22.5,
-    "M_Ed": 7.2,
-    "V_Ed": 18.0,
+    "w_Ed": 22.2,
+    "M_Ed": 7.1,
+    "V_Ed": 17.7,
     "As_cm2": 0.4,
-    "V_Rdc": 37.1,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 3.2
+    "l_h": 3.51
    },
    {
     "id": "F-OG1-17",
@@ -7792,16 +7807,16 @@
     "lage": 14.0,
     "b": 1.0,
     "kopf": 2.4,
-    "h_sturz": 0.5,
+    "h_sturz": 0.46,
     "l_eff": 1.4,
-    "w_Ed": 10.3,
-    "M_Ed": 2.5,
-    "V_Ed": 7.2,
-    "As_cm2": 0.1,
-    "V_Rdc": 37.1,
+    "w_Ed": 10.0,
+    "M_Ed": 2.4,
+    "V_Ed": 7.0,
+    "As_cm2": 0.2,
+    "V_Rdc": 34.6,
     "schub_ok": true,
     "Buegel_cm2_m": 0.0,
-    "l_h": 2.8
+    "l_h": 3.07
    },
    {
     "id": "T-OG1-04",
@@ -8863,18 +8878,6 @@
    "stuetze": true
   },
   {
-   "geschoss": "EG",
-   "wand": "W-EG-01",
-   "von": 22.5,
-   "bis": 23.0,
-   "breite": 0.5,
-   "einzug": 2.6,
-   "N_Ed": 195,
-   "N_Rd": 791,
-   "ausn": 0.25,
-   "stuetze": true
-  },
-  {
    "geschoss": "OG1",
    "wand": "W-OG1-12",
    "von": 0,
@@ -8893,7 +8896,19 @@
    "bis": 3.5,
    "breite": 0.5,
    "einzug": 2.6,
-   "N_Ed": 193,
+   "N_Ed": 192,
+   "N_Rd": 791,
+   "ausn": 0.24,
+   "stuetze": true
+  },
+  {
+   "geschoss": "EG",
+   "wand": "W-EG-01",
+   "von": 22.5,
+   "bis": 23.0,
+   "breite": 0.5,
+   "einzug": 2.6,
+   "N_Ed": 194,
    "N_Rd": 791,
    "ausn": 0.24,
    "stuetze": true
@@ -8929,7 +8944,7 @@
    "bis": 0.4,
    "breite": 0.4,
    "einzug": 1.7,
-   "N_Ed": 126,
+   "N_Ed": 125,
    "N_Rd": 633,
    "ausn": 0.2,
    "stuetze": true
@@ -9061,7 +9076,7 @@
    "bis": 6.1,
    "breite": 1.0,
    "einzug": 3.0,
-   "N_Ed": 227,
+   "N_Ed": 226,
    "N_Rd": 1582,
    "ausn": 0.14,
    "stuetze": false
@@ -9073,7 +9088,7 @@
    "bis": 9.4,
    "breite": 0.9,
    "einzug": 2.7,
-   "N_Ed": 204,
+   "N_Ed": 203,
    "N_Rd": 1424,
    "ausn": 0.14,
    "stuetze": false
@@ -9085,7 +9100,7 @@
    "bis": 17.5,
    "breite": 0.9,
    "einzug": 2.7,
-   "N_Ed": 206,
+   "N_Ed": 205,
    "N_Rd": 1424,
    "ausn": 0.14,
    "stuetze": false
@@ -9097,7 +9112,7 @@
    "bis": 20.9,
    "breite": 1.0,
    "einzug": 3.0,
-   "N_Ed": 229,
+   "N_Ed": 228,
    "N_Rd": 1582,
    "ausn": 0.14,
    "stuetze": false
@@ -9109,7 +9124,7 @@
    "bis": 3.5,
    "breite": 0.5,
    "einzug": 2.6,
-   "N_Ed": 99,
+   "N_Ed": 98,
    "N_Rd": 784,
    "ausn": 0.13,
    "stuetze": true
@@ -9121,7 +9136,7 @@
    "bis": 23.0,
    "breite": 0.5,
    "einzug": 2.6,
-   "N_Ed": 101,
+   "N_Ed": 100,
    "N_Rd": 784,
    "ausn": 0.13,
    "stuetze": true
@@ -9223,18 +9238,6 @@
    "stuetze": false
   },
   {
-   "geschoss": "OG1",
-   "wand": "W-OG1-01",
-   "von": 25.6,
-   "bis": 26.0,
-   "breite": 0.4,
-   "einzug": 1.7,
-   "N_Ed": 66,
-   "N_Rd": 627,
-   "ausn": 0.11,
-   "stuetze": true
-  },
-  {
    "geschoss": "EG",
    "wand": "W-EG-11",
    "von": 13.3,
@@ -9253,6 +9256,18 @@
    "bis": 0.4,
    "breite": 0.4,
    "einzug": 1.7,
+   "N_Ed": 64,
+   "N_Rd": 627,
+   "ausn": 0.1,
+   "stuetze": true
+  },
+  {
+   "geschoss": "OG1",
+   "wand": "W-OG1-01",
+   "von": 25.6,
+   "bis": 26.0,
+   "breite": 0.4,
+   "einzug": 1.7,
    "N_Ed": 65,
    "N_Rd": 627,
    "ausn": 0.1,
@@ -9265,7 +9280,7 @@
    "bis": 13.5,
    "breite": 1.0,
    "einzug": 2.0,
-   "N_Ed": 128,
+   "N_Ed": 127,
    "N_Rd": 1582,
    "ausn": 0.08,
    "stuetze": false
@@ -9289,7 +9304,7 @@
    "bis": 15.4,
    "breite": 0.9,
    "einzug": 2.0,
-   "N_Ed": 103,
+   "N_Ed": 102,
    "N_Rd": 1424,
    "ausn": 0.07,
    "stuetze": false
@@ -9301,7 +9316,7 @@
    "bis": 6.1,
    "breite": 1.0,
    "einzug": 3.0,
-   "N_Ed": 114,
+   "N_Ed": 113,
    "N_Rd": 1568,
    "ausn": 0.07,
    "stuetze": false
@@ -9313,7 +9328,7 @@
    "bis": 9.4,
    "breite": 0.9,
    "einzug": 2.7,
-   "N_Ed": 103,
+   "N_Ed": 102,
    "N_Rd": 1411,
    "ausn": 0.07,
    "stuetze": false
@@ -9325,7 +9340,7 @@
    "bis": 17.5,
    "breite": 0.9,
    "einzug": 2.7,
-   "N_Ed": 105,
+   "N_Ed": 104,
    "N_Rd": 1411,
    "ausn": 0.07,
    "stuetze": false
@@ -9337,7 +9352,7 @@
    "bis": 20.9,
    "breite": 1.0,
    "einzug": 3.0,
-   "N_Ed": 116,
+   "N_Ed": 115,
    "N_Rd": 1568,
    "ausn": 0.07,
    "stuetze": false
@@ -9409,7 +9424,7 @@
    "bis": 15.4,
    "breite": 0.9,
    "einzug": 2.0,
-   "N_Ed": 53,
+   "N_Ed": 52,
    "N_Rd": 1411,
    "ausn": 0.04,
    "stuetze": false
@@ -9424,7 +9439,7 @@
    "bis": 11,
    "t_m": 0.2,
    "stelle": 5.5,
-   "N_Ed": 315,
+   "N_Ed": 314,
    "N_Rd": 1947,
    "phi": 0.61,
    "ausn": 0.16
@@ -9437,7 +9452,7 @@
    "bis": 26.0,
    "t_m": 0.2,
    "stelle": 20.5,
-   "N_Ed": 319,
+   "N_Ed": 318,
    "N_Rd": 1947,
    "phi": 0.61,
    "ausn": 0.16
@@ -9626,8 +9641,141 @@
     "F-PH-13"
    ],
    "bemerkung": "Wandscheibe PH-Südwand (Höhe 2,62 m + Decke) mit Fensteröffnungen; Mindest-Wandträger Brüstung+Decke gerechnet, Stabwerkmodell erforderlich [A]"
+  },
+  {
+   "id": "UZ-OG1-FLUR",
+   "ort": "Decke über OG1, x=5,5, y 6,5 bis 7,8 (PH-Wand W-PH-11 über OG1-Flur)",
+   "wand_ph": "W-PH-11",
+   "von": 6.5,
+   "bis": 7.8,
+   "R_PH_dach_Ed": 65.6,
+   "wand_Ed": 20.6,
+   "R_decke_Ed": 71.4,
+   "b": 0.2,
+   "h": 0.7999999999999996,
+   "l": 1.7,
+   "w_Ed": 157.6,
+   "M_Ed": 57,
+   "V_Ed": 134,
+   "As_cm2": 2.0,
+   "V_Rdc": 53,
+   "V_Rdmax": 598,
+   "Buegel_cm2_m": 4.6,
+   "w_qp_mm": 0.2,
+   "l_w": 10894,
+   "ld": 2.3,
+   "ld_grenz": 972.6,
+   "l_h_scheibe": 0.55,
+   "durchgang": [
+    {
+     "id": "T-PH-07",
+     "b": 1.3,
+     "V_Ed": 60.3,
+     "V_Rdc": 53.7,
+     "schub_ok": false,
+     "As_cm2": 0.9
+    }
+   ],
+   "bemerkung": "PH-Wand 20 cm (Durchgang 1,3 m mit Sturz) steht im Abschnitt y 6,5–7,8 über der Flurlücke der OG1-Wand; Mindest-Überzug b/h = Wanddicke/(Sturz + Decke), reine Balkenrechnung ohne Scheibenwirkung (konservativ): tatsächlich Wandscheibe/Stabwerkmodell mit Auflager auf der Querwand y = 6,5 und der OG1-Wand ab y = 7,8; Pfeiler 0,4 m zwischen y = 6,5 und Durchgang [A]"
   }
  ],
+ "unterzug_ph_suedwand_V01": {
+  "vermerk": "V-01",
+  "text": "Überzug/Unterzug unter PH-Südwand (Statiker)",
+  "bereich": "PH-Südwand y = 2,2 (x 0-26)",
+  "abschnitte": [
+   {
+    "abschnitt": "x 0–11 (Glasfront West)",
+    "variante_A": "Randüberzug im Dach (UZ-PH-1): Auflager x = 0 (Eckpfeiler) und x = 11 liegen über OG1-Wänden → kein Unterzug unter der PH-Südwand nötig",
+    "auflager_R_kN": 208,
+    "variante_B_stuetzen": {
+     "R_x2_kN": 165,
+     "R_x8_kN": 191,
+     "l_felder": [
+      5.5,
+      5.5
+     ],
+     "M_Ed_x2": 210,
+     "M_Ed_x8": 260,
+     "V_Ed_x2": 105,
+     "V_Ed_x8": 104,
+     "bemerkung": "Unterzug/Überzug in der Decke über OG1 mit Zwischenauflager OG1-Wand x = 5,5 (Einzellasten, Einfeldträger-Näherung [A])"
+    }
+   },
+   {
+    "abschnitt": "x 11–15 (Kern, Technik/Schacht PH)",
+    "felder": [
+     {
+      "feld": "PH-F2",
+      "x": [
+       11,
+       13
+      ],
+      "l": 2,
+      "w_Ed": 23.9,
+      "V_Ed": 24,
+      "l_h": 0.77
+     },
+     {
+      "feld": "PH-F3",
+      "x": [
+       13,
+       15
+      ],
+      "l": 2,
+      "w_Ed": 32.1,
+      "V_Ed": 32,
+      "l_h": 0.77
+     }
+    ],
+    "bemerkung": "geschlossene Wandscheibe l/h < 1 zwischen OG1-Wänden x = 11/13/15 (Scheiben-/Bogenwirkung); Kernwand OG1 liegt bei y = 2,5 (0,3 m versetzt): Exzentrizität/Randstreifen prüfen"
+   },
+   {
+    "abschnitt": "x 15–26 (Ost)",
+    "massnahme": "WT-OG1-S",
+    "w_Ed": 50.8,
+    "l": 5.5,
+    "M_Stuetz": 192,
+    "V_Ed": 174,
+    "V_Rdc": 73,
+    "fenster_ueber_auflager": [
+     "F-PH-13"
+    ]
+   }
+  ],
+  "bemerkung": "Überzug/Unterzug-Dimension und Bewehrung legt der Statiker fest; hier nur Mindestgrößen (Vorbemessung, [A]); die Rohdecke knickt bei y = 2,2 (siehe DECKE_GENEIGT), die PH-Wand steht genau auf dem Knick"
+ },
+ "decke_terrasse_geneigt": {
+  "bereich": "Decke über OG1, y 0–2.2, x 0–26",
+  "gefaelle_prozent": 2.0,
+  "gefaelle_mm": 44,
+  "dicke_m": 0.28,
+  "ok_tuer": 6.0,
+  "ok_suedrand": 5.956,
+  "uk_tuer": 5.72,
+  "uk_suedrand": 5.676,
+  "knick_y": 2.2,
+  "winkel_grad": 1.15,
+  "cos": 0.9998,
+  "zuwachs_eigengewicht_prozent": 0.02,
+  "Z_max_kN_m": 157,
+  "umlenkkraft_knick_kN_m": 3.1,
+  "felder": [
+   "OG1-F1",
+   "OG1-F2",
+   "OG1-F3",
+   "OG1-F4",
+   "OG1-F5",
+   "OG1-F6"
+  ],
+  "w_qp_max_mm": 3.3,
+  "l_y": 6.5,
+  "delta_gefaelle_prozent": 0.2,
+  "gefaelle_nach_verformung_prozent": 1.8,
+  "lichte_hoehe_tuer": 2.61,
+  "lichte_hoehe_suedrand": 2.566,
+  "bemerkung": "Rechenmodell: ebene Platte (Neigung 1,15° → Eigengewicht +0,02 %, vernachlässigt); Umlenkkraft am Knick = Z·Neigungsänderung (Bewehrung/Bügel/Zulagen); Gefälleverlust aus Plattendurchbiegung ≈ 4·w/l (Parabelnäherung) – Überhöhung/Vorverformung prüfen [A]"
+ },
  "balkon_kragplatte": {
   "id": "B-OG1-1",
   "tiefe_m": 2.2,
@@ -9648,7 +9796,21 @@
   "kipp_stb": 171.5,
   "kipp_sicherheit": 5.6,
   "Z_Isokorb_kN_m": 273,
-  "lback": 6.5
+  "lback": 6.5,
+  "gefaelle_mm": 44,
+  "gefaelle_prozent": 2.0,
+  "ok_anschluss": 2.9,
+  "ok_rand": 2.856,
+  "uk_anschluss": 2.7,
+  "uk_rand": 2.656,
+  "aufbau_anschluss_mm": 170,
+  "aufbau_rand_mm": 214,
+  "stelzlager_mm": [
+   130,
+   174
+  ],
+  "gefaelle_nach_durchbiegung_mm": 49.8,
+  "cos_neigung": 0.9998
  },
  "kern": {
   "liftschacht": {
@@ -9670,11 +9832,16 @@
    "grube_uk": -1.9,
    "uk_bp": -0.56,
    "grube_unter_bp": 1.34,
-   "ok_schachtkopf": 10.0,
+   "ok_schachtkopf": 10.35,
    "schachtkopf_ueber_dach": 0.9,
-   "schachtkopf_ueber_attika": 0.05,
+   "schachtkopf_ueber_okrd_dach": 1.25,
+   "ueberfahrt_m": 3.95,
+   "schachtdecke_m": 0.2,
+   "schachtwand_ueber_dachdecke_m": 1.05,
+   "schachtkopf_ueber_gelaende": 10.65,
+   "schachtkopf_ueber_attika": 0.4,
    "ok_substrat": 9.448,
-   "schachtwand_hoehe_ph": 3.8
+   "schachtwand_hoehe_ph": 4.15
   },
   "treppe": {
    "steigungen": 18,
@@ -9701,9 +9868,9 @@
   ],
   "flaeche_m2": 393.7,
   "ueberstand_m": 0.5,
-  "G_k_gesamt_kN": 20462,
+  "G_k_gesamt_kN": 20453,
   "Q_k_kN": 2051,
-  "N_k_kN": 22513,
+  "N_k_kN": 22505,
   "sig_k_kN_m2": 57,
   "sig_d_kN_m2": 78,
   "sig_Rd_platzhalter": 250.0,
@@ -9713,8 +9880,8 @@
    13
   ],
   "frosttiefe_m": 1.0,
-  "frostschuerze_uk_m": -1.0,
-  "frostschuerze_h_ueber_plattenuk_m": 0.44,
+  "frostschuerze_uk_m": -1.3,
+  "frostschuerze_h_ueber_plattenuk_m": 0.74,
   "platte_feld": {
    "p_net_Ed": 59.6,
    "l": 5.5,
@@ -9723,6 +9890,21 @@
    "V_Ed": 164,
    "V_Rdc": 153,
    "ld": 16.2
+  },
+  "gelaende": {
+   "ok_fassade_m": -0.3,
+   "bp_ok_ueber_gelaende_m": 0.14,
+   "sockel_abdichtung_ab_m": 0.0,
+   "xps_uk_m": -0.7,
+   "xps_unter_gelaende_m": 0.4,
+   "gefaelle_prozent": 2.0,
+   "gelaende_grenze": {
+    "Sued": -0.46,
+    "West": -0.54,
+    "Ost": -0.54
+   },
+   "terrasse_eg_belag_ok_m": -0.2,
+   "terrasse_eg_stufe_m": 0.2
   },
   "auftrieb": [
    {
@@ -9759,7 +9941,7 @@
     "grube_ok": true
    }
   ],
-  "G_gesamt_ohne_BP_kN": 16054
+  "G_gesamt_ohne_BP_kN": 16046
  },
  "aussteifung": {
   "EG": {
@@ -9820,31 +10002,31 @@
  "horizontal": {
   "qb": 0.391,
   "qp": 0.742,
-  "F_wind_y_kN": 250,
-  "F_wind_x_kN": 125,
-  "M_wind_y_kNm": 1242,
-  "M_wind_x_kNm": 621,
-  "T1_s": 0.27,
+  "F_wind_y_kN": 257,
+  "F_wind_x_kN": 129,
+  "M_wind_y_kNm": 1318,
+  "M_wind_x_kNm": 659,
+  "T1_s": 0.28,
   "Sd_g": 0.255,
   "W_geschosse": {
-   "EG": 4904,
-   "OG1": 4840,
+   "EG": 4903,
+   "OG1": 4836,
    "PH": 4056
   },
-  "W_ges_kN": 13800,
-  "Fb_kN": 2989,
+  "W_ges_kN": 13796,
+  "Fb_kN": 2988,
   "F_geschoss": {
    "EG": 530,
-   "OG1": 1083,
+   "OG1": 1082,
    "PH": 1376
   },
-  "M_EQ_kNm": 20559,
-  "N_stab_kN": 18416,
+  "M_EQ_kNm": 20553,
+  "N_stab_kN": 18408,
   "e_EQ_m": 1.12,
   "kern_B_6": 2.17,
   "tau_EQ_x": 0.267,
   "tau_EQ_y": 0.205,
-  "tau_wind_x": 0.022,
+  "tau_wind_x": 0.023,
   "tau_wind_y": 0.009,
   "f_ctd": 1.33,
   "wind_domin": false
@@ -9854,134 +10036,199 @@
    "nr": 1,
    "prio": "K",
    "bezug": "PH Südfront West (Glasfront)",
-   "frage": "Wie wird die 10,8 m weit gespannte Glasfront (Öffnungsanteil ≥ 84 %) getragen: Randüberzug im Attikaquerschnitt 25/78 cm oder Stützen in den 0,4-m-Pfeilern x ≈ 2,0/8,0 (Punktlast auf Terrassendecke)? Welche Durchbiegungsgrenze gilt für die Verglasung?",
-   "basis": "M_Ed 562 kNm, V_Ed 208 kN, Näherung w_qp = 44,8 mm (l/241); Variante Stützen: R = 165/191 kN"
+   "frage": "Wie wird die 10,8 m weit gespannte Glasfront (Öffnungsanteil ≥ 84 %) getragen: Randüberzug im Attikaquerschnitt 25/78 cm oder Stützen in den 0,4-m-Pfeilern x ≈ 2,0/8,0 (Punktlast auf die Terrassen-Rohdecke, dann Unterzug laut Planungsvermerk V-01)? Welche Durchbiegungsgrenze gilt für die Verglasung?",
+   "basis": "M_Ed 562 kNm, V_Ed 208 kN, Näherung w_qp = 44,8 mm (l/241); Variante Stützen: R = 165/191 kN, Unterzug über OG1-Wand x = 5,5: M_Ed ≈ 210/260 kNm",
+   "status": "offen (ergänzt v3)",
+   "hinweis": "v3: Vermerk V-01 der Planung „Überzug/Unterzug unter PH-Südwand (Statiker)“; Variante Stützen jetzt mit Unterzug-Vorbemessung"
   },
   {
    "nr": 2,
    "prio": "K",
    "bezug": "OG1/PH Lastversatz Südwand Ost",
-   "frage": "Die PH-Südwand (y = 2,2, x 15–26, Fenster bis 2,8 m) steht 2,2 m innerhalb der OG1-Südwand auf der Terrassendecke. Wandscheibe auf OG1-Wänden x = 15/20,5/26 (Stabwerkmodell) oder Planung bittet um Wandversatz? Fenster F-PH-13 liegt über dem Auflager x = 20,5.",
-   "basis": "w_Ed ≈ 50,8 kN/m; Mindest-Wandträger 20/118 cm: M_Stütz 192 kNm, V_Ed 174 kN > V_Rd,c 73 kN (Bügel)"
+   "frage": "Die PH-Südwand (y = 2,2, x 15–26, Fenster bis 2,8 m) steht 2,2 m innerhalb der OG1-Südwand auf der Terrassen-Rohdecke, genau auf dem Knick der geneigten Decke. Planung hat die Wand beibehalten und den Überzug/Unterzug dem Statiker überlassen (V-01). Bitte Wandträger/Wandscheibe auf OG1-Wänden x = 15/20,5/26 (Stabwerkmodell) festlegen. Fenster F-PH-13 liegt über dem Auflager x = 20,5.",
+   "basis": "w_Ed ≈ 50,8 kN/m; Mindest-Wandträger 20/118 cm: M_Stütz 192 kNm, V_Ed 174 kN > V_Rd,c 73 kN (Bügel)",
+   "status": "teilweise erledigt (v3)",
+   "hinweis": "Entscheid Planung v3: Wand bleibt (kein Wandversatz), Überzug/Unterzug beim Statiker; offen: Dimension/Bewehrung"
   },
   {
    "nr": 3,
    "prio": "K",
    "bezug": "PH Küche/Arbeiten",
-   "frage": "Tragende Wand x = 5,5 beginnt im PH erst bei y = 9 (OG1/EG: ab y = 7,8). Lücke in der Auflagerlinie über der Küche: deckengleicher Unterzug oder Wand verlängern (Planänderung)?",
-   "basis": "Lücke n. a."
+   "frage": "Tragende Wand x = 5,5 begann im PH erst bei y = 9 (OG1/EG: ab y = 7,8). Lücke in der Auflagerlinie über der Küche: deckengleicher Unterzug oder Wand verlängern?",
+   "basis": "v2: Lücke 2,5 m: M_Ed 69,0 kNm, V_Ed 95,1 kN > V_Rd,c 82,2 kN; v3: keine Lücke mehr im PH (Auflagerlinie y 6,5–13 durchgehend)",
+   "status": "erledigt (v3)",
+   "hinweis": "Planung v3: Wand x = 5,5 bis y = 6,5 verlängert (TIW 20 cm, Durchgang 1,3 m mit Sturz). Folgefrage Nr. 20 (Wandstück über dem OG1-Flur)"
   },
   {
    "nr": 4,
    "prio": "K",
    "bezug": "Balkone OG1",
-   "frage": "Isokorb Typ K: Tragfähigkeit (m_Rd, v_Rd), Dehnfugenabstand bei 11 m Breite, Überhöhung/Verdrehung des Anschlusses, Rückverankerung der Zugstäbe in der 28-cm-Decke, Geländeranschluss und Brandschutz?",
-   "basis": "m_Ed 38,3 kNm/m, v_Ed 33,4 kN/m, Zug 273 kN/m; Kippsicherheit 5,6; w Kragende 5,8 mm (l/380) ohne Isokorb-Verdrehung"
+   "frage": "Isokorb Typ K für die jetzt 2 % (44 mm) nach außen geneigte Kragplatte (20 cm konstant, OK 2,90 → 2,856): Tragfähigkeit (m_Rd, v_Rd), Anschluss bei geneigter Platte (Typ/Sonderlösung?), Dehnfugenabstand bei 11 m Breite, Überhöhung/Verdrehung, Rückverankerung der Zugstäbe in der 28-cm-Decke, Geländeranschluss und Brandschutz? Belag eben auf Stelzlagern 130–174 mm: Auflast 0,7 kN/m² [A] ok?",
+   "basis": "m_Ed 38,3 kNm/m, v_Ed 33,4 kN/m, Zug 273 kN/m; Kippsicherheit 5,6; w Kragende 5,8 mm (l/380) ohne Isokorb-Verdrehung (Gefälle wächst dadurch von 44 auf ≈ 49,8 mm, kein Gegengefälle)",
+   "status": "geändert (v3)",
+   "hinweis": "v3: Kragplatte geneigt (v2: waagrecht, Gefälle im Aufbau); Lastannahme Belag 0,7 kN/m² bleibt"
   },
   {
    "nr": 5,
    "prio": "K",
    "bezug": "Gründung/Baugrund",
-   "frage": "Welche Bodenkennwerte, welcher Grundwasserstand (Glantal, HQ-Bereich) und welche Gründungsart (Platte ohne/mit Bodenverbesserung) sind nach Baugrundgutachten anzusetzen? Frostschürze unterbricht die XPS-Dämmung (Wärmebrücke).",
-   "basis": "σ_k 57 kN/m² (σ_d 78), Setzung 13–34 mm (Es 50–20 MN/m²), Platzhalter σ_R,d 250"
+   "frage": "Welche Bodenkennwerte, welcher Grundwasserstand (Glantal, HQ-Bereich) und welche Gründungsart (Platte ohne/mit Bodenverbesserung) sind nach Baugrundgutachten anzusetzen? Frostschürze (jetzt ab Gelände −0,30 an der Fassade) unterbricht die XPS-Dämmung (Wärmebrücke).",
+   "basis": "σ_k 57 kN/m² (σ_d 78), Setzung 13–34 mm (Es 50–20 MN/m²), Platzhalter σ_R,d 250; Frostschürze UK -1,30 m",
+   "status": "geändert (v3)",
+   "hinweis": "v3: Gelände-OK an der Fassade −0,30 (v2: ±0,00) → Frostschürze UK −1,30; Auflasten/Setzung unverändert"
   },
   {
    "nr": 6,
    "prio": "K",
    "bezug": "Liftgrube",
    "frage": "Liftgrube -1,50 m (UK -1,90): weiße Wanne mit Auftriebssicherung? Pufferlasten, Schachtgrubenwände und Anschluss an Bodenplatte (Grube 1,34 m unter Plattenunterkante).",
-   "basis": "Auftrieb Grube bei GW −0,5 m: nicht erfüllt (15,4 > 9,9 kN/m²)"
+   "basis": "Auftrieb Grube bei GW −0,5 m: nicht erfüllt (15,4 > 9,9 kN/m²)",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 7,
    "prio": "K",
    "bezug": "Aussteifung/Erdbeben",
    "frage": "Erdbebenzone, Baugrundklasse, Verhaltensbeiwert und Duktilitätsklasse für St. Veit a. d. Glan? Reicht die Aussteifung durch Wandscheiben/Kern (Wände überwiegend unbewehrt gerechnet) und ist die Torsion im PH (Steifigkeitsmitte versetzt) zu berücksichtigen?",
-   "basis": "Platzhalter agR 1,0 m/s²: F_b ≈ 2989 kN (Wind nur 250 kN); PH e_x 0,6 m, e_y -1,27 m; τ_EQ 0,27 N/mm²"
+   "basis": "Platzhalter agR 1,0 m/s²: F_b ≈ 2988 kN (Wind nur 257 kN); PH e_x 0,6 m (v2: 1,33 m, jetzt Wand x = 5,5 ab y = 6,5), e_y -1,27 m; τ_EQ 0,27 N/mm²",
+   "status": "offen (aktualisiert v3)",
+   "hinweis": "v3: PH-Exzentrizität e_x kleiner durch verlängerte Wand x = 5,5"
   },
   {
    "nr": 8,
    "prio": "W",
    "bezug": "Außenwände EG/OG1/PH",
-   "frage": "Wird die 20-cm-Tragschale mit Öffnungsanteil bis 86 % (Eckverglasung 5,5 m) als tragend akzeptiert? Sturzhöhe 0,5 m inkl. Decke reicht rechnerisch nicht für Querkraft: Bügelsturz, höheres Sturzband oder Stahlbetonstützen/Eckpfeiler?",
-   "basis": "11 Eckverglasungen: M_Ed bis 152,2 kNm, V_Ed > V_Rd,c; Eckpfeiler 0,4 m: Ausnutzung bis 49 % (unbewehrt)"
+   "frage": "Wird die 20-cm-Tragschale mit Öffnungsanteil bis 86 % (Eckverglasung 5,5 m) als tragend akzeptiert? Sturzhöhe 0,5 m inkl. Decke reicht rechnerisch nicht für Querkraft: Bügelsturz, höheres Sturzband oder Stahlbetonstützen/Eckpfeiler? OG1-Südwand: Sturzoberkante folgt der geneigten Rohdecke (5,676 am Südrand, Sturzhöhe 0,044 m geringer).",
+   "basis": "11 Eckverglasungen: M_Ed bis 152,2 kNm, V_Ed > V_Rd,c; Eckpfeiler 0,4 m: Ausnutzung bis 49 % (unbewehrt)",
+   "status": "offen (ergänzt v3)",
+   "hinweis": ""
   },
   {
    "nr": 9,
    "prio": "W",
    "bezug": "Türen in tragenden Wänden",
-   "frage": "Sturz über Türen = Wand über Öffnung (0,52 m) + Decke; Öffnung 2,4 m im PH (T-PH-06, Wand y = 6,5, x 3,0–5,4) mit Sturz 20/80 cm und Bügel ok? Pfeiler 0,15–0,30 m neben Lifttüren/Wohnungstüren (Wandecken) konstruktiv?",
-   "basis": "29 Türöffnungen in tragenden Wänden, alle ≤ 0,7 cm²/Sturz außer T-PH-06 (1,6 cm², V_Ed 76,9 kN > 53,7 kN)"
+   "frage": "Sturz über Türen = Wand über Öffnung (0,52 m) + Decke; Öffnung 2,0 m im PH (T-PH-06, Wand y = 6,5, x 2,9–4,9) mit Sturz 20/80 cm und Bügel ok? Neu: Durchgang 1,3 m in der Wandscheibe x = 5,5 (T-PH-07) mit Sturz. Pfeiler 0,15–0,30 m neben Lifttüren/Wohnungstüren (Wandecken) konstruktiv?",
+   "basis": "29 Türöffnungen in tragenden Wänden, alle ≤ 0,7 cm²/Sturz außer T-PH-06 (1,6 cm², V_Ed 76,9 kN > 53,7 kN) und T-PH-07 (0,9 cm², V_Ed 60,3 kN > 53,7 kN)",
+   "status": "geändert (v3)",
+   "hinweis": "v3: Öffnung T-PH-06 verkleinert 2,4 → 2,0 m (Pfeiler an der Wand); neu T-PH-07"
   },
   {
    "nr": 10,
    "prio": "W",
    "bezug": "Deckenstärke 28 cm",
-   "frage": "Ist 28 cm (mit Trennwänden und Gründach) ausreichend, oder 30 cm im 5,5 × 6,5-m-Feld? Feldmomente werden von der Mindestbewehrung bestimmt, Stützmomente und Durchbiegung maßgebend.",
-   "basis": "max. h_erf nach l/d 24 cm (ρ = 0,5 %); größte Näherung w_qp 3,5 mm; Mindest-As 3,7 cm²/m"
+   "frage": "Ist 28 cm (mit Trennwänden und Gründach) ausreichend, oder 30 cm im 5,5 × 6,5-m-Feld? Feldmomente werden von der Mindestbewehrung bestimmt, Stützmomente und Durchbiegung maßgebend. Gilt auch für die geneigte Rohdecke (Dicke 28 cm konstant, keine Aufdickung am Knick geplant).",
+   "basis": "max. h_erf nach l/d 24 cm (ρ = 0,5 %); größte Näherung w_qp 3,5 mm; Mindest-As 3,7 cm²/m",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 11,
    "prio": "W",
    "bezug": "Lastannahmen",
    "frage": "Schneelast (Platzhalter sk = 2,0 kN/m²), Verwehung auf der PH-Terrasse (mittel 3,2 kN/m²), Wind, PV-Auflast und Nutzlast Technik (5,0 kN/m²) bitte bestätigen. Trennwandzuschlag aus Wandlage (1,5 kN/m² Wandfläche) ok?",
-   "basis": "q_d Terrasse 19,6, Wohnen 15,2, Dach 15,0 kN/m²"
+   "basis": "q_d Terrasse 19,6, Wohnen 15,2, Dach 15,0 kN/m²",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 12,
    "prio": "W",
    "bezug": "Stiegenhaus/Kern",
    "frage": "Treppenläufe/Podeste (in raumliste nicht definiert): Treppenauge, Lagerung, Tronsole; Deckenaussparungen Installationsschacht (2,0 × 1,5 m) und Technik (Aufstellflächen)?",
-   "basis": "Lauf d = 20 cm, M_Ed 20,4 kNm/m, As 2,9 cm²/m [A]"
+   "basis": "Lauf d = 20 cm, M_Ed 20,4 kNm/m, As 2,9 cm²/m [A]",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 13,
    "prio": "W",
-   "bezug": "Liftüberfahrt",
-   "frage": "Lieferantendaten: Überfahrtshöhe, Schienenlasten, Aufhängung, Schachtkopf-Decke. Schachtkopf OK 10,00 (rechnerisch 0,90 m über Dach, 0,05 m über Attika) – Gebäudehöhe/Dachrand klären.",
-   "basis": "Schachtwand PH-Boden bis UK Schachtdecke 3,80 m, Aussteifung durch Dachdecke 9,10"
+   "bezug": "Liftüberfahrt / Schachtkopf",
+   "frage": "Planung hat den Schachtkopf auf OK 10,35 festgelegt (0,90 m über Dach-OK 9,45 [Annahme], 0,40 m über Attika). Bitte: Lieferantendaten (Überfahrtshöhe – abgeleitet 3,95 m –, Schienenlasten, Aufhängung, Schachtkopf-Decke), Schachtwand 1,05 m frei über der Dachdecke (Aussteifung, Wind auf den freistehenden Kopf, Dachdurchdringung/Wärmebrücke), Höhenbeschränkung laut Bebauungsplan (über Gelände 10,65 m).",
+   "basis": "Schachtwand PH-Boden bis UK Schachtdecke 4,15 m (v2: 3,80 m), Aussteifung durch Dachdecke 9,10",
+   "status": "teilweise erledigt (v3)",
+   "hinweis": "Entscheid Planung v3: Schachtkopf OK 10,35 (v2: 10,00); offen: Hersteller, Statik des freien Schachtkopfs, Bebauungsplan"
   },
   {
    "nr": 14,
    "prio": "W",
    "bezug": "Bodenplatte",
    "frage": "Plattendicke 40 cm bei 5,5 m Wandabstand: Schub an den Wandlinien, Bettungsmodul, Fugenplan WU-Konzept, Rissbreitenbegrenzung.",
-   "basis": "p_net 59,6 kN/m², M_Ed 150 kNm/m, As 10,6 cm²/m, V_Ed 164 kN/m vs V_Rd,c 153 kN/m"
+   "basis": "p_net 59,6 kN/m², M_Ed 150 kNm/m, As 10,6 cm²/m, V_Ed 164 kN/m vs V_Rd,c 153 kN/m",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 15,
    "prio": "W",
    "bezug": "Auflagerlücken Flur",
-   "frage": "Auflagerlinien x = 5,5 / 20,5 sind im Flurbereich (y 6,5–7,8, 1,3 m) unterbrochen: deckengleicher Randstreifen 60 cm mit Zulagen ok?",
-   "basis": "EG: M_Ed 27,0 kNm, V_Ed 63,5 kN ≈ V_Rd,c 74,0 kN"
+   "frage": "Auflagerlinien x = 5,5 / 20,5 sind im Flurbereich (y 6,5–7,8, 1,3 m) in EG und OG1 (x = 20,5 auch PH) unterbrochen: deckengleicher Randstreifen 60 cm mit Zulagen ok?",
+   "basis": "EG: M_Ed 27,0 kNm, V_Ed 63,5 kN ≈ V_Rd,c 74,0 kN",
+   "status": "offen",
+   "hinweis": "v3: Lücke x = 5,5 im PH entfällt, im OG1/EG bleibt sie (Frage 20 für die PH-Wand darüber)"
   },
   {
    "nr": 16,
    "prio": "N",
    "bezug": "Brand-/Schallschutz",
    "frage": "Betondeckung/Achsabstand für R 60/R 90 (Gebäudeklasse offen), Isokorb-Brandschutz, Körperschallentkopplung Aufzug/Treppe, Kernwände 25 cm.",
-   "basis": "Wanddicken 20/25 cm Stahlbeton"
+   "basis": "Wanddicken 20/25 cm Stahlbeton",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 17,
    "prio": "N",
    "bezug": "Dach/Attika",
    "frage": "Gründach-/PV-Auflast, Windsog Dach, Attika d = 25 cm (H 0,50) im Überzug, Notüberläufe, Absturzsicherung, Anschlusshöhe ≥ 15 cm.",
-   "basis": "g_Dach 9,3 kN/m²"
+   "basis": "g_Dach 9,3 kN/m²",
+   "status": "offen",
+   "hinweis": ""
   },
   {
    "nr": 18,
    "prio": "N",
    "bezug": "EG-Terrasse auf Gelände",
-   "frage": "Terrassen B-EG-1/-2 (Belag −0,03) sind nicht tragend: Frostschutz/Fundierung unter der Balkonstütze entfällt? Setzungsverträglichkeit zur Frostschürze.",
-   "basis": "raumliste: auf_gelaende"
+   "frage": "Terrassen B-EG-1/-2 liegen auf Gelände (Belag −0,20 = Gelände −0,30 + Aufbau 0,10 [A], Gefälle 2 % von der Fassade weg) und sind nicht tragend: Frostschutz/Fundierung unter der Balkonstütze entfällt? Setzungsverträglichkeit zur Frostschürze. Zugang Terrassentür: Stufe 0,20 m (offen, Rampe/Podest/Stelzenterrasse −0,03 als Alternative) – Fundierung/Anschluss der Stufe an Fassade und Perimeterdämmung?",
+   "basis": "raumliste: auf_gelaende, belag_ok −0,20, Stufe 0,20 m (offene Annahme der Planung)",
+   "status": "geändert (v3)",
+   "hinweis": "v3: Belag −0,20 (v2: −0,03), Stufe zur Tür neu und offen"
   },
   {
    "nr": 19,
    "prio": "N",
    "bezug": "Ausführung",
-   "frage": "Ortbeton oder Elementdecken/Halbfertigteile? Bauphasen-Aussteifung, Sichtbeton/Schallschutz an Wohnungstrennwänden.",
-   "basis": "offen"
+   "frage": "Ortbeton oder Elementdecken/Halbfertigteile? Bauphasen-Aussteifung, Sichtbeton/Schallschutz an Wohnungstrennwänden. Geneigte Rohdecke (2 %) und geneigte Kragplatte: Fertigteil/Elementdecke möglich oder Ortbeton mit Gefällebeton?",
+   "basis": "offen",
+   "status": "offen (ergänzt v3)",
+   "hinweis": ""
+  },
+  {
+   "nr": 20,
+   "prio": "K",
+   "bezug": "PH-Wand x = 5,5 über OG1-Flur (y 6,5–7,8)",
+   "frage": "Neu v3: Die PH-Wand x = 5,5 (jetzt y 6,5–13, TIW 20 cm) steht im Abschnitt y 6,5–7,8 über der Flurlücke der OG1-Wand. Überzug/Wandscheibe in der Decke über OG1 (Auflager Querwand y = 6,5 und OG1-Wand ab y = 7,8) mit dem Durchgang 1,3 m (T-PH-07, Sturz)? Reine Balkenrechnung hier konservativ, Scheibenwirkung (l/h = 0,55) bitte ansetzen; Pfeiler 0,4 m zwischen y = 6,5 und Durchgang.",
+   "basis": "w_Ed ≈ 158 kN/m (PH-Dach 66 + Wand 21 + Decke 71); Mindest-Überzug 20/80 cm, l = 1,7 m: M_Ed 57 kNm, V_Ed 134 kN > V_Rd,c 53 kN (Bügel ≈ 4,6 cm²/m); Sturz T-PH-07: V_Ed 60,3 kN > 53,7 kN",
+   "status": "neu (v3)",
+   "hinweis": "Folge der Planungsänderung PH-Wand x = 5,5 (Frage 3 erledigt)"
+  },
+  {
+   "nr": 21,
+   "prio": "K",
+   "bezug": "Geneigte Terrassen-Rohdecke (Decke über OG1, y 0–2,2)",
+   "frage": "Neu v3: Rohdecke 28 cm im Streifen y 0–2,2 selbst 2 % nach Süden geneigt (OK 6,000 → 5,956, UK 5,72 → 5,676), Knick bei y = 2,2 genau unter der PH-Südwand. Bewehrungsführung/Umlenkkräfte am Knick, Überhöhung/Vorverformung (Gefälle der Abdichtung bleibt ≥ Soll?), Auflager auf der geneigten OG1-Südwand (Wandkopf 5,676), Entwässerungsrinne vor den Türen und Überdachung (Befestigung/Lasten an der PH-Wand), lichte Höhe OG1 am Südrand 2,566 m. Ist die Neigung mit Elementdecken machbar?",
+   "basis": "Neigung 1,15° (44 mm auf 2,2 m); Z_max ≈ 157 kN/m → Umlenkkraft am Knick ≈ 3,1 kN/m; Durchbiegung w_qp ≤ 3,3 mm → Gefälleverlust ≈ 0,2 %-Punkte (Gefälle ≈ 1,8 %)",
+   "status": "neu (v3)",
+   "hinweis": "Entscheid Planung v3: Gefälle in der Rohdecke statt in der Dämmung (v2: PIR 110–154 mm)"
+  },
+  {
+   "nr": 22,
+   "prio": "W",
+   "bezug": "Gelände −0,30 / Sockel / Bodenplattenrand",
+   "frage": "Neu v3: Gelände-OK an der Fassade −0,30; die Bodenplatte (OK −0,16) steht 0,14 m über Gelände, Perimeter-XPS bis −0,70 (0,40 m unter Gelände), Sockelabdichtung/WDVS-Sockel bis ≥ 0,00. Plattenrand/Sockel (Wärmebrücke, Spritzwasser, Randverdickung), Frostschürze UK -1,30 m (Frosttiefe 1,0 m [A]), Geländegefälle 2 % weg von der Fassade (max. 5 %) – Anschüttung, Drainage, Abdichtung WU?",
+   "basis": "Frostschürze 0,74 m unter Plattenunterkante; Gelände an den Grenzen Süd -0,46 / West, Ost -0,54 (Vermessung offen)",
+   "status": "neu (v3)",
+   "hinweis": "Entscheid Planung v3: Gelände −0,30, Sockel +0,30 über Gelände"
   }
  ]
 }

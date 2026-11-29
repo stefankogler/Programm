@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""IFC4-Modell Wohnanlage St. Veit an der Glan (v2) aus entwurf_final/raumliste.json.
+"""IFC4-Modell Wohnanlage St. Veit an der Glan (v3) aus entwurf_final/raumliste.json.
 
-Verbindliche Quelle: entwurf_final/raumliste.json (v2). Alle Koordinaten Haus-lokal (m): x West->Ost, y Sued->Nord,
+Verbindliche Quelle: entwurf_final/raumliste.json (v3). Alle Koordinaten Haus-lokal (m): x West->Ost, y Sued->Nord,
 Ursprung = SW-Ecke Baukoerper = Grundstuecks-Koordinate (12, 8). Hoehen auf OKFF EG = +-0,00.
 Neu erzeugen: python3 build_ifc.py    (schreibt wohnhaus.ifc neben das Skript)
 """
-import os, re, json
+import os, re, json, math
 import ifcopenshell, ifcopenshell.api as api, ifcopenshell.guid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +18,8 @@ GESCH = ('EG', 'OG1', 'PH')
 ELEV = {g: H['okff_m'][g] for g in GESCH}
 LONG = {'EG': 'Erdgeschoss', 'OG1': '1. Obergeschoss', 'PH': 'Penthouse'}
 WHG = {'Whg 1': 'Wohnung 1', 'Whg 2': 'Wohnung 2', 'Whg 3': 'Wohnung 3', 'Whg 4': 'Wohnung 4', 'PH': 'Penthouse', 'Kern': 'Allgemein (Kern)'}
+SOCKEL_D = 0.02                                                # Dicke Sockelabdichtung/Sockelplatte (Annahme)
+NB_ = R['nebengebaeude']
 OUT = 0.19                                                     # halbe AW-Dicke: Achse -> Aussenflaeche
 X0, X1, Y0, Y1 = -OUT, 26.0 + OUT, -OUT, 13.0 + OUT            # Aussenabmessung Baukoerper
 LICHT = H['lichte_raumhoehe_m']
@@ -51,8 +53,37 @@ pset(site, 'Pset_Wohnanlage', {'Grundstück_rect_m': str(gs['rect']), 'GFZ_Grenz
                                 'BGF_Nebengebäude_geschlossen_m2': gs['bgf_nebengebaeude_geschlossen_m2'], 'BGF_gesamt_m2': gs['bgf_gesamt_m2'],
                                 'GFZ_gesamt': gs['gfz_gesamt'], 'Lage_geografisch': 'Näherung Ortsmitte St. Veit an der Glan (Annahme, keine Vermessung)'})
 gx0, gy0, gx1, gy1 = gs['rect']
+GEL = M['gelaende']
+G0 = GEL['ok_an_fassade_m']; GEF = GEL['gefaelle_von_fassade_weg']['annahme_prozent'] / 100.0
+
+
+def gelaende_z(x, y):
+    """Gelaende-OK (v3): -0,30 an der Aussenkante der Fassade, 2 % Gefaelle weg von der Fassade (Abstand zum Baukoerper-Rechteck)."""
+    dx = max(X0 - x, 0.0, x - X1); dy = max(Y0 - y, 0.0, y - Y1)
+    return G0 - GEF * (dx * dx + dy * dy) ** 0.5
+
+
+TXS = [gx0 - OX, -4.0, X0, X1, 30.0, gx1 - OX]; TYS = [gy0 - OY, -4.0, Y0, Y1, 20.0, 28.0, gy1 - OY]       # Gitterlinien haus-lokal
+_pt = {}; tcoords = []
+for _i, _x in enumerate(TXS):
+    for _j, _y in enumerate(TYS):
+        _pt[(_i, _j)] = len(tcoords) + 1; tcoords.append((_x + OX, _y + OY, round(gelaende_z(_x, _y), 4)))
+tidx = []
+for _i in range(len(TXS) - 1):
+    for _j in range(len(TYS) - 1):
+        if TXS[_i] == X0 and TXS[_i + 1] == X1 and TYS[_j] == Y0 and TYS[_j + 1] == Y1: continue      # Loch = Baukoerper
+        a, b, c, d = _pt[(_i, _j)], _pt[(_i + 1, _j)], _pt[(_i + 1, _j + 1)], _pt[(_i, _j + 1)]
+        tidx += [(a, b, c), (a, c, d)]
+gelaende_body = f.createIfcShapeRepresentation(body, 'Body', 'Tessellation', [f.createIfcTriangulatedFaceSet(f.createIfcCartesianPointList3D(tcoords), None, False, tidx, None)])
 site.Representation = f.createIfcProductDefinitionShape(None, None, [f.createIfcShapeRepresentation(
-    fprint, 'FootPrint', 'GeometricCurveSet', [f.createIfcPolyline([f.createIfcCartesianPoint(p) for p in ((gx0, gy0), (gx1, gy0), (gx1, gy1), (gx0, gy1), (gx0, gy0))])])])
+    fprint, 'FootPrint', 'GeometricCurveSet', [f.createIfcPolyline([f.createIfcCartesianPoint(p) for p in ((gx0, gy0), (gx1, gy0), (gx1, gy1), (gx0, gy1), (gx0, gy0))])]), gelaende_body])
+pset(site, 'Pset_Wohnanlage_Gelaende', {
+    'Gelände_OK_an_Fassade_m': G0, 'Gefälle_von_Fassade_weg_Prozent': GEL['gefaelle_von_fassade_weg']['annahme_prozent'], 'Gefälle_max_Prozent': GEL['gefaelle_von_fassade_weg']['max_prozent'],
+    'Gelände_OK_Grundstücksgrenze_Süd_m': GEL['gefaelle_von_fassade_weg']['gelaende_ok_an_grundstuecksgrenze_m']['Sued'],
+    'Gelände_OK_Grundstücksgrenze_West_m': GEL['gefaelle_von_fassade_weg']['gelaende_ok_an_grundstuecksgrenze_m']['West'],
+    'Gelände_OK_Grundstücksgrenze_Ost_m': GEL['gefaelle_von_fassade_weg']['gelaende_ok_an_grundstuecksgrenze_m']['Ost'],
+    'Modell': f'Geländekörper als Dreiecksnetz (IfcTriangulatedFaceSet, {len(tidx)} Dreiecke, Loch = Baukörper); Höhe = -0,30 - 2 % x Abstand zur Außenkante Fassade; Ecken euklidisch; Netz ist Näherung',
+    'Annahme': GEL['gefaelle_von_fassade_weg']['annahme'], 'Hinweis_Nebengebäude': 'Nebengebäude/Wege nicht ins Gelände eingearbeitet (Höhenlage Garage/Weg offen, E-2)'})
 run('aggregate.assign_object', products=[site], relating_object=proj)
 bld = run('root.create_entity', ifc_class='IfcBuilding', name='Mehrparteienhaus')
 bld.ObjectPlacement = P(OX, OY, 0, site.ObjectPlacement)
@@ -62,7 +93,10 @@ pset(bld, 'Pset_Wohnanlage_Hoehen', {
     'Bezug': 'm, OKFF EG = ±0,00', 'Geschosshöhe': H['geschosshoehe_m'], 'Lichte_Raumhöhe': LICHT,
     'OKRD_Bodenplatte': BPD['okrd_m'], 'UK_Bodenplatte': BPD['bp_uk_m'], 'OKRD_OG1': H['okrd_m']['OG1'], 'OKRD_PH': H['okrd_m']['PH'],
     'OKRD_Dach': H['dach']['okrd_dach_m'], 'OK_Substrat_Dach': H['dach']['ok_substrat_m'], 'OK_Attika': H['dach']['ok_attika_m'],
-    'Gebäudehöhe': H['gebaeudehoehe_m'], 'Gebäudehöhe_mit_Attika': H['gebaeudehoehe_mit_attika_m'], 'Gebäudehöhe_Bezug': H['gebaeudehoehe_bezug']})
+    'Gebäudehöhe': H['gebaeudehoehe_m'], 'Gebäudehöhe_mit_Attika': H['gebaeudehoehe_mit_attika_m'], 'Gebäudehöhe_Bezug': H['gebaeudehoehe_bezug'],
+    'OK_Liftschachtkopf': H['dach']['liftschachtkopf']['ok_m'], 'Gelände_OK_an_Fassade': G0,
+    'Höhe_Substrat_über_Gelände': H['gebaeudehoehe_ueber_gelaende_fassade_m']['dach_substrat'], 'Höhe_Attika_über_Gelände': H['gebaeudehoehe_ueber_gelaende_fassade_m']['attika'],
+    'Höhe_Schachtkopf_über_Gelände': H['gebaeudehoehe_ueber_gelaende_fassade_m']['schachtkopf']})
 ST = {}
 for g in GESCH:
     s = run('root.create_entity', ifc_class='IfcBuildingStorey', name=g)
@@ -95,10 +129,18 @@ def flight_item(x0, width, y0, direction, z0, n, riser, tread, thick):
     return f.createIfcExtrudedAreaSolid(prof, pos, f.createIfcDirection((0., 0., 1.)), float(width))
 
 
+def yz_item(S, x0, x1, pts):
+    """Prisma mit Profil im y-z-Schnitt (pts = [(y, z_abs), ...], geschlossen), extrudiert in +x von x0 bis x1. Fuer geneigte Platten/Beläge/Wandköpfe."""
+    pl = [f.createIfcCartesianPoint((float(y), float(z - S[1]))) for y, z in pts]; pl.append(pl[0])
+    prof = f.createIfcArbitraryClosedProfileDef('AREA', None, f.createIfcPolyline(pl))
+    pos = f.createIfcAxis2Placement3D(f.createIfcCartesianPoint((float(x0), 0., 0.)), f.createIfcDirection((1., 0., 0.)), f.createIfcDirection((0., 1., 0.)))
+    return f.createIfcExtrudedAreaSolid(prof, pos, f.createIfcDirection((0., 0., 1.)), float(x1 - x0))
+
+
 def mk(cls, name, S, items, predef=None, container=True, objtype=None, **attrs):
     """items: Liste von (x0,y0,x1,y1,z0,z1) in Haus-/Grundstuecks-Koordinaten (z absolut, auf OKFF EG bezogen)."""
     st, elev = S
-    sol = [box_item(i[0], i[1], i[2], i[3], i[4] - elev, i[5] - elev) for i in items]
+    sol = [i if hasattr(i, 'is_a') else box_item(i[0], i[1], i[2], i[3], i[4] - elev, i[5] - elev) for i in items]
     e = run('root.create_entity', ifc_class=cls, name=name, predefined_type=predef)
     if objtype: e.ObjectType = objtype
     for k, v in attrs.items(): setattr(e, k, v)
@@ -187,26 +229,49 @@ def room_at(g, x, y):
     return None
 
 
+KERN_TECH = {'Lift', 'Technik', 'Schacht', 'Technik PH'}
+KLASSE = {'STW': 3, 'WTW': 2, 'KW': 1, 'INTERN': 0}
+KLASSE_NAME = {'STW': 'STW 37 STB-MW', 'WTW': 'WTW 34 STB-VS', 'KW': 'KW 25 STB', 'INTERN': 'KW 25 STB'}
+
+
+def seg_klasse(A, B):
+    """Klasse eines Wandabschnitts aus den Räumen beidseits (Raumliste): STW = Stiegenhaus <-> Wohnung; WTW = Wohnung <-> andere Wohnung bzw. Technik/Lift/Schacht <-> Wohnung;
+    KW = Kern <-> Kern; INTERN = beide Seiten gleiche Wohnung (tragende Wand 25 cm innerhalb der Wohnung)."""
+    if A is None or B is None: return 'KW'
+    wa, wb = A['wohnung'], B['wohnung']
+    if (A['name'] == 'Stiegenhaus' and wb != 'Kern') or (B['name'] == 'Stiegenhaus' and wa != 'Kern'): return 'STW'
+    if wa != 'Kern' and wb != 'Kern': return 'WTW' if wa != wb else 'INTERN'
+    if wa != 'Kern' or wb != 'Kern': return 'WTW' if ({A['name'], B['name']} & KERN_TECH) else 'KW'
+    return 'KW'
+
+
+def wall_segments(g, w):
+    """Abschnitte entlang der Wandachse mit Raum beidseits und Klasse (Abtastung alle 5 cm, gleiche Nachbarn zusammengefasst)."""
+    o = wall_orient(w); (xa, ya), (xb, yb) = w['linienzug']; th = w['dicke_cm'] / 100
+    L = abs(xb - xa) if o == 'h' else abs(yb - ya); n = max(1, int(round(L * 20))); d = th / 2 + 0.1; segs = []
+    for i in range(n):
+        t = (i + .5) / n; px, py = xa + (xb - xa) * t, ya + (yb - ya) * t
+        A = room_at(g, px, py - d) if o == 'h' else room_at(g, px - d, py)
+        B = room_at(g, px, py + d) if o == 'h' else room_at(g, px + d, py)
+        key = (A['id'] if A else None, B['id'] if B else None); pos = px if o == 'h' else py
+        if segs and segs[-1]['key'] == key: segs[-1]['bis'] = pos + L / n / 2
+        else: segs.append({'key': key, 'von': pos - L / n / 2, 'bis': pos + L / n / 2, 'A': A, 'B': B})
+    for sg in segs: sg['klasse'] = seg_klasse(sg['A'], sg['B'])
+    return segs
+
+
+def seg_text(segs, o):
+    nm = lambda r: (f"{r['wohnung']}: {r['name']}" if r and r['wohnung'] != 'Kern' else (f"Kern: {r['name']}" if r else 'außen'))
+    return '; '.join(f"{'x' if o == 'h' else 'y'} {sg['von']:.2f}-{sg['bis']:.2f}: {nm(sg['A'])} | {nm(sg['B'])} -> {sg['klasse']}" for sg in segs)
+
+
 def archicad_name(g, w):
-    """Wandtyp (raumliste) -> Archicad-Bauteilname (siehe archicad/AUFBAU_ANLEITUNG.md)."""
+    """Wandtyp (raumliste) -> Archicad-Bauteilname (siehe archicad/AUFBAU_ANLEITUNG.md). WTW/KW: hoechste Klasse aller Abschnitte (STW > WTW > KW)."""
     t = w['typ']
     if t == 'AW': return 'AW 38 STB-WDVS'
     if t == 'TIW': return 'TIW 20 STB'
     if t == 'NIW': return 'NIW 11,5'
-    o = wall_orient(w); (xa, ya), (xb, yb) = w['linienzug']; th = w['dicke_cm'] / 100
-    sides = ([], [])
-    for fr in (0.25, 0.5, 0.75):
-        px, py = xa + (xb - xa) * fr, ya + (yb - ya) * fr
-        d = th / 2 + 0.1
-        pts = ((px, py - d), (px, py + d)) if o == 'h' else ((px - d, py), (px + d, py))
-        for i, (qx, qy) in enumerate(pts):
-            r = room_at(g, qx, qy)
-            if r: sides[i].append(r)
-    A, B = sides
-    names = lambda L: {r['name'] for r in L}; whg = lambda L: {r['wohnung'] for r in L if r['wohnung'] != 'Kern'}
-    if ('Stiegenhaus' in names(A) and whg(B)) or ('Stiegenhaus' in names(B) and whg(A)): return 'STW 37 STB-MW'
-    if (whg(A) or whg(B)) and (whg(A) != whg(B) or (names(A) | names(B)) & {'Lift', 'Technik', 'Schacht', 'Technik PH'}): return 'WTW 34 STB-VS'
-    return 'KW 25 STB'
+    return KLASSE_NAME[max((sg['klasse'] for sg in wall_segments(g, w)), key=KLASSE.get)]
 
 
 def rect_net(r, WL):
@@ -250,13 +315,28 @@ for g in GESCH:
         else:
             box = (xa - th / 2, min(ya, yb) - ext, xa + th / 2, max(ya, yb) + ext, w['z_von_m'], w['z_bis_m'])
         an = archicad_name(g, w)
-        e = mk('IfcWall', f"{w['bezeichnung']} {w['id']} ({an})", S, [box], predef='SOLIDWALL' if w['tragend'] else 'PARTITIONING')
+        z0y = w.get('z_bis_bei_y0_m')
+        if z0y is not None:           # v3: Wandkopf im Suedstreifen y 0-2,2 folgt der geneigten Deckenunterkante (2 %), ab y = 2,2 waagrecht
+            assert o == 'v' and min(ya, yb) == 0
+            ya_, yb_ = min(ya, yb) - ext, max(ya, yb)
+            ztop = lambda y: z0y + (w['z_bis_m'] - z0y) / 2.2 * min(max(y, 0.0), 2.2) if y >= 0 else z0y + (w['z_bis_m'] - z0y) / 2.2 * y
+            pts = [(ya_, w['z_von_m']), (yb_, w['z_von_m']), (yb_, w['z_bis_m']), (2.2, w['z_bis_m']), (ya_, ztop(ya_))]
+            solid = yz_item(S, xa - th / 2, xa + th / 2, pts)
+            e = mk('IfcWall', f"{w['bezeichnung']} {w['id']} ({an})", S, [solid], predef='SOLIDWALL' if w['tragend'] else 'PARTITIONING')
+        else:
+            e = mk('IfcWall', f"{w['bezeichnung']} {w['id']} ({an})", S, [box], predef='SOLIDWALL' if w['tragend'] else 'PARTITIONING')
         e.Tag = w['id']
         pset(e, 'Pset_WallCommon', {'IsExternal': w['typ'] == 'AW', 'LoadBearing': bool(w['tragend']), 'Reference': an})
         pset(e, 'Pset_Wohnanlage', {'RaumlisteID': w['id'], 'Wandtyp': w['typ'], 'Archicad_Bauteil': an, 'Dicke_cm': w['dicke_cm'], 'Geschoss': g,
                                     'Linienzug_m': f'({xa:g}|{ya:g}) -> ({xb:g}|{yb:g})', 'Achslänge_m': w['laenge_m'], 'z_von_m': w['z_von_m'], 'z_bis_m': w['z_bis_m'],
                                     'Vorsatzschale': bool(w['vorsatzschale']),
+                                    'z_bis_bei_y0_m': z0y, 'z_bis_Hinweis': w.get('z_bis_hinweis'),
+                                    'Zuordnung_Abschnitte': seg_text(wall_segments(g, w), o) if w['typ'] == 'WTW/KW' else None,
+                                    'Zuordnung_Regel': 'höchste Klasse aller Abschnitte: STW (Stiegenhaus-Wohnung) > WTW (Wohnung-Wohnung, Technik/Lift/Schacht-Wohnung) > KW (Kern-Kern bzw. innerhalb einer Wohnung)' if w['typ'] == 'WTW/KW' else None,
+                                    'Referenzlinie_Hinweis': 'Linienzug = Achse des Stahlbetonkerns (IFC 25 cm); Archicad-Verbund WTW 34 / STW 37 ist dicker: Probewand bauen, Referenzlinie prüfen' if w['typ'] == 'WTW/KW' else None,
                                     'Dicke_Hinweis': 'Rohbaudicke (Kern) laut raumliste; Achse = Linienzug' + ('; AW-Enden um halbe Dicke zur Eckausbildung verlängert' if ext else '')})
+        if w['id'] == 'W-PH-11': pset(e, 'Pset_Wohnanlage_Statik', {'Vermerk': next(v['text'] + ' – ' + v['detail'] for v in M['vermerke'] if v['id'] == 'V-02')})
+        if w['id'] == 'W-PH-01': pset(e, 'Pset_Wohnanlage_Statik', {'Vermerk': next(v['text'] + ' – ' + v['detail'] for v in M['vermerke'] if v['id'] == 'V-01')})
         qto(e, 'Qto_WallBaseQuantities', {'Length': round((box[2] - box[0]) if o == 'h' else (box[3] - box[1]), 3), 'Width': th, 'Height': round(w['z_bis_m'] - w['z_von_m'], 3)})
         if w['typ'] == 'AW': layers(e, 'AW 38 STB-WDVS', AW_LAY)
         if w['vorsatzschale']:
@@ -277,11 +357,19 @@ for g in GESCH:
         net = round((nx1 - nx0) * (ny1 - ny0), 3)
         whg = WHG[r['wohnung']]
         nm = f"{whg}: {r['name']}" if r['wohnung'] != 'Kern' else f"Kern: {r['name']}"
-        sp = mk('IfcSpace', nm, S, [(nx0, ny0, nx1, ny1, hh['okff_m'], hh['okff_m'] + LICHT)], predef='INTERNAL', container=False)
+        if g == 'OG1' and ny0 < 2.2 - 1e-9:      # v3: Decke im Suedstreifen y 0-2,2 geneigt (lichte Hoehe 2,61 -> 2,566)
+            top = lambda y: hh['okff_m'] + LICHT - 0.02 * max(0.0, 2.2 - y)
+            pts = [(ny0, hh['okff_m']), (ny1, hh['okff_m']), (ny1, top(ny1))] + ([(2.2, top(2.2))] if ny1 > 2.2 else []) + [(ny0, top(ny0))]
+            sp = mk('IfcSpace', nm, S, [yz_item(S, nx0, nx1, pts)], predef='INTERNAL', container=False)
+            lh_sued = round(top(ny0) - hh['okff_m'], 3)
+        else:
+            sp = mk('IfcSpace', nm, S, [(nx0, ny0, nx1, ny1, hh['okff_m'], hh['okff_m'] + LICHT)], predef='INTERNAL', container=False)
+            lh_sued = None
         sp.LongName = r['name']
         run('aggregate.assign_object', products=[sp], relating_object=S[0])
         pset(sp, 'Pset_SpaceCommon', {'Reference': r['id'], 'IsExternal': False})
         qto(sp, 'Qto_SpaceBaseQuantities', {'NetFloorArea': net, 'GrossFloorArea': round(r['flaeche_m2'], 3), 'Height': LICHT})
+        if lh_sued: pset(sp, 'Pset_Wohnanlage_Decke', {'Lichte_Höhe_Südrand_m': lh_sued, 'Hinweis': 'Decke im Südstreifen 2 % nach Süden geneigt (Terrassen-Rohdecke darüber)'})
         pset(sp, 'Pset_Wohnanlage', {'RaumlisteID': r['id'], 'Wohnung': whg, 'Geschoss': g, 'Nutzung': r['nutzung'], 'Typ': r['typ'],
                                      'Fläche_Achsmaß_m2': r['flaeche_m2'], 'Nettofläche_m2': net,
                                      'Hinweis': 'Fläche_Achsmaß = raumliste (Raumkante = Wandachse); Nettofläche = abzüglich halber Wanddicken'})
@@ -342,6 +430,8 @@ for g in GESCH:
         pset(door, 'Pset_DoorCommon', {'IsExternal': t['art'] == 'Haustür', 'FireExit': t['art'] in ('Wohnungstür', 'Haustür'), 'Reference': f"{t['art']} {wd_:g} x 2,10 m"})
         pset(door, 'Pset_Wohnanlage', {'RaumlisteID': t['id'], 'Art': t['art'], 'Verbindung': ' / '.join(vn), 'Aufschlag': atext, 'Breite_m': wd_, 'Höhe_m': ht,
                                        'Wirtswand': wdat['id'], 'Geschoss': g,
+                                       'Intern_in_Wandscheibe': t.get('intern_in_wandscheibe'),
+                                       'Sturz': 'Sturz/Überzug über der Öffnung (Statiker, Annahme)' if t['art'] == 'Öffnung' else None,
                                        'OperationType_Konvention': 'Betrachter steht auf der Aufschlagseite (Seite, zu der die Tür schwenkt), Blick auf die Tür'})
     # --- Moebel
     for m in G['moebel']:
@@ -377,16 +467,19 @@ for g, up in (('EG', 'OG1'), ('OG1', 'PH')):
 lg = mk('IfcTransportElement', 'Aufzug (Kabine schematisch, Schacht K:LI)', ST['EG'], [(lx0 + .45, ly0 + .55, lx1 - .45, ly1 - .55, 0.0, 2.2)], predef='ELEVATOR')
 pset(lg, 'Pset_Wohnanlage', {'Schacht': 'K:LI (x 13-15, y 4-6,5)', 'Haltestellen': 'EG, OG1, PH', 'Grube_UK_m': BPD['liftgrube_uk_m'],
                              'Hinweis': 'Kabine schematisch (1,1 x 1,4 m), Herstellermaße offen; Lift/Technik körperschallentkoppelt planen'})
-kopf = mk('IfcBuildingElementProxy', 'Liftschachtkopf über Dach (Annahme 0,8 m)', ST['PH'], [(lx0 - .125, ly0 - .125, lx1 + .125, ly1 + .125, H['dach']['okrd_dach_m'], H['dach']['ok_substrat_m'] + 0.8)], objtype='Liftschachtkopf')
-pset(kopf, 'Pset_Wohnanlage', {'Hinweis': 'Schachtkopf ragt ca. 0,6-1,0 m über das Dach (Annahme, Hersteller)', 'OK_m': round(H['dach']['ok_substrat_m'] + 0.8, 3)})
+SK = H['dach']['liftschachtkopf']
+kopf = mk('IfcBuildingElementProxy', f"Liftschachtkopf über Dach (OK +{SK['ok_m']:.2f}, Annahme {SK['hoehe_ueber_dach_m']:.2f} m über Dach OK 9,45)", ST['PH'],
+          [(lx0 - .125, ly0 - .125, lx1 + .125, ly1 + .125, H['dach']['okrd_dach_m'], SK['ok_m'])], objtype='Liftschachtkopf')
+pset(kopf, 'Pset_Wohnanlage', {'Hinweis': SK['annahme'], 'OK_m': SK['ok_m'], 'Höhe_über_Dach_m': SK['hoehe_ueber_dach_m'], 'Höhe_über_Attika_m': SK['ueber_attika_m'], 'OK_vorher_v2_m': SK['vorher_ok_m'],
+                               'OK_über_Gelände_Fassade_m': H['gebaeudehoehe_ueber_gelaende_fassade_m']['schachtkopf']})
 
 
 # ------------------------------------------------------------------ Geschossdecken, Terrassendecke, Dach, Balkone
-def slab(name, S, box, ptype, props, opens=()):
-    e = mk('IfcSlab', name, S, [box], predef=ptype)
+def slab(name, S, box, ptype, props, opens=(), solid=None, width=None, area=None):
+    e = mk('IfcSlab', name, S, [solid if solid is not None else box], predef=ptype)
     pset(e, 'Pset_SlabCommon', {'IsExternal': ptype == 'ROOF', 'LoadBearing': True, 'Reference': props.get('Archicad_Bauteil')})
     pset(e, 'Pset_Wohnanlage', props)
-    qto(e, 'Qto_SlabBaseQuantities', {'Width': round(box[5] - box[4], 3), 'GrossArea': round((box[2] - box[0]) * (box[3] - box[1]), 3)})
+    qto(e, 'Qto_SlabBaseQuantities', {'Width': width if width else round(box[5] - box[4], 3), 'GrossArea': area if area else round((box[2] - box[0]) * (box[3] - box[1]), 3)})
     layers(e, 'Stahlbeton 28', [('Stahlbeton C30/37', 280)])
     for i, ob in enumerate(opens, 1):
         opening(S, e, f'Treppenöffnung {i}', (ob[0], ob[1], ob[2], ob[3], box[4] - .05, box[5] + .05))
@@ -397,22 +490,46 @@ okrd = H['okrd_m']; uk = H['uk_rohdecke_m']
 GD_AUF = 'Fußbodenaufbau 20 cm (Parkett 15 + Heizestrich 65 + PE + EPS-T 30 + EPS-W 40 + Ausgleich 50) darüber; Deckenputz 10 mm'
 slab('Geschossdecke über EG (STB 28)', ST['OG1'], (X0, Y0, X1, Y1, uk['ueber_EG'], okrd['OG1']), 'FLOOR',
      {'UK_m': uk['ueber_EG'], 'OKRD_m': okrd['OG1'], 'Archicad_Bauteil': 'GD 49 STB-FBH', 'Aufbau': GD_AUF}, opens=[stair_op['OG1']])
-slab('Geschossdecke über OG1 (STB 28)', ST['PH'], (X0, 2.2 - OUT, X1, Y1, uk['ueber_OG1'], okrd['PH']), 'FLOOR',
-     {'UK_m': uk['ueber_OG1'], 'OKRD_m': okrd['PH'], 'Archicad_Bauteil': 'GD 49 STB-FBH', 'Aufbau': GD_AUF}, opens=[stair_op['PH']])
+KNICK = 2.2                                                      # Knick der Terrassen-Rohdecke (v3), Auflager PH-Südwand
+slab('Geschossdecke über OG1 (STB 28)', ST['PH'], (X0, KNICK, X1, Y1, uk['ueber_OG1'], okrd['PH']), 'FLOOR',
+     {'UK_m': uk['ueber_OG1'], 'OKRD_m': okrd['PH'], 'Archicad_Bauteil': 'GD 49 STB-FBH', 'Aufbau': GD_AUF,
+      'Hinweis': 'v3: beginnt am Knick y = 2,2 (Terrassen-Rohdecke davor ist geneigt)'}, opens=[stair_op['PH']])
 tb = R['PH']['balkone_terrassen'][0]
-slab('Terrassendecke über OG1 (STB 28, Rohdecke)', ST['PH'], (X0, Y0, X1, 2.2 - OUT, uk['ueber_OG1'], okrd['PH']), 'ROOF',
-     {'UK_m': uk['ueber_OG1'], 'OKRD_m': tb['rohdecke_okrd_m'], 'Archicad_Bauteil': 'TD 46 STB-Terrasse', 'Deckenversprung': False,
-      'Entwässerung': tb['rinne'], 'Gefälle': tb['gefaelle'], 'U_Wert_mittel_W_m2K': tb['u_wert_w_m2k'], 'U_Wert_dünnste_Stelle': tb['u_wert_duennste_stelle_w_m2k']})
-tauf = [('Feinsteinzeugplatte', 20), ('Stelzlager niedrig (höhenverstellbar, Hochpunkt)', 20), ('Schutz-/Drainagematte', 5), ('Abdichtung Bitumen 2-lagig', 8),
-        ('Gefälledämmung PIR (Hochpunkt 110 mm, Ø 132 mm)', 110), ('Dampfsperre Bitumen', 5)]
-tcov = mk('IfcCovering', 'Terrassenaufbau PH (Belag-OK 6,168)', ST['PH'], [(0.0, 0.0, 26.0, 2.2 - OUT, okrd['PH'], tb['belag_ok_m'])], predef='FLOORING')
-pset(tcov, 'Pset_Wohnanlage', {'Aufbau_von_oben': stext(tauf), 'Aufbauhöhe_m': tb['aufbau_hoehe_m'], 'Belag_OK_m': tb['belag_ok_m'], 'Belag_unter_OKFF_cm': tb['belag_unter_okff_cm'],
-                               'Entwässerungsrinne': tb['rinne'], 'Archicad_Bauteil': 'TD 46 STB-Terrasse (Aufbau 0,168 m, siehe HOEHEN.md)'})
-layers(tcov, 'Terrassenaufbau PH', tauf)
-rb = tb['belag_ok_m']
+GT = H['terrasse_ph']['gefaelle_prozent']
+sl = GT / 100.0                                                   # 2 % nach Sueden
+t_ok = lambda y: tb['rohdecke_ok_tuer_m'] - sl * (KNICK - y)        # Rohdecke-OK in y (y <= 2,2)
+t_dk = tb['rohdecke_dicke_m']
+td_pts = [(Y0, t_ok(Y0) - t_dk), (KNICK, tb['rohdecke_uk_tuer_m']), (KNICK, tb['rohdecke_ok_tuer_m']), (Y0, t_ok(Y0))]
+slab('Terrassendecke über OG1 (STB 28, 2 % nach Süden geneigt)', ST['PH'], (X0, Y0, X1, KNICK, tb['rohdecke_uk_tuer_m'], tb['rohdecke_ok_tuer_m']), 'ROOF',
+     {'UK_m': tb['rohdecke_uk_tuer_m'], 'OKRD_m': tb['rohdecke_ok_tuer_m'], 'OK_Südrand_y0_m': tb['rohdecke_ok_suedrand_m'], 'UK_Südrand_y0_m': tb['rohdecke_uk_suedrand_m'],
+      'OK_Außenkante_y-0,19_m': round(t_ok(Y0), 4), 'Neigung_Prozent': GT, 'Neigung_Grad': round(math.degrees(math.atan(sl)), 3), 'Neigungsrichtung': 'nach Süden (-y), Knick bei y = 2,2',
+      'Plattendicke_vertikal_m': t_dk, 'Archicad_Bauteil': 'TD 46 STB-Terrasse (v3: Gefälle in der Rohdecke, Verbund anpassen)', 'Deckenversprung': False,
+      'Entwässerung': tb['rinne'], 'Gefälle': tb['gefaelle'], 'U_Wert_mittel_W_m2K': tb['u_wert_w_m2k'], 'U_Wert_dünnste_Stelle': tb['u_wert_duennste_stelle_w_m2k'],
+      'Lichte_Höhe_OG1_Südrand_m': tb['lichte_hoehe_darunter_suedrand_m'], 'Statik': 'Knick/Bewehrung/Durchbiegung, Überzug unter PH-Südwand y = 2,2 (Statiker)'},
+     solid=yz_item(ST['PH'], X0, X1, td_pts), width=t_dk, area=round((X1 - X0) * (KNICK - Y0), 3))
+# Terrassenaufbau: parallel zur geneigten Rohdecke (Dampfsperre 5, PIR 110, Abdichtung 8, Schutz/Drain 5 = 128), darueber Stelzlagerzone (20..64) und ebener Belag (20)
+sm = H['terrasse_ph']['schichten_ueber_rohdecke_mm']
+AUF_PAR = sm['dampfsperre'] + sm['pir_konstant'] + sm['abdichtung_bitumen'] + sm['schutz_drainagematte']       # 128 mm
+BEL_OK = tb['belag_ok_m']; BEL_UK = BEL_OK - sm['belag'] / 1000.0
+tauf_par = [('Schutz-/Drainagematte', sm['schutz_drainagematte']), ('Abdichtung Bitumen 2-lagig', sm['abdichtung_bitumen']), ('Dämmung PIR (λ 0,022 [A]), konstant, parallel zur Rohdecke', sm['pir_konstant']), ('Dampfsperre Bitumen', sm['dampfsperre'])]
+TY1 = KNICK - OUT                                                 # bis Innenkante... Südfläche der PH-Außenwand (y = 2,01)
+tcov = mk('IfcCovering', 'Terrassenaufbau PH: PIR-Dämmung/Abdichtung (128 mm, parallel zur geneigten Rohdecke)', ST['PH'],
+          [yz_item(ST['PH'], 0.0, 26.0, [(0.0, t_ok(0.0)), (TY1, t_ok(TY1)), (TY1, t_ok(TY1) + AUF_PAR / 1000), (0.0, t_ok(0.0) + AUF_PAR / 1000)])], predef='INSULATION')
+pset(tcov, 'Pset_Wohnanlage', {'Aufbau_von_oben': stext(tauf_par), 'Dicke_m': AUF_PAR / 1000, 'Neigung_Prozent': GT, 'U_Wert_W_m2K': tb['u_wert_w_m2k'], 'Entwässerungsrinne': tb['rinne'],
+                               'Archicad_Bauteil': 'TD 46 STB-Terrasse (Aufbauanteil über Rohdecke, v3 PIR konstant 110)'})
+layers(tcov, 'Terrassenaufbau PH parallel', tauf_par)
+tst = mk('IfcCovering', 'Terrassen-Stelzlagerzone PH (höhenverstellbar 20 bis 64 mm)', ST['PH'],
+         [yz_item(ST['PH'], 0.0, 26.0, [(0.0, t_ok(0.0) + AUF_PAR / 1000), (TY1, t_ok(TY1) + AUF_PAR / 1000), (TY1, BEL_UK), (0.0, BEL_UK)])], predef='USERDEFINED', objtype='Stelzlagerzone')
+pset(tst, 'Pset_Wohnanlage', {'Stelzlager_Tür_y2,2_mm': sm['stelzlager_tuer'], 'Stelzlager_Südrand_y0_mm': sm['stelzlager_suedrand'], 'Bereich_mm': str(tb['stelzlager_mm']), 'Hinweis': 'Stelzlager höhenverstellbar (Herstellerbereiche prüfen), Belag eben'})
+tbel = mk('IfcCovering', f"Terrassenbelag PH (Feinsteinzeug 20, eben, OK {BEL_OK:.3f})", ST['PH'], [(0.0, 0.0, 26.0, TY1, BEL_UK, BEL_OK)], predef='FLOORING')
+pset(tbel, 'Pset_Wohnanlage', {'Belag_OK_m': BEL_OK, 'Belag_unter_OKFF_cm': tb['belag_unter_okff_cm'], 'Belag_eben': True, 'Archicad_Bauteil': 'TD 46 STB-Terrasse (Belag)'})
+layers(tbel, 'Terrassenbelag', [('Feinsteinzeugplatte', sm['belag'])])
+m_ = re.search(r'x ([\d,]+)-([\d,]+) m', tb['rinne']); rx0, rx1 = (float(m_.group(1).replace(',', '.')), float(m_.group(2).replace(',', '.'))) if m_ else (0.4, 10.4)
+ri = mk('IfcBuildingElementProxy', 'Entwässerungsrinne Dachterrasse PH (Gitterrost ca. 10 cm, Rost-OK = Belag-OK)', ST['PH'], [(rx0, TY1 - 0.10, rx1, TY1, BEL_OK - 0.08, BEL_OK)], objtype='Entwässerungsrinne')
+pset(ri, 'Pset_Wohnanlage', {'Rost_OK_m': BEL_OK, 'Breite_m': 0.10, 'Hinweis': tb['rinne'], 'Überdachung_an_Tür': bool(tb['ueberdachung_an_tuer'])})
 rl = mk('IfcRailing', 'Geländer Dachterrasse PH (1,00 m, Annahme)', ST['PH'],
-        [(X0, Y0, X1, Y0 + .05, rb, rb + 1.0), (X0, Y0, X0 + .05, 2.2 - OUT, rb, rb + 1.0), (X1 - .05, Y0, X1, 2.2 - OUT, rb, rb + 1.0)], predef='GUARDRAIL')
-pset(rl, 'Pset_RailingCommon', {'Height': 1.0, 'IsExternal': True}); pset(rl, 'Pset_Wohnanlage', {'Hinweis': 'Absturzsicherung Dachterrasse: Annahme (in raumliste nicht enthalten)', 'OK_m': rb + 1.0})
+        [(X0, Y0, X1, Y0 + .05, BEL_OK, BEL_OK + 1.0), (X0, Y0, X0 + .05, TY1, BEL_OK, BEL_OK + 1.0), (X1 - .05, Y0, X1, TY1, BEL_OK, BEL_OK + 1.0)], predef='GUARDRAIL')
+pset(rl, 'Pset_RailingCommon', {'Height': 1.0, 'IsExternal': True}); pset(rl, 'Pset_Wohnanlage', {'Hinweis': 'Absturzsicherung Dachterrasse: Annahme (in raumliste nicht enthalten)', 'OK_m': BEL_OK + 1.0})
 dk = H['dach']
 slab('Dachplatte PH (STB 28)', ST['PH'], (X0, 2.2 - OUT, X1, Y1, uk['ueber_PH_dach'], dk['okrd_dach_m']), 'ROOF',
      {'UK_m': uk['ueber_PH_dach'], 'OKRD_m': dk['okrd_dach_m'], 'Archicad_Bauteil': 'FD 64 STB-Gruendach', 'Dachaufbau_m': dk['dachaufbau_m'], 'OK_Substrat_m': dk['ok_substrat_m']})
@@ -426,28 +543,69 @@ att = mk('IfcBuildingElementProxy', 'Attika (H 0,50 über Substrat, d 0,25, Anna
     (X0, 2.2 - OUT + at, X0 + at, Y1 - at, dk['okrd_dach_m'], dk['ok_attika_m']), (X1 - at, 2.2 - OUT + at, X1, Y1 - at, dk['okrd_dach_m'], dk['ok_attika_m'])], objtype='Attika')
 pset(att, 'Pset_Wohnanlage', {'Höhe_über_Substrat_m': dk['attika_h_m'], 'Dicke_m': at, 'OK_m': dk['ok_attika_m'],
                               'Hinweis': 'Annahme; als IfcBuildingElementProxy, damit die IfcWall-Zählung der Raumliste unverändert bleibt'})
+# Balkone OG1: Kragplatte 20 cm konstant, 2 % nach aussen (Sueden) geneigt; Belag eben auf Stelzlagern
 for b in R['OG1']['balkone_terrassen']:
     bx0, by0, bx1, by1 = b['rect']; S = ST['OG1']
-    ks = mk('IfcSlab', f"Balkon Kragplatte {b['wohnung']} (STB 20, Isokorb)", S, [(bx0, by0, bx1, -OUT, b['kragplatte_uk_m'], b['kragplatte_ok_m'])], predef='FLOOR')
+    bsl = (b['kragplatte_ok_m'] - b['kragplatte_ok_rand_m']) / abs(by0)          # 0,02
+    k_ok = lambda y: b['kragplatte_ok_m'] + bsl * y                                # y <= 0 -> tiefer
+    ks_pts = [(by0, b['kragplatte_uk_rand_m']), (-OUT, k_ok(-OUT) - b['kragplatte_cm'] / 100), (-OUT, k_ok(-OUT)), (by0, b['kragplatte_ok_rand_m'])]
+    ks = mk('IfcSlab', f"Balkon Kragplatte {b['wohnung']} (STB 20, 2 % geneigt, Isokorb)", S, [yz_item(S, bx0, bx1, ks_pts)], predef='FLOOR')
     pset(ks, 'Pset_SlabCommon', {'IsExternal': True, 'LoadBearing': True})
-    pset(ks, 'Pset_Wohnanlage', {'Archicad_Bauteil': 'BA 37 STB-Kragplatte', 'RaumlisteID': b['id'], 'Wohnung': b['wohnung'], 'Kragplatte_cm': b['kragplatte_cm'], 'OK_m': b['kragplatte_ok_m'], 'UK_m': b['kragplatte_uk_m'],
+    pset(ks, 'Pset_Wohnanlage', {'Archicad_Bauteil': 'BA 37 STB-Kragplatte', 'RaumlisteID': b['id'], 'Wohnung': b['wohnung'], 'Kragplatte_cm': b['kragplatte_cm'], 'OK_Anschluss_m': b['kragplatte_ok_m'], 'UK_Anschluss_m': b['kragplatte_uk_m'],
+                                 'OK_Rand_m': b['kragplatte_ok_rand_m'], 'UK_Rand_m': b['kragplatte_uk_rand_m'], 'Neigung_Prozent': round(bsl * 100, 3), 'Neigung_Grad': round(math.degrees(math.atan(bsl)), 3),
+                                 'Neigungsrichtung': 'nach Süden (außen, -y)', 'Neigung_Hinweis': b['gefaelle'],
                                  'Isokorb': b['isokorb_typ'], 'Thermisch_getrennt': bool(b['thermisch_getrennt']), 'Tiefe_m': b['tiefe_m'], 'Breite_m': b['breite_m'],
                                  'Fläche_m2': b['flaeche_m2'], 'in_BGF': bool(b['in_bgf'])})
+    qto(ks, 'Qto_SlabBaseQuantities', {'Width': b['kragplatte_cm'] / 100, 'GrossArea': round((bx1 - bx0) * (-OUT - by0), 3)})
     pset(ks, 'Pset_Isokorb', {'Typ': b['isokorb_typ'], 'Thermisch_getrennt': True, 'Hersteller': 'offen', 'Statik': 'offen'})
     layers(ks, 'Kragplatte STB 20', [('Stahlbeton C30/37', 200)])
-    baufb = [('Belag', 20), ('Stelzlager höhenverstellbar', 130), ('Abdichtung/Gefälle', 20)]
-    bcov = mk('IfcCovering', f"Balkonbelag {b['wohnung']} (0,17 m)", S, [(bx0, by0, bx1, -OUT, b['kragplatte_ok_m'], b['belag_ok_m'])], predef='FLOORING')
-    pset(bcov, 'Pset_Wohnanlage', {'Archicad_Bauteil': 'BA 37 STB-Kragplatte (Belaganteil 0,17 m)', 'Aufbau': stext(baufb), 'Belag_OK_m': b['belag_ok_m'], 'Belag_unter_OKFF_cm': b['belag_unter_okff_cm']})
-    layers(bcov, 'Balkonbelag', baufb)
+    sa = b['aufbau_schichten_mm']; BB_UK = b['belag_ok_m'] - sa['belag'] / 1000
+    ab_top = lambda y: k_ok(y) + sa['abdichtung_schutzlage'] / 1000
+    baufb = [('Belag', sa['belag']), ('Stelzlager höhenverstellbar (130 am Anschluss bis 174 am Rand)', sa['stelzlager_anschluss']), ('Abdichtung/Schutzlage', sa['abdichtung_schutzlage'])]
+    bab = mk('IfcCovering', f"Balkon Abdichtung/Schutzlage {b['wohnung']} (20 mm, parallel zur Kragplatte)", S, [yz_item(S, bx0, bx1, [(by0, b['kragplatte_ok_rand_m']), (-OUT, k_ok(-OUT)), (-OUT, ab_top(-OUT)), (by0, ab_top(by0))])], predef='ROOFING')
+    pset(bab, 'Pset_Wohnanlage', {'Dicke_mm': sa['abdichtung_schutzlage'], 'Archicad_Bauteil': 'BA 37 STB-Kragplatte (Abdichtung)'})
+    bst = mk('IfcCovering', f"Balkon Stelzlagerzone {b['wohnung']} (130 bis 174 mm)", S, [yz_item(S, bx0, bx1, [(by0, ab_top(by0)), (-OUT, ab_top(-OUT)), (-OUT, BB_UK), (by0, BB_UK)])], predef='USERDEFINED', objtype='Stelzlagerzone')
+    pset(bst, 'Pset_Wohnanlage', {'Stelzlager_Anschluss_mm': sa['stelzlager_anschluss'], 'Stelzlager_Rand_mm': sa['stelzlager_rand'], 'Hinweis': 'Stelzlager höhenverstellbar: Herstellerbereiche prüfen (Annahme)'})
+    bcov = mk('IfcCovering', f"Balkonbelag {b['wohnung']} (Feinsteinzeug 20, eben, OK {b['belag_ok_m']:.2f})", S, [(bx0, by0, bx1, -OUT, BB_UK, b['belag_ok_m'])], predef='FLOORING')
+    pset(bcov, 'Pset_Wohnanlage', {'Archicad_Bauteil': 'BA 37 STB-Kragplatte (Belag)', 'Aufbau_gesamt': stext(baufb), 'Aufbau_Anschluss_m': b['belag_aufbau_m'], 'Aufbau_Rand_m': b['belag_aufbau_rand_m'],
+                                   'Belag_OK_m': b['belag_ok_m'], 'Belag_unter_OKFF_cm': b['belag_unter_okff_cm'], 'Belag_eben': True})
+    layers(bcov, 'Balkonbelag', [('Feinsteinzeugplatte', sa['belag'])])
     gl = mk('IfcRailing', f"Balkongeländer {b['wohnung']} (1,00 m)", S,
             [(bx0, by0, bx1, by0 + .05, b['belag_ok_m'], b['gelaender_ok_m']), (bx0, by0, bx0 + .05, -OUT, b['belag_ok_m'], b['gelaender_ok_m']),
              (bx1 - .05, by0, bx1, -OUT, b['belag_ok_m'], b['gelaender_ok_m'])], predef='GUARDRAIL')
     pset(gl, 'Pset_RailingCommon', {'Height': 1.0, 'IsExternal': True}); pset(gl, 'Pset_Wohnanlage', {'Geländer_OK_m': b['gelaender_ok_m'], 'RaumlisteID': b['id']})
+# EG-Terrassen auf Gelaende: Belag-OK -0,20 an der Fassade, 2 % von der Fassade weg (parallel zum Gelaende), Aufbau 0,10
 for b in R['EG']['balkone_terrassen']:
-    bx0, by0, bx1, by1 = b['rect']
-    tc = mk('IfcCovering', f"Terrasse auf Gelände {b['wohnung']} (Belag)", ST['EG'], [(bx0, by0, bx1, -OUT, b['belag_ok_m'] - 0.10, b['belag_ok_m'])], predef='FLOORING')
-    pset(tc, 'Pset_Wohnanlage', {'RaumlisteID': b['id'], 'Wohnung': b['wohnung'], 'Belag_OK_m': b['belag_ok_m'], 'Belag_Dicke_m': 0.10, 'Belag_Dicke_Hinweis': 'Annahme (in raumliste nicht angegeben)',
-                                 'Lichte_Höhe_unter_Kragplatte_m': b['unter_balkon_lichte_hoehe_m'], 'Fläche_m2': b['flaeche_m2'], 'Hinweis': b['hinweis']})
+    bx0, by0, bx1, by1 = b['rect']; S = ST['EG']
+    esl = (b['belag_ok_m'] - b['belag_ok_rand_m']) / abs(by0)
+    tt = lambda y: b['belag_ok_m'] + esl * y
+    ey1 = -OUT - SOCKEL_D                                          # bis vor die Sockelzone
+    tc = mk('IfcCovering', f"Terrasse auf Gelände {b['wohnung']} (Belag, 2 % Gefälle von der Fassade weg)", S,
+            [yz_item(S, bx0, bx1, [(by0, tt(by0) - b['aufbau_m']), (ey1, tt(ey1) - b['aufbau_m']), (ey1, tt(ey1)), (by0, tt(by0))])], predef='FLOORING')
+    pset(tc, 'Pset_Wohnanlage', {'RaumlisteID': b['id'], 'Wohnung': b['wohnung'], 'Belag_OK_Fassade_m': b['belag_ok_m'], 'Belag_OK_Rand_m': b['belag_ok_rand_m'], 'Gelände_OK_m': b['gelaende_ok_m'],
+                                 'Aufbau_Dicke_m': b['aufbau_m'], 'Aufbau_Hinweis': 'Belag 20 + Stelzlager/Splittbett 80 (Annahme)', 'Neigung_Prozent': round(esl * 100, 3),
+                                 'Lichte_Höhe_unter_Kragplatte_m': b['unter_balkon_lichte_hoehe_m'], 'Fläche_m2': b['flaeche_m2'], 'Stufe_zur_Terrassentür_m': b['stufe_zur_terrassentuer_m'],
+                                 'Offen': 'Stufe 0,20 m / Rampe zur Terrassentür offen (Planer)', 'Hinweis': b['hinweis']})
+
+# ------------------------------------------------------------------ Sockel (Spritzwasserzone) und Eingaenge (v3)
+SK_ = GEL['sockel']
+for nm, bx in (('Süd', (X0 - SOCKEL_D, Y0 - SOCKEL_D, X1 + SOCKEL_D, Y0)), ('Nord', (X0 - SOCKEL_D, Y1, X1 + SOCKEL_D, Y1 + SOCKEL_D)), ('West', (X0 - SOCKEL_D, Y0, X0, Y1)), ('Ost', (X1, Y0, X1 + SOCKEL_D, Y1))):
+    sc = mk('IfcCovering', f'Sockelabdichtung/Sockelprofil {nm} (OK ±0,00, 30 cm über Gelände)', SE, [bx + (BPD['xps_uk_m'], SK_['abdichtung_ok_min_m'])], predef='CLADDING')
+    pset(sc, 'Pset_Wohnanlage', {'Seite': nm, 'OK_m': SK_['abdichtung_ok_min_m'], 'UK_m': BPD['xps_uk_m'], 'Gelände_OK_Fassade_m': G0, 'Höhe_über_Gelände_m': round(SK_['abdichtung_ok_min_m'] - G0, 3),
+                                 'WDVS_Sockelprofil_OK_min_m': SK_['wdvs_sockelprofil_ok_min_m'], 'Perimeter_XPS_UK_min_m': SK_['perimeter_xps_uk_min_m'],
+                                 'Dicke_m': SOCKEL_D, 'Dicke_Hinweis': 'Annahme (dünne Sockelabdichtung/Sockelplatte außen vor der AW); UK = Perimeterdämmung bis -0,70 durchgehend',
+                                 'Hinweis': SK_['hinweis']})
+    layers(sc, 'Sockelabdichtung', [('Sockelabdichtung/Sockelplatte (Spritzwasserzone)', SOCKEL_D * 1000)])
+E1, E2 = GEL['eingangsbereiche']
+haus = next(t for t in R['EG']['tueren'] if t['art'] == 'Haustür'); hp = haus['position_mitte'][0]
+fw1 = next(x for x in NB_['fussweg'] if x['id'].startswith('FW-1'))
+RINNE_B, RINNE_T = 0.10, 0.10
+eb = E1['belag_ok_aussen_m']
+pod = mk('IfcCovering', 'Eingangspodest Haustür Nord (eben, Belag-OK -0,02, barrierefrei)', SE, [(fw1['rect'][0] - OX, Y1 + SOCKEL_D + RINNE_B, fw1['rect'][2] - OX, fw1['rect'][3] - OY, eb - 0.10, eb)], predef='FLOORING')
+pset(pod, 'Pset_Wohnanlage', {'Belag_OK_m': eb, 'Dicke_m': 0.10, 'Dicke_Hinweis': 'Annahme', 'Weg': E1['zufahrt_weg'], 'Annahme': E1['annahme'], 'Raumliste_Eingang': E1['id'], 'Barrierefrei': True})
+rin = mk('IfcBuildingElementProxy', 'Entwässerungsrinne Haustür Nord (Rost-OK -0,02)', SE, [(hp - haus['breite_m'] / 2, Y1 + SOCKEL_D, hp + haus['breite_m'] / 2, Y1 + SOCKEL_D + RINNE_B, eb - RINNE_T, eb)], objtype='Entwässerungsrinne')
+pset(rin, 'Pset_Wohnanlage', {'Rost_OK_m': eb, 'Breite_m': RINNE_B, 'Hinweis': E1['rinne'], 'Raumliste_Eingang': E1['id']})
+
 
 # ------------------------------------------------------------------ Nebengebaeude (Grundstueckskoordinaten, eigenes Gebaeude)
 NB = R['nebengebaeude']
@@ -497,6 +655,14 @@ for s_ in sg:
 mf = NB['muell_fahrradraum']
 fw4 = next(x for x in NB['fussweg'] if x['id'].startswith('FW-4'))
 shed('Muell-Fahrradraum', mf['rect'], 'Müll-/Fahrradraum', tuer=((fw4['rect'][1] + fw4['rect'][3]) / 2, 1.0))
+ne_ = E2['belag_ok_aussen_m']
+for s_ in sg:
+    px = (s_['rect'][0] + s_['rect'][2]) / 2
+    rn = mk('IfcBuildingElementProxy', f"Entwässerungsrinne vor Garagentor {s_['id']} (Rost-OK -0,02)", NS['Garage'], [(px - 1.25, gar['rect'][3], px + 1.25, gar['rect'][3] + 0.10, ne_ - 0.10, ne_)], objtype='Entwässerungsrinne')
+    pset(rn, 'Pset_Wohnanlage', {'Rost_OK_m': ne_, 'Hinweis': E2['rinne'], 'Raumliste_Eingang': E2['id'], 'Annahme': E2['annahme']})
+mfr = mf['rect']; pm = (fw4['rect'][1] + fw4['rect'][3]) / 2
+rn = mk('IfcBuildingElementProxy', 'Entwässerungsrinne vor Tür Müll-/Fahrradraum West (Rost-OK -0,02)', NS['Muell-Fahrradraum'], [(mfr[0] - 0.10, pm - 0.5, mfr[0], pm + 0.5, ne_ - 0.10, ne_)], objtype='Entwässerungsrinne')
+pset(rn, 'Pset_Wohnanlage', {'Rost_OK_m': ne_, 'Hinweis': E2['rinne'], 'Raumliste_Eingang': E2['id'], 'Annahme': E2['annahme']})
 cp = NB['carport']; cx0, cy0, cx1, cy1 = cp['rect']; SC = NS['Carport']
 for i, (px, py) in enumerate([(cx0 + .1, cy0 + .1), (cx1 - .1, cy0 + .1), (cx0 + .1, (cy0 + cy1) / 2), (cx1 - .1, (cy0 + cy1) / 2), (cx0 + .1, cy1 - .1), (cx1 - .1, cy1 - .1)], 1):
     c = mk('IfcColumn', f'Carport-Stütze {i}', SC, [(px - .1, py - .1, px + .1, py + .1, 0.0, 2.5)], predef='COLUMN')

@@ -203,70 +203,90 @@
  },
  {
   "name": "TD 46 STB-Terrasse",
-  "beschreibung": "Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR)",
+  "beschreibung": "Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR, Rohdecke 2 % geneigt)",
   "richtung": "außen (oben) -> innen (unten)",
   "gesamtdicke_mm": 458.0,
   "schichten": [
    {
-    "baustoff": "Feinsteinzeugplatte",
+    "baustoff": "Feinsteinzeugplatte, eben",
     "dicke_mm": 20.0,
     "lambda": 1.3,
     "ok_m": 6.168
    },
    {
-    "baustoff": "Stelzlager niedrig, höhenverstellbar (Luft)",
+    "baustoff": "Stelzlager höhenverstellbar (Luft)",
     "dicke_mm": 20.0,
     "lambda": null,
-    "ok_m": 6.148
+    "ok_m": 6.148,
+    "dicke_rand_mm": 64.0,
+    "hinweis": "variabel: Wert an Tür/Anschluss, am Rand dicke_rand_mm (Belag eben)"
    },
    {
     "baustoff": "Schutz-/Drainagematte",
     "dicke_mm": 5.0,
     "lambda": null,
-    "ok_m": 6.128
+    "ok_m": 6.128,
+    "ok_rand_m": 6.084
    },
    {
     "baustoff": "Abdichtung Bitumen 2-lagig",
     "dicke_mm": 8.0,
     "lambda": 0.17,
-    "ok_m": 6.123
+    "ok_m": 6.123,
+    "ok_rand_m": 6.079
    },
    {
-    "baustoff": "Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel)",
+    "baustoff": "Dämmung PIR [A], konstant 110 mm, parallel zur Rohdecke",
     "dicke_mm": 110.0,
     "lambda": 0.022,
     "ok_m": 6.115,
-    "dicke_max_mm": 154.0,
-    "dicke_mittel_mm": 132.0
+    "ok_rand_m": 6.071
    },
    {
     "baustoff": "Dampfsperre Bitumen",
     "dicke_mm": 5.0,
     "lambda": 0.17,
-    "ok_m": 6.005
+    "ok_m": 6.005,
+    "ok_rand_m": 5.961
    },
    {
-    "baustoff": "Stahlbeton",
+    "baustoff": "Stahlbeton-Rohdecke, 2 % geneigt (Dicke konstant)",
     "dicke_mm": 280.0,
     "lambda": 2.5,
-    "ok_m": 6.0
+    "ok_m": 6.0,
+    "ok_rand_m": 5.956
    },
    {
     "baustoff": "Spachtel/Deckenputz",
     "dicke_mm": 10.0,
     "lambda": 0.7,
-    "ok_m": 5.72
+    "ok_m": 5.72,
+    "ok_rand_m": 5.676
    }
   ],
-  "u_wert": 0.157,
-  "u_wert_duennste_stelle": 0.187,
-  "hinweis": "Profil an der Tür (PIR 110 mm); Dämmung 110 bis 154 mm (Gefälle 2 % zur Rinne), U-Wert für Mittel 132 mm; Belag-OK +6,168 = 3,2 cm unter OKFF PH; Rinne vor den Türen"
+  "u_wert": 0.187,
+  "gesamtdicke_rand_mm": 502.0,
+  "geneigt": {
+   "gefaelle_prozent": 2.0,
+   "richtung": "nach Süden (y = 0)",
+   "rohdecke_ok_tuer_m": 6.0,
+   "rohdecke_ok_suedrand_m": 5.956,
+   "plattendicke_mm": 280,
+   "belag_ok_m": 6.168,
+   "belag_eben": true,
+   "stelzlager_mm": [
+    20,
+    64
+   ]
+  },
+  "u_wert_lambda_0023": 0.195,
+  "hinweis": "Verbund auf geneigter Rohdecke (2 % nach Süd, Dicke 280 konstant, OK 6,000 Tür → 5,956 Südrand); Schichten 2 bis 8 parallel zur Rohdecke, PIR 110 mm konstant; Gesamtdicke 458 mm an der Tür (Stelzlager 20), 502 mm am Südrand (Stelzlager 64). Belag eben OK +6,168 = 3,2 cm unter OKFF PH, Stelzlager 20 bis 64 mm (in Archicad Belag + Stelzlager als eigene ebene Schicht/Platte führen, wenn die Ebenheit dargestellt werden soll); Rinne vor den Türen; U 0,187 überall"
  },
  {
-  "name": "BP 80 WU-XPS",
+  "name": "BP 100 FBH-WU-XPS",
   "beschreibung": "Bodenplatte gegen Erdreich (EG, Fußbodenaufbau 16 cm auf der Platte)",
   "richtung": "innen (oben) -> Erdreich (unten)",
-  "gesamtdicke_mm": 800.0,
+  "gesamtdicke_mm": 1000.0,
   "schichten": [
    {
     "baustoff": "Parkett",
@@ -324,16 +344,16 @@
    }
   ],
   "u_wert": 0.155,
-  "hinweis": "U-Wert ohne Erdreichwirkung (Rse = 0); OK Platte −0,16, Fußbodenaufbau 0,16"
+  "hinweis": "U-Wert ohne Erdreichwirkung (Rse = 0); OK Platte −0,16, Fußbodenaufbau 0,16. Gesamtdicke 1000 mm = Fußbodenaufbau 160 + Bodenplatte-Rohbau 400 + Unterbau 440 (XPS 140 + Magerbeton 100 + Kies 200); Name BP 100 stimmt mit der Schichtsumme überein (v3, vorher \"BP 80\" mit 800 mm ohne Kies). Alternativ als getrennte Bauteile siehe Einträge „Fussbodenaufbau EG 160“, „Bodenplatte-Rohbau 400“, „Unterbau 440“ (nicht zusätzlich zum Gesamtverbund verwenden)."
  },
  {
   "name": "BA 37 STB-Kragplatte",
-  "beschreibung": "Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])",
+  "beschreibung": "Balkon OG1 (Kragplatte 20 cm, 2 % geneigt, Isokorb K [A])",
   "richtung": "außen (oben) -> unten (Kragplatte, kalt/unbeheizt)",
   "gesamtdicke_mm": 370.0,
   "schichten": [
    {
-    "baustoff": "Feinsteinzeugplatte",
+    "baustoff": "Feinsteinzeugplatte, eben",
     "dicke_mm": 20.0,
     "lambda": 1.3,
     "ok_m": 3.07
@@ -342,34 +362,131 @@
     "baustoff": "Stelzlager höhenverstellbar (Luft, Gefälleausgleich)",
     "dicke_mm": 130.0,
     "lambda": null,
-    "ok_m": 3.05
+    "ok_m": 3.05,
+    "dicke_rand_mm": 174.0,
+    "hinweis": "variabel: Wert an Tür/Anschluss, am Rand dicke_rand_mm (Belag eben)"
    },
    {
-    "baustoff": "Abdichtung (Bitumen/Flüssigkunststoff)",
-    "dicke_mm": 8.0,
+    "baustoff": "Abdichtung/Schutzlage (Bitumen/Flüssigkunststoff)",
+    "dicke_mm": 20.0,
     "lambda": 0.17,
-    "ok_m": 2.92
+    "ok_m": 2.92,
+    "ok_rand_m": 2.876
    },
    {
-    "baustoff": "Gefälleschicht (Gefällemörtel) 2 %",
-    "dicke_mm": 12.0,
-    "lambda": 1.4,
-    "ok_m": 2.912
-   },
-   {
-    "baustoff": "Stahlbeton-Kragplatte 20 cm (Isokorb K [A])",
+    "baustoff": "Stahlbeton-Kragplatte 20 cm, 2 % geneigt (Isokorb K [A])",
     "dicke_mm": 200.0,
     "lambda": 2.5,
-    "ok_m": 2.9
+    "ok_m": 2.9,
+    "ok_rand_m": 2.856
    }
   ],
   "u_wert": null,
-  "hinweis": "U-Wert nicht erforderlich; Isokorb K [A]; Belag-OK +3,07; Geländer 1,00 m; Details DETAILS.md",
+  "gesamtdicke_rand_mm": 414.0,
+  "geneigt": {
+   "gefaelle_prozent": 2.0,
+   "richtung": "nach außen (Süd)",
+   "kragplatte_ok_anschluss_m": 2.9,
+   "kragplatte_ok_rand_m": 2.856,
+   "plattendicke_mm": 200,
+   "belag_ok_m": 3.07,
+   "belag_eben": true,
+   "stelzlager_mm": [
+    130,
+    174
+   ],
+   "aufbau_mm": [
+    170,
+    214
+   ]
+  },
+  "hinweis": "Kragplatte 20 cm konstant, 2 % (44 mm) nach außen geneigt (OK 2,900 → 2,856); Belag eben OK +3,07; Aufbau 170 mm am Anschluss (Belag 20 + Stelzlager 130 + Abdichtung/Schutz 20) bis 214 mm am freien Rand (Stelzlager 174); Gesamtdicke 370 bzw. 414 mm; U-Wert nicht erforderlich; Isokorb K [A]; Geländer 1,00 m; Details DETAILS.md",
   "anschluss": {
    "isokorb": "Typ K (Annahme), Dämmkörper ca. 80 mm, in der Dämmebene (Herstellerangaben zu prüfen)",
    "psi_annahme_w_mk": 0.15,
    "psi_status": "Annahme [A], Herstellerwert/Energieausweis",
    "detail": "siehe DETAILS.md, Detail Balkon-Isokorb (detail_balkon.svg)"
   }
+ },
+ {
+  "name": "Fussbodenaufbau EG 160",
+  "beschreibung": "Fußbodenaufbau auf der Bodenplatte EG (OK ±0,00, UK −0,16)",
+  "teil_von": "BP 100 FBH-WU-XPS (Alternative zum Gesamtverbund, nicht zusätzlich verwenden)",
+  "gesamtdicke_mm": 160.0,
+  "schichten": [
+   {
+    "baustoff": "Parkett",
+    "dicke_mm": 15.0,
+    "lambda": 0.13,
+    "ok_m": 0.0
+   },
+   {
+    "baustoff": "Heizestrich Zement",
+    "dicke_mm": 65.0,
+    "lambda": 1.4,
+    "ok_m": -0.015
+   },
+   {
+    "baustoff": "PE-Folie",
+    "dicke_mm": 0.2,
+    "lambda": null,
+    "ok_m": -0.08
+   },
+   {
+    "baustoff": "EPS-T Trittschalldämmung (s' <= 10 MN/m3)",
+    "dicke_mm": 30.0,
+    "lambda": 0.04,
+    "ok_m": -0.08
+   },
+   {
+    "baustoff": "EPS-W 20 Heizrohrdämmung",
+    "dicke_mm": 50.0,
+    "lambda": 0.038,
+    "ok_m": -0.11
+   }
+  ],
+  "u_wert": null
+ },
+ {
+  "name": "Bodenplatte-Rohbau 400",
+  "beschreibung": "WU-Stahlbeton-Bodenplatte 40 cm (OK −0,16, UK −0,56)",
+  "teil_von": "BP 100 FBH-WU-XPS (Alternative zum Gesamtverbund, nicht zusätzlich verwenden)",
+  "gesamtdicke_mm": 400.0,
+  "schichten": [
+   {
+    "baustoff": "WU-Beton-Bodenplatte 40 (weiße Wanne)",
+    "dicke_mm": 400.0,
+    "lambda": 2.5,
+    "ok_m": -0.16
+   }
+  ],
+  "u_wert": null
+ },
+ {
+  "name": "Unterbau 440",
+  "beschreibung": "XPS 140 + Sauberkeitsschicht Magerbeton 100 + Rollierung Kies 200 (OK −0,56, UK −1,00)",
+  "teil_von": "BP 100 FBH-WU-XPS (Alternative zum Gesamtverbund, nicht zusätzlich verwenden)",
+  "gesamtdicke_mm": 440.0,
+  "schichten": [
+   {
+    "baustoff": "XPS Perimeterdämmung unter Platte, druckfest",
+    "dicke_mm": 140.0,
+    "lambda": 0.036,
+    "ok_m": -0.56
+   },
+   {
+    "baustoff": "Sauberkeitsschicht Magerbeton",
+    "dicke_mm": 100.0,
+    "lambda": null,
+    "ok_m": -0.7
+   },
+   {
+    "baustoff": "Rollierung/Tragschicht Kies",
+    "dicke_mm": 200.0,
+    "lambda": null,
+    "ok_m": -0.8
+   }
+  ],
+  "u_wert": null
  }
 ]

@@ -44,10 +44,10 @@ TD = {
         L(2, 'Stelzlager höhenverstellbar (Luft)', 20, None, 'luft', False, 'Höhe 20 mm an der Tür, 64 mm am Südrand (Belag eben)', dicke_rand_mm=64.0),
         L(3, 'Schutz-/Drainagematte', 5, None, 'drain', False, 'nicht angerechnet'),
         L(4, 'Abdichtung Bitumen 2-lagig', 8, 0.17, 'abd', rho=1200),
-        L(5, 'Dämmung PIR λ 0,022 [A], konstant 110 mm (parallel zur geneigten Rohdecke)', 110, 0.022, 'daemm',
+        L(5, 'Dämmung PIR [A], konstant 110 mm, parallel zur Rohdecke', 110, 0.022, 'daemm',
           anm='[A] Herstellerwert zu prüfen; Dicke überall 110 mm', rho=32),
         L(6, 'Dampfsperre Bitumen', 5, 0.17, 'abd', rho=1200),
-        L(7, 'Stahlbeton-Rohdecke, 2 % geneigt, Dicke konstant', 280, 2.5, 'beton', rho=2400, anm='OK 6,000 an der Tür, 5,956 am Südrand'),
+        L(7, 'Stahlbeton-Rohdecke, 2 % geneigt (Dicke konstant)', 280, 2.5, 'beton', rho=2400, anm='OK 6,000 an der Tür, 5,956 am Südrand'),
         L(8, 'Spachtel/Deckenputz', 10, 0.7, 'putz', rho=1400)],
     'oib_rl6': {'u_max': 0.2, 'bauteil': 'Decke gegen Außenluft (Terrasse)', 'eingehalten': True, 'status': 'nicht verifiziert'},
     'archicad_hinweis': 'Verbund auf geneigter Rohdecke (2 % nach Süd, Plattendicke 280 konstant); Schichten parallel zur Rohdecke; Belag eben auf Stelzlagern 20 bis 64 mm',
@@ -66,7 +66,7 @@ BA = {
     'richtung': 'außen (oben) -> unten (Kragplatte, kalt/unbeheizt)', 'rsi': 0.0, 'rse': 0.0, 'u_nicht_erforderlich': True,
     'schichten': [
         L(1, 'Feinsteinzeugplatte, eben', 20, 1.3, 'belag', rho=2300),
-        L(2, 'Stelzlager höhenverstellbar (Luft, gleicht das Gefälle der Kragplatte aus)', 130, None, 'luft', False, 'Höhe 130 mm am Anschluss, 174 mm am freien Rand [A]', dicke_rand_mm=174.0),
+        L(2, 'Stelzlager höhenverstellbar (Luft, Gefälleausgleich)', 130, None, 'luft', False, 'Höhe 130 mm am Anschluss, 174 mm am freien Rand [A]', dicke_rand_mm=174.0),
         L(3, 'Abdichtung/Schutzlage (Bitumen/Flüssigkunststoff)', 20, 0.17, 'abd', anm='[A] Abdichtung + Schutzlage zusammen 20 mm, parallel zur Kragplatte'),
         L(4, 'Stahlbeton-Kragplatte 20 cm, 2 % geneigt (Isokorb K [A])', 200, 2.5, 'beton', rho=2400, anm='OK 2,900 am Anschluss, 2,856 am freien Rand')],
     'oib_rl6': None,
@@ -155,10 +155,19 @@ for a in d['aufbauten']:
         else:
             z = z0 - sum(dh(sl[j]) for j in range(si, i)) / 1000
         s['ok_m'] = round(z, 4)
+        # v3: Schichten unterhalb der variablen Stelzlager (parallel zur geneigten Platte) liegen am Rand um das Gefälle tiefer
+        if 'z_ok_tragschicht_rand_m' in h:
+            var_i = [j for j, t in enumerate(sl) if 'dicke_rand_mm' in t][0]
+            s.pop('ok_rand_m', None)
+            if i > var_i:
+                s['ok_rand_m'] = round(z + h['z_ok_tragschicht_rand_m'] - z0, 4)
+            else:
+                s['ok_rand_m'] = round(z, 4)
 
 d['stand'] = '2026-11-29'
-d['bezug'] = ('Höhensystem v2 (entwurf_final/HOEHEN.md): BP Fußbodenaufbau 16 cm (OKRD −0,16), GD 20 cm, Terrasse TD neu (PIR λ 0,022 [A], Aufbau 16,8 cm), '
-              'Balkon BA neu, lichte Höhe 2,61 m; Wandtypen laut ../wandtypen.md. [A] = Annahme.')
+d['bezug'] = ('Höhensystem v3 (entwurf_final/HOEHEN.md): BP Fußbodenaufbau 16 cm (OKRD −0,16), GD 20 cm, Terrasse TD mit 2 % geneigter Rohdecke (PIR 110 mm konstant, λ 0,022 [A], '
+              'U 0,187, Belag eben auf Stelzlagern 20 bis 64 mm), Balkon BA mit 2 % geneigter Kragplatte (Aufbau 170 bis 214 mm), lichte Höhe 2,61 m (Terrasse Südrand OG1 2,566 m); '
+              'Wandtypen laut ../wandtypen.md. [A] = Annahme.')
 json.dump(d, open(P('aufbauten.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # --- archicad_aufbauten.json -------------------------------------------------------------------
@@ -166,22 +175,48 @@ arch = []
 for a in d['aufbauten']:
     e = {'name': a['archicad_name'], 'beschreibung': a['name'], 'richtung': a['richtung'], 'gesamtdicke_mm': a['gesamtdicke_mm'],
          'schichten': [], 'u_wert': a.get('U')}
+    sm = round(sum(dh(s) for s in a['schichten'] if s['kategorie'] != 'folie'), 1)
+    assert abs(sm - a['gesamtdicke_mm']) < 0.05
     for s in a['schichten']:
         x = {'baustoff': s['material'], 'dicke_mm': dh(s), 'lambda': s['lambda_']}
         if 'ok_m' in s: x['ok_m'] = s['ok_m']
-        if 'dicke_max_mm' in s:
-            x['dicke_max_mm'] = s['dicke_max_mm']; x['dicke_mittel_mm'] = s['dicke_mm']
+        if 'dicke_rand_mm' in s:
+            x['dicke_rand_mm'] = s['dicke_rand_mm']; x['hinweis'] = 'variabel: Wert an Tür/Anschluss, am Rand dicke_rand_mm (Belag eben)'
+        if 'ok_rand_m' in s and s['ok_rand_m'] != s['ok_m']: x['ok_rand_m'] = s['ok_rand_m']
         e['schichten'].append(x)
-    if a['id'] == 'BP': e['hinweis'] = 'U-Wert ohne Erdreichwirkung (Rse = 0); OK Platte −0,16, Fußbodenaufbau 0,16'
+    if 'gesamtdicke_rand_mm' in a: e['gesamtdicke_rand_mm'] = a['gesamtdicke_rand_mm']
+    if a['id'] == 'BP':
+        e['hinweis'] = ('U-Wert ohne Erdreichwirkung (Rse = 0); OK Platte −0,16, Fußbodenaufbau 0,16. Gesamtdicke 1000 mm = Fußbodenaufbau 160 + Bodenplatte-Rohbau 400 + Unterbau 440 '
+                        '(XPS 140 + Magerbeton 100 + Kies 200); Name BP 100 stimmt mit der Schichtsumme überein (v3, vorher "BP 80" mit 800 mm ohne Kies). '
+                        'Alternativ als getrennte Bauteile siehe Einträge „Fussbodenaufbau EG 160“, „Bodenplatte-Rohbau 400“, „Unterbau 440“ (nicht zusätzlich zum Gesamtverbund verwenden).')
     if a['id'] == 'GD': e['hinweis'] = 'Wärmestrom nach oben, Rsi = Rse = 0,10; OK Rohdecke = OKFF − 0,20'
     if a['id'] == 'TD':
-        e['u_wert_duennste_stelle'] = a['U_duennste_stelle']
-        e['hinweis'] = ('Profil an der Tür (PIR 110 mm); Dämmung 110 bis 154 mm (Gefälle 2 % zur Rinne), U-Wert für Mittel 132 mm; '
-                        'Belag-OK +6,168 = 3,2 cm unter OKFF PH; Rinne vor den Türen')
+        e['geneigt'] = {'gefaelle_prozent': 2.0, 'richtung': 'nach Süden (y = 0)', 'rohdecke_ok_tuer_m': 6.000, 'rohdecke_ok_suedrand_m': 5.956, 'plattendicke_mm': 280,
+                        'belag_ok_m': 6.168, 'belag_eben': True, 'stelzlager_mm': [20, 64]}
+        e['u_wert_lambda_0023'] = a['U_varianten']['pir_110mm_lambda_0023']
+        e['hinweis'] = ('Verbund auf geneigter Rohdecke (2 % nach Süd, Dicke 280 konstant, OK 6,000 Tür → 5,956 Südrand); Schichten 2 bis 8 parallel zur Rohdecke, PIR 110 mm konstant; '
+                        'Gesamtdicke 458 mm an der Tür (Stelzlager 20), 502 mm am Südrand (Stelzlager 64). Belag eben OK +6,168 = 3,2 cm unter OKFF PH, Stelzlager 20 bis 64 mm '
+                        '(in Archicad Belag + Stelzlager als eigene ebene Schicht/Platte führen, wenn die Ebenheit dargestellt werden soll); Rinne vor den Türen; U 0,187 überall')
     if a['id'] == 'BA':
-        e['hinweis'] = 'U-Wert nicht erforderlich; Isokorb K [A]; Belag-OK +3,07; Geländer 1,00 m; Details DETAILS.md'
+        e['geneigt'] = {'gefaelle_prozent': 2.0, 'richtung': 'nach außen (Süd)', 'kragplatte_ok_anschluss_m': 2.900, 'kragplatte_ok_rand_m': 2.856,
+                        'plattendicke_mm': 200, 'belag_ok_m': 3.07, 'belag_eben': True, 'stelzlager_mm': [130, 174], 'aufbau_mm': [170, 214]}
+        e['hinweis'] = ('Kragplatte 20 cm konstant, 2 % (44 mm) nach außen geneigt (OK 2,900 → 2,856); Belag eben OK +3,07; Aufbau 170 mm am Anschluss (Belag 20 + Stelzlager 130 + Abdichtung/Schutz 20) '
+                        'bis 214 mm am freien Rand (Stelzlager 174); Gesamtdicke 370 bzw. 414 mm; U-Wert nicht erforderlich; Isokorb K [A]; Geländer 1,00 m; Details DETAILS.md')
         e['anschluss'] = a['anschluss']
     arch.append(e)
+# BP: Alternative als getrennte Bauteile (Namen = Schichtsummen)
+bp = A['BP']; bps = bp['schichten']
+fuss = [s for s in bps[:5]]; rohbau = [bps[5]]; unter = [s for s in bps[6:]]
+def teil(name, besch, sl):
+    t = round(sum(dh(s) for s in sl if s['kategorie'] != 'folie'), 1)
+    return {'name': name, 'beschreibung': besch, 'teil_von': 'BP 100 FBH-WU-XPS (Alternative zum Gesamtverbund, nicht zusätzlich verwenden)',
+            'gesamtdicke_mm': t, 'schichten': [{'baustoff': s['material'], 'dicke_mm': dh(s), 'lambda': s['lambda_'], 'ok_m': s['ok_m']} for s in sl], 'u_wert': None}
+for nm, be, sl, z in (('Fussbodenaufbau EG 160', 'Fußbodenaufbau auf der Bodenplatte EG (OK ±0,00, UK −0,16)', fuss, 160.0),
+                      ('Bodenplatte-Rohbau 400', 'WU-Stahlbeton-Bodenplatte 40 cm (OK −0,16, UK −0,56)', rohbau, 400.0),
+                      ('Unterbau 440', 'XPS 140 + Sauberkeitsschicht Magerbeton 100 + Rollierung Kies 200 (OK −0,56, UK −1,00)', unter, 440.0)):
+    t = teil(nm, be, sl); assert t['gesamtdicke_mm'] == z, (nm, t['gesamtdicke_mm'])
+    arch.append(t)
+assert abs(160 + 400 + 440 - bp['gesamtdicke_mm']) < 0.05
 json.dump(arch, open(P('archicad_aufbauten.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 # --- SVG ---------------------------------------------------------------------------------------
@@ -199,7 +234,7 @@ def svg(a):
     wall = a['id'] in ('AW', 'WTW', 'STW')
     ba = a.get('u_nicht_erforderlich')
     if ba:
-        l2 = 'U-Wert nicht erforderlich (auskragend, thermisch getrennt) | Isokorb K [A] | Belag-OK +3,07 = 3 cm unter OKFF OG1'
+        l2 = 'U-Wert nicht erforderlich (auskragend, thermisch getrennt) | Isokorb K [A] | Belag eben OK +3,07 = 3 cm unter OKFF OG1'
         l3 = 'Kein OIB-RL-6-Richtwert für dieses Bauteil angesetzt; Anschluss siehe DETAILS.md (Balkon-Isokorb), ψ nur Annahme, zu prüfen'
     else:
         l2 = f'U = {fmt(a["U_2stellig"],2)} W/(m²K)  |  R_T = {fmt(a["R_T"],2)} m²K/W  |  Rsi {fmt(a["rsi"],2)} / Rse {fmt(a["rse"],2)}'
@@ -214,6 +249,7 @@ def svg(a):
         head += f'<text x="30" y="126" font-size="12.5" fill="#064">{E_(a["zusatz"])}</text>'
     body = ''
     tot = fmt(a['gesamtdicke_mm'] / 10)
+    if 'gesamtdicke_rand_mm' in a: tot += ' bis ' + fmt(a['gesamtdicke_rand_mm'] / 10)
     ends = a['richtung'].replace(' -> ', '|').split('|')
     if wall:
         x = 60.0; n_ = len(a['schichten'])
@@ -238,8 +274,8 @@ def svg(a):
             if dc < 1.0 and dc >= 0.1: h = max(h, 18)
             cy = y + h / 2; dash = '' if s['in_u_wert_enthalten'] else ' stroke-dasharray="4 3"'
             t = f"{s['nr']}. {E_(s['material'])} - {fmt(s['dicke_mm']/10, 2 if s['dicke_mm']/10<0.1 else 1)} cm{lam(s)}"
-            if 'dicke_max_mm' in s:
-                t = f"{s['nr']}. {E_(s['material'])} - Ø {fmt(s['dicke_mm']/10)} cm{lam(s)}"
+            if 'dicke_rand_mm' in s:
+                t = f"{s['nr']}. {E_(s['material'])} - {fmt(s['dicke_mm']/10)} cm (bis {fmt(s['dicke_rand_mm']/10)} cm am Rand)"
             body += (f'<rect x="70" y="{y:g}" width="230" height="{h:g}" fill="{COL[s["kategorie"]]}" stroke="#222" stroke-width="1"{dash}/>'
                      f'<line x1="300" y1="{cy:g}" x2="382" y2="{cy:g}" stroke="#555" stroke-width="0.8"/>'
                      f'<text x="390" y="{cy+4:g}" font-size="13" fill="#111">{t}</text>')
@@ -274,12 +310,12 @@ def rows(a):
     for s in a['schichten']:
         an = s['anmerkung']
         dd = cm(s['dicke_mm'])
+        if 'dicke_rand_mm' in s: dd += f" (bis {cm(s['dicke_rand_mm'])} am Rand)"
         if a.get('u_nicht_erforderlich'):
             lm = fmt(s['lambda_'], 3) if s['lambda_'] else '-'
             nm = s['material'] if s['lambda_'] else f"*{s['material']}* - nicht angerechnet"
             out.append(f"| {s['nr']} | {nm}{f' ({an})' if an else ''} | {dd} | {lm} | - |")
         elif s['in_u_wert_enthalten']:
-            if 'dicke_max_mm' in s: dd = f"{cm(s['dicke_mm'])} (Mittel; {cm(s['dicke_min_mm'])} bis {cm(s['dicke_max_mm'])})"
             out.append(f"| {s['nr']} | {s['material']}{f' ({an})' if an else ''} | {dd} | {fmt(s['lambda_'],3)} | {fmt(s['dicke_mm']/1000/s['lambda_'],3)} |")
         else:
             out.append(f"| {s['nr']} | *{s['material']}* - nicht angerechnet{f' ({an})' if an and an != 'nicht angerechnet' else ''} | {dd} | - | - |")
@@ -294,10 +330,10 @@ for a in d['aufbauten']:
     hdr = md[t0:md.index('\n', t0) + 1]
     sep = '|---|---|---:|---:|---:|\n'
     if a.get('u_nicht_erforderlich'):
-        tab = hdr + sep + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}** | | U nicht erforderlich |\n"
+        tab = hdr + sep + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}**{' (Rand ' + fmt(a['gesamtdicke_rand_mm']/10) + ')' if 'gesamtdicke_rand_mm' in a else ''} | | U nicht erforderlich |\n"
     else:
         ri = f"| | Rsi / Rse (EN ISO 6946) | | | {fmt(a['rsi'],2)} / {fmt(a['rse'],2)} |\n"
-        tab = hdr + sep + ri + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}** | | **R_T = {fmt(a['R_T'],2)}** |\n"
+        tab = hdr + sep + ri + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}**{' (Südrand ' + fmt(a['gesamtdicke_rand_mm']/10) + ')' if 'gesamtdicke_rand_mm' in a else ''} | | **R_T = {fmt(a['R_T'],2)}** |\n"
     md = md[:t0] + tab + md[t2:]
     if not a.get('u_nicht_erforderlich'):
         j = md.index('**U = 1 / R_T', t0); je = md.index('**', j + 4) + 2
@@ -313,19 +349,28 @@ sec = ("## 6. Archicad-Aufbauten\n\n"
        "Verbundbauteile für die lokale Archicad-Sitzung (Tapir/Python). Schichtfolge wie im Diagramm, Dicken in mm, Baustoff wie in `archicad_aufbauten.json`. "
        "Alle Werte Vorentwurfsannahmen [A]. Schichten mit λ \"-\" sind in Archicad als Skin ohne Wärmeleitfähigkeit anzulegen (nicht in U angerechnet). "
        "Die PE-Folie (0,2 mm) ist keine eigene Skin-Dicke von Belang, Umgang in Archicad (eigene Skin oder weglassen) ist **zu prüfen**. "
-       "Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Kies unter der Bodenplatte ist in der Gesamtdicke nicht enthalten. "
-       "Spalte OK: Oberkante der Schicht in m über OKFF EG (nur Schichten mit Höhenbezug, Höhensystem v2).\n")
+       "Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Bodenplatte BP 100: Gesamtdicke 1000 mm inkl. Kies 200 (v3, vorher Name „BP 80“ mit 800 mm ohne Kies), alternativ getrennt „Fussbodenaufbau EG 160“ + „Bodenplatte-Rohbau 400“ + „Unterbau 440“. "
+       "TD und BA sind geneigte Platten (2 %): Dicke/OK gelten an der Tür bzw. am Anschluss, Spalte „Rand“ am Südrand bzw. freien Rand (Belag bleibt eben, Stelzlager gleichen aus). "
+       "Spalte OK: Oberkante der Schicht in m über OKFF EG (nur Schichten mit Höhenbezug, Höhensystem v3).\n")
 for a in d['aufbauten']:
     u = '' if a.get('u_nicht_erforderlich') else f"; U = {fmt(a['U_2stellig'],2)} W/(m²K){' (ohne Erdreichwirkung)' if a['id']=='BP' else ''}"
-    sec += f"\n### {a['archicad_name']} - {a['name']}\n\nSchichtfolge {dirs[a['id']]}{u}; Gesamtdicke {fmt(a['gesamtdicke_mm'])} mm.\n\n| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |\n|---|---|---:|---:|---:|---|\n"
+    sec += f"\n### {a['archicad_name']} - {a['name']}\n\nSchichtfolge {dirs[a['id']]}{u}; Gesamtdicke {fmt(a['gesamtdicke_mm'])} mm{' an Tür/Anschluss, ' + fmt(a['gesamtdicke_rand_mm']) + ' mm am Rand' if 'gesamtdicke_rand_mm' in a else ''}.\n\n| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | OK Rand [m] | Hinweis |\n|---|---|---:|---:|---:|---:|---|\n"
     for s_ in a['schichten']:
         hin = s_['anmerkung'] if (s_['in_u_wert_enthalten'] or a.get('u_nicht_erforderlich') and s_['lambda_']) else ('nicht angerechnet' + (f"; {s_['anmerkung']}" if s_['anmerkung'] and s_['anmerkung'] != 'nicht angerechnet' else ''))
         dm = f"{dh(s_):g}".replace('.', ',')
-        if 'dicke_max_mm' in s_: dm += f" (bis {s_['dicke_max_mm']:g})".replace('.', ',')
-        sec += f"| {s_['nr']} | {s_['material']} | {dm} | {fmt(s_['lambda_'],3) if s_['lambda_'] else '-'} | {fz(s_['ok_m']) if 'ok_m' in s_ else '-'} | {hin} |\n"
+        if 'dicke_rand_mm' in s_: dm += f" (Rand {s_['dicke_rand_mm']:g})".replace('.', ',')
+        okr = fz(s_['ok_rand_m']) if ('ok_rand_m' in s_ and s_['ok_rand_m'] != s_['ok_m']) else '-'
+        sec += f"| {s_['nr']} | {s_['material']} | {dm} | {fmt(s_['lambda_'],3) if s_['lambda_'] else '-'} | {fz(s_['ok_m']) if 'ok_m' in s_ else '-'} | {okr} | {hin} |\n"
+sec += ("\n### Alternative BP getrennt: Fussbodenaufbau EG 160 / Bodenplatte-Rohbau 400 / Unterbau 440\n\n"
+        "Statt des Gesamtverbunds „BP 100 FBH-WU-XPS“ (nicht zusätzlich verwenden); die Summe 160 + 400 + 440 = 1000 mm entspricht dem Gesamtverbund.\n\n"
+        "| Name | Schichten | Summe [mm] | OK [m] | UK [m] |\n|---|---|---:|---:|---:|\n")
+for e_ in arch[-3:]:
+    ok_ = e_['schichten'][0]['ok_m']; uk_ = e_['schichten'][-1]['ok_m'] - e_['schichten'][-1]['dicke_mm'] / 1000
+    sec += f"| {e_['name']} | " + '; '.join(f"{x['baustoff']} {x['dicke_mm']:g}".replace('.', ',') for x in e_['schichten']) + f" | {e_['gesamtdicke_mm']:g} | {fz(ok_)} | {fz(uk_)} |\n"
 k = md.index('## 6. Archicad-Aufbauten')
 md = md[:k] + sec
 open(P('aufbauten.md'), 'w', encoding='utf-8').write(md)
 for a in d['aufbauten']:
     print(a['id'], a['archicad_name'], a['gesamtdicke_mm'], a.get('R_T'), a.get('U'))
 print(json.dumps(td['U_varianten'], ensure_ascii=False, indent=1))
+print('gesamtdicke_rand', {a['id']: a.get('gesamtdicke_rand_mm') for a in d['aufbauten'] if 'gesamtdicke_rand_mm' in a})
