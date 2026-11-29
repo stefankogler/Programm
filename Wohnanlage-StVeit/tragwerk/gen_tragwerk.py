@@ -287,10 +287,12 @@ def ld_limit(rho, K):
     rho = max(rho, 1e-4)
     if rho <= rho0: return K * (11 + 1.5 * math.sqrt(fck) * rho0 / rho + 3.2 * math.sqrt(fck) * (rho0 / rho - 1) ** 1.5)
     return K * (11 + 1.5 * math.sqrt(fck) * rho0 / rho)
+RHO_LD = 0.005
 K_STAT = {0: 1.0, 1: 1.3, 2: 1.5}
 M_FELD = {0: 8.0, 1: 11.0, 2: 14.0}          # Feldmoment q l^2 / m  (Streifen, [A] Naeherung)
 W_COEF = {0: 5 / 384, 1: 1 / 185, 2: 0.0035}
 D_EFF = 0.28 - D_OFF
+AS_MIN = max(0.26 * fctm / fyk, 0.0013) * 1000 * D_EFF * 1000 / 100       # cm2/m (EN 1992-1-1 9.2.1.1 Methodik)
 EEFF = Ecm / (1 + PHI_K) * 1000             # kN/m2
 
 def analyse(f, p):
@@ -349,13 +351,14 @@ def analyse(f, p):
         Mf = a * qd * l * l / M_FELD[nc]; Ms = a * qd * l * l / 10.0 if nc > 0 else 0.0
         Asf, Ass = as_erf(Mf, D_EFF), as_erf(Ms, D_EFF) if Ms else 0.0
         Vk = (0.6 if nc > 0 else 0.5) * a * qd * l
-        rho = max(Asf, 3.7) * 1e-4 / D_EFF
-        vr = vrdc(D_EFF, rho)
+        rho = max(Asf * 1e-4 / D_EFF, RHO_LD)               # l/d-Grenze mit typischem Bewehrungsgrad (0,5 %) [A], hoeherer Grad -> hoeherer Grenzwert
+        vr = vrdc(D_EFF, max(Asf, 3.7) * 1e-4 / D_EFF)
         K = K_STAT[nc]; lim = ld_limit(rho, K)
         if l > 7: lim *= 7 / l
+        mass = (rich != 'xy') or abs(l - min(lx, ly)) < EPS
         r2 = dict(l=round(l, 2), anteil=round(a, 3), n_durchl=nc, M_feld=round(Mf, 1), M_stuetz=round(Ms, 1), As_feld=round(Asf, 1), As_stuetz=round(Ass, 1),
                   V_Ed=round(Vk, 1), V_Rdc=round(vr, 1), ld=round(l / D_EFF, 1), ld_grenz=round(lim, 1),
-                  h_erf=round(l / lim + D_OFF, 3))
+                  h_erf=round(l / lim + D_OFF, 3), massgebend=mass)
         p['strips'][d] = r2
     # Durchbiegung (quasi-staendig) - Naeherung
     D = EEFF * 0.28 ** 3 / (12 * (1 - 0.2 ** 2))
@@ -485,9 +488,10 @@ def sturz(op, w):
     As = M / (z * fyd * 1000) * 1e4            # cm2
     rho = As * 1e-4 / (t * d)
     vr = vrdc(d, rho, t)
+    asw = V / (z * fyd * 1000) * 1e4 if V > vr else 0.0
     return dict(id=op['id'], geschoss=f, art=op['art'], wand=w['id'], typ=w['typ'], achse=('x' if w['o'] == 'v' else 'y') + f"={w['c']:g}",
                 lage=round(op['pos'], 2), b=round(op['b'], 2), kopf=round(op['head'] - HO['okff_m'][f], 2), h_sturz=round(h, 2), l_eff=round(l, 2),
-                w_Ed=round(wed, 1), M_Ed=round(M, 1), V_Ed=round(V, 1), As_cm2=round(As, 1), V_Rdc=round(vr, 1), schub_ok=V <= vr, l_h=round(l / h, 2))
+                w_Ed=round(wed, 1), M_Ed=round(M, 1), V_Ed=round(V, 1), As_cm2=round(As, 1), V_Rdc=round(vr, 1), schub_ok=V <= vr, Buegel_cm2_m=round(asw, 1), l_h=round(l / h, 2))
 STUERZE = []
 for f in FL:
     for w in W[f]:
@@ -554,13 +558,14 @@ def beam_T(b, h, l, w_ed, w_qp, bf=1.0, hf=0.28, nc=0):
     M = w_ed * l * l / 8; V = w_ed * l / 2
     z = 0.9 * d; As = M / (z * fyd * 1000) * 1e4
     rho = As * 1e-4 / (b * d); vr = vrdc(d, rho, b)
-    asw = (V - vr) / (z * fyd * 1000) * 1e4 * 100 if V > vr else 0.0     # cm2/m, cot(theta) = 1
+    asw = V / (z * fyd * 1000) * 1e4 if V > vr else 0.0                  # cm2/m (2-schnittig gesamt), cot(theta) = 1, Betonanteil vernachlaessigt
+    vmax = 0.6 * (1 - fck / 250) * fcd * 1000 * b * z / 2
     # Traegheitsmoment T-Querschnitt (brutto)
     A1, A2 = bf * hf, b * (h - hf); yc = (A1 * hf / 2 + A2 * (hf + (h - hf) / 2)) / (A1 + A2)
     I = bf * hf ** 3 / 12 + A1 * (yc - hf / 2) ** 2 + b * (h - hf) ** 3 / 12 + A2 * (hf + (h - hf) / 2 - yc) ** 2
     w = 5 / 384 * w_qp * l ** 4 / (EEFF * I) * CR
-    lim = ld_limit(max(As * 1e-4 / (bf * d), 1e-4), K_STAT[nc])
-    return dict(b=b, h=h, l=round(l, 2), w_Ed=round(w_ed, 1), M_Ed=round(M), V_Ed=round(V), As_cm2=round(As, 1), V_Rdc=round(vr), Bügel_cm2_m=round(asw, 1),
+    lim = ld_limit(max(As * 1e-4 / (bf * d), 1e-4), K_STAT[nc]) * (0.8 if bf / b > 3 else 1.0)   # Plattenbalken b_eff/b_w > 3: x 0,8
+    return dict(b=b, h=h, l=round(l, 2), w_Ed=round(w_ed, 1), M_Ed=round(M), V_Ed=round(V), As_cm2=round(As, 1), V_Rdc=round(vr), V_Rdmax=round(vmax), Buegel_cm2_m=round(asw, 1),
                 w_qp_mm=round(w * 1000, 1), l_w=round(l * 1000 / (w * 1000)), ld=round(l / d, 1), ld_grenz=round(lim, 1))
 
 def panel_by(f, x, y):
@@ -581,6 +586,13 @@ if pw and pw['si']['S']['status'] == 'U':
     wqp = pw['last']['qqp'] * pw['ly'] / 2 + att_d * att_h * GAM_B + 1.5
     UEBERZUG = dict(id='UZ-PH-1', ort=f'PH Dachrand y={PH_Y0:g}, x {x0:g} bis {x1:g} (Glasfront)', **beam_T(att_d, h, l, wed, wqp, bf=1.2),
                     auflager_R=round(wed * l / 2), bemerkung='Randüberzug im Attikaquerschnitt (oben, Dachaufbau), Auflager Kernwand x=11 und Eckpfeiler x=0; Pfeiler x≈2,0/8,0 (0,4 m) nicht als Auflager angesetzt [A]')
+if UEBERZUG:
+    wv = UEBERZUG['w_Ed']; sp = [1.8, 6.0, 3.0]            # Stuetzen bei x = 2,0 und 8,0 (Fassadenpfeiler 0,4 m) [A]
+    R2 = wv * (sp[0] + sp[1]) / 2 * 1.1; R8 = wv * (sp[1] + sp[2]) / 2 * 1.1
+    d = 0.28 - D_OFF; u = 2 * (0.4 + 0.38) + 2 * math.pi * 2 * d
+    UEBERZUG['variante_stuetzen'] = dict(spannweiten=sp, w_Ed=wv, M_Ed=round(0.08 * wv * sp[1] ** 2), R_x2=round(R2), R_x8=round(R8),
+                                         durchstanz_v_Ed_N_mm2=round(1.15 * max(R2, R8) / (u * d) / 1000, 2),
+                                         bemerkung='Punktlasten auf Decke über OG1 (Terrassendecke) - Durchstanzen/Verstärkung, Wärmebrücke Stütze, Fassadenpfeiler 0,4 m statisch heranziehen [A]')
 # Wandtraeger PH-Suedwand Ost (Lastversatz auf Decke ueber OG1), Wandscheibe auf OG1-Waenden x=15 / 20,5 / 26
 WANDTRAEGER = None
 pe = panel_by('PH', 20.0, 4.0)
@@ -599,10 +611,11 @@ if pe:
     d = hb - 0.05
     Asf = Mf / (min(0.9 * d, 0.6 * l) * fyd * 1000) * 1e4; Ass = Ms / (min(0.9 * d, 0.6 * l) * fyd * 1000) * 1e4
     vr = vrdc(d, Ass * 1e-4 / (0.2 * d), 0.2)
+    asw = V / (min(0.9 * d, 0.6 * l) * fyd * 1000) * 1e4 if V > vr else 0.0
     ueber_stuetz = [op['id'] for op in ops_e if op['von'] < 20.5 < op['bis']]
     WANDTRAEGER = dict(id='WT-OG1-S', ort=f'Decke über OG1, y={PH_Y0:g}, x 15 bis 26: Last der PH-Südwand (Lastversatz), Auflager OG1-Wände x=15/20,5/26',
                        w_Ed=round(wed, 1), l=l, b=0.20, h_min=hb, M_Stuetz=round(Ms), M_Feld=round(Mf), V_Ed=round(V), As_Stuetz_cm2=round(Ass, 1), As_Feld_cm2=round(Asf, 1),
-                       V_Rdc=round(vr), schub_ok=V <= vr, fenster_ueber_stuetzung=ueber_stuetz,
+                       V_Rdc=round(vr), schub_ok=V <= vr, Buegel_cm2_m=round(asw, 1), fenster_ueber_stuetzung=ueber_stuetz,
                        bemerkung='Wandscheibe PH-Südwand (Höhe 2,62 m + Decke) mit Fensteröffnungen; Mindest-Wandträger Brüstung+Decke gerechnet, Stabwerkmodell erforderlich [A]')
 
 # Kragplatte Balkon OG1
@@ -815,12 +828,304 @@ def feld_rows():
             rows.append(dict(geschoss=f, name=p['name'], rect=p['rect'], typ=p['typ'], lx=round(p['lx'], 2), ly=round(p['ly'], 2), last=p['last'], streifen=st,
                              seiten={s: dict(status=v['status'], cov=v['cov'], rand=v['rand']) for s, v in p['si'].items()}, R=p['R'], kind_flaechen=p['kind_flaechen'],
                              w_qp_mm=p['w_qp_mm'], l_durch_w=p['l_durch_w'], w_ref_mm=p['w_ref'] * 1000 if False else p['w_ref'],
-                             h_erf_max=max(s['h_erf'] for s in st.values()), nicht_rechteckig=not p['rechteckig']))
+                             h_erf_max=max(s['h_erf'] for s in st.values() if s['massgebend']), nicht_rechteckig=not p['rechteckig']))
     return rows
 FELDER = feld_rows()
 MAX_HERF = max(r['h_erf_max'] for r in FELDER if 'h_erf_max' in r)
-MAX_L = max((r['l_durch_w'] and r['w_qp_mm']) for r in FELDER if 'w_qp_mm' in r)
+
+
+# =============================================================== Annahmen (Liste fuer JSON/MD)
+def fz(v, d=1): return f'{v:.{d}f}'.replace('.', ',')
+ANNAHMEN = [
+ ('A01', 'Allgemein', 'Vorbemessung/Entwurf, keine Statik im rechtlichen Sinn; Tragwerksplanung, Nachweise und Haftung beim Ziviltechniker/Statiker. Normwerte (ÖNORM B 1990/1991/1992/1998) nicht am Normtext geprüft: Eurocode-Methodik mit Platzhaltern, "zu prüfen".'),
+ ('A02', 'Baustoffe', 'Stahlbeton C30/37 (fck 30, fcd 17,0 N/mm²), B500B, γ = 25 kN/m³; WU-Beton Bodenplatte/Grube; XC1 innen, XC4/XF1 außen [A].'),
+ ('A03', 'Wände', 'Außenwand 38 cm: nur die 20-cm-Stahlbeton-Tragschale wird angesetzt (WDVS 18 cm nicht tragend); Wandtypen/Dicken/tragend-Flag exakt aus raumliste.json (AW 38, WTW/KW 25, TIW 20, NIW 11,5 nicht tragend).'),
+ ('A04', 'Decke', 'Geschossdecke 28 cm (raumliste/HOEHEN.md), wandgestützte Flachdecke ohne Unterzüge; d = h − 3,5 cm; Spannweite = Achsabstand; Kriechzahl φ = 2,5, Rissfaktor 1,8 für Durchbiegungsnäherung [A].'),
+ ('A05', 'Decken-Statik', 'Zweiachsige Felder nach Streifenmethode (Marcus-Näherung, ohne Drillsteifigkeit), Feldmoment q·l²/8 | /11 | /14 (0 | 1 | 2 durchlaufende Ränder), Stützmoment q·l²/10, Auflagerreaktion 0,5 | 0,6 q·l; Lagerlinie = Wand mit ≥ 50 % Wandanteil, Randlinie mit ≥ 60 % Fensteranteil = Randunterzug/Sturzband [A].'),
+ ('A06', 'Öffnungen', 'Türhöhe 2,10 m ab OKFF [A] (nicht in raumliste), Fensterhöhen/Brüstungen aus raumliste; Sturz = Wand über Öffnung + Decke 28 cm (monolithisch), Auflager 0,2 m je Seite; Türen < 1,5 m koppeln Wandscheiben (nicht abgezogen).'),
+ ('A07', 'Ständige Lasten', 'Aufbauten aus aufbauten.json (GD 1,88 kN/m², BP 1,39, Gründach FD 1,91 + 0,3 Reserve [A], gesättigtes Substrat 1,4 und Drän 0,3 [A]); Terrasse PH nach raumliste v2 (0,77 kN/m²; aufbauten.json TD ist überholt); Deckenputz 0,14; leichte Trennwände 1,5 kN/m² Wandfläche [A], als Flächenlast je Feld aus der tatsächlichen Wandlage gerechnet.'),
+ ('A08', 'Nutzlasten', 'Wohnen 2,0, Treppe/Podest 3,0, Technik 5,0 [A, Aufstellung zu klären], Balkon/Dachterrasse 4,0, Dach Kat. H 0,4 (nicht mit Schnee kombiniert) kN/m²; ψ0 = 0,7 / Schnee 0,5, ψ2 = 0,3 [A], ÖNORM B 1991-1-1 zu prüfen.'),
+ ('A09', 'Schnee', f'PLATZHALTER sk = {fz(SK)} kN/m² (Gelände, Seehöhe ca. 480 m): echter Wert aus ÖNORM B 1991-1-3 / Schneelastzone zu entnehmen; μ1 = 0,8; Verwehung am PH-Höhensprung nach EN-1991-1-3-Methodik: μw = {fz(MU_W, 2)} (h = {fz(H_STEP, 2)} m), mittlere Terrassenlast {fz(S_TERR_MEAN, 2)} kN/m².'),
+ ('A10', 'Wind', f'PLATZHALTER vb,0 = {fz(VB0, 0)} m/s, ce = {fz(CE)} (Gelände/Höhe), cpe,Σ = {fz(CPE_SUM)}: Windzone/Geländekategorie nach ÖNORM B 1991-1-4 zu prüfen.'),
+ ('A11', 'Erdbeben', f'PLATZHALTER agR = {fz(AGR)} m/s² für St. Veit an der Glan (Erdbebenzone/Baugrundklasse nach ÖNORM B 1998-1 zu entnehmen), S = {fz(S_EQ)}, q = {fz(Q_EQ)}, γI = {fz(GAM_I)}; Ersatzkraftverfahren, T1 = 0,05·H^0,75, λ = 0,85.'),
+ ('A12', 'Baugrund', f'Gelände = OKFF EG (HOEHEN.md-Annahme); Sohlwiderstand-Platzhalter {fz(SIG_R, 0)} kN/m², Es = {fz(ES_RANGE[0], 0)}–{fz(ES_RANGE[1], 0)} MN/m²; Frosttiefe {fz(FROST_T, 2)} m; Grundwasserszenarien {", ".join(fz(g, 1) for g in GW_SZEN)} m rel. OKFF EG - Baugrundgutachten zwingend (Glantal).'),
+ ('A13', 'Gründung', f'Plattengründung WU-Stahlbeton 40 cm (OKRD {fz(HO["bodenplatte"]["okrd_m"], 2)}), Überstand {fz(BP_UEBERSTAND)} m über AW-Außenkante, Frostschürze bis {fz(GELAENDE - FROST_T, 2)} m; Liftgrube UK {fz(KERN["grube_uk"], 2)} m (Grubenboden OK −1,50 + 40 cm WU-Platte).'),
+ ('A14', 'Balkon', f'Kragplatte {fz(KRAG_D * 100, 0)} cm, Ausladung {fz(KRAG_L)} m, Isokorb Typ K (Hersteller offen), Belag 0,7 kN/m², Geländer 0,5 kN/m, Holmlast 0,5 kN/m [A]; Zugkraft Isokorb mit Hebelarm 0,14 m [A].'),
+ ('A15', 'Lift', f'Schachtlichte {fz(KERN["lichte_breite"], 2)} × {fz(KERN["lichte_tiefe"], 2)} m (aus Wandachsen und 25-cm-Wänden), Überfahrt {fz(UEBERFAHRT)} m ab OKFF PH + Schachtdecke {fz(SCHACHTDECKE * 100, 0)} cm [A, Hersteller]; Liftlasten (Schienen, Puffer, Fangvorrichtung) nicht angesetzt.'),
+ ('A16', 'Treppe', 'Läufe/Podeste nicht in raumliste.json; zweiläufig gegenläufig, 18 Steigungen, d = 20 cm [A].'),
+ ('A17', 'Wandnachweis', 'Unbewehrte Wand nach EN 1992-1-1 12.6.5 (αcc,pl = 0,8), β = 0,85, e0 = max(t/30; 2 cm); Pfeiler < 4t als Stütze zu bewehren.'),
+]
+
+# =============================================================== Fragen an den Statiker
+def fragen():
+    uz = UEBERZUG or {}; wt = WANDTRAEGER or {}
+    lueck_ph = [l for l in LUECKEN if l['geschoss'] == 'PH' and l['laenge'] > 2]
+    f = []
+    def add(prio, bezug, frage, basis): f.append(dict(nr=len(f) + 1, prio=prio, bezug=bezug, frage=frage, basis=basis))
+    add('K', 'PH Südfront West (Glasfront)', f'Wie wird die {fz(uz.get("l", 0))} m weit gespannte Glasfront (Öffnungsanteil ≥ 84 %) getragen: Randüberzug im Attikaquerschnitt {fz(uz.get("b", 0) * 100, 0)}/{fz(uz.get("h", 0) * 100, 0)} cm oder Stützen in den 0,4-m-Pfeilern x ≈ 2,0/8,0 (Punktlast auf Terrassendecke)? Welche Durchbiegungsgrenze gilt für die Verglasung?',
+        f'M_Ed {uz.get("M_Ed")} kNm, V_Ed {uz.get("V_Ed")} kN, Näherung w_qp = {uz.get("w_qp_mm")} mm (l/{uz.get("l_w")}); Variante Stützen: R = {uz.get("variante_stuetzen", {}).get("R_x2")}/{uz.get("variante_stuetzen", {}).get("R_x8")} kN')
+    add('K', 'OG1/PH Lastversatz Südwand Ost', 'Die PH-Südwand (y = 2,2, x 15–26, Fenster bis 2,8 m) steht 2,2 m innerhalb der OG1-Südwand auf der Terrassendecke. Wandscheibe auf OG1-Wänden x = 15/20,5/26 (Stabwerkmodell) oder Planung bittet um Wandversatz? Fenster F-PH-13 liegt über dem Auflager x = 20,5.',
+        f'w_Ed ≈ {wt.get("w_Ed")} kN/m; Mindest-Wandträger 20/{fz(wt.get("h_min", 0) * 100, 0)} cm: M_Stütz {wt.get("M_Stuetz")} kNm, V_Ed {wt.get("V_Ed")} kN > V_Rd,c {wt.get("V_Rdc")} kN (Bügel)')
+    add('K', 'PH Küche/Arbeiten', f'Tragende Wand x = 5,5 beginnt im PH erst bei y = 9 (OG1/EG: ab y = 7,8). Lücke in der Auflagerlinie über der Küche: deckengleicher Unterzug oder Wand verlängern (Planänderung)?',
+        'Lücke ' + (f'{lueck_ph[0]["laenge"]} m: M_Ed {lueck_ph[0]["M_Ed"]} kNm, V_Ed {lueck_ph[0]["V_Ed"]} kN > V_Rd,c {lueck_ph[0]["V_Rdc_06"]} kN' if lueck_ph else 'n. a.'))
+    add('K', 'Balkone OG1', 'Isokorb Typ K: Tragfähigkeit (m_Rd, v_Rd), Dehnfugenabstand bei 11 m Breite, Überhöhung/Verdrehung des Anschlusses, Rückverankerung der Zugstäbe in der 28-cm-Decke, Geländeranschluss und Brandschutz?',
+        f'm_Ed {KRAG["M_Ed_kNm_m"]} kNm/m, v_Ed {KRAG["V_Ed_kN_m"]} kN/m, Zug {KRAG["Z_Isokorb_kN_m"]} kN/m; Kippsicherheit {KRAG["kipp_sicherheit"]}; w Kragende {KRAG["w_qp_Kragende_mm"]} mm (l/{KRAG["l_w"]}) ohne Isokorb-Verdrehung')
+    add('K', 'Gründung/Baugrund', 'Welche Bodenkennwerte, welcher Grundwasserstand (Glantal, HQ-Bereich) und welche Gründungsart (Platte ohne/mit Bodenverbesserung) sind nach Baugrundgutachten anzusetzen? Frostschürze unterbricht die XPS-Dämmung (Wärmebrücke).',
+        f'σ_k {GRUEND["sig_k_kN_m2"]} kN/m² (σ_d {GRUEND["sig_d_kN_m2"]}), Setzung {GRUEND["setzung_mm"][1]}–{GRUEND["setzung_mm"][0]} mm (Es 50–20 MN/m²), Platzhalter σ_R,d {GRUEND["sig_Rd_platzhalter"]:.0f}')
+    add('K', 'Liftgrube', f'Liftgrube {fz(KERN["grube_ok"], 2)} m (UK {fz(KERN["grube_uk"], 2)}): weiße Wanne mit Auftriebssicherung? Pufferlasten, Schachtgrubenwände und Anschluss an Bodenplatte (Grube {fz(KERN["grube_unter_bp"], 2)} m unter Plattenunterkante).',
+        'Auftrieb Grube bei GW −0,5 m: ' + ('nicht ' if not GRUEND['auftrieb'][0]['grube_ok'] else '') + f'erfüllt ({GRUEND["auftrieb"][0]["auftrieb_grube_kN_m2"]} > {GRUEND["auftrieb"][0]["stab_grube_kN_m2"]} kN/m²)')
+    add('K', 'Aussteifung/Erdbeben', 'Erdbebenzone, Baugrundklasse, Verhaltensbeiwert und Duktilitätsklasse für St. Veit a. d. Glan? Reicht die Aussteifung durch Wandscheiben/Kern (Wände überwiegend unbewehrt gerechnet) und ist die Torsion im PH (Steifigkeitsmitte versetzt) zu berücksichtigen?',
+        f'Platzhalter agR {fz(AGR)} m/s²: F_b ≈ {HOR["Fb_kN"]} kN (Wind nur {HOR["F_wind_y_kN"]} kN); PH e_x {AUS["PH"]["ex_m"]} m, e_y {AUS["PH"]["ey_m"]} m; τ_EQ {fz(HOR["tau_EQ_x"], 2)} N/mm²')
+    add('W', 'Außenwände EG/OG1/PH', 'Wird die 20-cm-Tragschale mit Öffnungsanteil bis 86 % (Eckverglasung 5,5 m) als tragend akzeptiert? Sturzhöhe 0,5 m inkl. Decke reicht rechnerisch nicht für Querkraft: Bügelsturz, höheres Sturzband oder Stahlbetonstützen/Eckpfeiler?',
+        f'{len([s for s in STUERZE if s["art"] == "EV"])} Eckverglasungen: M_Ed bis {max(s["M_Ed"] for s in STUERZE if s["art"] == "EV")} kNm, V_Ed > V_Rd,c; Eckpfeiler 0,4 m: Ausnutzung bis {int(round(max(p["ausn"] for p in PFEILER) * 100))} % (unbewehrt)')
+    add('W', 'Türen in tragenden Wänden', 'Sturz über Türen = Wand über Öffnung (0,52 m) + Decke; Öffnung 2,4 m im PH (T-PH-06, Wand y = 6,5, x 3,0–5,4) mit Sturz 20/80 cm und Bügel ok? Pfeiler 0,15–0,30 m neben Lifttüren/Wohnungstüren (Wandecken) konstruktiv?',
+        f'{len([s for s in STUERZE if s["art"] in ("Tür", "Wohnungstür", "Lift", "Haustür")])} Türöffnungen in tragenden Wänden, alle ≤ 0,7 cm²/Sturz außer T-PH-06 ({[s for s in STUERZE if s["id"] == "T-PH-06"][0]["As_cm2"]} cm², V_Ed {[s for s in STUERZE if s["id"] == "T-PH-06"][0]["V_Ed"]} kN > {[s for s in STUERZE if s["id"] == "T-PH-06"][0]["V_Rdc"]} kN)')
+    add('W', 'Deckenstärke 28 cm', 'Ist 28 cm (mit Trennwänden und Gründach) ausreichend, oder 30 cm im 5,5 × 6,5-m-Feld? Feldmomente werden von der Mindestbewehrung bestimmt, Stützmomente und Durchbiegung maßgebend.',
+        f'max. h_erf nach l/d {fz(MAX_HERF * 100, 0)} cm (ρ = 0,5 %); größte Näherung w_qp {max(r["w_qp_mm"] for r in FELDER if "w_qp_mm" in r)} mm; Mindest-As {fz(AS_MIN)} cm²/m')
+    add('W', 'Lastannahmen', f'Schneelast (Platzhalter sk = {fz(SK)} kN/m²), Verwehung auf der PH-Terrasse (mittel {fz(S_TERR_MEAN, 1)} kN/m²), Wind, PV-Auflast und Nutzlast Technik (5,0 kN/m²) bitte bestätigen. Trennwandzuschlag aus Wandlage (1,5 kN/m² Wandfläche) ok?',
+        f'q_d Terrasse {fz(LOADS["terrasse"]["qd"])}, Wohnen {fz(LOADS["wohnen"]["qd"])}, Dach {fz(LOADS["dach"]["qd"])} kN/m²')
+    add('W', 'Stiegenhaus/Kern', 'Treppenläufe/Podeste (in raumliste nicht definiert): Treppenauge, Lagerung, Tronsole; Deckenaussparungen Installationsschacht (2,0 × 1,5 m) und Technik (Aufstellflächen)?',
+        f'Lauf d = 20 cm, M_Ed {TREPPE["M_Ed"]} kNm/m, As {TREPPE["As_cm2_m"]} cm²/m [A]')
+    add('W', 'Liftüberfahrt', f'Lieferantendaten: Überfahrtshöhe, Schienenlasten, Aufhängung, Schachtkopf-Decke. Schachtkopf OK {fz(KERN["ok_schachtkopf"], 2)} (rechnerisch {fz(KERN["schachtkopf_ueber_dach"], 2)} m über Dach, {fz(KERN["schachtkopf_ueber_attika"], 2)} m über Attika) – Gebäudehöhe/Dachrand klären.',
+        f'Schachtwand PH-Boden bis UK Schachtdecke {fz(KERN["schachtwand_hoehe_ph"], 2)} m, Aussteifung durch Dachdecke {fz(HO["dach"]["okrd_dach_m"], 2)}')
+    add('W', 'Bodenplatte', 'Plattendicke 40 cm bei 5,5 m Wandabstand: Schub an den Wandlinien, Bettungsmodul, Fugenplan WU-Konzept, Rissbreitenbegrenzung.',
+        f'p_net {GRUEND["platte_feld"]["p_net_Ed"]} kN/m², M_Ed {GRUEND["platte_feld"]["M_Ed"]} kNm/m, As {GRUEND["platte_feld"]["As_cm2_m"]} cm²/m, V_Ed {GRUEND["platte_feld"]["V_Ed"]} kN/m vs V_Rd,c {GRUEND["platte_feld"]["V_Rdc"]} kN/m')
+    add('W', 'Auflagerlücken Flur', 'Auflagerlinien x = 5,5 / 20,5 sind im Flurbereich (y 6,5–7,8, 1,3 m) unterbrochen: deckengleicher Randstreifen 60 cm mit Zulagen ok?',
+        f'EG: M_Ed {[l for l in LUECKEN if l["geschoss"] == "EG"][0]["M_Ed"]} kNm, V_Ed {[l for l in LUECKEN if l["geschoss"] == "EG"][0]["V_Ed"]} kN ≈ V_Rd,c {[l for l in LUECKEN if l["geschoss"] == "EG"][0]["V_Rdc_06"]} kN')
+    add('N', 'Brand-/Schallschutz', 'Betondeckung/Achsabstand für R 60/R 90 (Gebäudeklasse offen), Isokorb-Brandschutz, Körperschallentkopplung Aufzug/Treppe, Kernwände 25 cm.', 'Wanddicken 20/25 cm Stahlbeton')
+    add('N', 'Dach/Attika', 'Gründach-/PV-Auflast, Windsog Dach, Attika d = 25 cm (H 0,50) im Überzug, Notüberläufe, Absturzsicherung, Anschlusshöhe ≥ 15 cm.', f'g_Dach {fz(LOADS["dach"]["g"])} kN/m²')
+    add('N', 'EG-Terrasse auf Gelände', 'Terrassen B-EG-1/-2 (Belag −0,03) sind nicht tragend: Frostschutz/Fundierung unter der Balkonstütze entfällt? Setzungsverträglichkeit zur Frostschürze.', 'raumliste: auf_gelaende')
+    add('N', 'Ausführung', 'Ortbeton oder Elementdecken/Halbfertigteile? Bauphasen-Aussteifung, Sichtbeton/Schallschutz an Wohnungstrennwänden.', 'offen')
+    return f
+FRAGEN = fragen()
+
+# =============================================================== JSON
+def write_json():
+    sturz_ok = len([s for s in STUERZE if s['schub_ok']])
+    out = dict(
+        _hinweis='ENTWURF / Vorbemessung für den Statiker - keine Statik im rechtlichen Sinn. Annahmen mit [A], Platzhalter (Schnee, Wind, Erdbeben, Baugrund) zu prüfen.',
+        quelle=dict(geometrie='entwurf_final/raumliste.json v2 (Wände, Öffnungen, Räume, Balkone/Terrassen, Höhen)', aufbauten='aufbauten/aufbauten.json', skript='gen_tragwerk.py'),
+        koordinaten='lokal in m, x West→Ost (0–26), y Süd→Nord (0–13, PH ab 2,2), Wandachsen = Raumkanten',
+        achsen=dict(tragend_y_richtung=sorted({w['c'] for w in W['EG'] if w['tragend'] and w['o'] == 'v'}), tragend_x_richtung=sorted({w['c'] for w in W['EG'] if w['tragend'] and w['o'] == 'h'}),
+                    meta=RL['meta']['tragende_achsen']),
+        hoehen=dict(geschosshoehe=HO['geschosshoehe_m'], okff=HO['okff_m'], okrd=HO['okrd_m'], uk_rohdecke=HO['uk_rohdecke_m'], decke_rohbau=HO['geschossdecke_rohbau_m'],
+                    lichte_hoehe=HO['lichte_raumhoehe_m'], dach_okrd=HO['dach']['okrd_dach_m'], ok_attika=HO['dach']['ok_attika_m']),
+        baustoffe=dict(beton='C30/37 [A]', stahl='B500B [A]', fcd=round(fcd, 2), fyd=round(fyd, 1)),
+        annahmen=[dict(id=i, bereich=b, text=t) for i, b, t in ANNAHMEN],
+        lasten=dict(einheit='kN/m²', ständig=dict(decke_28cm=round(GAM_B * 0.28, 2), deckenputz=PUTZ_D, aufbau_GD=round(G_GD, 2), aufbau_GD_details=G_GD_DET, aufbau_FD_gruendach=round(G_FD, 2),
+                                                  aufbau_FD_details=G_FD_DET, aufbau_Terrasse_PH=round(G_TD, 2), aufbau_BP=round(G_BP, 2), aussenwand_flaeche=round(G_AW_FACE, 2), trennwand_niw_flaeche=NIW_AREA),
+                    veraenderlich=dict(wohnen=Q_WOHN, treppe=Q_TREPPE, technik=Q_TECH, balkon_terrasse=Q_BALKON, dach_H=Q_DACH_H, schnee_sk_platzhalter=SK, schnee_dach=round(MU1 * SK, 2),
+                                       schnee_wand_peak=round(S_WAND, 2), schnee_terrasse_mittel=round(S_TERR_MEAN, 2), mu_w=round(MU_W, 2), h_sprung=round(H_STEP, 2), l_verwehung=round(LS_DRIFT, 2)),
+                    bemessung_zonen={k: {kk: round(vv, 2) for kk, vv in v.items()} for k, v in LOADS.items()}),
+        waende={f: [dict(id=w['id'], typ=w['typ'], t=w['t'], tragend=w['tragend'], achse=('x' if w['o'] == 'v' else 'y') + f"={w['c']:g}", von=w['a'], bis=w['b'], vorsatzschale=w['vs'],
+                         z_von=w['z0'], z_bis=w['z1'], oeffnungen=[dict(id=o['id'], art=o['art'], b=o['b'], von=round(o['von'], 2), bis=round(o['bis'], 2)) for o in w['ops']]) for w in W[f]] for f in FL},
+        deckenfelder=FELDER,
+        auflagerluecken=LUECKEN, lastversatz=LASTVERSATZ, schmale_pfeiler_an_waenden=SCHMAL,
+        stuerze_oeffnungen_tragende_waende=dict(anzahl=len(STUERZE), schub_ohne_buegel_ok=sturz_ok, kritisch=STUERZE_KRIT, alle=STUERZE),
+        pfeiler_aussenwand=PFEILER, wandproben_EG=sorted(WANDPROBEN, key=lambda r: -r['ausn']),
+        ueberzuege_unterzuege=[x for x in (UEBERZUG, WANDTRAEGER) if x], balkon_kragplatte=KRAG,
+        kern=dict(liftschacht=KERN, treppe=TREPPE), gruendung=GRUEND, aussteifung=AUS, horizontal=HOR,
+        fragen_statiker=FRAGEN)
+    json.dump(out, open(os.path.join(HERE, 'tragwerk.json'), 'w'), indent=1, ensure_ascii=False)
+    return out
+
+# =============================================================== SVG
+S = 34; MX = 70; MT = 118
+YMAX = 13.45; YMIN = -2.75
+def gx(x): return MX + x * S
+def gy(y): return MT + (YMAX - y) * S
+COL = dict(aw='#111', kw='#1f3a4d', tiw='#3d3d3d', niw='#d4d4d4', pfeil='#1f6fb2', ueberzug='#e8710a', sturz='#7b1fa2', luecke='#d81b60', lv='#c2185b', terrasse='#d6ecd2', balkon='#c9d9ee')
+def esc(t): return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+def txt(x, y, s_, size=10, fill='#222', anchor='middle', weight='normal', extra=''):
+    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" font-weight="{weight}" {extra}>{esc(s_)}</text>'
+def arrow(x0, y0, x1, y1, col=COL['pfeil'], w=2.0, both=True):
+    ms = 'marker-start="url(#ah)" ' if both else ''
+    return f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{col}" stroke-width="{w}" {ms}marker-end="url(#ah)"/>'
+
+def wall_rect(w):
+    t = w['t']; h = t / 2
+    if w['o'] == 'h': return gx(w['a'] - h), gy(w['c'] + h), (w['b'] - w['a'] + t) * S, t * S
+    return gx(w['c'] - h), gy(w['b'] + h), t * S, (w['b'] - w['a'] + t) * S
+def wcol(w):
+    if not w['tragend']: return COL['niw']
+    return {'AW': COL['aw'], 'WTW/KW': COL['kw']}.get(w['typ'], COL['tiw'])
+
+def plan(f):
+    X0, Y0, X1, Y1 = FP[f]
+    YMIN_ = -2.75 if f == 'EG' else -0.5
+    Wd = int(MX * 2 + 26 * S); LEG = 235; Hd = int(gy(YMIN_) + LEG)
+    titel = {'EG': 'Tragwerk EG – Wände EG, Decke über EG (Boden OG1) mit Balkon-Kragplatten, Gründung',
+             'OG1': 'Tragwerk 1.OG – Wände OG1, Decke über OG1 (Boden Penthouse + Terrasse)',
+             'PH': 'Tragwerk Penthouse – Wände PH, Dachdecke, Liftüberfahrt, Glasfront-Überzug'}[f]
+    s_ = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wd}" height="{Hd}" viewBox="0 0 {Wd} {Hd}" font-family="Arial, Helvetica, sans-serif">',
+          f'<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{COL["pfeil"]}"/></marker>'
+          '<pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#6d8fb8" stroke-width="2"/></pattern>'
+          '<pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#8a8a8a" stroke-width="1.5"/></pattern></defs>',
+          '<rect width="100%" height="100%" fill="#fff"/>',
+          txt(MX, 28, titel, 18, '#111', 'start', 'bold'),
+          txt(MX, 48, 'VORBEMESSUNG – ENTWURF FÜR DEN STATIKER. Keine Statik im rechtlichen Sinn; Annahmen [A], Platzhalter (Schnee/Wind/Erdbeben/Baugrund) sind zu prüfen.', 11, '#b00020', 'start', 'bold'),
+          txt(MX, 66, 'Konvention: Plan zeigt die Wände des Geschosses (z_von … z_bis laut raumliste.json) und die darüberliegende Decke. Quelle: entwurf_final/raumliste.json v2 · Koordinaten lokal in m (x Ost, y Nord), Wandachsen.', 10, '#555', 'start'),
+          txt(MX, 82, f'Decke 28 cm (Spannfelder aus tragenden Wänden berechnet) · Geschosshöhe 3,10 m · lichte Höhe 2,61 m · Raster 1 m · Stand 2026-11-29', 10, '#555', 'start')]
+    # Raster
+    for x in range(0, 27):
+        s_.append(f'<line x1="{gx(x)}" y1="{gy(Y1)}" x2="{gx(x)}" y2="{gy(Y0)}" stroke="#eee" stroke-width="{1.2 if x % 5 == 0 else .6}"/>')
+        if x % 5 == 0: s_.append(txt(gx(x), gy(Y1) - 5, str(x), 9, '#888'))
+    # Deckenfelder
+    for p in PAN[f]:
+        x0, y0, x1, y1 = p['rect']
+        fill = 'url(#hatch2)' if p.get('typ') == 'Aussparung' else '#f2f7fc'
+        s_.append(f'<rect x="{gx(x0)}" y="{gy(y1)}" width="{(x1 - x0) * S}" height="{(y1 - y0) * S}" fill="{fill}" stroke="#9db4cc" stroke-width=".8" stroke-dasharray="4 3" opacity=".9"/>')
+    # Zonen: Terrasse / Balkone
+    if f == 'OG1':
+        for b in RL['PH']['balkone_terrassen']:
+            bx0, by0, bx1, by1 = b['rect']
+            s_.append(f'<rect x="{gx(bx0)}" y="{gy(by1)}" width="{(bx1 - bx0) * S}" height="{(by1 - by0) * S}" fill="{COL["terrasse"]}" opacity=".75"/>')
+            s_.append(txt(gx(13), gy(by0 + 0.35), f'Terrasse PH auf Decke über OG1 (Verwehung s ≈ {fz(S_TERR_MEAN)} kN/m²)', 10, '#2e6b2e'))
+    if f == 'PH':
+        b = RL['PH']['balkone_terrassen'][0]; bx0, by0, bx1, by1 = b['rect']
+        s_.append(f'<rect x="{gx(bx0)}" y="{gy(by1)}" width="{(bx1 - bx0) * S}" height="{(by1 - by0) * S}" fill="{COL["terrasse"]}" opacity=".45"/>')
+        s_.append(txt(gx(13), gy(by0 + 0.95), 'Dachterrasse auf Decke über OG1 (Lastabtrag siehe Plan OG1)', 10, '#2e6b2e'))
+    if f == 'EG':
+        for b in RL['OG1']['balkone_terrassen']:
+            if 'kragplatte_cm' not in b: continue
+            bx0, by0, bx1, by1 = b['rect']
+            s_.append(f'<rect x="{gx(bx0)}" y="{gy(by1)}" width="{(bx1 - bx0) * S}" height="{(by1 - by0) * S}" fill="url(#hatch)" opacity=".55" stroke="#3b6aa6" stroke-width="1.5"/>')
+            yc = gy((by0 + by1) / 2)
+            s_.append(f'<rect x="{gx((bx0 + bx1) / 2) - 150}" y="{yc - 16}" width="300" height="38" fill="#fff" opacity=".88"/>')
+            s_.append(txt(gx((bx0 + bx1) / 2), yc - 1, f'Balkon OG1: Kragplatte d = 20 cm, l = {fz(b["tiefe_m"])} m, Isokorb K [A]', 10.5, '#1a3f73', 'middle', 'bold'))
+            s_.append(txt(gx((bx0 + bx1) / 2), yc + 14, f'm_Ed {fz(KRAG["M_Ed_kNm_m"])} kNm/m · v_Ed {fz(KRAG["V_Ed_kN_m"])} kN/m · Kippsicherheit {fz(KRAG["kipp_sicherheit"])}', 10, '#1a3f73'))
+        ov = BP_UEBERSTAND + 0.19
+        s_.append(f'<rect x="{gx(X0 - ov)}" y="{gy(Y1 + ov)}" width="{(X1 - X0 + 2 * ov) * S}" height="{(Y1 - Y0 + 2 * ov) * S}" fill="none" stroke="#8a5a00" stroke-width="1.6" stroke-dasharray="9 4"/>')
+    # Raumnamen (schwach)
+    for r in RL[f]['raeume']:
+        x0, y0, x1, y1 = r['rect']
+        s_.append(txt(gx(x0) + 3, gy(y1) + 10, r['name'], 8, '#b0b0b0', 'start'))
+    # Waende: nichttragend, dann tragend
+    for w in sorted(W[f], key=lambda w: (w['tragend'], w['typ'] == 'AW')):
+        x, y, wd, ht = wall_rect(w)
+        s_.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{wd:.1f}" height="{ht:.1f}" fill="{wcol(w)}"/>')
+    # Oeffnungen
+    krit = {st['id'] for st in STUERZE_KRIT}
+    for w in W[f]:
+        if not w['tragend'] and w['typ'] != 'NIW': continue
+        for op in w['ops']:
+            if not w['tragend']: continue
+            if w['o'] == 'h': x, y, wd, ht = gx(op['von']), gy(w['c'] + w['t'] / 2), (op['bis'] - op['von']) * S, w['t'] * S
+            else: x, y, wd, ht = gx(w['c'] - w['t'] / 2), gy(op['bis']), w['t'] * S, (op['bis'] - op['von']) * S
+            s_.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{wd:.1f}" height="{ht:.1f}" fill="#fff" stroke="#888" stroke-width=".6"/>')
+            if op['kind'] == 'Fenster':
+                if w['o'] == 'h': s_.append(f'<line x1="{x:.1f}" x2="{x + wd:.1f}" y1="{y + ht / 2:.1f}" y2="{y + ht / 2:.1f}" stroke="#39f" stroke-width="1.6"/>')
+                else: s_.append(f'<line y1="{y:.1f}" y2="{y + ht:.1f}" x1="{x + wd / 2:.1f}" x2="{x + wd / 2:.1f}" stroke="#39f" stroke-width="1.6"/>')
+            if op['id'] in krit:
+                a, b = op['von'] - 0.2, op['bis'] + 0.2
+                if w['o'] == 'h': s_.append(f'<line x1="{gx(a):.1f}" x2="{gx(b):.1f}" y1="{gy(w["c"]):.1f}" y2="{gy(w["c"]):.1f}" stroke="{COL["sturz"]}" stroke-width="3.2" stroke-dasharray="7 2"/>')
+                else: s_.append(f'<line y1="{gy(a):.1f}" y2="{gy(b):.1f}" x1="{gx(w["c"]):.1f}" x2="{gx(w["c"]):.1f}" stroke="{COL["sturz"]}" stroke-width="3.2" stroke-dasharray="7 2"/>')
+    # Liftschacht
+    lx0, ly0, lx1, ly1 = KERN['rect']
+    s_.append(f'<rect x="{gx(lx0) + 4}" y="{gy(ly1) + 4}" width="{(lx1 - lx0) * S - 8}" height="{(ly1 - ly0) * S - 8}" fill="none" stroke="#555" stroke-width="1"/>')
+    s_.append(f'<line x1="{gx(lx0) + 4}" y1="{gy(ly1) + 4}" x2="{gx(lx1) - 4}" y2="{gy(ly0) - 4}" stroke="#777" stroke-width=".8"/><line x1="{gx(lx1) - 4}" y1="{gy(ly1) + 4}" x2="{gx(lx0) + 4}" y2="{gy(ly0) - 4}" stroke="#777" stroke-width=".8"/>')
+    if f == 'EG':
+        s_.append(f'<rect x="{gx(lx0) + 6}" y="{gy(ly1) + 6}" width="{(lx1 - lx0) * S - 12}" height="{(ly1 - ly0) * S - 12}" fill="url(#hatch)" opacity=".7"/>')
+        s_.append(f'<rect x="{gx(lx0) + 8}" y="{gy(ly1) + 8}" width="{(lx1 - lx0) * S - 16}" height="14" fill="#fff" opacity=".85"/>')
+        s_.append(txt(gx((lx0 + lx1) / 2), gy(ly1) + 19, f'Grube {fz(KERN["grube_ok"], 2)}', 9, '#1a3f73', 'middle', 'bold'))
+    if f == 'PH':
+        s_.append(f'<rect x="{gx(lx0) + 6}" y="{gy(ly1) + 6}" width="{(lx1 - lx0) * S - 12}" height="{(ly1 - ly0) * S - 12}" fill="url(#hatch)" opacity=".7"/>')
+        s_.append(f'<rect x="{gx(lx0) + 8}" y="{gy(ly1) + 8}" width="{(lx1 - lx0) * S - 16}" height="26" fill="#fff" opacity=".85"/>')
+        s_.append(txt(gx((lx0 + lx1) / 2), gy(ly1) + 19, 'Schachtkopf', 8.5, '#1a3f73', 'middle', 'bold'))
+        s_.append(txt(gx((lx0 + lx1) / 2), gy(ly1) + 31, f'OK +{fz(KERN["ok_schachtkopf"], 2)}', 8.5, '#1a3f73'))
+    # Spannrichtungen + Beschriftung
+    for p in PAN[f]:
+        if 'strips' not in p: 
+            continue
+        x0, y0, x1, y1 = p['rect']; cx, cy = gx((x0 + x1) / 2), gy((y0 + y1) / 2)
+        lx, ly = x1 - x0, y1 - y0
+        small = min(lx, ly) < 2.6
+        if f == 'PH' and KERN['rect'][0] - EPS <= (x0 + x1) / 2 <= KERN['rect'][2] and KERN['rect'][1] - EPS <= (y0 + y1) / 2 <= KERN['rect'][3]: continue
+        if min(lx, ly) < 2.2:
+            lbl = f'{fz(lx)}×{fz(ly)}'
+            s_.append(txt(cx, cy + 3, lbl, 8.5, COL['pfeil'], 'middle', 'bold'))
+            continue
+        if p['richtung'] in ('x', 'xy'):
+            half = max(0.3, min(lx / 2 - 0.45, 1.9)) * S
+            s_.append(arrow(cx - half, cy + 9, cx + half, cy + 9, w=(2.6 if p['richtung'] == 'x' or lx <= ly else 1.3)))
+        if p['richtung'] in ('y', 'xy'):
+            half = max(0.3, min(ly / 2 - 0.55, 1.9)) * S
+            off = 16 if p['richtung'] == 'xy' else 0
+            s_.append(arrow(cx + off, cy - half + 8, cx + off, cy + half + 8, w=(2.6 if p['richtung'] == 'y' or ly < lx else 1.3)))
+        lbl = f'{fz(lx)} × {fz(ly)} m 2-achsig' if p['richtung'] == 'xy' else f'l = {fz(ly if p["richtung"] == "y" else lx)} m'
+        if small: lbl = f'{fz(lx)}×{fz(ly)}'
+        s_.append(f'<rect x="{cx - len(lbl) * 3.1:.1f}" y="{cy - 17:.1f}" width="{len(lbl) * 6.2:.1f}" height="13" fill="#fff" opacity=".8"/>')
+        s_.append(txt(cx, cy - 7, lbl, 9.5 if not small else 8.5, COL['pfeil'], 'middle', 'bold'))
+    # Auflagerluecken
+    for l in LUECKEN:
+        if l['geschoss'] != f: continue
+        o = l['achse'][0]; c = float(l['achse'][2:])
+        if o == 'x': s_.append(f'<line x1="{gx(c)}" x2="{gx(c)}" y1="{gy(l["bis"])}" y2="{gy(l["von"])}" stroke="{COL["luecke"]}" stroke-width="4" stroke-dasharray="6 3"/>')
+        else: s_.append(f'<line y1="{gy(c)}" y2="{gy(c)}" x1="{gx(l["von"])}" x2="{gx(l["bis"])}" stroke="{COL["luecke"]}" stroke-width="4" stroke-dasharray="6 3"/>')
+        tx = gx(c) + 5 if o == 'x' else gx((l['von'] + l['bis']) / 2)
+        ty = gy((l['von'] + l['bis']) / 2) + 3 if o == 'x' else gy(c) - 6
+        s_.append(f'<rect x="{tx - 2:.1f}" y="{ty - 10:.1f}" width="86" height="12" fill="#fff" opacity=".85"/>')
+        s_.append(txt(tx, ty, f'Lücke {fz(l["laenge"])} m (Randstreifen)', 8.5, COL['luecke'], 'start', 'bold'))
+    # Sonderbauteile
+    if f == 'PH' and UEBERZUG:
+        s_.append(f'<line x1="{gx(0)}" y1="{gy(PH_Y0) - 7}" x2="{gx(11)}" y2="{gy(PH_Y0) - 7}" stroke="{COL["ueberzug"]}" stroke-width="7"/>')
+        s_.append(f'<rect x="{gx(2.2)}" y="{gy(PH_Y0) - 36}" width="{6.6 * S}" height="26" fill="#fff" opacity=".85"/>')
+        s_.append(txt(gx(5.5), gy(PH_Y0) - 24, f'Randüberzug {fz(UEBERZUG["b"] * 100, 0)}/{fz(UEBERZUG["h"] * 100, 0)} cm, l = {fz(UEBERZUG["l"])} m (Glasfront)', 10, COL['ueberzug'], 'middle', 'bold'))
+        s_.append(txt(gx(5.5), gy(PH_Y0) - 12, f'M_Ed {UEBERZUG["M_Ed"]} kNm · w ≈ l/{UEBERZUG["l_w"]} (Näherung)', 9.5, COL['ueberzug']))
+        s_.append(f'<rect x="{gx(0) - 4}" y="{gy(PH_Y0) - 4}" width="{4 * 0 + 8}" height="8" fill="none"/>')
+        # Fassadenpfeiler als moegliche Stuetzen
+        for xp in (2.0, 8.0):
+            s_.append(f'<circle cx="{gx(xp)}" cy="{gy(PH_Y0)}" r="4.5" fill="none" stroke="{COL["ueberzug"]}" stroke-width="1.6"/>')
+    if f == 'PH':
+        att = HO['dach']['attika_dicke_m']
+        for st in STUERZE:
+            if st['id'] == 'T-PH-06':
+                s_.append(txt(gx(st['lage']), gy(6.5) + 15, 'Öffnung 2,4 m: Sturz 20/80 + Bügel', 9, COL['sturz'], 'middle', 'bold'))
+        s_.append(f'<rect x="{gx(lx0)}" y="{gy(ly1)}" width="{(lx1 - lx0) * S}" height="{(ly1 - ly0) * S}" fill="none" stroke="{COL["ueberzug"]}" stroke-width="2" stroke-dasharray="5 3"/>')
+    if f == 'OG1':
+        yl = gy(PH_Y0)
+        s_.append(f'<line x1="{gx(0)}" x2="{gx(26)}" y1="{yl}" y2="{yl}" stroke="{COL["lv"]}" stroke-width="3.5" stroke-dasharray="12 5"/>')
+        def lab(x, y, t, col, bold=True):
+            s_.append(f'<rect x="{gx(x) - len(t) * 2.7:.1f}" y="{y - 10:.1f}" width="{len(t) * 5.4:.1f}" height="13" fill="#fff" opacity=".88"/>')
+            s_.append(txt(gx(x), y, t, 9.5, col, 'middle', 'bold' if bold else 'normal'))
+        lab(5.5, yl - 6, 'Lastversatz: PH-Südwand y = 2,2 steht auf der Decke', COL['lv'])
+        if UEBERZUG:
+            lab(5.5, yl + 17, 'Glasfront West: Randüberzug im Dach, Auflager Kernwand x = 11', COL['lv'], False)
+        if WANDTRAEGER:
+            s_.append(f'<line x1="{gx(15)}" y1="{yl + 8}" x2="{gx(26)}" y2="{yl + 8}" stroke="{COL["ueberzug"]}" stroke-width="7"/>')
+            lab(20.5, yl - 6, f'Wandscheibe/Wandträger l = 5,5 m: w_Ed ≈ {fz(WANDTRAEGER["w_Ed"], 0)} kN/m', COL['ueberzug'])
+            lab(20.5, yl + 24, f'V_Ed {WANDTRAEGER["V_Ed"]} kN > V_Rd,c {WANDTRAEGER["V_Rdc"]} kN (Bügel/Stabwerk)', COL['ueberzug'])
+    # Nordpfeil + Massstab
+    s_.append(f'<g transform="translate({gx(26) + 8},{gy(12.2)})"><line x1="0" y1="26" x2="0" y2="0" stroke="#000" stroke-width="2" marker-end="url(#ah)"/><text x="0" y="40" font-size="12" text-anchor="middle" font-weight="bold">N</text></g>')
+    s_.append(f'<line x1="{gx(21)}" y1="100" x2="{gx(26)}" y2="100" stroke="#000" stroke-width="3"/>' + txt(gx(23.5), 94, '5 m', 10))
+    # Legende
+    ly = gy(YMIN_) + 28; lx = MX
+    items = [(COL['aw'], 'tragende Außenwand 38 cm (Tragschale 20 cm statisch angesetzt)'), (COL['kw'], 'Wohnungstrenn-/Kernwand, Liftschacht 25 cm Stahlbeton'),
+             (COL['tiw'], 'tragende Innenwand 20 cm (x = 5,5 / 20,5; y = 6,5)'), (COL['niw'], 'nichttragende Wand 11,5 cm (nur Last)')]
+    for i, (c, t) in enumerate(items):
+        s_.append(f'<rect x="{lx}" y="{ly + i * 18 - 9}" width="34" height="10" fill="{c}" stroke="#999" stroke-width=".4"/>' + txt(lx + 42, ly + i * 18, t, 10, '#222', 'start'))
+    x2 = lx + 440
+    s_.append(arrow(x2, ly - 4, x2 + 40, ly - 4, both=True, w=2.6) + txt(x2 + 48, ly, 'Spannrichtung (dick = maßgebende kurze Richtung, 2 Pfeile = zweiachsig)', 10, '#222', 'start'))
+    s_.append(f'<line x1="{x2}" y1="{ly + 14}" x2="{x2 + 40}" y2="{ly + 14}" stroke="{COL["sturz"]}" stroke-width="3.2" stroke-dasharray="7 2"/>' + txt(x2 + 48, ly + 18, 'Sturz/Randunterzug zu bemessen (Querkraft/Moment, Tabelle in tragwerk.md)', 10, '#222', 'start'))
+    s_.append(f'<line x1="{x2}" y1="{ly + 32}" x2="{x2 + 40}" y2="{ly + 32}" stroke="{COL["luecke"]}" stroke-width="4" stroke-dasharray="6 3"/>' + txt(x2 + 48, ly + 36, 'Lücke in der Auflagerlinie (Wand fehlt): deckengleicher Randstreifen', 10, '#222', 'start'))
+    s_.append(f'<line x1="{x2}" y1="{ly + 50}" x2="{x2 + 40}" y2="{ly + 50}" stroke="{COL["ueberzug"]}" stroke-width="7"/>' + txt(x2 + 48, ly + 54, 'Überzug / Wandträger', 10, '#222', 'start'))
+    s_.append(f'<rect x="{lx}" y="{ly + 64}" width="34" height="10" fill="#fff" stroke="#888"/>' + txt(lx + 42, ly + 73, 'Öffnung in tragender Wand (blau = Fenster)', 10, '#222', 'start'))
+    s_.append(f'<rect x="{lx}" y="{ly + 82}" width="34" height="10" fill="url(#hatch)" stroke="#3b6aa6"/>' + txt(lx + 42, ly + 91, {'EG': 'Kragplatte Balkon OG1 / Liftgrube', 'OG1': 'Liftschacht (Deckenaussparung)', 'PH': 'Schachtkopf Lift'}[f], 10, '#222', 'start'))
+    if f == 'EG':
+        s_.append(f'<line x1="{x2}" y1="{ly + 68}" x2="{x2 + 40}" y2="{ly + 68}" stroke="#8a5a00" stroke-width="1.8" stroke-dasharray="9 4"/>' + txt(x2 + 48, ly + 72, f'Bodenplatte WU 40 cm (OKRD {fz(HO["bodenplatte"]["okrd_m"], 2)}), Überstand 0,5 m, Frostschürze UK {fz(GELAENDE - FROST_T, 2)} m [A]', 10, '#222', 'start'))
+    if f == 'PH':
+        s_.append(f'<line x1="{x2}" y1="{ly + 68}" x2="{x2 + 40}" y2="{ly + 68}" stroke="{COL["ueberzug"]}" stroke-width="2" stroke-dasharray="5 3"/>' + txt(x2 + 48, ly + 72, f'Liftschacht-Kopf OK +{fz(KERN["ok_schachtkopf"], 2)} ({fz(KERN["schachtkopf_ueber_dach"], 2)} m über Dach); Attika d {fz(HO["dach"]["attika_dicke_m"] * 100, 0)} cm, H {fz(HO["dach"]["attika_h_m"], 2)} m (Annahme)', 10, '#222', 'start'))
+    nfe = [r for r in FELDER if r['geschoss'] == f and 'h_erf_max' in r]
+    qd_rng = (min(r['last']['qd'] for r in nfe), max(r['last']['qd'] for r in nfe))
+    s_.append(txt(lx, ly + 116, f'Felder {f}: q_d = {fz(qd_rng[0])}–{fz(qd_rng[1])} kN/m² · maßgebende l/d-Dicke h_erf ≤ {fz(max(r["h_erf_max"] for r in nfe) * 100, 0)} cm (< 28 cm) · max. Durchbiegung (Näherung) {fz(max(r["w_qp_mm"] for r in nfe))} mm', 10, '#333', 'start', 'bold'))
+    s_.append(txt(lx, ly + 132, 'Wände sind rechnerisch gering ausgelastet (unbewehrt, ≤ 16 % Innenwand); maßgebend sind Öffnungen, Auflagerlücken, Lastversatz PH und Gründung/Erdbeben (Platzhalter).', 10, '#333', 'start'))
+    s_.append('</svg>')
+    return '\n'.join(s_)
+
+def write_svgs():
+    for f in FL:
+        open(os.path.join(HERE, f'tragwerk_{f}.svg'), 'w').write(plan(f))
 
 if __name__ == '__main__':
-    import tragwerk_out as OUT
-    OUT.write_all(globals())
+    write_json(); write_svgs()
+    print('tragwerk.json + SVGs geschrieben')

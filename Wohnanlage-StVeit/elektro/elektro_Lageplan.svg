@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1574" height="1202" viewBox="0 0 1574 1202" font-family="Arial, Helvetica, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="70" y="32" font-size="22" font-weight="bold">Elektro-Lageplan (Garage, Carport, Außenanlage) – ENTWURF (M 1:200)</text>
+<text x="70" y="54" font-size="12.5" fill="#333">Grundlage lageplan.json v3 / raumliste.json v2. 59 Symbole außerhalb des Hauses (Zählung: Plan Lageplan). Positionen indikativ, vom Elektroplaner zu prüfen.</text>
+<text x="70" y="76" font-size="12.5" font-weight="bold" fill="#b00000">ANNAHMEN: Weg an der Ostgrenze (vom Auftraggeber zu bestätigen), Netzanschlusspunkt Ostgrenze y = 4 m, Trassen schematisch.</text>
+<text x="70" y="96" font-size="11" fill="#555">Garage-/Müllraum-Innenausstattung siehe Detail rechts (M ≈ 1:75). Hauseinführung Süd (Bodenplatte) → Technikraum EG. E-Ladeinfrastruktur nur Leerverrohrung (12 Stellplätze).</text>
+<rect x="1014.9" y="150.0" width="75.6" height="755.9" fill="#cfcfcf" stroke="#888"/>
+<text x="1075.4" y="679.1" font-size="11" text-anchor="middle" fill="#333" transform="rotate(-90 1075.4 679.1)">Öffentlicher Weg (Annahme)</text>
+<rect x="70.0" y="150.0" width="944.9" height="755.9" fill="#eef5e6" stroke="#000" stroke-width="2.5"/>
+<rect x="816.5" y="490.2" width="198.4" height="170.1" fill="#dadada" stroke="#999"/>
+<rect x="816.5" y="168.9" width="103.9" height="321.3" fill="#dadada" stroke="#999"/>
+<rect x="920.4" y="565.7" width="94.5" height="75.6" fill="#c4c4c4" stroke="#888"/>
+<rect x="552.8" y="490.2" width="28.3" height="18.9" fill="#f1e4c2" stroke="#b8a060"/>
+<rect x="552.8" y="461.8" width="462.0" height="28.3" fill="#f1e4c2" stroke="#b8a060"/>
+<rect x="791.9" y="490.2" width="22.7" height="300.5" fill="#f1e4c2" stroke="#b8a060"/>
+<rect x="814.6" y="768.0" width="37.8" height="22.7" fill="#f1e4c2" stroke="#b8a060"/>
+<rect x="852.4" y="660.2" width="52.9" height="102.0" fill="#f4d9a8" stroke="#777" stroke-width="1"/>
+<rect x="905.3" y="660.2" width="52.9" height="102.0" fill="#f4d9a8" stroke="#777" stroke-width="1"/>
+<rect x="722.0" y="405.1" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="722.0" y="357.9" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="722.0" y="310.6" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="722.0" y="263.4" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="920.4" y="405.1" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="920.4" y="357.9" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="920.4" y="310.6" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="920.4" y="263.4" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="920.4" y="216.1" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="920.4" y="168.9" width="94.5" height="47.2" fill="#fff" stroke="#777" stroke-width="1"/>
+<rect x="722.0" y="263.4" width="94.5" height="189.0" fill="none" stroke="#2a7a2a" stroke-width="2" stroke-dasharray="10 3"/>
+<rect x="852.4" y="660.2" width="105.8" height="102.0" fill="#f4d9a8" stroke="#000" stroke-width="3"/>
+<rect x="852.4" y="762.3" width="105.8" height="41.6" fill="#e8e0c8" stroke="#000" stroke-width="3"/>
+<text x="895.8" y="713.1" font-size="11" text-anchor="middle" fill="#222" font-weight="bold">Garage</text>
+<text x="905.3" y="785.0" font-size="9" text-anchor="middle" fill="#222">Müll/Fahrrad</text>
+<rect x="296.8" y="509.1" width="491.3" height="245.7" fill="#f0d4b8" stroke="#000" stroke-width="3"/>
+<text x="542.4" y="622.4" font-size="15" text-anchor="middle" fill="#222" font-weight="bold">Wohnhaus 26 × 13 m</text>
+<rect x="315.7" y="528.0" width="170.1" height="162.5" fill="#f5c400" fill-opacity=".18" stroke="#d4a000" stroke-width="2" stroke-dasharray="9 4"/>
+<text x="400.7" y="603.5" font-size="10" text-anchor="middle" fill="#8a6400" font-weight="bold">PV-Feld West (Flachdach, Annahme)</text>
+<rect x="599.1" y="528.0" width="170.1" height="162.5" fill="#f5c400" fill-opacity=".18" stroke="#d4a000" stroke-width="2" stroke-dasharray="9 4"/>
+<text x="684.2" y="603.5" font-size="10" text-anchor="middle" fill="#8a6400" font-weight="bold">PV-Feld Ost (Flachdach, Annahme)</text>
+<text x="542.4" y="580.9" font-size="9" text-anchor="middle" fill="#7a5a00">Kern/Aufbauten</text>
+<rect x="296.8" y="754.7" width="207.9" height="41.6" fill="#d9eccf" stroke="#6a6" stroke-opacity=".8"/>
+<text x="400.7" y="777.4" font-size="9" text-anchor="middle" fill="#375">Terrasse/Balkon</text>
+<rect x="580.2" y="754.7" width="207.9" height="41.6" fill="#d9eccf" stroke="#6a6" stroke-opacity=".8"/>
+<text x="684.2" y="777.4" font-size="9" text-anchor="middle" fill="#375">Terrasse/Balkon</text>
+<polyline points="1011.1,830.3 542.4,830.3 542.4,760.6" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="9 5"/>
+<polyline points="542.4,830.3 831.6,830.3 831.6,794.4 852.4,794.4" fill="none" stroke="#1f5fbf" stroke-width="2.6" stroke-dasharray="9 5"/>
+<polyline points="852.4,774.6 831.6,774.6 831.6,192.5" fill="none" stroke="#00897b" stroke-width="2.6" stroke-dasharray="9 5"/>
+<polyline points="831.6,428.7 810.8,428.7" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,381.5 810.8,381.5" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,334.3 810.8,334.3" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,287.0 810.8,287.0" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,428.7 926.1,428.7" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,381.5 926.1,381.5" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,334.3 926.1,334.3" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,287.0 926.1,287.0" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,239.8 926.1,239.8" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<polyline points="831.6,192.5 926.1,192.5" fill="none" stroke="#00897b" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="693.6" y="839.8" font-size="10" text-anchor="middle" fill="#a02020">Netzzuleitung + Versorgung Nebengebäude (Erdkabel/Leerrohr, Annahme)</text>
+<text x="844.8" y="320.1" font-size="10" text-anchor="middle" fill="#00695c" transform="rotate(-90 844.8 320.1)">EV-Leerrohrtrasse</text>
+<text x="567.0" y="435.4" font-size="9.5" text-anchor="middle" fill="#444">Haustür Nord (GA, Außenleuchte, Melder: siehe Plan EG)</text>
+<rect x="576.1" y="495.6" width="14" height="14" fill="#7b3fa0" stroke="#fff" stroke-width="1"/><text x="583.1" y="505.4" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">GA</text>
+<circle cx="567.0" cy="499.8" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M563.0,495.8L571.0,503.8M563.0,503.8L571.0,495.8" stroke="#fff" stroke-width="1.2"/>
+<circle cx="551.9" cy="499.8" r="6.5" fill="#c2185b" stroke="#fff" stroke-width="1"/><text x="551.9" y="502.6" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#fff">BM</text>
+<circle cx="878.8" cy="655.0" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M874.8,651.0L882.8,659.0M874.8,659.0L882.8,651.0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="931.7" cy="655.0" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M927.7,651.0L935.7,659.0M927.7,659.0L935.7,651.0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="769.2" cy="428.7" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M765.2,424.7L773.2,432.7M765.2,432.7L773.2,424.7" stroke="#fff" stroke-width="1.2"/>
+<circle cx="810.8" cy="428.7" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M811.8,423.7L808.3,429.2H811.3L809.8,433.7L813.8,427.7H810.8Z" fill="#fff"/>
+<circle cx="769.2" cy="381.5" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M765.2,377.5L773.2,385.5M765.2,385.5L773.2,377.5" stroke="#fff" stroke-width="1.2"/>
+<circle cx="810.8" cy="381.5" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M811.8,376.5L808.3,382.0H811.3L809.8,386.5L813.8,380.5H810.8Z" fill="#fff"/>
+<circle cx="769.2" cy="334.3" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M765.2,330.3L773.2,338.3M765.2,338.3L773.2,330.3" stroke="#fff" stroke-width="1.2"/>
+<circle cx="810.8" cy="334.3" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M811.8,329.3L808.3,334.8H811.3L809.8,339.3L813.8,333.3H810.8Z" fill="#fff"/>
+<circle cx="769.2" cy="287.0" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M765.2,283.0L773.2,291.0M765.2,291.0L773.2,283.0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="810.8" cy="287.0" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M811.8,282.0L808.3,287.5H811.3L809.8,292.0L813.8,286.0H810.8Z" fill="#fff"/>
+<circle cx="769.2" cy="357.9" r="6.5" fill="#c2185b" stroke="#fff" stroke-width="1"/><text x="769.2" y="360.7" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#fff">BM</text>
+<circle cx="810.8" cy="443.9" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="810.8" y="446.7" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">A</text>
+<circle cx="926.1" cy="428.7" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M927.1,423.7L923.6,429.2H926.6L925.1,433.7L929.1,427.7H926.1Z" fill="#fff"/>
+<circle cx="926.1" cy="381.5" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M927.1,376.5L923.6,382.0H926.6L925.1,386.5L929.1,380.5H926.1Z" fill="#fff"/>
+<circle cx="926.1" cy="334.3" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M927.1,329.3L923.6,334.8H926.6L925.1,339.3L929.1,333.3H926.1Z" fill="#fff"/>
+<circle cx="926.1" cy="287.0" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M927.1,282.0L923.6,287.5H926.6L925.1,292.0L929.1,286.0H926.1Z" fill="#fff"/>
+<circle cx="926.1" cy="239.8" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M927.1,234.8L923.6,240.3H926.6L925.1,244.8L929.1,238.8H926.1Z" fill="#fff"/>
+<circle cx="926.1" cy="192.5" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M927.1,187.5L923.6,193.0H926.6L925.1,197.5L929.1,191.5H926.1Z" fill="#fff"/>
+<circle cx="822.1" cy="556.3" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M818.1,552.3L826.1,560.3M818.1,560.3L826.1,552.3" stroke="#fff" stroke-width="1.2"/>
+<circle cx="822.1" cy="505.3" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M818.1,501.3L826.1,509.3M818.1,509.3L826.1,501.3" stroke="#fff" stroke-width="1.2"/>
+<circle cx="988.4" cy="505.3" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M984.4,501.3L992.4,509.3M984.4,509.3L992.4,501.3" stroke="#fff" stroke-width="1.2"/>
+<circle cx="914.7" cy="386.2" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M910.7,382.2L918.7,390.2M910.7,390.2L918.7,382.2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="914.7" cy="272.8" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M910.7,268.8L918.7,276.8M910.7,276.8L918.7,268.8" stroke="#fff" stroke-width="1.2"/>
+<circle cx="914.7" cy="184.0" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M910.7,180.0L918.7,188.0M910.7,188.0L918.7,180.0" stroke="#fff" stroke-width="1.2"/>
+<circle cx="803.2" cy="726.4" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M799.2,722.4L807.2,730.4M799.2,730.4L807.2,722.4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="803.2" cy="650.8" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M799.2,646.8L807.2,654.8M799.2,654.8L807.2,646.8" stroke="#fff" stroke-width="1.2"/>
+<circle cx="803.2" cy="575.2" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M799.2,571.2L807.2,579.2M799.2,579.2L807.2,571.2" stroke="#fff" stroke-width="1.2"/>
+<circle cx="618.0" cy="493.9" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M614.0,489.9L622.0,497.9M614.0,497.9L622.0,489.9" stroke="#fff" stroke-width="1.2"/>
+<circle cx="693.6" cy="493.9" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M689.6,489.9L697.6,497.9M689.6,497.9L697.6,489.9" stroke="#fff" stroke-width="1.2"/>
+<circle cx="769.2" cy="493.9" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M765.2,489.9L773.2,497.9M765.2,497.9L773.2,489.9" stroke="#fff" stroke-width="1.2"/>
+<circle cx="587.8" cy="499.6" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M583.8,495.6L591.8,503.6M583.8,503.6L591.8,495.6" stroke="#fff" stroke-width="1.2"/>
+<circle cx="831.6" cy="792.5" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M827.6,788.5L835.6,796.5M827.6,796.5L835.6,788.5" stroke="#fff" stroke-width="1.2"/>
+<rect x="535.4" y="753.6" width="14" height="14" fill="#111111" stroke="#fff" stroke-width="1"/><text x="542.4" y="763.4" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">HE</text>
+<rect x="1004.1" y="823.3" width="14" height="14" fill="#111111" stroke="#fff" stroke-width="1"/><text x="1011.1" y="833.1" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">NA</text>
+<g transform="translate(70,933.9055118110236)"><rect x="0" y="0" width="94.5" height="5" fill="#000"/><rect x="94.5" y="0" width="94.5" height="5" fill="#bbb"/><text x="0" y="18" font-size="10">0</text><text x="91.5" y="18" font-size="10">5</text><text x="183.0" y="18" font-size="10">10 m</text></g>
+<g transform="translate(1060.472440944882,160)"><path d="M0 28 L0 0 M0 0 l-5 9 m5 -9 l5 9" stroke="#000" fill="none" stroke-width="2"/><text x="-4" y="44" font-size="13" font-weight="bold">N</text></g>
+<text x="70" y="967.9055118110236" font-size="14" font-weight="bold">Legende (Anzahl im Lageplan inkl. Garage/Müllraum)</text>
+<circle cx="80.0" cy="987.9" r="6" fill="#fff" stroke="#d98e00" stroke-width="1.8"/><path d="M76.0,983.9L84.0,991.9M76.0,991.9L84.0,983.9" stroke="#d98e00" stroke-width="1.3"/><text x="96.0" y="990.9" font-size="10.5" fill="#222">Lichtauslass Decke <tspan font-weight="bold">· 4</tspan></text><circle cx="80.0" cy="1008.9" r="6" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M76.0,1004.9L84.0,1012.9M76.0,1012.9L84.0,1004.9" stroke="#fff" stroke-width="1.2"/><text x="96.0" y="1011.9" font-size="10.5" fill="#222">Außenleuchte Fassade/Terrasse/Balkon <tspan font-weight="bold">· 6</tspan></text><circle cx="80.0" cy="1029.9" r="5" fill="#b86e00" stroke="#fff" stroke-width="1"/><path d="M76.0,1025.9L84.0,1033.9M76.0,1033.9L84.0,1025.9" stroke="#fff" stroke-width="1.2"/><text x="96.0" y="1032.9" font-size="10.5" fill="#222">Mast-/Pollerleuchte Außenanlage <tspan font-weight="bold">· 14</tspan></text><rect x="73.0" y="1045.4" width="14" height="11" fill="#fff" stroke="#1f5fbf" stroke-width="1.8"/><text x="80.0" y="1053.9" text-anchor="middle" font-size="8" font-weight="bold" fill="#1f5fbf">S</text><text x="96.0" y="1053.9" font-size="10.5" fill="#222">Schalter/Taster (Aus/Wechsel/Serie) <tspan font-weight="bold">· 3</tspan></text><circle cx="80.0" cy="1071.9" r="6.5" fill="#c2185b" stroke="#fff" stroke-width="1"/><text x="80.0" y="1074.7" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#fff">BM</text><text x="96.0" y="1074.9" font-size="10.5" fill="#222">Bewegungs-/Präsenzmelder <tspan font-weight="bold">· 3</tspan></text><circle cx="80.0" cy="1092.9" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M78.0,1090.9v4M82.0,1090.9v4" stroke="#fff" stroke-width="1.2"/><text x="96.0" y="1095.9" font-size="10.5" fill="#222">Steckdose (Schuko, Stelle 1-3fach) <tspan font-weight="bold">· 6</tspan></text><circle cx="80.0" cy="1113.9" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="80.0" y="1116.7" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">A</text><text x="96.0" y="1116.9" font-size="10.5" fill="#222">Außensteckdose Terrasse/Balkon/Carport (spritzwassergeschuetzt) <tspan font-weight="bold">· 1</tspan></text><circle cx="500.0" cy="987.9" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="500.0" y="990.7" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">F</text><text x="516.0" y="990.9" font-size="10.5" fill="#222">Ladesteckdose E-Bike (Fahrradraum) <tspan font-weight="bold">· 4</tspan></text><rect x="488.0" y="1002.9" width="24.0" height="12.0" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="500.0" y="1011.7" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">UVN</text><text x="516.0" y="1011.9" font-size="10.5" fill="#222">Unterverteiler Nebengebäude (Garage/Carport/Außen) <tspan font-weight="bold">· 1</tspan></text><rect x="488.0" y="1023.9" width="24.0" height="12.0" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="500.0" y="1032.7" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">LV</text><text x="516.0" y="1032.9" font-size="10.5" fill="#222">Verteiler Ladeinfrastruktur (Lastmanagement) <tspan font-weight="bold">· 1</tspan></text><rect x="493.0" y="1043.9" width="14" height="14" fill="#5d6d7e" stroke="#fff" stroke-width="1"/><text x="500.0" y="1053.7" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">GT</text><text x="516.0" y="1053.9" font-size="10.5" fill="#222">Garagentorantrieb (Sektionaltor) <tspan font-weight="bold">· 2</tspan></text><circle cx="500.0" cy="1071.9" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M501.0,1066.9L497.5,1072.4H500.5L499.0,1076.9L503.0,1070.9H500.0Z" fill="#fff"/><text x="516.0" y="1074.9" font-size="10.5" fill="#222">E-Ladeinfrastruktur: Leerrohr-Ende je Stellplatz <tspan font-weight="bold">· 12</tspan></text><rect x="493.0" y="1085.9" width="14" height="14" fill="#111111" stroke="#fff" stroke-width="1"/><text x="500.0" y="1095.7" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">HE</text><text x="516.0" y="1095.9" font-size="10.5" fill="#222">Hauseinführung Mehrspartenhaus (Bodenplatte) <tspan font-weight="bold">· 1</tspan></text><rect x="493.0" y="1106.9" width="14" height="14" fill="#111111" stroke="#fff" stroke-width="1"/><text x="500.0" y="1116.7" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">NA</text><text x="516.0" y="1116.9" font-size="10.5" fill="#222">Netzanschlusspunkt (Annahme, Ostgrenze) <tspan font-weight="bold">· 1</tspan></text>
+<line x1="70" x2="104" y1="1142.9055118110236" y2="1142.9055118110236" stroke="#c0392b" stroke-width="2.6" stroke-dasharray="9 5"/><text x="110" y="1146.9055118110236" font-size="10.5">Netzzuleitung (Annahme)</text>
+<line x1="400" x2="434" y1="1142.9055118110236" y2="1142.9055118110236" stroke="#1f5fbf" stroke-width="2.6" stroke-dasharray="9 5"/><text x="440" y="1146.9055118110236" font-size="10.5">Versorgung Nebengebäude (Annahme)</text>
+<line x1="730" x2="764" y1="1142.9055118110236" y2="1142.9055118110236" stroke="#00897b" stroke-width="2.6" stroke-dasharray="9 5"/><text x="770" y="1146.9055118110236" font-size="10.5">E-Ladeinfrastruktur Leerrohrtrasse (Annahme)</text>
+<text x="1150" y="132" font-size="14" font-weight="bold">Detail Garage + Müll-/Fahrradraum (M ≈ 1:75)</text>
+<rect x="1150.0" y="150.0" width="384.8" height="494.0" fill="#eef5e6" stroke="#999"/>
+<rect x="1150.0" y="150.0" width="384.8" height="67.6" fill="#dadada"/>
+<rect x="1150.0" y="514.0" width="52.0" height="62.4" fill="#f1e4c2" stroke="#b8a060"/>
+<rect x="1202.0" y="217.6" width="291.2" height="280.8" fill="#faf3e3" stroke="#111" stroke-width="13.0"/>
+<rect x="1202.0" y="498.4" width="291.2" height="114.4" fill="#f1ecdc" stroke="#111" stroke-width="13.0"/>
+<rect x="1202.0" y="217.6" width="145.6" height="280.8" fill="none" stroke="#aaa" stroke-dasharray="5 4" stroke-width="1.2"/>
+<text x="1274.8" y="394.4" text-anchor="middle" font-size="11" fill="#999">G1</text>
+<rect x="1347.6" y="217.6" width="145.6" height="280.8" fill="none" stroke="#aaa" stroke-dasharray="5 4" stroke-width="1.2"/>
+<text x="1420.4" y="394.4" text-anchor="middle" font-size="11" fill="#999">G2</text>
+<rect x="1209.8" y="210.1" width="130.0" height="15.0" fill="#fff" stroke="#c07000" stroke-dasharray="6 3" stroke-width="1.5"/>
+<text x="1274.8" y="206.1" text-anchor="middle" font-size="9" fill="#a05800">Sektionaltor 2,5 m (Annahme)</text>
+<rect x="1355.4" y="210.1" width="130.0" height="15.0" fill="#fff" stroke="#c07000" stroke-dasharray="6 3" stroke-width="1.5"/>
+<text x="1420.4" y="206.1" text-anchor="middle" font-size="9" fill="#a05800">Sektionaltor 2,5 m (Annahme)</text>
+<rect x="1194.5" y="519.2" width="15.0" height="52.0" fill="#fff"/>
+<path d="M1254.0 571.2 A52.0 52.0 0 0 0 1202.0 519.2" fill="none" stroke="#888" stroke-dasharray="3 2"/><line x1="1202.0" y1="571.2" x2="1254.0" y2="571.2" stroke="#222" stroke-width="2.5"/>
+<text x="1347.6" y="254.0" text-anchor="middle" font-size="9" fill="#777"></text>
+<rect x="1473.7" y="567.3" width="13.0" height="31.2" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="1480.2" y="585.7" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff" transform="rotate(-90 1480.2 582.9)">UVN</text>
+<rect x="1473.7" y="517.9" width="13.0" height="31.2" fill="#111111" stroke="#111111" stroke-width="1.5"/><text x="1480.2" y="536.3" text-anchor="middle" font-size="8" font-weight="bold" fill="#fff">LV</text>
+<circle cx="1274.8" cy="358.0" r="6" fill="#fff" stroke="#d98e00" stroke-width="1.8"/><path d="M1270.8,354.0L1278.8,362.0M1270.8,362.0L1278.8,354.0" stroke="#d98e00" stroke-width="1.3"/>
+<circle cx="1420.4" cy="358.0" r="6" fill="#fff" stroke="#d98e00" stroke-width="1.8"/><path d="M1416.4,354.0L1424.4,362.0M1416.4,362.0L1424.4,354.0" stroke="#d98e00" stroke-width="1.3"/>
+<circle cx="1347.6" cy="290.4" r="6.5" fill="#c2185b" stroke="#fff" stroke-width="1"/><text x="1347.6" y="293.2" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#fff">BM</text>
+<rect x="1267.8" y="244.4" width="14" height="14" fill="#5d6d7e" stroke="#fff" stroke-width="1"/><text x="1274.8" y="254.2" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">GT</text>
+<rect x="1413.4" y="244.4" width="14" height="14" fill="#5d6d7e" stroke="#fff" stroke-width="1"/><text x="1420.4" y="254.2" text-anchor="middle" font-size="6.2" font-weight="bold" fill="#fff">GT</text>
+<rect x="1209.3" y="249.8" width="14" height="11" fill="#fff" stroke="#1f5fbf" stroke-width="1.8"/><text x="1216.3" y="258.3" text-anchor="middle" font-size="8" font-weight="bold" fill="#1f5fbf">T</text>
+<rect x="1471.9" y="249.8" width="14" height="11" fill="#fff" stroke="#1f5fbf" stroke-width="1.8"/><text x="1478.9" y="258.3" text-anchor="middle" font-size="8" font-weight="bold" fill="#1f5fbf">T</text>
+<circle cx="1273.5" cy="484.1" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M1274.5,479.1L1271.0,484.6H1274.0L1272.5,489.1L1276.5,483.1H1273.5Z" fill="#fff"/>
+<circle cx="1419.1" cy="484.1" r="7" fill="#00897b" stroke="#fff" stroke-width="1.2"/><path d="M1420.1,479.1L1416.6,484.6H1419.6L1418.1,489.1L1422.1,483.1H1419.1Z" fill="#fff"/>
+<circle cx="1346.3" cy="231.9" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M1344.3,229.9v4M1348.3,229.9v4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1478.9" cy="330.7" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M1476.9,328.7v4M1480.9,328.7v4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1216.3" cy="330.7" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M1214.3,328.7v4M1218.3,328.7v4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1216.3" cy="234.5" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M1214.3,232.5v4M1218.3,232.5v4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1300.8" cy="555.6" r="6" fill="#fff" stroke="#d98e00" stroke-width="1.8"/><path d="M1296.8,551.6L1304.8,559.6M1296.8,559.6L1304.8,551.6" stroke="#d98e00" stroke-width="1.3"/>
+<circle cx="1410.0" cy="555.6" r="6" fill="#fff" stroke="#d98e00" stroke-width="1.8"/><path d="M1406.0,551.6L1414.0,559.6M1406.0,559.6L1414.0,551.6" stroke="#d98e00" stroke-width="1.3"/>
+<circle cx="1358.0" cy="555.6" r="6.5" fill="#c2185b" stroke="#fff" stroke-width="1"/><text x="1358.0" y="558.4" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#fff">BM</text>
+<rect x="1211.9" y="507.2" width="14" height="11" fill="#fff" stroke="#1f5fbf" stroke-width="1.8"/><text x="1218.9" y="515.7" text-anchor="middle" font-size="8" font-weight="bold" fill="#1f5fbf">S</text>
+<circle cx="1460.7" cy="512.7" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="1460.7" y="515.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">F</text>
+<circle cx="1216.3" cy="595.9" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="1216.3" y="598.7" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">F</text>
+<circle cx="1354.1" cy="598.5" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="1354.1" y="601.3" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">F</text>
+<circle cx="1286.5" cy="512.7" r="5.5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><text x="1286.5" y="515.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#fff">F</text>
+<circle cx="1442.5" cy="598.5" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M1440.5,596.5v4M1444.5,596.5v4" stroke="#fff" stroke-width="1.2"/>
+<circle cx="1372.3" cy="512.7" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M1370.3,510.7v4M1374.3,510.7v4" stroke="#fff" stroke-width="1.2"/>
+<text x="1347.6" y="456.8" text-anchor="middle" font-size="10" fill="#555">Garage 2 Stellplätze 5,6 × 5,4 m</text>
+<text x="1347.6" y="589.4" text-anchor="middle" font-size="10" fill="#555">Müll-/Fahrradraum 5,6 × 2,2 m</text>
+<text x="1150" y="664.0" font-size="10" fill="#555">Wandstärke Nebengebäude 0,25 m, Tor- und Türmaße = Annahme.</text>
+<text x="1150" y="678.0" font-size="10" fill="#a00">Garage ohne Gehtür laut Lageplan: Zugang/Fluchtweg zu klären.</text>
+</svg>

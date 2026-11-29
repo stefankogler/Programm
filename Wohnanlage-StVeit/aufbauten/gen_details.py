@@ -162,11 +162,11 @@ p.call(-20, -70, '11 Erdreich/Kies (Frostschutz-/Rollierung, A)')
 open(os.path.join(HERE, 'detail_sockel.svg'), 'w', encoding='utf-8').write(f.render(640))
 
 # 2. FENSTERANSCHLUSS ---------------------------------------------------------------------------
-f = Fig('fenster', 980, 840, 'Detail Fensteranschluss (Einbau in der Dämmebene)',
-        'Links Horizontalschnitt Laibung (Außen oben), rechts Vertikalschnitt Brüstung/Fensterbank (Außen links). Außenwand 38: Putz 0,5 + WDVS 16 + STB 20 + Innenputz 1,5.',
+f = Fig('fenster', 980, 820, 'Detail Fensteranschluss (Einbau in der Dämmebene)',
+        'Links Horizontalschnitt Laibung, rechts Vertikalschnitt Brüstung (Außen jeweils links). AW 38: Putz 0,5 + WDVS 16 + STB 20 + Putz 1,5.',
         'Maßstab ca. 1:10 (nicht für Ausführung). Fensterprofil, Uw, Montagesystem und ψ_Einbau sind nicht festgelegt (B6), alle Maße [A].')
 figs.append((f, 0))
-pa = Panel(f, 50, 130, 5.0, zup=False)       # Plan: x = Wandtiefe (nach rechts), y nach unten = entlang der Wand
+pa = Panel(f, 50, 262, 6.0, zup=False)       # Plan: x = Wandtiefe (nach rechts), y nach unten = entlang der Wand
 # Grundriss rotiert: Wandtiefe horizontal (x), Öffnung nach unten (y>0)
 pa.r(X1, -22, X2, 0, 'stb')
 pa.r(X2, -22, X3, 1.5, 'putz'); pa.r(X1, 0, X2, 1.5, 'putz')
@@ -181,11 +181,11 @@ pa.ln(3.5, 2.0, 0.5, 2.0, '#2a7a2a', 2.2)                        # außen: Kompr
 pa.t(0, -26, 'Horizontalschnitt', 12, '#333', halo=False, weight='bold')
 pa.t(-1, -24.5, 'außen', 10.5, '#555', halo=False)
 pa.mark(X1 + 10, -10, 1); pa.mark(8, -10, 2); pa.mark(7.2, 3.8, 3); pa.mark(2, 8.5, 4); pa.mark(14, -1.2, 5, dy=-14)
-pa.mark(7.2, 25, 6); pa.mark(26, 10, 10)
+pa.mark(7.2, 25, 6); pa.mark(X3 + 4, -12, 10)
 pa.dimh(X0, 3.5, 11, '3', -5, anchor='middle') if False else None
 pa.dimv(-0.5, -2.5, 2.0, '', 0) if False else None
 pa.t(14, 12, 'Rahmenüberdeckung ≥ 2', 10.5, '#0a58ca')
-pb = Panel(f, 480, 330, 5.0)                                    # Schnitt, z nach oben (Brüstung)
+pb = Panel(f, 500, 300, 5.0)                                    # Schnitt, z nach oben (Brüstung)
 pb.r(X1, -40, X2, 0, 'stb'); pb.r(X2, -40, X3, 0, 'putz')
 pb.r(X0, -40, X1, 0, 'mw'); pb.r(0, -40, X0, 0, 'putz')
 pb.r(X0, 0, X1, 1.7, 'pir')                                     # Unterbau Fensterbank gedämmt
@@ -200,20 +200,23 @@ pb.mark(X3 + 10, 1, 9); pb.mark(X3 - 4, -20, 10); pb.mark(7.2, 25, 6)
 pb.dimh(-3.5, X0, -4, '≥ 3', -5, anchor='start') if False else None
 pb.dimh(-3.5, X0, -6, 'Überstand ≥ 3', 14, anchor='start')
 pb.t(14, 5, 'Gefälle ≥ 5° (A)', 10.5, '#0a58ca')
-f.legend = ['1 Stahlbeton-Außenwand 20 cm, Laibung/Brüstung mit Innenputz 1,5          6 Verglasung 3-fach [A]',
-            '2 WDVS Mineralwolle 16 + Außenputz 0,5 (3 cm Laibungsdämmung vor dem Rahmen,       7 Außenfensterbank Alu, ≥ 5° Gefälle, Überstand ≥ 3 cm, Tropfkante,',
-            '   überdeckt den Rahmen ≥ 2 cm; Rahmenmitte in der Dämmebene)                          seitlich aufgekantet, Anputzleiste',
-            '3 Fensterrahmen 7,5 tief [A], auf Montagekonsolen/-winkeln vor dem STB             8 Unterbau Fensterbank gedämmt (PIR/XPS 2 cm [A])',
-            '4 Laibungsdämmung 3 cm [A]                                                      9 Innenfensterbank (Holz/Stein, A) auf Brüstung',
-            '5 Dichtebenen: innen luftdichtes Anschlussband (blau), Mitte Dämmung/PU-Schaum (rosa),   10 Innenputz 1,5',
-            '   außen Kompriband/Anputzleiste schlagregendicht (grün)']
+f.legend = ['1 Stahlbeton-Außenwand 20 cm (Rohbau) mit Innenputz 1,5 in Laibung und Brüstung',
+            '2 WDVS Mineralwolle 16 + Außenputz 0,5; Rahmenmitte in der Dämmebene',
+            '3 Fensterrahmen 7,5 tief [A], auf Montagekonsolen/-winkeln vor dem STB',
+            '4 Laibungsdämmung 3 cm [A] vor dem Rahmen, überdeckt den Rahmen ≥ 2 cm',
+            '5 Dichtebenen: innen luftdichtes Anschlussband (blau), Mitte Dämmung/PU-Schaum (rosa), außen Kompriband/Anputzleiste (grün)',
+            '6 Verglasung 3-fach [A]',
+            '7 Außenfensterbank Alu, Gefälle ≥ 5°, Überstand ≥ 3 cm mit Tropfkante, seitlich aufgekantet, Anputzleiste',
+            '8 Unterbau der Fensterbank gedämmt (PIR/XPS 2 cm [A])',
+            '9 Innenfensterbank (Holz/Stein, A) auf der Brüstung',
+            '10 Innenputz 1,5']
 open(os.path.join(HERE, 'detail_fenster.svg'), 'w', encoding='utf-8').write(f.render(640))
 
 # 3. SCHWELLE / RINNE ---------------------------------------------------------------------------
 f = Fig('schwelle', 980, 760, 'Detail Fenstertür-/Terrassenschwelle mit Rinne (Penthouse-Terrasse TD)',
         'Vertikalschnitt, Außen (Terrasse) links. Bezug OKFF PH = ±0,00 (= +6,20 über OKFF EG); OKRD Terrasse = Rohdecke −0,20.',
         'Maßstab ca. 1:10. Barrierefreie Schwelle (Absatz 3,2 cm) und Anschlusshöhe der Abdichtung sind Ausnahmen, ÖNORM B 7220/B 1600 und Flachdachrichtlinie zu prüfen.')
-p = Panel(f, 290, 330, 5.2); figs.append((f, 640))
+p = Panel(f, 330, 330, 5.2); figs.append((f, 640))
 p.r(-45, -48, 50, -20, 'stb')                                   # Rohdecke 28
 p.r(-45, -20, -45, -19.5, 'abd', stroke=None)
 # Terrassenaufbau (von unten): Dampfsperre 0,5, PIR 11, Abdichtung 0,8, Drän 0,5, Stelz 2, Belag 2
@@ -241,11 +244,11 @@ for k, d in [('schuett', 5), ('eps', 4), ('tritt', 3), ('estrich', 6.5), ('parke
 p.r(X3, -48, 50, -48, 'stb')
 p.ln(-45, -3.2, 3.5, -3.2, '#0a58ca', 0.8, True)
 p.level(-45, -16, 0, '', '#0a58ca', right=True)
-p.t(-58, 3, 'OKFF PH ±0,00', 11, '#0a58ca')
+p.t(-44, 3, 'OKFF PH ±0,00', 11, '#0a58ca')
 p.t(-58, -0.8, '', 10)
 p.t(-58, -1.6 - 2.0, 'Belag-OK −0,032 (6,168)', 11, '#0a58ca') if False else None
-p.dimv(-40, -20, -3.2, '16,8', -4)
-p.dimv(-27, -3.2, 0, '3,2', -4)
+p.dimv(-30, -20, -3.2, '16,8', -4)
+p.dimv(-24, -3.2, 0, '3,2', 4)
 p.dimv(22, -20, 0, '20 Fußbodenaufbau', 4)
 p.dimh(-14.5, -3.5, -22.5, 'Rinne ≈ 10', 12, anchor='middle')
 p.dimv(-9, -3.2, -11, '', 5) if False else None
@@ -255,9 +258,9 @@ p.call(-40, -8.1, '2 Abdichtung 2-lagig Bitumen 0,8, um die Rinne geführt')
 p.call(-40, -14, '3 Gefälledämmung PIR λ 0,022 [A], an der Tür 11,0\n  (dünnste Stelle, U ≈ 0,19), zur Rinne tiefster Punkt')
 p.call(-9, -7.5, '4 Entwässerungsrinne mit Gitterrost ≈ 10 breit [A],\n  Rost-OK = Belag-OK, Anschluss Ablauf/Notüberlauf')
 p.call(-9, -15, '5 PIR unter Rinne lokal reduziert (Wärmebrücke,\n  Rinnentiefe ≈ 8 [A])')
-p.call(3.3, -4.5, '6 Abdichtung am Schwellenprofil hochgezogen, nur ca. 3 cm über\n  Belag (statt 15 cm; Ausnahme mit Rinne, zu prüfen)')
-p.call(7.2, -2.5, '7 Schwellenprofil/Rahmen unten thermisch getrennt, druckfeste\n  PIR-Leiste (Unterbau) darunter')
-p.call(60, -34, '8 Stahlbeton-Rohdecke 28, Dampfsperre auf Rohdecke 0,5')
+p.call(3.3, -4.5, '6 Abdichtung am Schwellenprofil nur ca. 3 cm über\n  Belag hochgezogen (statt 15 cm; Ausnahme, zu prüfen)')
+p.call(7.2, -2.5, '7 Schwellenprofil thermisch getrennt, darunter\n  druckfeste PIR-Leiste (Unterbau)')
+p.call(40, -34, '8 Stahlbeton-Rohdecke 28, Dampfsperre auf Rohdecke 0,5')
 p.call(60, -10, '9 Fußbodenaufbau 20 (Parkett 1,5, Estrich 6,5, Trittschall 3,\n  Dämmung 4, Ausgleich 5), Randdämmstreifen')
 p.call(7.2, 28, '10 Fenstertür/Hebeschiebetür (Rahmen in Dämmebene)')
 open(os.path.join(HERE, 'detail_schwelle.svg'), 'w', encoding='utf-8').write(f.render(640))
@@ -266,7 +269,7 @@ open(os.path.join(HERE, 'detail_schwelle.svg'), 'w', encoding='utf-8').write(f.r
 f = Fig('attika', 980, 820, 'Detail Attika (Flachdach Penthouse, Gründach)',
         'Vertikalschnitt, Außen links. Bezug OKRD Dach (+9,10 über OKFF EG) = 0; OK Substrat +34,8 (9,448), OK Attika +84,8 (9,948).',
         'Maßstab ca. 1:15. Anschlusshöhe/Notüberlauf/Absturzsicherung/PV-Aufständerung nach ÖNORM B 7220, B 3691, L 1131 und Flachdachrichtlinie: zu prüfen.')
-p = Panel(f, 150, 640, 3.6); figs.append((f, 640))
+p = Panel(f, 150, 452, 3.6); figs.append((f, 640))
 AX0 = 41.5
 p.r(X1, -80, X2, -28, 'stb'); p.r(X2, -80, X3, -28, 'putz')      # Wand darunter
 p.r(X0, -80, X1, 84.8, 'mw'); p.r(0, -80, X0, 84.8, 'putz')       # WDVS bis OK Attika
@@ -287,10 +290,10 @@ p.poly([(-4.0, 84.2), (-4.0, 86.4), (DX + 2, 86.9), (DX + 2, 85.7), (X1 - 4, 85.
 p.r(-6, 26.3, DX + 0.8, 31.3, 'luft', stroke='#c0392b', sw=1.2, dash=True)
 p.r(-6, 26.3, 0, 31.3, '#e8e8e8', stroke='#c0392b', sw=1.2)
 p.ln(-80 * 0 + AX0 + 22, 15, AX0 + 22, 15, '#000', 0)
-p.dimv(DX + 56, 34.8, 84.8, '50 (Attika-H über Substrat)', 6)
+p.dimv(DX + 56, 34.8, 84.8, '50', 5)
 p.ln(DX + 8, 49.8, DX + 52, 49.8, '#c0392b', 1, True)
-p.t(DX + 10, 51.5, 'min. Anschlusshöhe 15 cm', 10.5, '#c0392b')
-p.dimv(DX + 66, 0, 34.8, 'Dachaufbau 34,8', 6)
+p.t(DX + 10, 52, 'min. 15 über Substrat', 10.5, '#c0392b')
+p.dimv(DX + 66, 0, 34.8, '34,8', 5)
 p.dimh(X1, AX0, 90.0, 'd 25', -5)
 p.dimh(0, X0 + 16, 94, 'WDVS 16', -5, anchor='start') if False else None
 p.t(-6, 90.5, 'OK Attika +9,948', 11, '#0a58ca', anchor='start')
@@ -309,59 +312,60 @@ p.call(25, -60, '10 AW 38: Stahlbeton 20, Innenputz 1,5')
 open(os.path.join(HERE, 'detail_attika.svg'), 'w', encoding='utf-8').write(f.render(640))
 
 # 5. BALKON / ISOKORB -------------------------------------------------------------------------------
-f = Fig('balkon', 980, 780, 'Detail Balkon OG1 mit Isokorb K [A] (Kragplatte 20 cm)',
+f = Fig('balkon', 980, 800, 'Detail Balkon OG1 mit Isokorb K [A] (Kragplatte 20 cm)',
         'Vertikalschnitt an der Wand, Außen links. Bezug OKFF OG1 = ±0,00 (+3,10); Kragplatte OK −0,20 (+2,90), UK −0,40 (+2,70); Belag-OK −0,03 (+3,07).',
         'Maßstab ca. 1:15. Isokorb-Typ, Bewehrung, Brandschutz (R 90 [A]) und Gegengewicht/Durchbiegung durch Statik/Hersteller: zu prüfen. ψ nur Annahme.')
-p = Panel(f, 280, 400, 3.5); figs.append((f, 640))
-p.r(X1, -120, X2, -48, 'stb'); p.r(X2, -120, X3, 90, 'putz')
+p = Panel(f, 290, 425, 3.3); figs.append((f, 640))
+p.r(X1, -100, X2, -48, 'stb'); p.r(X2, -100, X3, 90, 'putz')
 p.r(X1, -20, X2, 90, 'stb'); p.r(X2, -20, X3, 90, 'putz')
 p.r(X1, -48, 140, -20, 'stb')                                    # Decke OG1 28
-p.r(X0, -120, X1, -40, 'mw'); p.r(0, -120, X0, -40, 'putz')      # WDVS unter der Kragplatte
+p.r(X0, -100, X1, -40, 'mw'); p.r(0, -100, X0, -40, 'putz')      # WDVS unter der Kragplatte
 p.r(X0, -8, X1, 90, 'mw'); p.r(0, -8, X0, 90, 'putz')            # WDVS über Belag (ab ≥ 15 über Belag-OK -3 -> +12)
 p.r(X0, -20, X1, 12, 'xps'); p.r(0, -20, X0, 12, 'putz')         # Sockelzone Balkon: XPS
 p.r(0, 11, X1, 12.8, 'alu', sw=0.6)                              # Sockelprofil
 p.r(8.5, -40, X1, -20, 'xps'); p.r(8.5, -40, 8.5, -20, 'xps')     # Isokorb Dämmkörper 8
 for zz in (-38, -33, -28, -23):
     p.ln(8.5, zz, X1, zz, '#c0392b', 2.2)                        # Bewehrungsstäbe/Druckelemente
-p.r(-70, -40, 8.5, -20, 'stb')                                   # Kragplatte
-p.r(-70, -20, X1, -18.8, 'estrich'); p.r(-70, -18.8, X1, -18.0, 'abd'); p.r(-70, -18.0, X1, -5.0, 'luft', dash=True); p.r(-70, -5.0, X1, -3.0, 'belag')
+p.r(-55, -40, 8.5, -20, 'stb')                                   # Kragplatte
+p.r(-55, -20, X1, -18.8, 'estrich'); p.r(-55, -18.8, X1, -18.0, 'abd'); p.r(-55, -18.0, X1, -5.0, 'luft', dash=True); p.r(-55, -5.0, X1, -3.0, 'belag')
 p.r(X1, -18.8, X1 + 0.8, 11.0, 'abd', stroke=None)               # Abdichtung an Wand hochgezogen ≥ 15 über Belag
+p.t(-54, -31, '≈', 12, '#555', halo=False)
 p.r(X3, -20, 140, -20, 'stb')
 z = -20
 for k, d in [('schuett', 5), ('eps', 4), ('tritt', 3), ('estrich', 6.5), ('parkett', 1.5)]:
     p.r(X3, z, 140, z + d, '#c9c2a8' if k == 'schuett' else k); z += d
-p.r(-67, -40, -64, 97, 'rost', sw=0.6)                           # Geländerpfosten (Stirn)
-p.ln(-70, 97, -60, 97, '#444', 2.2)
+p.r(-52, -40, -49, 97, 'rost', sw=0.6)                           # Geländerpfosten (Stirn)
+p.ln(-55, 97, -46, 97, '#444', 2.2)
 p.level(-70, -50, 97, '', '#0a58ca') if False else None
-p.t(-100, 99.5, 'Geländer OK +97 (1,00 über Belag)', 11, '#0a58ca')
-p.dimv(-80, -40, -20, '20', -4)
+p.t(-52, 101, 'Geländer OK +97 (+4,07)', 11, '#0a58ca')
+p.dimv(-44, -40, -20, '20', 4)
 p.dimv(-45, -20, -3, '17 Belagaufbau', 5) if False else None
-p.dimv(-52, -20, -3.0, '17', 4)
+p.dimv(-30, -20, -3.0, '17', 4)
 p.dimh(8.5, X1, -45, '8', 14, anchor='middle')
 p.dimv(24, -3.0, 12.0, '≥ 15 über Belag', 6)
-p.t(-100, 0.5, 'OKFF OG1 ±0,00', 11, '#0a58ca', halo=True)
-p.t(-100, -22.5, 'OKRD +2,90 (−0,20)', 11, '#0a58ca', halo=True)
-p.t(-100, -42.5, 'UK Kragplatte +2,70', 11, '#0a58ca', halo=True)
+p.t(-52, 3, 'OKFF OG1 ±0,00', 11, '#0a58ca', halo=True)
+p.t(-52, -26, 'OKRD/Kragplatte OK +2,90', 11, '#0a58ca', halo=True)
+p.t(-52, -45, 'UK Kragplatte +2,70', 11, '#0a58ca', halo=True)
 p.t(-69, -2.2, 'Belag-OK +3,07', 11, '#0a58ca', halo=True) if False else None
-p.t(70, -50.5, 'UK Decke +2,62', 11, '#0a58ca', halo=True)
-p.call(-40, -4.0, '1 Feinsteinzeug 2 auf höhenverstellbaren Stelzlagern 13,\n  Belag-OK −3 (3 cm unter OKFF), Gefälle 2 % vom Haus weg')
-p.call(-40, -18.4, '2 Abdichtung 0,8 auf Gefälleschicht 1,2 [A]; Gefälle-Detail\n  (44 mm über 2,2 m) in Kragplatte/Stelzhöhe zu klären')
-p.call(-40, -30, '3 Stahlbeton-Kragplatte 20 (auskragend 2,20 m),\n  Betondeckung/Rissbreite/Durchbiegung Statik')
+p.t(50, -51, 'UK Decke +2,62', 11, '#0a58ca', halo=True)
+p.call(-35, -4.0, '1 Feinsteinzeug 2 auf Stelzlagern 13, Belag-OK −3\n  (3 cm unter OKFF), Gefälle 2 % vom Haus weg')
+p.call(-35, -18.4, '2 Abdichtung 0,8 auf Gefälleschicht 1,2 [A]; Gefälle-Detail\n  (44 mm über 2,2 m) in Kragplatte/Stelzhöhe zu klären')
+p.call(-35, -30, '3 Stahlbeton-Kragplatte 20 (auskragend 2,20 m),\n  Betondeckung/Rissbreite/Durchbiegung Statik')
 p.call(13, -30, '4 Isokorb K [A], Dämmkörper ≈ 8, in der Dämmebene,\n  Zug-/Querkraftstäbe Edelstahl (Hersteller prüfen)')
 p.call(30, -34, '5 Geschossdecke OG1 28, Rand mit Wärmedämmung')
 p.call(8, 52, '6 WDVS Mineralwolle ab ≥ 15 über Belag; darunter XPS-\n  Sockelplatte 16 [A] (Spritzwasser), Sockelprofil')
-p.call(X1 + 0.5, 6, '7 Abdichtung ≥ 15 cm über Belag-OK an der Wand,\n  Abschluss Klemmschiene/Blech (Fenstertür: Schwelle\n  mit Rinne wie detail_schwelle, Ausnahme zu prüfen)')
-p.call(-66, 60, '8 Geländer Stahl/Glas 1,00 über Belag, an der Stirn der\n  Kragplatte (Absturzsicherung OIB-RL 4, zu prüfen)')
+p.call(X1 + 0.5, 6, '7 Abdichtung ≥ 15 über Belag-OK an der Wand,\n  Klemmschiene; Fenstertür: Schwelle + Rinne wie\n  detail_schwelle')
+p.call(-50, 60, '8 Geländer Stahl/Glas 1,00 über Belag, an der Stirn der\n  Kragplatte (Absturzsicherung OIB-RL 4, zu prüfen)')
 p.call(-20, -75, '9 WDVS unter der Kragplatte, Untersicht Kragplatte\n  (Sichtbeton/Anstrich, A), Tropfkante/Wasserablauf')
 p.call(50, -10, '10 Fußbodenaufbau 20 innen, Randdämmstreifen')
 open(os.path.join(HERE, 'detail_balkon.svg'), 'w', encoding='utf-8').write(f.render(640))
 
 # 6. DACHDURCHDRINGUNG / LIFTSCHACHTKOPF ----------------------------------------------------------
-f = Fig('dach_lift', 980, 940, 'Detail Dachdurchdringung und Liftschachtkopf (Flachdach Gründach)',
+f = Fig('dach_lift', 980, 880, 'Detail Dachdurchdringung und Liftschachtkopf (Flachdach Gründach)',
         'Links Liftschachtkopf (Vertikalschnitt), rechts Rohrdurchdringung (z. B. Entlüftung DN 100 [A]). Bezug OKRD Dach (+9,10) = 0, OK Substrat +34,8.',
         'Maßstab ca. 1:20. Schachtkopfhöhe 0,6 bis 1,0 m über Dach nach Liftherstellerangaben (Annahme 0,80 über Substrat); Rauchabzug/Brandschutz zu prüfen.')
 figs.append((f, 0))
-pl = Panel(f, 330, 590, 2.9)
+pl = Panel(f, 330, 470, 2.9)
 SW = 25.0
 pl.r(-110, -28, 0, 0, 'stb'); pl.r(0, -45, SW, 115, 'stb')       # Rohdecke + Schachtwand 25
 pl.r(0, 95, 95, 115, 'stb')                                      # Schachtkopfdecke 20 [A]
@@ -390,7 +394,7 @@ pl.t(-108, -33, 'Rohdecke 28 (OKRD +9,10)', 10.5, '#333', halo=False)
 pl.t(-108, 120, 'Liftschachtkopf', 13, '#333', halo=False, weight='bold')
 pl.mark(12.5, 60, 1); pl.mark(-8, 82, 2); pl.mark(-8, 30, 3); pl.mark(-8, 49.8, 4, dx=-12, dy=-14)
 pl.mark(-60, 12, 5); pl.mark(-60, 29, 6); pl.mark(47, 105, 7); pl.mark(-55, -14, 8)
-pr = Panel(f, 760, 590, 2.9)
+pr = Panel(f, 760, 470, 2.9)
 pr.r(-50, -28, 50, 0, 'stb')
 pr.r(-5.0, -45, 5.0, 66, 'luft', sw=0.0, stroke=None)
 pr.r(-50, 0, -6, 0.5, 'abd'); pr.r(6, 0, 50, 0.5, 'abd')
@@ -409,12 +413,17 @@ pr.ln(-46, 49.8, -12, 49.8, '#c0392b', 1, True)
 pr.t(-46, 52.5, 'min. 15 über Substrat', 10.5, '#c0392b')
 pr.t(-50, 71, 'Rohrdurchdringung', 13, '#333', halo=False, weight='bold')
 pr.mark(0, 30, 9, dy=0); pr.mark(-30, 12, 5); pr.mark(-15, 45, 10, dy=-8); pr.mark(8.5, -14, 11, dx=24); pr.mark(30, 30, 6)
-f.legend = ['1 Stahlbeton-Schachtwand 25 (Kernwand), Schachtkopfdecke 20 [A]       7 Entlüftungs-/Rauchabzugsöffnung Schachtkopf (Brandschutz/Hersteller)',
-            '2 Mineralwolle-WDVS 16 + Putz am Schachtkopf (nichtbrennbar A1), Abdeckblech         8 Rohdecke 28: Schachtwand durchlaufend, Dachabdichtung nur außen',
-            '3 Anschlussdämmung XPS 16 [A] an der Schachtwand bis ≥ 15 über Substrat            9 Rohr Stahl/PE DN 100 [A], gedämmt, Kondensat/Körperschall beachten',
-            '4 Klemmschiene/Verwahrblech, Dachabdichtung hochgezogen (≥ 15 über Substrat)      10 Klemmring/Manschette (Bitumen/Kunststoffbahn) am Rohr, Anschlusshöhe ≥ 15',
-            '5 Gefälledämmung EPS 14 bis 26 + Dampfsperre + Abdichtung (wie FD)                  11 Brandschutzmanschette Rohrdurchführung Rohdecke (EI 90 [A]) + Mineralwolle',
-            '6 Gründach (Drän 3, Substrat 10) mit Kiesstreifen 50 [A] am Anschluss']
+f.legend = ['1 Stahlbeton-Schachtwand 25 (Kernwand), Schachtkopfdecke 20 [A]',
+            '2 Mineralwolle-WDVS 16 + Putz am Schachtkopf (nichtbrennbar A1), Abdeckblech',
+            '3 Anschlussdämmung XPS 16 [A] an der Schachtwand bis ≥ 15 über Substrat',
+            '4 Klemmschiene/Verwahrblech, Dachabdichtung hochgezogen (≥ 15 über Substrat)',
+            '5 Gefälledämmung EPS 14 bis 26 + Dampfsperre + Abdichtung (Aufbau wie FD)',
+            '6 Gründach (Drän 3, Substrat 10) mit Kiesstreifen 50 [A] am Anschluss',
+            '7 Entlüftungs-/Rauchabzugsöffnung Schachtkopf (Brandschutz/Liftlieferant, zu prüfen)',
+            '8 Rohdecke 28: Schachtwand läuft durch, Dachabdichtung nur außen am Schacht',
+            '9 Rohr Stahl/PE DN 100 [A], gedämmt; Kondensat/Körperschall beachten',
+            '10 Klemmring/Manschette (Bitumen/Kunststoffbahn) am Rohr, Anschlusshöhe ≥ 15',
+            '11 Brandschutzmanschette in Rohdecke (EI 90 [A]) + Mineralwolle-Schallentkopplung']
 open(os.path.join(HERE, 'detail_dach_lift.svg'), 'w', encoding='utf-8').write(f.render(640))
 
 # 7. WOHNUNGSTRENNWAND AN AUSSENWAND (Grundriss) -------------------------------------------------------
@@ -441,7 +450,7 @@ p.call(30, 8, '1 AW: Außenputz 0,5, Mineralwolle-WDVS 16 (A1)')
 p.call(55, 27, '2 Stahlbeton-Außenwand 20, starr mit WTW\n  verbunden (Bewehrungsanschluss) = Flankenweg')
 p.call(60, 37.2, '3 Innenputz AW 1,5; Putzschnitt/Kellenschnitt an\n  der WTW-Achse (geringe Wirkung, A)')
 p.call(0, 95, '4 WTW Stahlbeton 25, durchlaufend durch alle Geschosse\n  (m\' ≈ 600 kg/m²)')
-p.call(-15, 110, '5 Vorsatzschale: Federschiene, Mineralwolle 5, GK 2 x 1,25;\n  umlaufend elastisch entkoppelt (Fuge zur AW/Decke)')
+p.call(-15, 110, '5 Vorsatzschale: Federschiene, Mineralwolle 5, GK 2 x 1,25,\n  umlaufend elastisch entkoppelt (Fuge zu AW/Decke)')
 p.call(13, 100, '6 Innenputz 1,5 (Whg B)')
 p.call(-20.2, 37.7, '7 elastische Anschlussfuge Schale – Außenwand')
 p.call(-45, 28, '8 Flankenweg über Außenwand (rot gestrichelt) und\n  direkter Weg durch die WTW (K_ij, Rw zu berechnen)')
@@ -475,17 +484,17 @@ p.dimv(110, -56, -16, '40', 5)
 p.dimv(56, -16, 0, '16 Aufkantung', 5) if False else None
 p.dimv(44, -16, 0, '16', 4)
 p.dimv(-26, 0, 30, '≥ 30', -4)
-p.call(26.5, 40, '1 WU-Stahlbeton-Außenwand 20 (C30/37 [A]), Rissbreite\n  w_k ≤ 0,2 mm [A], Wandfuß mit Aufkantung 16')
-p.call(26.5, 7, '2 Fugenband/Fugenblech beschichtet in der Arbeitsfuge\n  Wand/Platte, Fuge ≥ 15 über OKRD (hier +0,00), System offen')
-p.call(70, -30, '3 WU-Bodenplatte 40 (weiße Wanne), Bewehrung Statik;\n  Plattenstoß/Pressfuge mit Fugenband oder Injektionsschlauch')
-p.call(74, -45, '4 Rohrdurchführung: Mauerkragen/Dichtflansch (wasserdicht,\n  in der WU-Platte), keine Leitungen ohne Flansch')
+p.call(26.5, 40, '1 WU-Stahlbeton-Außenwand 20 (C30/37 [A]),\n  Rissbreite w_k ≤ 0,2 mm [A], Aufkantung 16')
+p.call(26.5, 7, '2 Fugenband/Fugenblech in der Arbeitsfuge Wand/Platte,\n  Fuge ≥ 15 über OKRD (hier ±0,00), System offen')
+p.call(90, -30, '3 WU-Bodenplatte 40 (weiße Wanne), Bewehrung Statik;\n  Plattenstoß mit Fugenband/Injektionsschlauch')
+p.call(74, -45, '4 Rohrdurchführung mit Mauerkragen/Dichtflansch\n  (wasserdicht in der WU-Platte)')
 p.call(8, -63, '5 XPS 14 unter Platte (druckfest, Zulassung Lastabtrag)')
 p.call(60, -75, '6 Sauberkeitsschicht Magerbeton 10, PE-Gleitfolie\n  (blau gestrichelt), Rollierung Kies 20')
-p.call(8, 14, '7 Sockelabdichtung ≥ 30 cm über Gelände, XPS-Sockel/\n  Perimeterdämmung 16 [A] bündig zum WDVS (siehe Sockel)')
+p.call(8, 14, '7 Sockelabdichtung ≥ 30 cm über Gelände, XPS 16 [A]\n  bündig zum WDVS (siehe Detail Sockel)')
 p.call(100, -8, '8 Fußbodenaufbau 16 auf der Platte, Randdämmstreifen')
 p.call(-20, -92, '9 Liftgrube: Platte lokal vertieft (UK ≈ −1,50, A),\n  Anschluss Grubenwand mit Fugenband, Statik/Hersteller')
 open(os.path.join(HERE, 'detail_bodenplatte.svg'), 'w', encoding='utf-8').write(f.render(640))
 
-json.dump({f'detail_{f.name}': [f.W, f.H] for f, _ in figs} | {'detail_fenster': [980, 840], 'detail_dach_lift': [980, 940]},
+json.dump({f'detail_{f.name}': [f.W, f.H] for f, _ in figs} | {'detail_fenster': [980, 820], 'detail_dach_lift': [980, 880]},
           open(os.path.join(HERE, '.detail_sizes.json'), 'w'))
 print('ok', [f.name for f, _ in figs])
