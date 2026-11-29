@@ -1,0 +1,35 @@
+{
+ "grundstueck": [
+  50,
+  40
+ ],
+ "baukoerper": {
+  "x0": 12.0,
+  "y0": 8.0,
+  "breite": 26.0,
+  "tiefe": 13.0
+ },
+ "ph_ruecksprung_sued": 2.2,
+ "bgf": {
+  "EG": 338.0,
+  "OG1": 338.0,
+  "PH": 280.8
+ },
+ "bgf_summe": 956.8,
+ "gfz": 0.4784,
+ "wnf": {
+  "Whg 1": 143.0,
+  "Whg 2": 143.0,
+  "Whg 3": 143.0,
+  "Whg 4": 143.0,
+  "Penthouse": 237.6
+ },
+ "hoehen": {
+  "EG": 3.0,
+  "OG1": 3.0,
+  "PH": 3.0
+ },
+ "wand_aussen": 0.38,
+ "decke": 0.28,
+ "stellplaetze": 12
+}
