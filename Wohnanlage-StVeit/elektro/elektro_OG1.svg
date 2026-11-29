@@ -72,8 +72,8 @@
 <circle cx="627.0" cy="408.0" r="5" fill="#2a8a3a" stroke="#fff" stroke-width="1"/><path d="M625.0,406.0v4M629.0,406.0v4" stroke="#fff" stroke-width="1.2"/>
 <rect x="229.0" y="226.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="237.0" y="237.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">H</text>
 <rect x="655.0" y="226.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="663.0" y="237.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">H</text>
-<rect x="199.0" y="226.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="207.0" y="237.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">GS</text>
-<rect x="685.0" y="226.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="693.0" y="237.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">GS</text>
+<rect x="199.0" y="226.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="207.0" y="237.0" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">GSP</text>
+<rect x="685.0" y="226.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="693.0" y="237.0" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">GSP</text>
 <path d="M72.0,371.0L79.0,384.0L65.0,384.0Z" fill="#0e8a8a" stroke="#fff" stroke-width="1"/><text x="72.0" y="383.0" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="bold">TV</text>
 <path d="M828.0,371.0L835.0,384.0L821.0,384.0Z" fill="#0e8a8a" stroke="#fff" stroke-width="1"/><text x="828.0" y="383.0" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="bold">TV</text>
 <path d="M72.0,353.0L79.0,366.0L65.0,366.0Z" fill="#0e8a8a" stroke="#fff" stroke-width="1"/><text x="72.0" y="365.0" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="bold">D</text>
@@ -189,7 +189,7 @@
 <circle cx="450.0" cy="180.0" r="7" fill="#d01010" stroke="#fff" stroke-width="1"/><text x="450.0" y="183.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">R</text>
 <circle cx="400.5" cy="150.0" r="7" fill="#7b3fa0" stroke="#fff" stroke-width="1"/><text x="400.5" y="153.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">K</text>
 <circle cx="499.5" cy="150.0" r="7" fill="#7b3fa0" stroke="#fff" stroke-width="1"/><text x="499.5" y="153.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">K</text>
-<text x="450" y="482.0" text-anchor="middle" font-size="10" fill="#555">SÜD ↓ · schwarz strichliert = Zuleitung/Kabeltrasse ab Steigleitung (Annahme) · Raumumrisse grau</text>
+<text x="450" y="492.0" text-anchor="middle" font-size="10" fill="#555">SÜD ↓ · schwarz strichliert = Zuleitung/Kabeltrasse ab Steigleitung (Annahme) · Raumumrisse grau</text>
 <text x="60" y="516.0" font-size="14" font-weight="bold">Legende (mit Anzahl in diesem Plan)</text>
 <circle cx="70.0" cy="536.0" r="6" fill="#fff" stroke="#d98e00" stroke-width="2"/><path d="M66.0,532.0L74.0,540.0M66.0,540.0L74.0,532.0" stroke="#d98e00" stroke-width="1.5"/>
 <text x="86" y="540.0" font-size="10">Lichtauslass: <tspan font-weight="bold">27</tspan></text>
@@ -199,7 +199,7 @@
 <text x="86" y="562.0" font-size="10">Steckdose: <tspan font-weight="bold">58</tspan></text>
 <rect x="277.0" y="550.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="285.0" y="561.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">H</text>
 <text x="301" y="562.0" font-size="10">Herdanschluss: <tspan font-weight="bold">2</tspan></text>
-<rect x="62.0" y="572.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="70.0" y="583.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">GS</text>
+<rect x="62.0" y="572.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="70.0" y="583.0" text-anchor="middle" fill="#fff" font-size="7" font-weight="bold">GSP</text>
 <text x="86" y="584.0" font-size="10">Geschirrspüler-Anschluss: <tspan font-weight="bold">2</tspan></text>
 <rect x="277.0" y="572.0" width="16" height="16" fill="#c0392b" stroke="#c0392b" stroke-width="2"/><text x="285.0" y="583.0" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">WM</text>
 <text x="301" y="584.0" font-size="10">Waschmaschinen-Anschluss: <tspan font-weight="bold">2</tspan></text>

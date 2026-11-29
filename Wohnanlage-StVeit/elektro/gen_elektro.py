@@ -27,7 +27,7 @@ SYM=OrderedDict([
  ('S',('Schalter / Taster','#1f5fbf','rect','S')),
  ('ST',('Steckdose (Schuko, 1-fach/2-fach je Stelle)','#2a8a3a','circ','')),
  ('H',('Herdanschluss (Kraft 3~)','#c0392b','sq','H')),
- ('SP',('Geschirrspüler-Anschluss','#c0392b','sq','GS')),
+ ('SP',('Geschirrspüler-Anschluss','#c0392b','sq','GSP')),
  ('WM',('Waschmaschinen-Anschluss','#c0392b','sq','WM')),
  ('TR',('Trockner-Anschluss','#c0392b','sq','TR')),
  ('D',('Datendose (Cat.-Verkabelung)','#0e8a8a','tri','D')),
@@ -143,7 +143,7 @@ S=30; M=60; H=BD
 def Gx(x): return M+x*S
 def Gy(y): return M+(H-y)*S
 OWNC={'Whg 1':'#fff3cf','Whg 2':'#dcefff','Whg 3':'#fff3cf','Whg 4':'#dcefff','Penthouse':'#ffe0e0','Kern':'#e5e5e5'}
-def sym(k,x,y):
+def sym(k,x,y,leg=False):
     n,c,shape,lab=SYM[k]; cx,cy=Gx(x),Gy(y); s=''
     if shape=='circ':
         if k=='L':
@@ -154,12 +154,12 @@ def sym(k,x,y):
             s=f'<circle cx="{cx}" cy="{cy}" r="7" fill="{c}" stroke="#fff" stroke-width="1"/><text x="{cx}" y="{cy+3}" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">{lab}</text>'
     elif shape in('sq','rect'):
         w,h=(16,16) if shape=='sq' else (14,14)
-        if k in('UV','ZV'): w,h=(22,14) if k=='UV' else (20,46)
+        if k in('UV','ZV'): w,h=(22,14) if (k=='UV' or leg) else (20,46)
         if k=='HAK': w,h=26,13
         s=f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" fill="{c if k not in ("S",) else "#fff"}" stroke="{c}" stroke-width="2"/>'
         col='#fff' if k!='S' else c
         fs=7 if len(lab)>2 else 8
-        if k=='ZV': s+=f'<text x="{cx}" y="{cy+3}" text-anchor="middle" fill="{col}" font-size="9" font-weight="bold" transform="rotate(-90 {cx} {cy})">ZV/HV</text>'
+        if k=='ZV' and not leg: s+=f'<text x="{cx}" y="{cy+3}" text-anchor="middle" fill="{col}" font-size="9" font-weight="bold" transform="rotate(-90 {cx} {cy})">ZV/HV</text>'
         else: s+=f'<text x="{cx}" y="{cy+3}" text-anchor="middle" fill="{col}" font-size="{fs}" font-weight="bold">{lab}</text>'
     elif shape=='tri':
         s=f'<path d="M{cx},{cy-7}L{cx+7},{cy+6}L{cx-7},{cy+6}Z" fill="{c}" stroke="#fff" stroke-width="1"/><text x="{cx}" y="{cy+5}" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="bold">{lab}</text>'
@@ -201,7 +201,7 @@ def plan(f):
         s.append(poly([(14.45,1.7),(13.0,1.7),(13.0,3.0)],'#111','2 0',2))  # ZV -> Schacht
     # Symbole
     for k,x,y,rn,ow in ITEMS[f]: s.append(sym(k,x,y))
-    s.append(f'<text x="{Gx(13)}" y="{Gy(0)+50-18}" text-anchor="middle" font-size="10" fill="#555">SÜD ↓ · schwarz strichliert = Zuleitung/Kabeltrasse ab Steigleitung (Annahme) · Raumumrisse grau</text>')
+    s.append(f'<text x="{Gx(13)}" y="{Gy(0)+42}" text-anchor="middle" font-size="10" fill="#555">SÜD ↓ · schwarz strichliert = Zuleitung/Kabeltrasse ab Steigleitung (Annahme) · Raumumrisse grau</text>')
     # Legende
     lx=M; ly=top+16
     s.append(f'<text x="{lx}" y="{ly}" font-size="14" font-weight="bold">Legende (mit Anzahl in diesem Plan)</text>')
@@ -221,12 +221,12 @@ def plan(f):
     open(f'elektro_{f}.svg','w').write('\n'.join(s))
 def sym_legend(k,x,y):
     # Symbol an Position (x,y) in Pixel: Hilfsumrechnung ueber lokale Koordinaten
-    return sym(k,(x-M)/S,H-(y-M)/S)
+    return sym(k,(x-M)/S,H-(y-M)/S,True)
 def inset(ox,oy):
     k=6.2  # px/m
     def X(x): return ox+x*k
     def Y(y): return oy+20+(40-y)*k
-    s=[f'<text x="{ox}" y="{oy+10}" font-size="14" font-weight="bold">Lageplan-Hinweis (schematisch, M ca. 1:{int(1000/k*0.264)} nicht maßstäblich)</text>']
+    s=[f'<text x="{ox}" y="{oy+10}" font-size="14" font-weight="bold">Lageplan-Hinweis (schematisch, nicht maßstäblich)</text>']
     s.append(f'<rect x="{X(0)}" y="{Y(40)}" width="{50*k}" height="{40*k}" fill="#eef5e6" stroke="#000"/>')
     s.append(f'<rect x="{X(0)}" y="{Y(40)}" width="{50*k}" height="{4*k}" fill="#bbb"/><text x="{X(25)}" y="{Y(40)+14}" font-size="9" text-anchor="middle">Straße (Annahme, Netzanschluss Kärnten Netz)</text>')
     s.append(f'<rect x="{X(41)}" y="{Y(40)}" width="{4*k}" height="{14*k}" fill="#999"/><rect x="{X(9)}" y="{Y(35)}" width="{36*k}" height="{5.5*k}" fill="#999"/>')
