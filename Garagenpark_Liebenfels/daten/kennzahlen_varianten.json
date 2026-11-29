@@ -33,10 +33,19 @@
   "variante": "D",
   "n": 21,
   "garage_m2": 378.0,
-  "drive_m2": 483.4,
-  "sealed_m2": 861.4,
-  "sealed_pct": 100.0,
-  "green_m2": 0.0,
-  "green_pct": 0.0
+  "drive_m2": 372.5,
+  "sealed_m2": 750.5,
+  "sealed_pct": 87.1,
+  "green_m2": 110.9,
+  "green_pct": 12.9
+ },
+ {
+  "planum_m_uA": 489.25,
+  "fill": 90.24,
+  "cut": 49.18,
+  "maxfill": 0.48,
+  "maxcut": 0.6,
+  "fill_area": 499.19,
+  "cut_area": 346.19
  }
 ]
