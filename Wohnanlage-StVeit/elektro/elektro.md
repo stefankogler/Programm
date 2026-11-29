@@ -68,7 +68,7 @@ Fehlerstromschutz für Steckdosen-/Nassraumkreise nach geltender Norm (zu prüfe
 Weitere: **BM** Bewegungsmelder, **GA** Außensprechstelle, **HAK** Hausanschlusskasten, **SL** Steigleitung, **LI** Lift-Anschluss, **ZV** Zähler-/Hauptverteiler. Steckdosen zählen je Stelle (1-fach/2-fach nicht unterschieden).
 
 ## 3 Stückzahlen je Wohnung
-Whg 1–4 sind gleich ausgestattet (Whg 2/4 gespiegelt). Positionen der Schalter sind indikativ, da Türen im Grundriss nicht eingezeichnet sind. Mindestausstattung (Wohnküche ≥ 8 Steckdosen inkl. Küchengeräte, Schlafen ≥ 6) ist eingehalten; Richtwerte aus E 8015-1 zu prüfen. Küchenzeile an Nordwand der Wohnküche (Annahme).
+Whg 1–4 sind gleich ausgestattet (Whg 2/4 gespiegelt). Positionen der Schalter sind indikativ; Türen mit Aufschlag liegen jetzt im Türplan vor (`../grundriss_*_tueren.svg`, Stand 2026-11-29), die Symbolpositionen wurden **nicht** angepasst – Schalter sind je Tür auf der Bandgegenseite (Schlossseite) in ca. 0,2 m Abstand vom Türstock zu setzen (siehe Hinweis unten). Penthouse-Räume Eltern/Ankleide/Bad en suite/Kind 1/Kind 2 sind an die um 1,0 m verschobene Wand x = 7,5 angepasst (Symbole innerhalb der Räume). Mindestausstattung (Wohnküche ≥ 8 Steckdosen inkl. Küchengeräte, Schlafen ≥ 6) ist eingehalten; Richtwerte aus E 8015-1 zu prüfen. Küchenzeile an Nordwand der Wohnküche (Annahme).
 
 ### Whg 1 (identisch Whg 2, 3, 4)
 | Raum | L | S | ST | H | SP | WM | TR | D | TV | GS | K | RM | LF | UV | AL | AS |
@@ -126,7 +126,7 @@ Lichtauslässe 77, Schalter 60, Steckdosen 164, Herd 5, Geschirrspüler 5, Wasch
 2. **PV-Vorbereitung Flachdach:** Leerrohr vom Dach durch Steigschacht in Technikraum, Zählerplatz Erzeugungsanlage, Wechselrichter-Platz, Statik/Brandschutz/Absturzsicherung zu prüfen.
 3. **Blitzschutz und Erdung:** Erfordernis nach Normen/Behörde zu prüfen (äußerer Blitzschutz, Überspannungsschutz, Fundamenterder/Potentialausgleich); in Entwurf nicht enthalten.
 4. **Ladeinfrastruktur:** Rohrquerschnitt, Lastmanagement, Abrechnung je Stellplatz und rechtliche Vorgaben zu klären.
-5. **Türen/Schalterlagen, Küchenplanung:** Positionen nach Türplan und Küchenplan; UV im Penthouse.
+5. **Türen/Schalterlagen, Küchenplanung** (Hinweis zum Türplan: Folgende Symbole liegen im Schwenkbereich einer Tür und sind zu versetzen: Whg 1/3 Steckdose Abstell (7,2/9,2) an der Flurtür; Whg 2/4 gespiegelt; PH Steckdose Ankleide (10,7/8,0) am Zweiteingang Stiegenhaus, PH Steckdose Eltern (7,2/6,5) an der Tür zur Ankleide, PH Steckdose Kind 1 (3,0/8,7) an der Tür von Eltern, PH Waschmaschine Gäste-Bad (18,6/9,4) an der Tür vom Wohnen; Küchenzeile Nordwand PH Wohnen vs. Türen Gäste-Bad/Arbeiten in y = 9 klären): Positionen nach Türplan und Küchenplan; UV im Penthouse.
 6. **Brandschutz/Rauchmelder:** Ort und Pflicht nach Landesrecht/Norm zu prüfen; Brandschutz Steigschacht.
 7. **Lift:** Herstellerangaben (Leistung, Schachtlage), Notruf/Telefon.
 8. **Normen:** ÖVE/ÖNORM E 8015-1 / E 8001 (bzw. aktuelle Nachfolgenormen), Mindestausstattung, Fehlerstromschutz, Gleichzeitigkeit – zu prüfen.

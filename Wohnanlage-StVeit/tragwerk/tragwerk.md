@@ -24,7 +24,7 @@ Koordinaten lokal in m: x West→Ost, y Süd→Nord, Haus-Südwest = 0/0.
 * Baustoffe *[A]*: Beton C30/37 (Wände/Decken, XC1 innen, XC4/XF1 außen), Bodenplatte C30/37 XC2 (wasserundurchlässig/„weiße Wanne“ falls Grundwasser, s. 8), Betonstahl B500B. fcd = 17,0 N/mm², fyd = 435 N/mm².
 * **Außenwand 0,38 m [A]:** 20 cm Stahlbeton-Tragschale + 18 cm WDVS/Putz (U ≈ 0,17 W/m²K). Statisch angesetzt wird nur die Tragschale (20 cm). Die geplanten 38 cm bleiben so unverändert gültig.
 * **Wohnungstrennwände** (x = 11 und x = 15) und Kernwände: 25 cm Stahlbeton *[A]* (Schallschutz Wohnungstrennwand, OIB-RL 5; tragend und aussteifend).
-* **Tragende Innenwände** 20 cm: x = 7,5 (und spiegelbildlich x = 18,5) über die gesamte Haustiefe, y = 7,5 (x 0–7,5 bzw. 18,5–26) zur vierseitigen Lagerung des Wohnbereichs. Alle übrigen Innenwände nichttragend (Trockenbau/Ziegel 10 cm).
+* **Tragende Innenwände** 20 cm: x = 7,5 (und spiegelbildlich x = 18,5) über die gesamte Haustiefe, y = 7,5 (x 0–7,5 bzw. 18,5–26) zur vierseitigen Lagerung des Wohnbereichs. Alle übrigen Innenwände nichttragend (Trockenbau/Ziegel 11,5 cm, siehe wandtypen.md).
 * Brandschutz (OIB-RL 2, Gebäudeklasse im Zuge der Planung festlegen, voraussichtlich GK 4): Stahlbeton 20–25 cm erfüllt R 60/R 90 im Regelfall; Bewehrungsachsabstände prüfen.
 
 ## 3 Lastannahmen (Eurocode 1 / ÖNORM B 1991)
