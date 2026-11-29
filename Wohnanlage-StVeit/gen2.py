@@ -20,8 +20,8 @@ def floor(tag,a,b):
     for n,*c in core: R.append((n,*c,'core'))
     return R
 FL={'EG':floor('EG','Whg 1','Whg 2'),'OG1':floor('OG1','Whg 3','Whg 4')}
-ph=[('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,6.5,8.5),('Ankleide',6.5,5.5,11,8.5),
-    ('Bad en suite',6.5,8.5,11,13),('Kind 1',0,8.5,6.5,13),('Kind 2',6.5,PHS,11,5.5),
+ph=[('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,7.5,8.5),('Ankleide',7.5,5.5,11,8.5),
+    ('Bad en suite',7.5,8.5,11,13),('Kind 1',0,8.5,7.5,13),('Kind 2',7.5,PHS,11,5.5),
     ('Gäste-Bad',15,9,19,13),('Arbeiten',19,9,26,13)]
 FL['PH']=[(n,x0,y0,x1,y1,'Penthouse') for n,x0,y0,x1,y1 in ph]+[(n,x0,max(y0,PHS),x1,y1,'core') for n,x0,y0,x1,y1,_ in [(c[0],)+c[1:]+('c',) for c in core]]
 nutz={}
