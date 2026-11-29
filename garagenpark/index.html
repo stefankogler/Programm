@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<title>Garagenpark Friesach – Bauabschnitt 2</title>
+<script src="assets/react.production.min.js"></script>
+<script src="assets/react-dom.production.min.js"></script>
+<script src="assets/dc-runtime.js"></script>
+<meta name="hz:slide-selector" content="[data-canvas-width]"><meta name="hz:canvas-width" content="1440"><meta name="hz:canvas-height" content="8000"></head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCAIT5lu.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCkIT5lu.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCIIT5lu.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCMIT5lu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCAIT5lu.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCkIT5lu.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCIIT5lu.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCMIT5lu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCAIT5lu.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCkIT5lu.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCIIT5lu.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCMIT5lu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCAIT5lu.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCkIT5lu.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCIIT5lu.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyCMIT5lu.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Raleway';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/raleway/v37/1Ptug8zYS_SKggPNyC0ITw.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-1.woff2") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-2.woff2") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 300;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-3.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-1.woff2") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-2.woff2") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-3.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-1.woff2") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-2.woff2") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-3.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* math */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-1.woff2") format('woff2');
+  unicode-range: U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;
+}
+/* symbols */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-2.woff2") format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Roboto';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url("assets/font-3.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+body{margin:0;background:#ffffff}
+a{color:#3f3f3f}a:hover{color:#1d1d1d}
+.h{font-family:'Raleway',sans-serif;font-weight:300;letter-spacing:-0.01em;line-height:1.08}
+.kicker{font-family:'Roboto',sans-serif;font-weight:500;font-size:13px;letter-spacing:0.14em;text-transform:uppercase}
+.btn{transition:transform .2s ease, box-shadow .2s ease, background .2s ease;cursor:pointer}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(79,79,79,0.22)}
+.card{transition:transform .35s ease, box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(40,40,40,0.14)}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(-6deg)}}
+.hatch{background-image:repeating-linear-gradient(-45deg,#e3e3e0 0 6px,#f6f6f4 6px 12px)}
+.ribs{background-color:#fbfbfa;background-image:repeating-linear-gradient(180deg,#fbfbfa 0 22px,#e3e3e0 22px 24px)}
+.anno{transition:opacity .6s ease .7s}
+
+/* ---------- 3D-Lageplan: Klassen-gesteuerte CSS-Animation ---------- */
+.stagebox{position:relative;width:100%;height:470px;--sc:.82;overflow:hidden}
+.stage{position:absolute;left:50%;top:0;width:960px;height:560px;transform:translateX(-50%) scale(var(--sc));transform-origin:50% 0;perspective:1700px;perspective-origin:50% 30%;display:flex;align-items:center;justify-content:center}
+.plane{position:relative;width:920px;height:440px;transform-style:preserve-3d;background:#ffffff;border-radius:0 0 0 110px;box-shadow:0 30px 60px rgba(0,0,0,.12);transform:none;transition:transform 1.6s cubic-bezier(.22,.8,.22,1)}
+.plane.tilt{transform:rotateX(calc(54deg + var(--ty, 0) * -8deg)) rotateZ(calc(-32deg + var(--tx, 0) * 14deg)) scale(.88)}
+.plane.ready{transition:transform .5s ease-out}
+.cell{position:absolute;transform-style:preserve-3d;padding:0;margin:0;border:0;background:transparent;cursor:pointer}
+.ctop{position:absolute;inset:0;transform:translateZ(0);border-radius:2px;display:flex;align-items:center;justify-content:center;font:500 10px Roboto,sans-serif;box-sizing:border-box;border:1px solid rgba(255,255,255,.7);transition:transform .8s cubic-bezier(.2,.9,.25,1.15) var(--dl,0s), opacity .5s ease var(--dl,0s), background .3s ease}
+.cfront{position:absolute;left:0;top:100%;width:100%;height:0;transform-origin:50% 0;transform:rotateX(90deg);transition:height .8s cubic-bezier(.2,.9,.25,1.15) var(--dl,0s)}
+.cside{position:absolute;left:100%;top:0;height:100%;width:0;transform-origin:0 50%;transform:rotateY(-90deg);transition:width .8s cubic-bezier(.2,.9,.25,1.15) var(--dl,0s)}
+.ba2 .ctop{opacity:.3}
+.plane.b2 .ba2 .ctop,.plane.flatv .ba2 .ctop{opacity:1}
+.plane.b1 .ba1 .ctop,.plane.b2 .ba2 .ctop{transform:translateZ(26px)}
+.plane.b1 .ba1 .cfront,.plane.b2 .ba2 .cfront{height:26px}
+.plane.b1 .ba1 .cside,.plane.b2 .ba2 .cside{width:26px}
+.plane.b1 .ba1.sel .ctop,.plane.b2 .ba2.sel .ctop{transform:translateZ(40px)}
+.plane.b1 .ba1.sel .cfront,.plane.b2 .ba2.sel .cfront{height:40px}
+.plane.b1 .ba1.sel .cside,.plane.b2 .ba2.sel .cside{width:40px}
+.plane.ready .ctop,.plane.ready .cfront,.plane.ready .cside{transition-delay:0s}
+.cell:hover .ctop{filter:brightness(1.08)}
+.cell:focus-visible .ctop{outline:3px solid #1d1d1d;outline-offset:2px}
+.tag2{position:absolute;left:146px;top:86px;transform:translateZ(2px);background:#4f4f4f;color:#ffffff;font:500 12px Roboto,sans-serif;padding:4px 10px;border-radius:4px;opacity:.5;transition:transform 1s ease .8s, opacity .6s ease .8s}
+.plane.b2 .tag2{transform:translateZ(44px);opacity:1}
+
+/* Bau-Chronik */
+.track{position:relative;display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 20px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.tcard{flex:0 0 min(360px, 82vw);scroll-snap-align:start;background:#ffffff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.07);overflow:hidden;display:flex;flex-direction:column}
+.tcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover img{transform:scale(1.05)}
+.timg{position:relative;overflow:hidden}
+
+/* Scroll-Reveal & Effekte */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+.kb{animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.stripes{background:repeating-linear-gradient(-45deg,#74CC00 0 10px,#8fd624 10px 20px);background-size:28px 28px;animation:mv 1.2s linear infinite}
+@keyframes mv{to{background-position:28px 0}}
+.ben{background:#ffffff;border-radius:12px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:flex;flex-direction:column;gap:10px;height:100%;box-sizing:border-box;transition:transform .35s ease, box-shadow .35s ease}
+.ben:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(40,40,40,.12)}
+.ico{width:52px;height:52px;border-radius:14px;background:#eef5e4;display:flex;align-items:center;justify-content:center;color:#3f6e00}
+.dimbtn{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 20px;border-radius:8px;cursor:pointer;width:100%;text-align:left;font-family:Roboto,sans-serif;transition:background .25s ease, border-color .25s ease, transform .25s ease}
+.dimbtn:hover{transform:translateX(4px)}
+.drw text{font-family:Roboto,sans-serif}
+.drw .dl{transition:stroke .3s ease, stroke-width .3s ease}
+.drw .dt{transition:fill .3s ease}
+.faq{border-bottom:1px solid #e3e3e0}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;background:none;border:none;cursor:pointer;text-align:left;font:500 18px Raleway,sans-serif;color:#1d1d1d;min-height:44px}
+.pm{flex:0 0 32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:500 20px Roboto,sans-serif;transition:transform .3s ease, background .3s ease}
+.hin{font-family:'Raleway',sans-serif;font-weight:700;font-size:30px;width:120px;padding:8px 12px;border:2px solid #4f4f4f;border-radius:8px;color:#1d1d1d;background:#ffffff;text-align:center}
+.hin:focus{outline:none;border-color:#74CC00;box-shadow:0 0 0 4px rgba(116,204,0,.25)}
+.mbar{display:none}
+@media (max-width:760px){
+.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 20px rgba(0,0,0,.1)}
+.wrapm{padding-bottom:76px}
+}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.planwrap{display:flex;gap:40px;align-items:center}
+.navlinks{display:flex;gap:26px;align-items:center}
+input,select,textarea{font-family:'Roboto',sans-serif;font-size:16px}
+input[type=range]{accent-color:#74CC00;width:100%;height:44px}
+@media (max-width:960px){
+.hero,.g2{grid-template-columns:minmax(0,1fr)}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.planwrap{flex-direction:column;align-items:stretch;gap:20px}
+.navlinks a.hide-m{display:none}
+.stagebox{--sc:.78;height:440px}
+}
+@media (max-width:760px){.stagebox{--sc:.6;height:340px}.hide-s{display:none}}
+@media (max-width:560px){.stagebox{--sc:.44;height:250px}}
+@media (max-width:420px){.stagebox{--sc:.36;height:205px}}
+@media (prefers-reduced-motion:reduce){.pulse,.float,.kb,.stripes{animation:none}.rv{opacity:1;transform:none;transition:none}.plane,.ctop,.cfront,.cside{transition:none}}
+</style>
+</helmet>
+
+<div class="wrapm" style="font-family: 'Roboto', sans-serif; font-weight: 300; color: #2b2b2b; background: #ffffff" data-canvas-width="1440" data-canvas-height="8000" data-document-role="page" data-label="Website – Startseite">
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 30; background: {{green}}; box-shadow: 0 2px 14px rgba(0,0,0,0.08)">
+<nav aria-label="Hauptnavigation" style="max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1d1d1d">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 8px; background: #ffffff; color: #4f4f4f; font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 18px">GF</span>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 17px">Garagenpark Friesach</span>
+</a>
+<div class="navlinks">
+<a class="hide-m" href="#plan" style="font-weight: 500; font-size: 15px; text-decoration: none; color: #1d1d1d">Lageplan 3D</a>
+<a class="hide-m" href="#garage" style="font-weight: 500; font-size: 15px; text-decoration: none; color: #1d1d1d">Die Garage</a>
+<a class="hide-m" href="#preis" style="font-weight: 500; font-size: 15px; text-decoration: none; color: #1d1d1d">Preis</a>
+<a class="hide-m" href="#bau" style="font-weight: 500; font-size: 15px; text-decoration: none; color: #1d1d1d">Baufortschritt</a>
+<a class="hide-m" href="#faq" style="font-weight: 500; font-size: 15px; text-decoration: none; color: #1d1d1d">FAQ</a>
+<a href="#vormerken" class="btn" style="background: #ffffff; color: #3f3f3f; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 500; font-size: 15px">Vormerken</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 56px 20px 48px">
+<div class="hero">
+<div style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+<span class="kicker" style="background: {{red}}; color: #ffffff; padding: 7px 12px; border-radius: 4px">Neu</span>
+<span class="kicker" style="color: #3f6e00">Bauabschnitt 2 · Jetzt vormerken</span>
+</div>
+<h1 class="h" style="margin: 0; font-size: clamp(40px, 6vw, 76px); color: #2b2b2b"><span style="font-weight: 700; color: #1d1d1d">{{heroCount}} neue</span> Garagen in Friesach</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #4f4f4f; max-width: 520px">Alle 28 Garagen aus Bauabschnitt 1 sind vermietet. Sichere dir jetzt deinen Platz in Bauabschnitt 2 – mit Kipptor, Strom und Zugang rund um die Uhr.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#vormerken" class="btn" style="background: #4f4f4f; color: #ffffff; text-decoration: none; padding: 16px 26px; border-radius: 6px; font-weight: 500; font-size: 16px">Garage vormerken</a>
+<a href="tel:+4342122450" class="btn" style="background: #ffffff; color: #3f3f3f; text-decoration: none; padding: 14px 22px; border-radius: 6px; font-weight: 500; font-size: 16px; border: 2px solid #4f4f4f; display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>04212 2450</a>
+</div>
+<div style="display: flex; gap: 28px; flex-wrap: wrap; padding-top: 8px">
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 170px; flex: 1 1 170px">
+<span style="font-size: 13px; color: #6b6b6b">Bauabschnitt 1</span>
+<div style="height: 8px; border-radius: 4px; background: #f0f0ee; overflow: hidden"><div style="{{ba1Bar}}"></div></div>
+<span style="font-size: 14px; font-weight: 500">{{ba1Count}} / 28 vermietet</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-width: 170px; flex: 1 1 170px">
+<span style="font-size: 13px; color: #6b6b6b; display: flex; align-items: center; gap: 6px"><span class="pulse" style="width: 8px; height: 8px; border-radius: 50%; background: {{green}}; display: inline-block"></span>Bauabschnitt 2</span>
+<div style="height: 8px; border-radius: 4px; background: #eef5e4; overflow: hidden"><div class="stripes" style="{{ba2Bar}}"></div></div>
+<span style="font-size: 14px; font-weight: 500">20 Garagen · Vormerkung offen</span>
+</div>
+</div>
+</div>
+
+<!-- HERO-FOTO -->
+<figure class="rv" style="margin: 0; position: relative">
+<div style="position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; box-shadow: 0 28px 60px rgba(0,0,0,0.16); background: #ececea">
+<img class="kb" src="assets/hero.jpg" alt="Garagenzeile des Garagenpark Friesach mit weißen Kipptoren unter blauem Himmel" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(transparent, rgba(0,0,0,0.45))"></div>
+<div style="position: absolute; left: 16px; bottom: 16px; right: 16px; display: flex; gap: 8px; flex-wrap: wrap">
+<span style="background: #ffffff; color: #1d1d1d; font: 500 14px Roboto, sans-serif; padding: 8px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px"><span style="color: #3f6e00; font-weight: 700">✓</span> Kipptor</span>
+<span style="background: #ffffff; color: #1d1d1d; font: 500 14px Roboto, sans-serif; padding: 8px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px"><span style="color: #3f6e00; font-weight: 700">✓</span> Strom</span>
+<span style="background: #ffffff; color: #1d1d1d; font: 500 14px Roboto, sans-serif; padding: 8px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px"><span style="color: #3f6e00; font-weight: 700">✓</span> 24/7</span>
+<span style="background: #ffffff; color: #1d1d1d; font: 500 14px Roboto, sans-serif; padding: 8px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px"><span style="color: #3f6e00; font-weight: 700">✓</span> ca. 18 m²</span>
+</div>
+</div>
+<div class="float" style="position: absolute; right: -8px; top: -28px; width: 140px; height: 140px; border-radius: 50%; background: {{red}}; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(217,36,36,0.32)">
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 38px; line-height: 1">110 €</span>
+<span style="font-size: 13px; font-weight: 500; margin-top: 4px">pro Monat</span>
+<span style="font-size: 11px; margin-top: 2px">inkl. USt.</span>
+</div>
+<figcaption style="margin-top: 14px; font-size: 15px; color: #4f4f4f; text-align: center">Das sind <strong style="font-weight: 700; color: #1d1d1d">unter 4 € am Tag</strong> – inklusive Strom-Akonto.</figcaption>
+</figure>
+</div>
+</section>
+
+<!-- VORTEILE -->
+<section style="background: #f8f8f6">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 20px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px; margin-bottom: 32px">
+<span class="kicker" style="color: #3f6e00">Warum eine Garage bei uns</span>
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">Schluss mit Eiskratzen und vollem Keller</h2>
+</div>
+<div class="g4">
+<sc-for list="{{benefits}}" as="bn" hint-placeholder-count="4">
+<div class="{{bn.cls}}">
+<div class="ben">
+<span class="ico"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bn.icon}}"></path></svg></span>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 21px; color: #1d1d1d">{{bn.title}}</span>
+<span style="font-size: 16px; line-height: 1.55; color: #4f4f4f">{{bn.text}}</span>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 3D PLAN -->
+<section id="plan" style="background: #f4f4f2">
+<div id="plan-box" style="max-width: 1240px; margin: 0 auto; padding: 72px 20px">
+<div class="planwrap">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span class="kicker" style="color: #3f6e00">Lageplan in 3D · Schritt {{stepNo}} / 3</span>
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">{{stepTitle}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4f4f4f">{{stepText}}</p>
+<div style="display: flex; gap: 8px" aria-hidden="true">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3">
+<span style="{{d.style}}"></span>
+</sc-for>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" class="btn" sc-camel-on-click="{{playAnim}}" style="background: #4f4f4f; color: #ffffff; border: none; padding: 12px 18px; border-radius: 6px; font: 500 15px Roboto, sans-serif; min-height: 44px">▶ Bau nochmal abspielen</button>
+<button type="button" class="btn" sc-camel-on-click="{{toggleView}}" aria-pressed="{{flatPressed}}" style="background: #ffffff; color: #3f3f3f; border: 2px solid #4f4f4f; padding: 10px 16px; border-radius: 6px; font: 500 15px Roboto, sans-serif; min-height: 44px">{{viewLabel}}</button>
+</div>
+</div>
+
+<div style="flex: 2 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="stagebox" sc-camel-on-pointer-move="{{onTilt}}" sc-camel-on-pointer-leave="{{onTiltEnd}}">
+<div class="stage">
+<div id="plane3d" class="{{planeClass}}">
+<sc-for list="{{ba3}}" as="b" hint-placeholder-count="4">
+<div class="hatch" style="{{b.style}}"></div>
+</sc-for>
+<span class="tag2">Bauabschnitt 2</span>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="48">
+<button type="button" class="{{c.cls}}" aria-label="{{c.aria}}" sc-camel-on-click="{{c.pick}}" style="{{c.pos}}">
+<span class="ctop" style="{{c.top}}">{{c.label}}</span>
+<span class="cfront" style="{{c.front}}"></span>
+<span class="cside" style="{{c.side}}"></span>
+</button>
+</sc-for>
+<div style="position: absolute; left: 36px; top: 360px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start">
+<svg width="40" height="40" sc-camel-view-box="0 0 24 24" fill="none" stroke="#8a8a86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5"></path><path d="M9 5h10v10"></path></svg>
+<span style="font-size: 11px; color: #6b6b6b; font-weight: 500">Einfahrt</span>
+</div>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 14px; color: #4f4f4f">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 3px; background: #EA9191; display: inline-block"></span>Bauabschnitt 1 – bestehend</span>
+<span style="display: flex; align-items: center; gap: 8px; font-weight: 500; color: #1d1d1d"><span style="width: 16px; height: 16px; border-radius: 3px; background: {{green}}; display: inline-block"></span>Bauabschnitt 2 – neu</span>
+<span style="display: flex; align-items: center; gap: 8px"><span class="hatch" style="width: 16px; height: 16px; border-radius: 3px; display: inline-block; border: 1px dashed #c9c9c5"></span>Bauabschnitt 3</span>
+</div>
+<div aria-live="polite" style="background: #ffffff; border-radius: 10px; padding: 16px 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; border-left: 6px solid {{infoColor}}">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 240px">
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 20px; color: #1d1d1d">{{infoTitle}}</span>
+<span style="font-size: 15px; line-height: 1.5; color: #4f4f4f">{{infoText}}</span>
+</div>
+<sc-if value="{{infoCta}}" hint-placeholder-val="{{ false }}">
+<a href="#vormerken" class="btn" style="background: {{green}}; color: #1d1d1d; text-decoration: none; padding: 12px 18px; border-radius: 6px; font-weight: 500; font-size: 15px">Vormerken</a>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- DIE GARAGE: Schnitt & Grundriss (nachgezeichnet, interaktiv) -->
+<section id="garage" style="max-width: 1240px; margin: 0 auto; padding: 88px 20px 40px; display: flex; flex-direction: column; gap: 32px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<span class="kicker" style="color: #3f6e00">Die Garage</span>
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">Grundriss &amp; Schnitt</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4f4f4f">Tipp auf ein Maß – es leuchtet im Plan auf.</p>
+</div>
+<div class="g2" style="align-items: start">
+<div class="rv card" style="background: #ffffff; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.07); padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+<div role="tablist" aria-label="Planansicht wählen" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{planTabs}}" as="pt" hint-placeholder-count="2">
+<button type="button" role="tab" class="btn" sc-camel-on-click="{{pt.pick}}" aria-selected="{{pt.pressed}}" style="{{pt.style}}">{{pt.label}}</button>
+</sc-for>
+</div>
+<button type="button" class="btn" sc-camel-on-click="{{toggleCar}}" aria-pressed="{{carPressed}}" style="{{carBtn}}">{{carLabel2}}</button>
+</div>
+<sc-if value="{{isGrund}}" hint-placeholder-val="{{ false }}">
+<svg class="drw" sc-camel-view-box="0 0 780 430" width="100%" role="img" aria-label="Grundriss der Standardgarage: außen 6,00 × 2,98 m, innen 5,79 × 2,86 m">
+<rect x="80" y="70" width="600" height="298" rx="2" fill="#4f4f4f"></rect>
+<rect x="90.5" y="76" width="579" height="286" fill="#ffffff"></rect>
+<rect x="669.5" y="96" width="11" height="246" fill="#ffffff"></rect>
+<rect x="676" y="96" width="8" height="246" rx="2" fill="{{green}}"></rect>
+<text x="712" y="219" text-anchor="middle" font-size="14" font-weight="500" fill="#3f6e00" transform="rotate(90 712 219)">Kipptor · Einfahrt</text>
+<g opacity="{{carOp}}" style="transition: opacity .4s ease">
+<rect x="160" y="137" width="470" height="185" rx="46" fill="#eef5e4" stroke="{{green}}" stroke-width="3"></rect>
+<rect x="300" y="152" width="70" height="155" rx="14" fill="#ffffff" stroke="{{green}}" stroke-width="2"></rect>
+<rect x="470" y="155" width="56" height="149" rx="14" fill="#ffffff" stroke="{{green}}" stroke-width="2"></rect>
+<text x="420" y="236" text-anchor="middle" font-size="14" font-weight="500" fill="#3f6e00">PKW ca. 4,70 × 1,85 m</text>
+</g>
+<line class="dl" x1="80" y1="36" x2="680" y2="36" stroke="{{hc.aussen}}" stroke-width="{{hw.aussen}}"></line><line class="dl" x1="80" y1="28" x2="80" y2="44" stroke="{{hc.aussen}}" stroke-width="{{hw.aussen}}"></line><line class="dl" x1="680" y1="28" x2="680" y2="44" stroke="{{hc.aussen}}" stroke-width="{{hw.aussen}}"></line><text class="dt" x="380.0" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.aussen}}">6,00 m</text>
+<line class="dl" x1="40" y1="70" x2="40" y2="368" stroke="{{hc.aussenb}}" stroke-width="{{hw.aussenb}}"></line><line class="dl" x1="32" y1="70" x2="48" y2="70" stroke="{{hc.aussenb}}" stroke-width="{{hw.aussenb}}"></line><line class="dl" x1="32" y1="368" x2="48" y2="368" stroke="{{hc.aussenb}}" stroke-width="{{hw.aussenb}}"></line><text class="dt" x="24" y="219.0" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.aussenb}}" transform="rotate(-90 24 219.0)">2,98 m</text>
+<line class="dl" x1="90.5" y1="108" x2="669.5" y2="108" stroke="{{hc.innen}}" stroke-width="{{hw.innen}}"></line><line class="dl" x1="90.5" y1="100" x2="90.5" y2="116" stroke="{{hc.innen}}" stroke-width="{{hw.innen}}"></line><line class="dl" x1="669.5" y1="100" x2="669.5" y2="116" stroke="{{hc.innen}}" stroke-width="{{hw.innen}}"></line><text class="dt" x="380.0" y="100" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.innen}}">5,79 m</text>
+<line class="dl" x1="122" y1="76" x2="122" y2="362" stroke="{{hc.innenb}}" stroke-width="{{hw.innenb}}"></line><line class="dl" x1="114" y1="76" x2="130" y2="76" stroke="{{hc.innenb}}" stroke-width="{{hw.innenb}}"></line><line class="dl" x1="114" y1="362" x2="130" y2="362" stroke="{{hc.innenb}}" stroke-width="{{hw.innenb}}"></line><text class="dt" x="140" y="219.0" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.innenb}}" transform="rotate(-90 140 219.0)">2,86 m</text>
+<text x="380" y="408" text-anchor="middle" font-size="15" fill="#6b6b6b">Nutzfläche innen rund 16,6 m² · Grundfläche ca. 18 m²</text>
+</svg>
+</sc-if>
+<sc-if value="{{isSchnitt}}" hint-placeholder-val="{{ true }}">
+<svg class="drw" sc-camel-view-box="0 0 780 400" width="100%" role="img" aria-label="Schnitt der Standardgarage: Länge 6,00 m, Einfahrtshöhe 2,12 m, Gesamthöhe 2,46 m, Boden mit 1 % Gefälle zum Tor">
+<line x1="10" y1="320" x2="80" y2="320" stroke="#c9c9c5" stroke-width="2"></line>
+<line x1="680" y1="320" x2="770" y2="320" stroke="#c9c9c5" stroke-width="2"></line>
+<polygon points="80,314 680,320 680,336 80,336" fill="#bdbdb8"></polygon>
+<rect x="80" y="74" width="11" height="242" fill="#4f4f4f"></rect>
+<rect x="80" y="74" width="600" height="22" fill="#4f4f4f"></rect>
+<rect x="669.5" y="96" width="10.5" height="12" fill="#4f4f4f"></rect>
+<rect x="672" y="108" width="7" height="211" rx="2" fill="{{green}}"></rect>
+<line x1="668" y1="114" x2="470" y2="114" stroke="{{green}}" stroke-width="3" stroke-dasharray="8 6"></line>
+<path d="M 664 250 Q 600 170 640 122" fill="none" stroke="{{green}}" stroke-width="2" stroke-dasharray="4 5"></path>
+<path d="M 632 128 L 641 120 L 646 132" fill="none" stroke="{{green}}" stroke-width="2"></path>
+<text x="470" y="134" font-size="13" font-weight="500" fill="#3f6e00">Kipptor schwenkt nach oben</text>
+<g opacity="{{carOp}}" style="transition: opacity .4s ease">
+<path transform="translate(120 170) scale(2.9375 1.875)" d="M4 66 L6 42 Q8 32 20 30 L44 10 Q52 4 64 4 L122 4 Q136 4 142 14 L152 30 Q158 34 158 46 L158 66 Z" fill="#eef5e4" stroke="{{green}}" stroke-width="1.2"></path>
+<circle cx="200" cy="294" r="24" fill="#2b2b2b" stroke="#ffffff" stroke-width="4"></circle>
+<circle cx="500" cy="296" r="24" fill="#2b2b2b" stroke="#ffffff" stroke-width="4"></circle>
+<text x="360" y="232" text-anchor="middle" font-size="14" font-weight="500" fill="#3f6e00">PKW ca. 1,50 m hoch</text>
+</g>
+<line class="dl" x1="80" y1="40" x2="680" y2="40" stroke="{{hc.aussen}}" stroke-width="{{hw.aussen}}"></line><line class="dl" x1="80" y1="32" x2="80" y2="48" stroke="{{hc.aussen}}" stroke-width="{{hw.aussen}}"></line><line class="dl" x1="680" y1="32" x2="680" y2="48" stroke="{{hc.aussen}}" stroke-width="{{hw.aussen}}"></line><text class="dt" x="380.0" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.aussen}}">6,00 m</text>
+<line class="dl" x1="728" y1="74" x2="728" y2="320" stroke="{{hc.gesamt}}" stroke-width="{{hw.gesamt}}"></line><line class="dl" x1="720" y1="74" x2="736" y2="74" stroke="{{hc.gesamt}}" stroke-width="{{hw.gesamt}}"></line><line class="dl" x1="720" y1="320" x2="736" y2="320" stroke="{{hc.gesamt}}" stroke-width="{{hw.gesamt}}"></line><text class="dt" x="750" y="197.0" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.gesamt}}" transform="rotate(-90 750 197.0)">2,46 m</text>
+<line class="dl" x1="640" y1="108" x2="640" y2="320" stroke="{{hc.einfahrt}}" stroke-width="{{hw.einfahrt}}"></line><line class="dl" x1="632" y1="108" x2="648" y2="108" stroke="{{hc.einfahrt}}" stroke-width="{{hw.einfahrt}}"></line><line class="dl" x1="632" y1="320" x2="648" y2="320" stroke="{{hc.einfahrt}}" stroke-width="{{hw.einfahrt}}"></line><text class="dt" x="624" y="214.0" text-anchor="middle" font-size="16" font-weight="700" fill="{{hc.einfahrt}}" transform="rotate(-90 624 214.0)">2,12 m</text>
+<line class="dl" x1="560" y1="356" x2="660" y2="356" stroke="{{hc.boden}}" stroke-width="{{hw.boden}}"></line>
+<path class="dl" d="M 650 350 L 662 356 L 650 362" fill="none" stroke="{{hc.boden}}" stroke-width="{{hw.boden}}"></path>
+<text class="dt" x="548" y="361" text-anchor="end" font-size="15" font-weight="700" fill="{{hc.boden}}">Boden 1 % Gefälle zum Tor</text>
+</svg>
+</sc-if>
+</div>
+<div class="rv d1" style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{dims}}" as="dm" hint-placeholder-count="5">
+<button type="button" class="dimbtn" sc-camel-on-click="{{dm.pick}}" sc-camel-on-pointer-enter="{{dm.pick}}" aria-pressed="{{dm.pressed}}" style="{{dm.style}}">
+<span style="font-size: 16px; color: #4f4f4f">{{dm.label}}</span>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 22px; color: {{dm.color}}; text-align: right">{{dm.value}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- WAS PASST REIN + HÖHEN-CHECK -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 48px 20px 40px; display: flex; flex-direction: column; gap: 32px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px; max-width: 720px">
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">Was passt da rein?</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4f4f4f">Probier aus, was du unterbringst – und ob dein Fahrzeug durchs Tor passt.</p>
+</div>
+<div class="g2">
+<div class="card" style="background: #ffffff; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.07); padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div role="group" aria-label="Nutzung wählen" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{uses}}" as="u" hint-placeholder-count="4">
+<button type="button" class="btn" sc-camel-on-click="{{u.pick}}" aria-pressed="{{u.pressed}}" style="{{u.style}}">{{u.label}}</button>
+</sc-for>
+</div>
+<div style="position: relative; width: 100%; aspect-ratio: 5.79 / 2.86; border-radius: 6px; border: 3px solid #4f4f4f; background-color: #f8f8f6; background-image: linear-gradient(#ececea 1px, transparent 1px), linear-gradient(90deg, #ececea 1px, transparent 1px); background-size: 8.333% 16.666%; overflow: hidden">
+<sc-for list="{{shapes}}" as="s" hint-placeholder-count="1">
+<div style="{{s.style}}"><span style="font-size: 12px; font-weight: 500; color: #1d1d1d; text-align: center; padding: 2px">{{s.label}}</span></div>
+</sc-for>
+<div style="position: absolute; right: 0; top: 16%; bottom: 16%; width: 8px; background: {{green}}"></div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 13px; color: #6b6b6b"><span>Innen 5,79 m lang</span><span>Kipptor →</span><span>Innen 2,86 m breit</span></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #4f4f4f">{{useText}}</p>
+</div>
+
+<div class="card" style="background: #ffffff; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,0.07); padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap">
+<span class="kicker" style="color: #3f6e00">Höhen-Check</span>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 30px; color: {{fitColor}}">{{fitHead}}</span>
+</div>
+<div role="group" aria-label="Fahrzeugtyp wählen" style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{presets}}" as="pr" hint-placeholder-count="4">
+<button type="button" class="btn" sc-camel-on-click="{{pr.pick}}" aria-pressed="{{pr.pressed}}" style="{{pr.style}}">{{pr.label}}</button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: #f8f8f6; border-radius: 10px; padding: 16px">
+<label for="hgt-cm" style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 160px"><span style="font-size: 16px; font-weight: 500; color: #1d1d1d">Deine Fahrzeughöhe</span><span style="font-size: 13px; color: #6b6b6b">in cm oder m, z. B. 185 oder 1,85 – inkl. Dachbox</span></label>
+<div style="display: flex; align-items: center; gap: 8px"><input id="hgt-cm" class="hin" type="text" inputmode="decimal" autocomplete="off" placeholder="185" value="{{hIn}}" sc-camel-on-change="{{onHIn}}" aria-describedby="fit-text"></div>
+<input id="hgt" type="range" min="100" max="300" step="1" value="{{hd}}" sc-camel-on-change="{{onH}}" aria-label="Fahrzeughöhe mit Regler einstellen" style="flex: 1 1 100%">
+</div>
+<div style="position: relative; height: 300px; margin-left: 46px; margin-right: 8px; border-bottom: 3px solid #4f4f4f">
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="14">
+<div style="{{t.line}}"></div>
+<span style="{{t.lbl}}">{{t.text}}</span>
+</sc-for>
+<div style="position: absolute; right: 6%; bottom: 0; width: 44%; height: 70.67%; border: 6px solid #cfcfcb; border-bottom: none; border-radius: 3px 3px 0 0; background: rgba(238,245,228,0.6)"></div>
+<div style="position: absolute; left: -12px; right: 0; bottom: 70.67%; border-top: 2px dashed #3f6e00"></div>
+<span style="position: absolute; right: 6%; bottom: 70.67%; font: 500 13px Roboto, sans-serif; color: #3f6e00; transform: translateY(-6px); background: #ffffff; padding: 0 4px">Einfahrt 2,12 m</span>
+<div style="{{carStyle}}">
+<svg sc-camel-view-box="0 0 160 80" width="100%" height="100%" sc-camel-preserve-aspect-ratio="none" aria-hidden="true"><path d="M4 66 L6 42 Q8 32 20 30 L44 10 Q52 4 64 4 L122 4 Q136 4 142 14 L152 30 Q158 34 158 46 L158 66 Z" fill="currentColor"></path><rect x="56" y="12" width="34" height="18" rx="3" fill="#ffffff" opacity=".55"></rect><rect x="96" y="12" width="40" height="18" rx="3" fill="#ffffff" opacity=".55"></rect></svg>
+</div>
+<div style="{{wheel1}}"></div>
+<div style="{{wheel2}}"></div>
+<div style="{{carLine}}"></div>
+<span style="{{carLabel}}">{{hText}}</span>
+<div style="{{gapStyle}}"></div>
+<span style="{{gapLabel}}">{{gapText}}</span>
+</div>
+<p id="fit-text" aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.55; color: #4f4f4f">{{fitText}}</p>
+</div>
+</div>
+</section>
+
+<!-- PREISRECHNER -->
+<section id="preis" style="max-width: 1240px; margin: 0 auto; padding: 40px 20px 88px">
+<div class="card" style="background: #eef5e4; border-top: 6px solid {{green}}; border-radius: 0 0 12px 12px; padding: 32px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 280px">
+<span class="kicker" style="color: #3f6e00">Preisrechner</span>
+<h2 class="h" style="margin: 0; font-size: clamp(28px, 3.4vw, 44px)">Wie viele Garagen brauchst du?</h2>
+<span style="font-size: 16px; color: #4f4f4f">110 € Miete pro Garage und Monat inkl. USt. + 10 € Strom-Akonto pro Monat.</span>
+<span style="align-self: flex-start; background: #ffffff; border-radius: 20px; padding: 8px 14px; font-size: 15px; color: #1d1d1d"><strong style="font-weight: 700">{{perDay}}</strong> pro Tag – alles inklusive</span>
+</div>
+<div style="display: flex; align-items: center; gap: 14px" role="group" aria-label="Anzahl Garagen">
+<button type="button" class="btn" sc-camel-on-click="{{dec}}" aria-label="Eine Garage weniger" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #4f4f4f; background: #ffffff; font: 500 26px Roboto, sans-serif; color: #3f3f3f">−</button>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 60px; min-width: 60px; text-align: center; color: #1d1d1d" aria-live="polite">{{n}}</span>
+<button type="button" class="btn" sc-camel-on-click="{{inc}}" aria-label="Eine Garage mehr" style="width: 52px; height: 52px; border-radius: 50%; border: none; background: #4f4f4f; font: 500 26px Roboto, sans-serif; color: #ffffff">+</button>
+</div>
+</div>
+<div class="g4" style="gap: 14px">
+<div style="background: #ffffff; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4f4f4f">Miete pro Monat</span><span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 32px; color: #1d1d1d">{{perMonth}}</span><span style="font-size: 12px; color: #6b6b6b">inkl. USt.</span></div>
+<div style="background: #ffffff; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4f4f4f">Strom-Akonto pro Monat</span><span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 32px; color: #1d1d1d">{{powerMonth}}</span><span style="font-size: 12px; color: #6b6b6b">10 € je Garage</span></div>
+<div style="background: #ffffff; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px; color: #4f4f4f">Gesamt pro Monat</span><span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 32px; color: {{red}}">{{totalMonth}}</span><span style="font-size: 12px; color: #6b6b6b">Miete + Strom-Akonto</span></div>
+<div style="background: #4f4f4f; color: #ffffff; border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 14px">Gesamt pro Jahr</span><span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 32px">{{totalYear}}</span><span style="font-size: 12px; color: #e6e6e3">12 Monate</span></div>
+</div>
+</div>
+</section>
+
+<!-- BAU-CHRONIK -->
+<section id="bau" style="background: #f4f4f2; padding: 88px 0">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
+<span class="kicker" style="color: #3f6e00">Baufortschritt</span>
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">Von der Genehmigung zur fertigen Garage</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4f4f4f">So ist Bauabschnitt 1 entstanden – Schritt für Schritt, direkt von unserem Instagram.</p>
+</div>
+<div style="display: flex; gap: 10px">
+<button type="button" class="btn" sc-camel-on-click="{{prevBau}}" aria-label="Vorheriger Schritt" style="width: 48px; height: 48px; border-radius: 50%; border: 2px solid #4f4f4f; background: #ffffff; color: #3f3f3f; font: 500 20px Roboto, sans-serif">←</button>
+<button type="button" class="btn" sc-camel-on-click="{{nextBau}}" aria-label="Nächster Schritt" style="width: 48px; height: 48px; border-radius: 50%; border: none; background: #4f4f4f; color: #ffffff; font: 500 20px Roboto, sans-serif">→</button>
+</div>
+</div>
+<!-- Fortschrittsleiste -->
+<div style="position: relative; height: 28px">
+<div style="position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 2px; background: #dcdcd8"></div>
+<div style="{{bauBar}}"></div>
+<div style="position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center">
+<sc-for list="{{bauDots}}" as="bd" hint-placeholder-count="6">
+<button type="button" sc-camel-on-click="{{bd.go}}" aria-label="{{bd.aria}}" style="{{bd.style}}"></button>
+</sc-for>
+</div>
+</div>
+</div>
+<div id="bau-track" class="track" style="max-width: 1280px; margin: 8px auto 0">
+<sc-for list="{{bau}}" as="b" hint-placeholder-count="5">
+<article class="tcard">
+<div class="timg">
+<img src="{{b.img}}" alt="{{b.alt}}" loading="lazy">
+<span style="position: absolute; left: 12px; top: 12px; background: #ffffff; color: #1d1d1d; font: 500 13px Roboto, sans-serif; padding: 6px 10px; border-radius: 4px">{{b.date}}</span>
+<sc-if value="{{b.video}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,.25)"><svg width="26" height="26" sc-camel-view-box="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#4f4f4f"></path></svg></span>
+</sc-if>
+</div>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+<span class="kicker" style="color: #3f6e00">Schritt {{b.no}}</span>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 20px; color: #1d1d1d">{{b.title}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4f4f4f; flex: 1">{{b.text}}</span>
+<a href="{{b.href}}" target="_blank" rel="noopener" style="font-size: 15px; font-weight: 500; color: #3f3f3f">{{b.linkText}}</a>
+</div>
+</article>
+</sc-for>
+<article class="tcard" style="background: {{green}}; justify-content: space-between; padding: 26px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="kicker" style="color: #1d1d1d">Jetzt</span>
+<span style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 28px; color: #1d1d1d; line-height: 1.15">Bauabschnitt 2 – 20 neue Garagen</span>
+<span style="font-size: 16px; line-height: 1.55; color: #1d1d1d">Bauabschnitt 1 ist komplett vermietet. Folge uns auf Instagram und sieh live, wie Bauabschnitt 2 entsteht.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<a href="https://www.instagram.com/garagenpark.friesach/" target="_blank" rel="noopener" class="btn" style="background: #ffffff; color: #1d1d1d; text-decoration: none; padding: 14px 18px; border-radius: 6px; font-weight: 500; font-size: 15px; display: inline-flex; align-items: center; gap: 10px; justify-content: center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>@garagenpark.friesach</a>
+<a href="#vormerken" class="btn" style="background: #4f4f4f; color: #ffffff; text-decoration: none; padding: 14px 18px; border-radius: 6px; font-weight: 500; font-size: 15px; text-align: center">Garage vormerken</a>
+</div>
+</article>
+</div>
+</section>
+
+<!-- LAGE -->
+<section id="lage" style="max-width: 1240px; margin: 0 auto; padding: 88px 20px">
+<div class="g2" style="align-items: center">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span class="kicker" style="color: #3f6e00">Anreise</span>
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">Zentral zwischen Kärnten und der Steiermark</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #4f4f4f"><strong style="font-weight: 500; color: #1d1d1d">Industriestraße 46, 9360 Friesach</strong><br>Nur 2 Minuten von der B 317 entfernt.</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Industriestra%C3%9Fe%2046%2C%209360%20Friesach" class="btn" style="align-self: flex-start; background: #4f4f4f; color: #ffffff; text-decoration: none; padding: 14px 22px; border-radius: 6px; font-weight: 500; font-size: 15px">Route planen</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<sc-for list="{{places}}" as="pl" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-size: 16px"><span>{{pl.name}}</span><span style="font-weight: 500">{{pl.min}} min</span></div>
+<div style="height: 10px; border-radius: 5px; background: #f0f0ee; overflow: hidden"><div style="{{pl.bar}}"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width: 900px; margin: 0 auto; padding: 24px 20px 88px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px">
+<span class="kicker" style="color: #3f6e00">Häufige Fragen</span>
+<h2 class="h" style="margin: 0; font-size: clamp(30px, 4vw, 50px)">Kurz &amp; klar</h2>
+</div>
+<div class="rv d1">
+<sc-for list="{{faqs}}" as="fq" hint-placeholder-count="6">
+<div class="faq">
+<button type="button" sc-camel-on-click="{{fq.toggle}}" aria-expanded="{{fq.open}}"><span>{{fq.q}}</span><span class="pm" style="{{fq.pm}}">+</span></button>
+<div style="{{fq.body}}"><p style="margin: 0; padding: 0 4px 20px; font-size: 17px; line-height: 1.6; color: #4f4f4f">{{fq.a}}</p></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<!-- VORMERKEN -->
+<section id="vormerken" style="background: {{green}}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 20px">
+<div class="g2" style="align-items: start">
+<div style="display: flex; flex-direction: column; gap: 20px; color: #1d1d1d">
+<h2 class="h" style="margin: 0; font-size: clamp(36px, 5vw, 64px)">Jetzt Garage sichern!</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6">Merk dich für Bauabschnitt 2 vor – wir melden uns mit allen Details.</p>
+<a href="tel:+4342122450" style="font-family: 'Raleway', sans-serif; font-weight: 700; font-size: clamp(34px, 4.5vw, 56px); text-decoration: none; color: #1d1d1d">04212 2450</a>
+<a href="mailto:office@bau-uitz.at" style="font-size: 20px; font-weight: 500; color: #1d1d1d">office@bau-uitz.at</a>
+<span style="font-size: 16px; line-height: 1.6">Garagenpark Friesach · Industriestraße 46 · 9360 Friesach</span>
+</div>
+<form aria-label="Vormerkung Bauabschnitt 2" style="background: #ffffff; border-radius: 12px; padding: 26px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.12)">
+<span class="kicker" style="color: #3f6e00">Vormerkung Bauabschnitt 2</span>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-name" style="font-size: 14px; font-weight: 500">Name</label><input id="f-name" type="text" autocomplete="name" value="{{fName}}" sc-camel-on-change="{{onName}}" style="padding: 13px 14px; border: 1px solid #c9c9c5; border-radius: 6px; background: #ffffff; color: #1d1d1d"></div>
+<div style="display: flex; gap: 14px; flex-wrap: wrap">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="f-tel" style="font-size: 14px; font-weight: 500">Telefon</label><input id="f-tel" type="tel" autocomplete="tel" value="{{fTel}}" sc-camel-on-change="{{onTel}}" style="padding: 13px 14px; border: 1px solid #c9c9c5; border-radius: 6px; background: #ffffff; color: #1d1d1d"></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="f-count" style="font-size: 14px; font-weight: 500">Anzahl Garagen</label><sc-raw-select id="f-count" value="{{fCount}}" sc-camel-on-change="{{onCount}}" style="padding: 13px 14px; border: 1px solid #c9c9c5; border-radius: 6px; background: #ffffff; color: #1d1d1d; min-height: 48px"><option value="1">1 Garage</option><option value="2">2 Garagen</option><option value="3">3 Garagen</option><option value="4">4 Garagen</option><option value="5">5 Garagen</option></sc-raw-select></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="f-msg" style="font-size: 14px; font-weight: 500">Nachricht</label><textarea id="f-msg" rows="4" value="{{fMsg}}" sc-camel-on-change="{{onMsg}}" style="padding: 13px 14px; border: 1px solid #c9c9c5; border-radius: 6px; background: #ffffff; color: #1d1d1d; resize: vertical"></textarea></div>
+<a href="{{mailto}}" class="btn" style="background: #4f4f4f; color: #ffffff; text-decoration: none; padding: 16px; border-radius: 6px; font-weight: 500; font-size: 16px; text-align: center">Vormerkung senden</a>
+<span style="font-size: 13px; color: #6b6b6b">Öffnet dein E-Mail-Programm mit allen Angaben an office@bau-uitz.at.</span>
+</form>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #4f4f4f; color: #ffffff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 20px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center">
+<span style="font-size: 14px; line-height: 1.6">BM Ing. Bernd Uitz Beteiligungs GmbH<br>Industriestraße 6 · 9300 St. Veit an der Glan</span>
+<div style="display: flex; gap: 24px; font-size: 14px; align-items: center">
+<a href="https://www.instagram.com/garagenpark.friesach/" target="_blank" rel="noopener" style="color: #ffffff">Instagram</a>
+<a href="#impressum" style="color: #ffffff">Impressum</a>
+<a href="#datenschutz" style="color: #ffffff">Datenschutz</a>
+</div>
+</div>
+</footer>
+
+<!-- MOBILE CTA -->
+<div class="mbar">
+<a href="tel:+4342122450" aria-label="Anrufen: 04212 2450" style="flex: 0 0 56px; height: 52px; border-radius: 8px; border: 2px solid #4f4f4f; display: flex; align-items: center; justify-content: center; color: #3f3f3f; box-sizing: border-box"><svg width="22" height="22" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg></a>
+<a href="#vormerken" style="flex: 1; height: 52px; border-radius: 8px; background: {{green}}; color: #1d1d1d; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 16px Roboto, sans-serif">Garage vormerken <span style="font-weight: 300">· 110 €/Monat</span></a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;green&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#74CC00&quot;,&quot;options&quot;:[&quot;#74CC00&quot;,&quot;#5FB300&quot;,&quot;#8FD624&quot;]},&quot;red&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#D92424&quot;,&quot;options&quot;:[&quot;#D92424&quot;,&quot;#C41E1E&quot;,&quot;#E04A3A&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:8600}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    this._timers = [];
+    this._onScroll = () => {
+      if (this._raf) return;
+      this._raf = requestAnimationFrame(() => {
+        this._raf = null;
+        const vh = window.innerHeight || 800;
+        const se = document.scrollingElement || document.documentElement;
+        const noScroll = se && se.scrollHeight <= vh + 10;
+        const box = document.getElementById('plan-box');
+        if (box && !this._started && (noScroll || box.getBoundingClientRect().top < vh * 0.7)) this._play();
+        const lage = document.getElementById('lage');
+        if (lage && !(this.state && this.state.lageIn) && (noScroll || lage.getBoundingClientRect().top < vh * 0.85)) this.setState({ lageIn: true });
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { capture: true, passive: true });
+    window.addEventListener('resize', this._onScroll);
+    this._onScroll();
+    const t0 = performance.now();
+    const count = (t) => {
+      const k = Math.min(1, (t - t0) / 1400);
+      this.setState({ cnt: k });
+      if (k < 1) this._cntRaf = requestAnimationFrame(count);
+    };
+    this._cntRaf = requestAnimationFrame(count);
+    const rv = Array.from(document.querySelectorAll('.rv'));
+    if ('IntersectionObserver' in window) {
+      this._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); this._io.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      rv.forEach((el) => this._io.observe(el));
+    } else rv.forEach((el) => el.classList.add('in'));
+    const track = document.getElementById('bau-track');
+    if (track) {
+      this._track = track;
+      this._onTrack = () => {
+        if (this._traf) return;
+        this._traf = requestAnimationFrame(() => {
+          this._traf = null;
+          const cards = track.children; if (!cards.length) return;
+          const w = cards[0].getBoundingClientRect().width + 20;
+          const idx = Math.max(0, Math.min(cards.length - 1, Math.round(track.scrollLeft / w)));
+          if (idx !== ((this.state && this.state.bauIdx) || 0)) this.setState({ bauIdx: idx });
+        });
+      };
+      track.addEventListener('scroll', this._onTrack, { passive: true });
+    }
+  }
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll, { capture: true });
+    window.removeEventListener('resize', this._onScroll);
+    if (this._track) this._track.removeEventListener('scroll', this._onTrack);
+    if (this._io) this._io.disconnect();
+    cancelAnimationFrame(this._raf); cancelAnimationFrame(this._cntRaf); cancelAnimationFrame(this._traf);
+    (this._timers || []).forEach((t) => clearTimeout(t));
+  }
+  _play() {
+    this._started = true;
+    (this._timers || []).forEach((t) => clearTimeout(t));
+    this._timers = [];
+    this.setState({ phase: 0, flat: false });
+    const at = (ms, fn) => this._timers.push(setTimeout(fn, ms));
+    at(120, () => this.setState({ phase: 1 }));
+    at(1500, () => this.setState({ phase: 2 }));
+    at(3000, () => this.setState({ phase: 3 }));
+    at(5400, () => this.setState({ phase: 4 }));
+  }
+  _goBau(i) {
+    const track = document.getElementById('bau-track');
+    if (!track || !track.children.length) return;
+    const cards = track.children;
+    const k = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: cards[k].offsetLeft - 20, behavior: 'smooth' });
+    this.setState({ bauIdx: k });
+  }
+  renderVals() {
+    const green = this.props.green ?? '#74CC00';
+    const red = this.props.red ?? '#D92424';
+    const s = this.state || {};
+    const ease = (x) => { const c = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - c, 3); };
+    const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    const eur = (v) => v.toLocaleString('de-AT') + ' €';
+    const m2 = (cm) => (cm / 100).toFixed(2).replace('.', ',') + ' m';
+    const pill = (on) => 'min-height:44px;padding:10px 16px;border-radius:22px;font:500 14px Roboto,sans-serif;border:2px solid ' + (on ? '#4f4f4f' : '#d6d6d2') + ';background:' + (on ? '#4f4f4f' : '#ffffff') + ';color:' + (on ? '#ffffff' : '#3f3f3f') + ';';
+
+    // HERO
+    const k = ease(s.cnt ?? 0);
+    const heroCount = String(Math.round(20 * k));
+    const ba1Count = String(Math.round(28 * k));
+    const ba1Bar = 'height:100%;width:' + (100 * k) + '%;background:#EA9191;border-radius:4px;';
+    const ba2Bar = 'height:100%;width:' + (100 * k) + '%;border-radius:4px;';
+    const benefits = [
+      { title: 'Trocken & geschützt', text: 'Kein Eiskratzen im Winter, kein Hagel im Sommer – dein Auto steht im Trockenen.', icon: 'M3 21V9l9-6 9 6v12M7 21v-8h10v8M7 17h10' },
+      { title: 'Strom in jeder Garage', text: 'Licht, Ladegerät, Werkzeug: einfach anstecken. Abrechnung über 10 € Akonto im Monat.', icon: 'M13 2L4 14h7l-1 8 9-12h-7z' },
+      { title: 'Rund um die Uhr', text: 'Rein und raus, wann du willst – 24 Stunden, 7 Tage die Woche.', icon: 'M12 7v5l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z' },
+      { title: '2 Minuten zur B 317', text: 'Industriestraße 46 in Friesach – schnell erreichbar aus Kärnten und der Steiermark.', icon: 'M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z' }
+    ].map((b, i) => Object.assign({}, b, { cls: 'rv d' + i }));
+
+    // 3D PLAN
+    const flat = s.flat === true;
+    const phase = s.phase ?? 0;
+    let planeClass = 'plane';
+    if (flat) planeClass = 'plane flatv';
+    else {
+      if (phase >= 1) planeClass += ' tilt';
+      if (phase >= 2) planeClass += ' b1';
+      if (phase >= 3) planeClass += ' b2';
+      if (phase >= 4) planeClass += ' ready';
+    }
+    const sel = s.sel || null;
+    const cells = [];
+    const mk = (nr, ba, label, l, t, w, d, dl) => {
+      const isSel = !!(sel && sel.nr === nr && sel.ba === ba);
+      let topBg, frontBg, sideBg, txt;
+      if (isSel) { topBg = '#4f4f4f'; frontBg = '#3d3d3d'; sideBg = '#333333'; txt = '#ffffff'; }
+      else if (ba === 1) { topBg = '#EA9191'; frontBg = '#d77c7c'; sideBg = '#c96f6f'; txt = '#2b2b2b'; }
+      else { topBg = green; frontBg = '#5fae00'; sideBg = '#529800'; txt = '#1d1d1d'; }
+      cells.push({
+        label: label,
+        cls: 'cell ' + (ba === 1 ? 'ba1' : 'ba2') + (isSel ? ' sel' : ''),
+        aria: ba === 1 ? ('Garage ' + label + ', Bauabschnitt 1, vermietet') : ('Garage ' + label + ', Bauabschnitt 2, vormerkbar'),
+        pos: 'left:' + l + 'px;top:' + t + 'px;width:' + w + 'px;height:' + d + 'px;--dl:' + dl + 's;',
+        top: 'background:' + topBg + ';color:' + txt + ';',
+        front: 'background:' + frontBg + ';',
+        side: 'background:' + sideBg + ';',
+        pick: () => {
+          const next = { sel: { nr: nr, ba: ba } };
+          if (ba === 2) next.fMsg = 'Ich interessiere mich für Garage ' + label + ' in Bauabschnitt 2.';
+          this.setState(next);
+        }
+      });
+    };
+    let j = 0;
+    for (let i = 0; i < 10; i++) mk(10 - i, 1, String(10 - i), 128 + i * 38, 372, 36, 52, ((j++) * 0.025).toFixed(3));
+    for (let i = 0; i < 8; i++) mk(11 + i, 1, String(11 + i), 12, 84 + (7 - i) * 28, 52, 26, ((j++) * 0.025).toFixed(3));
+    for (let i = 0; i < 10; i++) mk(19 + i, 1, String(19 + i), 92 + i * 38, 12, 36, 52, ((j++) * 0.025).toFixed(3));
+    for (let i = 0; i < 20; i++) {
+      const row = i < 10 ? 0 : 1; const col = i % 10;
+      mk(i + 1, 2, pad(i + 1), 146 + col * 32, 118 + row * 52, 30, 50, (i * 0.09).toFixed(2));
+    }
+    const ba3 = [[482, 12, 268, 52], [498, 118, 210, 102], [852, 84, 52, 180], [516, 372, 234, 52]].map((b) => ({ style: 'position:absolute;left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px;border-radius:3px;border:1px dashed #c9c9c5;box-sizing:border-box;' }));
+    const step = flat ? 1 : (phase >= 3 ? 3 : (phase >= 2 ? 2 : 1));
+    const stepNo = String(step);
+    const steps = {
+      1: ['Der Garagenpark von oben', 'Gleich klappt der Plan in 3D auf. Du kannst auch direkt auf eine Garage tippen.'],
+      2: ['Bauabschnitt 1: 28 Garagen', 'Die rosa Garagen stehen bereits – und sind alle vermietet.'],
+      3: ['Bauabschnitt 2: 20 neue Garagen', 'In der Mitte entstehen die neuen Garagen. Tippe auf eine grüne Garage, um sie vorzumerken.']
+    };
+    const stepTitle = steps[step][0];
+    const stepText = steps[step][1];
+    const dots = [1, 2, 3].map((n) => ({ style: 'width:' + (n === step ? 28 : 10) + 'px;height:10px;border-radius:5px;transition:width .3s ease, background .3s ease;background:' + (n === step ? green : '#d6d6d2') + ';' }));
+    const viewLabel = flat ? '3D-Ansicht' : 'Draufsicht';
+    const flatPressed = flat ? 'true' : 'false';
+    let infoTitle = 'Tipp auf eine Garage', infoText = 'Grün sind die 20 neuen Garagen in Bauabschnitt 2.', infoColor = green, infoCta = false;
+    if (sel && sel.ba === 1) { infoTitle = 'Garage ' + sel.nr + ' · vergeben'; infoText = 'Bauabschnitt 1 ist komplett vermietet.'; infoColor = '#EA9191'; }
+    else if (sel && sel.ba === 2) { infoTitle = 'Garage ' + pad(sel.nr) + ' · vormerkbar'; infoText = '18 m², 2,12 m Einfahrt, Kipptor, Stromanschluss – 110 € pro Monat inkl. USt. zzgl. 10 € Strom-Akonto.'; infoCta = true; }
+
+    // SCHNITT & GRUNDRISS
+    const planView = s.planView || 'schnitt';
+    const hl = s.hl || 'einfahrt';
+    const isGrund = planView === 'grundriss', isSchnitt = planView === 'schnitt';
+    const planTabs = [{ id: 'schnitt', label: 'Schnitt' }, { id: 'grundriss', label: 'Grundriss' }].map((t) => ({ label: t.label, pressed: t.id === planView ? 'true' : 'false', style: pill(t.id === planView), pick: () => this.setState({ planView: t.id }) }));
+    const showCar = s.showCar !== false;
+    const carOp = showCar ? '1' : '0';
+    const carBtn = pill(showCar);
+    const carPressed = showCar ? 'true' : 'false';
+    const carLabel2 = showCar ? 'Auto ausblenden' : 'Auto einblenden';
+    const keys = ['aussen', 'aussenb', 'innen', 'innenb', 'gesamt', 'einfahrt', 'boden'];
+    const hc = {}, hw = {};
+    keys.forEach((kk) => { const on = kk === hl || kk === hl + 'b'; hc[kk] = on ? red : '#8a8a86'; hw[kk] = on ? '3' : '1.5'; });
+    const dimDefs = [
+      ['aussen', 'Außenmaß', '6,00 × 2,98 m', 'grundriss'],
+      ['innen', 'Innenmaß', '5,79 × 2,86 m', 'grundriss'],
+      ['einfahrt', 'Einfahrtshöhe', '2,12 m', 'schnitt'],
+      ['gesamt', 'Gesamthöhe', '2,46 m', 'schnitt'],
+      ['boden', 'Boden', '1 % Gefälle zum Tor', 'schnitt']
+    ];
+    const dims = dimDefs.map((d) => {
+      const on = d[0] === hl;
+      return { label: d[1], value: d[2], pressed: on ? 'true' : 'false', color: on ? red : '#1d1d1d',
+        style: 'border:none;border-left:4px solid ' + (on ? red : green) + ';background:' + (on ? '#fdf0f0' : '#f8f8f6') + ';',
+        pick: () => { if (!(this.state && this.state.hl === d[0] && this.state.planView === d[3])) this.setState({ hl: d[0], planView: d[3] }); } };
+    });
+
+    // WAS PASST REIN
+    const use = s.use || 'pkw';
+    const useDefs = [{ id: 'pkw', label: 'Auto' }, { id: 'moto', label: 'Motorrad' }, { id: 'reifen', label: 'Reifen & Lager' }, { id: 'werk', label: 'Werkstatt' }];
+    const uses = useDefs.map((u) => ({ label: u.label, pressed: u.id === use ? 'true' : 'false', style: pill(u.id === use), pick: () => this.setState({ use: u.id }) }));
+    const box = (l, t, w, hh, bg, label, round) => ({ label: label || '', style: 'position:absolute;left:' + l + '%;top:' + t + '%;width:' + w + '%;height:' + hh + '%;background:' + bg + ';border-radius:' + (round ? '50%' : '8px') + ';display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:0 6px 14px rgba(0,0,0,0.12);' });
+    let shapes = [], useText = '';
+    if (use === 'pkw') { shapes = [box(5, 17, 81, 65, green, 'PKW ca. 4,70 × 1,85 m')]; useText = 'Ein Mittelklasse-Auto passt mit Platz zum Aussteigen – vorne bleibt Luft für Reifen oder ein Regal.'; }
+    else if (use === 'moto') { shapes = [box(8, 12, 38, 28, green, 'Motorrad'), box(8, 58, 38, 28, green, 'Motorrad'), box(56, 10, 28, 20, '#eef5e4', 'Helme & Ausrüstung')]; useText = 'Zwei Motorräder nebeneinander, dazu Platz für Helme, Kleidung und Werkzeug – trocken über den Winter.'; }
+    else if (use === 'reifen') { shapes = [box(4, 8, 11, 22, '#4f4f4f', '', true), box(4, 34, 11, 22, '#4f4f4f', '', true), box(17, 8, 11, 22, '#4f4f4f', '', true), box(17, 34, 11, 22, '#4f4f4f', '', true), box(4, 76, 60, 16, '#eef5e4', 'Regal'), box(36, 8, 44, 48, green, 'Lagerfläche')]; useText = 'Reifensätze, Gartenmöbel, Saisonware: trockener Stauraum mit Stromanschluss für Licht und Ladegeräte.'; }
+    else { shapes = [box(4, 6, 50, 20, '#eef5e4', 'Werkbank'), box(60, 6, 30, 16, '#eef5e4', 'Regal'), box(10, 38, 40, 46, green, 'Projekt'), box(62, 50, 16, 32, '#4f4f4f', '', true)]; useText = 'Hobbywerkstatt mit Stromanschluss: Werkbank, Regal und genug Fläche fürs aktuelle Projekt.'; }
+
+    // HÖHEN-CHECK
+    const h = s.h ?? 150;
+    const hd = Math.max(100, Math.min(300, h));
+    const hIn = s.hIn ?? String(h);
+    const pct = (cm) => (cm / 300 * 100).toFixed(2) + '%';
+    const presetDefs = [['Kleinwagen', 150], ['SUV', 175], ['Van', 195], ['Transporter', 250]];
+    const presets = presetDefs.map((p) => ({ label: p[0] + ' ~' + m2(p[1]), pressed: h === p[1] ? 'true' : 'false', style: pill(h === p[1]), pick: () => this.setState({ h: p[1], hIn: String(p[1]) }) }));
+    const ticks = [];
+    for (let cm = 0; cm <= 300; cm += 20) ticks.push({ text: (cm / 100).toFixed(1).replace('.', ',') + ' m', line: 'position:absolute;left:-12px;right:0;bottom:' + pct(cm) + ';border-top:1px solid ' + (cm % 100 === 0 ? '#c9c9c5' : '#ececea') + ';', lbl: 'position:absolute;left:-46px;bottom:' + pct(cm) + ';transform:translateY(50%);font:400 11px Roboto,sans-serif;color:#8a8a86;' });
+    const fits = h <= 212;
+    const diff = Math.abs(212 - h);
+    const carStyle = 'position:absolute;left:14%;width:50%;bottom:' + pct(22) + ';height:' + pct(hd - 22) + ';color:' + (fits ? green : red) + ';transition:height .2s ease, color .2s ease;';
+    const wheelBase = 'position:absolute;bottom:0;height:' + pct(60) + ';aspect-ratio:1/1;border-radius:50%;background:#2b2b2b;border:4px solid #ffffff;box-sizing:border-box;';
+    const wheel1 = wheelBase + 'left:19%;';
+    const wheel2 = wheelBase + 'left:49%;';
+    const carLine = 'position:absolute;left:8%;bottom:0;width:2px;height:' + pct(hd) + ';background:#1d1d1d;transition:height .2s ease;';
+    const carLabel = 'position:absolute;left:calc(8% + 8px);bottom:' + pct(hd) + ';transform:translateY(-4px);background:#1d1d1d;color:#ffffff;font:500 13px Roboto,sans-serif;padding:4px 8px;border-radius:4px;transition:bottom .2s ease;white-space:nowrap;';
+    const lo = Math.min(hd, 212), hi = Math.max(hd, 212);
+    const gapStyle = 'position:absolute;left:62%;width:3px;bottom:' + pct(lo) + ';height:' + pct(hi - lo) + ';background:' + (fits ? green : red) + ';transition:all .2s ease;';
+    const gapLabel = 'position:absolute;left:calc(62% + 8px);bottom:calc(' + pct((lo + hi) / 2) + ' - 10px);font:500 13px Roboto,sans-serif;color:' + (fits ? '#3f6e00' : red) + ';white-space:nowrap;transition:bottom .2s ease;';
+    const gapText = fits ? (diff + ' cm Luft') : (diff + ' cm zu hoch');
+    const hText = m2(h);
+    const fitHead = fits ? 'Passt!' : 'Zu hoch';
+    const fitColor = fits ? '#3f6e00' : red;
+    const fitText = fits ? ('Bei ' + hText + ' Fahrzeughöhe bleiben ' + diff + ' cm bis zur Torkante (2,12 m).') : ('Mit ' + hText + ' ist dein Fahrzeug ' + diff + ' cm höher als die Einfahrt (2,12 m).');
+
+    // PREIS
+    const n = s.n ?? 1;
+    const perMonth = eur(n * 110);
+    const powerMonth = eur(n * 10);
+    const totalMonth = eur(n * 120);
+    const totalYear = eur(n * 1440);
+    const perDay = (n * 1440 / 365).toFixed(2).replace('.', ',') + ' €';
+
+    // BAU-CHRONIK
+    const bauData = [
+      ['Okt. 2025', 'Projekt genehmigt', 'Alle Genehmigungen liegen vor – die ersten Vorbereitungsarbeiten auf dem Grundstück starten.', '/_blob/4ed4091a34daefe7e660fab7ce6d1fa6', 'Bauschild des Garagenpark Friesach auf dem Grundstück', 'https://www.instagram.com/garagenpark.friesach/p/DP8Z7f1iO9Z/'],
+      ['Nov. 2025', 'Start der Fundamente', 'Bagger rücken an: Die Bauarbeiten für die Fundamente beginnen.', '/_blob/1ea9a70a5f2c2e022d9f18df9ac6a5bd', 'Baustelle mit Bagger und Baufahrzeugen vor Bergkulisse', 'https://www.instagram.com/garagenpark.friesach/p/DQyq9fMiGUI/'],
+      ['14. Nov. 2025', 'Fundamente fertiggestellt', 'Die Betonpumpe ist da – die Fundamente werden betoniert und fertiggestellt.', '/_blob/44217f85f914bb01677eac40e3dc29ca', 'Betonpumpe beim Betonieren der Fundamente', 'https://www.instagram.com/garagenpark.friesach/reel/DRCsqbuCPYj/'],
+      ['27. März 2026', 'Die Garagen kommen', 'Die Fertigteilgaragen werden geliefert und per Kran auf die Fundamente gesetzt.', '/_blob/835e042459464a718842b940daf97e2a', 'Ein Kran setzt eine Fertigteilgarage, Arbeiter in Warnkleidung', 'https://www.instagram.com/garagenpark.friesach/p/DWZBDZRiEGR/'],
+      ['17. April 2026', 'Bauabschnitt 1 fertiggestellt', 'Alle 28 Garagen stehen, die Mieter sind eingezogen.', '/_blob/9705992d783805efe3ba01daf0cb3da7', 'Fertiger Garagenpark mit asphaltierter Fläche und Garagenreihen', 'https://www.instagram.com/garagenpark.friesach/p/DXPRRMeCI_0/']
+    ];
+    const bau = bauData.map((b, i) => ({ no: String(i + 1), date: b[0], title: b[1], text: b[2], img: b[3], alt: b[4], href: b[5], video: false, linkText: 'Auf Instagram ansehen →' }));
+    const bauIdx = s.bauIdx ?? 0;
+    const total = bauData.length + 1;
+    const bauBar = 'position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:' + green + ';width:' + ((bauIdx / (total - 1)) * 100).toFixed(1) + '%;transition:width .5s ease;';
+    const bauDots = [];
+    for (let i = 0; i < total; i++) {
+      const done = i <= bauIdx;
+      bauDots.push({ aria: 'Zu Schritt ' + (i + 1), go: () => this._goBau(i), style: 'width:' + (i === bauIdx ? 26 : 18) + 'px;height:' + (i === bauIdx ? 26 : 18) + 'px;border-radius:50%;padding:0;cursor:pointer;border:3px solid ' + (done ? green : '#dcdcd8') + ';background:' + (i === total - 1 ? green : (done ? '#ffffff' : '#f4f4f2')) + ';transition:all .3s ease;box-shadow:' + (i === bauIdx ? '0 0 0 6px rgba(116,204,0,.25)' : 'none') + ';' });
+    }
+
+    // FAQ
+    const faqOpen = s.faq ?? 0;
+    const faqs = [
+      ['Was kostet eine Garage?', '110 € pro Monat inklusive USt. Dazu kommen 10 € Strom-Akonto pro Monat – zusammen 120 € im Monat.'],
+      ['Wie groß ist die Garage?', 'Außen 6,00 × 2,98 m, innen 5,79 × 2,86 m – rund 18 m² Grundfläche. Die Einfahrt ist 2,12 m hoch.'],
+      ['Passt mein Auto hinein?', 'Ein Mittelklasse-Auto passt bequem. Bei hohen Fahrzeugen hilft der Höhen-Check oben: einfach die Höhe eingeben.'],
+      ['Gibt es Strom in der Garage?', 'Ja, jede Garage hat einen Stromanschluss. Abgerechnet wird über ein Akonto von 10 € pro Monat.'],
+      ['Wann komme ich zu meiner Garage?', 'Jederzeit – der Zugang ist rund um die Uhr möglich.'],
+      ['Wie funktioniert die Vormerkung?', 'Formular unten ausfüllen oder direkt anrufen: 04212 2450. Wir melden uns mit allen Details zu Bauabschnitt 2.']
+    ].map((f, i) => {
+      const open = i === faqOpen;
+      return { q: f[0], a: f[1], open: open ? 'true' : 'false',
+        toggle: () => this.setState({ faq: open ? -1 : i }),
+        pm: 'background:' + (open ? green : '#f0f0ee') + ';color:#1d1d1d;transform:rotate(' + (open ? 45 : 0) + 'deg);',
+        body: 'display:grid;grid-template-rows:' + (open ? '1fr' : '0fr') + ';transition:grid-template-rows .35s ease;overflow:hidden;' };
+    });
+
+    // LAGE
+    const lageIn = !!s.lageIn;
+    const places = [['B 317 Friesacher Bundesstraße', 2], ['Fachmarktzentrum Friesach', 2], ['Treibach-Althofen', 5], ['Dürnstein (Steiermark)', 5]].map((x, i) => ({ name: x[0], min: String(x[1]), bar: 'height:100%;border-radius:5px;background:' + (x[1] <= 2 ? green : '#4f4f4f') + ';width:' + (lageIn ? (x[1] / 6) * 100 : 0) + '%;transition:width 1.2s cubic-bezier(.2,.8,.2,1) ' + (i * 0.15) + 's;' }));
+
+    // FORM
+    const fName = s.fName ?? '', fTel = s.fTel ?? '', fCount = s.fCount ?? String(Math.min(5, n)), fMsg = s.fMsg ?? '';
+    const body = 'Name: ' + fName + '\nTelefon: ' + fTel + '\nAnzahl Garagen: ' + fCount + '\n\n' + fMsg;
+    const mailto = 'mailto:office@bau-uitz.at?subject=' + encodeURIComponent('Vormerkung Bauabschnitt 2') + '&body=' + encodeURIComponent(body);
+
+    return {
+      green, red, heroCount, ba1Count, ba1Bar, ba2Bar, benefits, planeClass, cells, ba3, stepNo, stepTitle, stepText, dots, viewLabel, flatPressed,
+      infoTitle, infoText, infoColor, infoCta,
+      playAnim: () => this._play(),
+      toggleView: () => {
+        const isFlat = !!(this.state && this.state.flat);
+        if (isFlat) this._play(); else { (this._timers || []).forEach((t) => clearTimeout(t)); this.setState({ flat: true }); }
+      },
+      onTilt: (e) => {
+        if (e.pointerType === 'touch') return;
+        const pl = document.getElementById('plane3d'); if (!pl) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        pl.style.setProperty('--tx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        pl.style.setProperty('--ty', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      },
+      onTiltEnd: () => { const pl = document.getElementById('plane3d'); if (pl) { pl.style.setProperty('--tx', '0'); pl.style.setProperty('--ty', '0'); } },
+      planTabs, isGrund, isSchnitt, hc, hw, dims, carOp, carBtn, carPressed, carLabel2,
+      toggleCar: () => this.setState({ showCar: !(this.state && this.state.showCar === false) ? false : true }),
+      uses, shapes, useText,
+      presets, ticks, h, hd, hIn, hText, carStyle, wheel1, wheel2, carLine, carLabel, gapStyle, gapLabel, gapText, fitHead, fitText, fitColor,
+      onH: (e) => { const v = Number(e.target.value); if (!isNaN(v)) this.setState({ h: v, hIn: String(v) }); },
+      onHIn: (e) => {
+        const raw = e.target.value;
+        let v = parseFloat(String(raw).replace(',', '.'));
+        const next = { hIn: raw };
+        if (!isNaN(v)) { if (v < 10) v = v * 100; if (v >= 100 && v <= 400) next.h = Math.round(v); }
+        this.setState(next);
+      },
+      n: String(n), perDay, perMonth, powerMonth, totalMonth, totalYear,
+      dec: () => this.setState({ n: Math.max(1, n - 1) }),
+      inc: () => this.setState({ n: Math.min(10, n + 1) }),
+      bau, bauBar, bauDots,
+      prevBau: () => this._goBau(bauIdx - 1),
+      nextBau: () => this._goBau(bauIdx + 1),
+      faqs, places,
+      fName, fTel, fCount, fMsg, mailto,
+      onName: (e) => this.setState({ fName: e.target.value }),
+      onTel: (e) => this.setState({ fTel: e.target.value }),
+      onCount: (e) => this.setState({ fCount: e.target.value }),
+      onMsg: (e) => this.setState({ fMsg: e.target.value })
+    };
+  }
+}
+</script>
+
+
+</body></html>
