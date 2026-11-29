@@ -1,24 +1,33 @@
-# Variante A FINAL – Mehrparteienhaus St. Veit an der Glan
+# Variante A FINAL v2 – Mehrparteienhaus St. Veit an der Glan
 
-Maßgeblich ist `raumliste.json` (erzeugt von `gen_final.py`, dort auch die Prüfung; PNG via `node render.js`). BGF/GFZ unverändert: 338 + 338 + 280,8 = 956,8 m², GFZ 0,478 (EG/OG 26×13, PH 26×10,8, Rücksprung Süd 2,2 m). `entwurf_A/` und alle bestehenden Dateien blieben unverändert. Flächen = Rechteckmaße bis Wandachse.
+Maßgeblich ist `raumliste.json` (erzeugt von `gen_final.py`, dort auch die Prüfung; PNG via `node render.js`; Lageplan in `../lageplan/`). Vorgängerstand v1 unverändert unter `v1/`. Höhensystem: `HOEHEN.md`. Flächen = Rechteckmaße bis Wandachse. Alle Werte Entwurfsannahmen.
 
-## Flächen
-| Einheit | WNF final | Entwurf A | Änderung |
-|---|---|---|---|
-| Whg 1–4 je | 148,0 m² | 143,0 | +3,5 % |
-| Penthouse | 243,6 m² | 243,6 | 0 % |
-Kern EG/OG1: Stiegenhaus 26,0 · Lift 5,0 · Technik 8,0 · Schacht 3,0 (zusammen 11 m², vorher 21 m²) · Taschen 2×2,5×2 m = 10 m² an die Wohnungen abgegeben.
+## Kennzahlen
+| | v1 | v2 |
+|---|---|---|
+| Geschosshöhe / lichte Höhe | 3,00 / 2,51 | **3,10 / 2,61** (OKFF 0 / 3,10 / 6,20) |
+| Gebäudehöhe | 9,15 (9,65 mit Attika) | **9,45 (9,95 mit Attika)** |
+| WNF Whg 1–4 je | 148,0 m² | 148,0 m² (Entwurf A 143,0; +3,5 %) |
+| WNF Penthouse | 243,6 m² | 243,6 m² |
+| BGF Haus | 956,8 m² | 956,8 m² (EG/OG1 26 × 13, PH 26 × 10,8) |
+| Nebengebäude geschlossen | – | 42,56 m² (Garage 30,24 + Müll/Fahrrad 12,32) |
+| BGF inkl. Nebengebäude / GFZ | 956,8 / 0,478 | **999,36 / 0,4997 (≤ 0,5)** |
+| Stellplätze | 12 (Lageplan v2) | 12: 2 Garage + 4 Carport + 6 offen |
 
-## Änderungsliste gegenüber entwurf_A
-1. **Kern/Südfassade frei:** Die Haustechnik-Zone (16 m²) an der Südfassade entfällt. Die Südkante des Kerns (y 0–2,5) geht je zur Hälfte an die Wohnungen (Bad Eltern, Südfenster); dahinter Technik 8 m² (y 2,5–6,5, Tür vom Stiegenhaus) und Schacht 3 m². Haustür Nord, Stiegenhaus 26 m² mit Treppe, Lift im Kern, Wohnungstüren zum Stiegenhaus unverändert. Neue Wohnungstrennwand x = 13 (y 0–2,5).
-2. **Abstellraum je Wohnung:** Abstell 6,2 m² innen am Flur (Whg 1–4 und PH).
-3. **Eltern mit Außenlicht:** Whg: Eltern in die Südost-Ecke (Südfenster), Bad Eltern in der Kern-Tasche. PH: Eltern in der Südost-Ecke (Süd- und Ostgiebel-Fenster). Die Ankleide entfällt (Schrankflächen im Zimmer, Abstell 6,2 m² als Ersatz).
-4. **Bad 2/HWR entflochten:** Bad 2 10,4 m² (vorher 6,0 inkl. HWR) plus eigener HWR 6,8 m².
-5. **Kind 1** (vorher 22,8) liegt jetzt im Nordwesten (19,5 m², Giebel- und Nordfenster); Kind 2 18,2 m² unverändert.
-6. **Tragwerk:** Längsachse y = 6,5 (TIW 20 cm / Kernquerwand 25 cm) durchgehend über 26 m in EG, OG1 und PH; Querachsen x = 11 und 15 durchgehend. Dafür PH-West: Wohn-/Essküche 74,8 m² in „Wohnen/Essen“ (47,3) und „Küche“ (27,5) getrennt, Verbindung durch 2,4-m-Öffnung (Annahme: Sturz/Unterzug). PH Ost nutzt dasselbe Nordband wie die Wohnungen.
+Kern EG/OG1: Stiegenhaus 26,0 m² (PH 20,0), Lift 2,0 × 2,5 m Achse = lichte 1,75 × 2,25 m (Kabine 1,1 × 1,4), Technik 8,0 + Schacht 3,0 = 11,0 m².
+
+## Änderungsliste v1 → v2
+1. **Höhensystem** (3,10 m, Bodenplatte EG korrigiert OKRD −0,16, Dach OKRD 9,10, Liftgrube −1,50 Annahme): `HOEHEN.md`, `raumliste.json` → `meta.hoehen`, je Geschoss `hoehen`, Wände `z_von_m`/`z_bis_m` (EG −0,16 bis 2,62; OG1 2,90 bis 5,72; PH 6,00 bis 8,82).
+2. **Terrasse Penthouse:** Aufbau 16,8 cm statt 24,3 cm (PIR λ 0,022, Stelzlager niedrig), kein Deckenversprung, Belag-OK +6,168 = 3,2 cm unter OKFF PH, Entwässerungsrinne vor den Türen, U 0,157 (dünnste Stelle 0,187) ≤ 0,20; lichte Höhe OG1 darunter 2,61 m.
+3. **Balkone OG1:** Kragplatte STB 20 cm, thermisch getrennt (Isokorb K, Annahme), Belag-OK +3,07 (3 cm unter OKFF), Geländer 1,00; EG darunter Terrasse auf Gelände.
+4. **Kern schallentkoppelt:** Lift, Technik und Schacht grenzen nur noch an Bad, Dusche/WC, Ankleide (Abstell), Stiegenhaus (EG/OG1) bzw. Ankleide, Diele und – mit Vorsatzschale (blau im Plan) – Wohnen/Essen (PH). Dazu im Südband jeder Wohnung: Wohnküche 35,8 (West/Giebel), Eltern 22,8 mittig (Südfenster), Ankleide 8,0 an der Kernwand, Bad Eltern 5,0 + Dusche/WC 5,0 in der Südtasche (vorher: Eltern 22,8 neben Technik/Lift, Wohnküche 48,8, Bad Eltern 5,0). Nordband: Kind 1 22,8 (vorher 19,5), Flur 9,7 (10,4), Bad 2 10,4, HWR 6,8, Abstell 6,2, Kind 2 15,6 (18,2). PH Ost: Kind 2 wird Ankleide (15,0), WNF gleich. PH West: Arbeiten 22,0 / Gästebad 10,0 / Bibliothek 12,0.
+5. **Tragende Achse:** Innenwand x = 7,5 / 18,5 wird x = 5,5 / 20,5 (Spannweiten 5,5 + 5,5; Statiker bestätigen); x = 11, 13, 15 und y = 6,5 unverändert durchlaufend.
+6. **Nebengebäude/Zufahrt/Lageplan v3:** `../lageplan/lageplan_v3.svg|png`, `lageplan.json`, Daten auch in `raumliste.json` (`grundstueck`, `nebengebaeude`). **Annahme: öffentlicher Weg an der Ostgrenze – Lage vom Auftraggeber zu bestätigen.** Zufahrt 4 m im Südosten, Garage 2 Pl. + Müll/Fahrradraum, Vorplatz, Carport, offene Plätze, Fußweg zur Haustür Nord.
+7. `raumliste.json` ergänzt (Struktur beibehalten): `meta.version/hoehen/schall_kern`, Wand-Attribute `vorsatzschale`, `z_von_m`, `z_bis_m`, Balkon-/Terrassenattribute, `grundstueck`, `nebengebaeude`.
 
 ## Annahmen / offene Punkte
-- Technik/Haustechnik im Kern 21 → 11 m²; Müll-/Fahrrad-/Heizungsraum (ca. 10 m²) ist zu verlagern (Nebengebäude o. Ä.), Netzanschluss/Zähler (elektro.md nennt Südwand des Technikraums) neu zu verorten. Technik grenzt an Eltern (Schallschutz).
-- PH: Technik PH 8,6 m² und Schacht 3,6 m² liegen weiter an der PH-Südkante (hinter der Dachterrasse); Auflösung würde PH-WNF über 247 m² heben.
-- Fensterhöhen/Brüstungen (F 1,50/0,90, Tür 2,20, raumhoch 2,40), Türbreiten, Aufschlag, Möblierung sind Annahmen. Flur netto ca. 1,14 m breit.
-- Lange schmale Räume HWR/Abstell (1,2–1,3 m × 5,2 m) und Kind 1 (3,0 × 6,5 m) sind Raumprogramm-Kompromisse. Statik, Brand-, Schallschutz nicht nachgewiesen; elektro/tragwerk/ifc nicht nachgezogen.
+- Lage des Weges (Ostgrenze), Fahrtrichtung (Anfahrt aus Norden), Abstände (Haus 5 m, Garage/Carport 3 m laut K-BV zu prüfen), offene Stellplätze in der Abstandsfläche, Carport nicht in BGF.
+- Technik-Zone 11 m² (Technik 8 + Schacht 3) wird als „Technik ≥ 11 m²“ gewertet; Technik-Raum allein hat 8 m². Müll/Fahrrad jetzt im Nebengebäude; Keller-/Kellerabteile weiter offen.
+- PH: Technik PH 8,6 und Schacht 3,6 liegen weiter an der PH-Südkante; PH-Dachdecke spannt in y (TIW nur x = 5,5/20,5 für y 9–13 und y = 6,5), Öffnung 2,4 m in y = 6,5 mit Sturz (Statiker).
+- Schall: Wohnküche PH grenzt mit Vorsatzschale an Technik; Aufzug körperschallentkoppeln, Nachweis OIB-RL 5 offen. Wohnküche in Whg 35,8 m² ist kleiner als v1 (48,8), Mindestmaß ≥ 30 erfüllt.
+- Fensterhöhen/Brüstungen, Türbreiten, Möblierung sind Annahmen; Statik, Brand-, Schallschutz nicht nachgewiesen. Tragwerk, Elektro, Schnitte, IFC, Archicad aus dieser Raumliste neu zu erzeugen.

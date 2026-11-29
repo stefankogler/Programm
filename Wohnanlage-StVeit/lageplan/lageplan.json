@@ -1,0 +1,327 @@
+{
+ "meta": {
+  "projekt": "Wohnanlage St. Veit an der Glan - Lageplan v3 (Nebengebaeude/Zufahrt)",
+  "einheit": "m, Grundstueckskoordinaten x West->Ost, y Sued->Nord, Ursprung SW-Ecke Grundstueck; Haus-lokal = abs - (12, 8)",
+  "massstab": "1:200 (SVG bei 96 dpi)",
+  "annahmen": [
+   "ANNAHME: oeffentlicher Weg an der OSTGRENZE (Nord-Sued), Streifen x 50-54 m, Breite 4 m - der Auftraggeber muss die Lage des Weges bestaetigen",
+   "ANNAHME: Anfahrt aus Norden (Fahrtrichtung Sued): rechts abbiegen = nach Westen auf das Grundstueck, dann links (Sued) in die Garage",
+   "ANNAHME: Abstand Haus zu allen Grenzen 5 m; Garage/Carport 3 m (laut K-BV zu pruefen, sonst Garage nach Westen/Haus-Abstand 5 m einhalten); offene Stellplaetze/Wege in den Abstandsflaechen zulaessig (zu pruefen)",
+   "ANNAHME: Carport und Vorplatz sind offen und werden nicht auf die BGF angerechnet; geschlossen: Garage + Muell-/Fahrradraum",
+   "Zufahrt 4,0 m breit, Fahrgasse 5,5 m, Stellplaetze 2,5 x 5,0 m (Garage 2,8 x 5,4 m)"
+  ]
+ },
+ "grundstueck": {
+  "rect": [
+   0.0,
+   0.0,
+   50.0,
+   40.0
+  ],
+  "flaeche_m2": 2000.0,
+  "gfz_grenze": 0.5,
+  "bgf_haus_m2": 956.8,
+  "bgf_nebengebaeude_geschlossen_m2": 42.56,
+  "bgf_gesamt_m2": 999.36,
+  "gfz_gesamt": 0.4997
+ },
+ "nebengebaeude": {
+  "haus": {
+   "rect": [
+    12.0,
+    8.0,
+    38.0,
+    21.0
+   ],
+   "lokal_offset": [
+    12.0,
+    8.0
+   ],
+   "ph_rect": [
+    12.0,
+    10.2,
+    38.0,
+    21.0
+   ],
+   "haustuer_abs": [
+    26.3,
+    21.0
+   ],
+   "haustuer_seite": "Nord"
+  },
+  "weg": {
+   "rect": [
+    50.0,
+    0.0,
+    54.0,
+    40.0
+   ],
+   "annahme": "Lage OSTGRENZE ist Annahme - Bestaetigung durch Auftraggeber erforderlich",
+   "richtung": "Nord-Sued"
+  },
+  "zufahrt": {
+   "rect": [
+    45.0,
+    14.0,
+    50.0,
+    18.0
+   ],
+   "breite_m": 4.0,
+   "anbindung": "Ostgrenze x = 50, vom Weg nach Westen (rechts abbiegen bei Fahrt nach Sueden)"
+  },
+  "vorplatz": {
+   "rect": [
+    39.5,
+    13.0,
+    50.0,
+    22.0
+   ],
+   "name": "Vorplatz/Rangierflaeche vor der Garage (inkl. Zufahrtsbereich)"
+  },
+  "fahrgasse_nord": {
+   "rect": [
+    39.5,
+    22.0,
+    45.0,
+    39.0
+   ],
+   "breite_m": 5.5
+  },
+  "garage": {
+   "rect": [
+    41.4,
+    7.6,
+    47.0,
+    13.0
+   ],
+   "rect_lokal": [
+    29.4,
+    -0.4,
+    35.0,
+    5.0
+   ],
+   "flaeche_m2": 30.24,
+   "plaetze": 2,
+   "tore": "Nord (zum Vorplatz)",
+   "geschlossen": true,
+   "in_bgf": true,
+   "platzmass_m": [
+    2.8,
+    5.4
+   ],
+   "abstand_ostgrenze_m": 3.0
+  },
+  "muell_fahrradraum": {
+   "rect": [
+    41.4,
+    5.4,
+    47.0,
+    7.6
+   ],
+   "rect_lokal": [
+    29.4,
+    -2.6,
+    35.0,
+    -0.4
+   ],
+   "flaeche_m2": 12.32,
+   "tuer": "West (zum Fussweg FW-3/FW-4)",
+   "geschlossen": true,
+   "in_bgf": true
+  },
+  "carport": {
+   "rect": [
+    34.5,
+    24.0,
+    39.5,
+    34.0
+   ],
+   "flaeche_m2": 50.0,
+   "plaetze": 4,
+   "offen": true,
+   "in_bgf": false
+  },
+  "stellplaetze": [
+   {
+    "id": "SP-G1",
+    "typ": "Garage",
+    "rect": [
+     41.4,
+     7.6,
+     44.2,
+     13.0
+    ]
+   },
+   {
+    "id": "SP-G2",
+    "typ": "Garage",
+    "rect": [
+     44.2,
+     7.6,
+     47.0,
+     13.0
+    ]
+   },
+   {
+    "id": "SP-C1",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     24.0,
+     39.5,
+     26.5
+    ]
+   },
+   {
+    "id": "SP-C2",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     26.5,
+     39.5,
+     29.0
+    ]
+   },
+   {
+    "id": "SP-C3",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     29.0,
+     39.5,
+     31.5
+    ]
+   },
+   {
+    "id": "SP-C4",
+    "typ": "Carport (offen)",
+    "rect": [
+     34.5,
+     31.5,
+     39.5,
+     34.0
+    ]
+   },
+   {
+    "id": "SP-V1",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     24.0,
+     50.0,
+     26.5
+    ]
+   },
+   {
+    "id": "SP-V2",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     26.5,
+     50.0,
+     29.0
+    ]
+   },
+   {
+    "id": "SP-V3",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     29.0,
+     50.0,
+     31.5
+    ]
+   },
+   {
+    "id": "SP-V4",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     31.5,
+     50.0,
+     34.0
+    ]
+   },
+   {
+    "id": "SP-V5",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     34.0,
+     50.0,
+     36.5
+    ]
+   },
+   {
+    "id": "SP-V6",
+    "typ": "offen",
+    "rect": [
+     45.0,
+     36.5,
+     50.0,
+     39.0
+    ]
+   }
+  ],
+  "stellplaetze_gesamt": 12,
+  "fussweg": [
+   {
+    "id": "FW-1 Haustür Nord",
+    "rect": [
+     25.55,
+     21.0,
+     27.05,
+     22.0
+    ]
+   },
+   {
+    "id": "FW-2 Hauptweg zum Weg (Tor Ostgrenze)",
+    "rect": [
+     25.55,
+     22.0,
+     50.0,
+     23.5
+    ]
+   },
+   {
+    "id": "FW-3 entlang Ostfassade zum Müll-/Fahrradraum",
+    "rect": [
+     38.2,
+     6.1,
+     39.4,
+     22.0
+    ]
+   },
+   {
+    "id": "FW-4 Zugang Müll-/Fahrradraum",
+    "rect": [
+     39.4,
+     6.1,
+     41.4,
+     7.3
+    ]
+   }
+  ],
+  "fussweg_tor_ostgrenze_abs": [
+   50.0,
+   22.75
+  ],
+  "abstandsflaechen": {
+   "haus_m": 5.0,
+   "haus_rect": [
+    5.0,
+    5.0,
+    45.0,
+    35.0
+   ],
+   "garage_carport_m": 3.0,
+   "garage_rect": [
+    3.0,
+    3.0,
+    47.0,
+    37.0
+   ],
+   "annahme": true
+  }
+ }
+}
