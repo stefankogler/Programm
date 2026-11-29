@@ -35,7 +35,7 @@ def felder_tab(f):
         if 'streifen' not in r:
             rows.append((r['name'], lage, r['typ'], '–', '–', '–', '–', r.get('bemerkung', ''), '–')); continue
         m = mass(r); st = r['streifen']
-        spw = f'{n(r["lx"])} × {n(r["ly"])}'
+        spw = f'{n(r["lx"])} × {n(r["ly"])}' if r['typ'] == 'zweiachsig' else f'l = {n(m["l"])} (einachsig)'
         rand = ' '.join(f'{s}:{v["status"]}' + ('' if v['cov'] >= 0.95 else f'({int(v["cov"] * 100)} %)') for s, v in r['seiten'].items())
         mf = max(s['M_feld'] for s in st.values()); ms = max(s['M_stuetz'] for s in st.values())
         asf = max(s['As_feld'] for s in st.values()); ass = max(s['As_stuetz'] for s in st.values())
@@ -46,7 +46,7 @@ def felder_tab(f):
 
 st_krit = g.STUERZE_KRIT
 def sturz_tab(lst):
-    rows = [(s['id'], s['geschoss'], s['wand'] + ' (' + s['achse'] + ')', n(s['b']), n(s['h_sturz'], 2), n(s['w_Ed'], 0), n(s['M_Ed'], 0), n(s['V_Ed'], 0), n(s['V_Rdc'], 0),
+    rows = [(s['id'], s['geschoss'], s['wand'] + ' (' + s['achse'].replace('.', ',') + ')', n(s['b']), n(s['h_sturz'], 2), n(s['w_Ed'], 0), n(s['M_Ed'], 0), n(s['V_Ed'], 0), n(s['V_Rdc'], 0),
              n(s['As_cm2']), (n(s['Buegel_cm2_m']) if s['Buegel_cm2_m'] else '–')) for s in lst]
     return tab(['Öffnung', 'Gesch.', 'Wand', 'b [m]', 'h Sturz+Decke [m]', 'w_Ed [kN/m]', 'M_Ed [kNm]', 'V_Ed [kN]', 'V_Rd,c [kN]', 'As [cm²]', 'Bügel [cm²/m]'], rows)
 
@@ -79,11 +79,11 @@ md = f"""# Tragwerkskonzept – Vorbemessung (ENTWURF für den Statiker)
 * **Kritische Punkte (siehe Abschnitt 7–11):**
   1. **PH-Glasfront West** (Öffnungsanteil 84 %, 10,8 m Spannweite): Randüberzug {n(uz['b'] * 100, 0)}/{n(uz['h'] * 100, 0)} cm im Attikaquerschnitt, M_Ed {uz['M_Ed']} kNm, Durchbiegungsnäherung l/{uz['l_w']} (grenzwertig) – Alternative Fassadenpfeiler als Stützen.
   2. **Lastversatz PH-Südwand Ost** (y = 2,2 steht auf der Terrassendecke): Wandscheibe auf OG1-Wänden x = 15/20,5/26, w_Ed ≈ {n(wt['w_Ed'], 0)} kN/m, Querkraft > V_Rd,c (Bügel/Stabwerkmodell).
-  3. **Auflagerlücke PH-Küche:** Wand x = 5,5 beginnt im PH erst bei y = 9 → 2,5 m Lücke, deckengleicher Unterzug M_Ed {lue_ph[0]['M_Ed'] if lue_ph else '–'} kNm, V_Ed {lue_ph[0]['V_Ed'] if lue_ph else '–'} kN (> V_Rd,c) – Planung prüfen (Wand bis y = 6,5 verlängern). EG/OG1: 1,3 m Flurlücken x = 5,5/20,5 (Randstreifen).
+  3. **Auflagerlücke PH-Küche:** Wand x = 5,5 beginnt im PH erst bei y = 9 → 2,5 m Lücke, deckengleicher Unterzug M_Ed {n(lue_ph[0]['M_Ed'], 0)} kNm, V_Ed {n(lue_ph[0]['V_Ed'], 0)} kN (> V_Rd,c {n(lue_ph[0]['V_Rdc_06'], 0)} kN) – Planung prüfen (Wand bis y = 6,5 verlängern). EG/OG1: 1,3 m Flurlücken x = 5,5/20,5 (Randstreifen).
   4. **Balkone OG1:** Kragplatte 20 cm, l = 2,2 m: m_Ed {n(K['M_Ed_kNm_m'])} kNm/m, v_Ed {n(K['V_Ed_kN_m'])} kN/m; Kippsicherheit {n(K['kipp_sicherheit'])} (Rückverankerung durch Eigengewicht des 6,5-m-Feldes); Isokorb K Hersteller-Nachweis, Dehnfugen bei 11 m Breite.
   5. **Gründung:** Plattengründung 40 cm, σ_k ≈ {GR['sig_k_kN_m2']} kN/m² (σ_d {GR['sig_d_kN_m2']}), Setzung {GR['setzung_mm'][1]}–{GR['setzung_mm'][0]} mm *[A]*; **Liftgrube −1,50 m als weiße Wanne: Auftriebssicherung bei Grundwasser ≥ −0,5 m nicht erfüllt** (Szenario, Baugrundgutachten).
-  6. **Erdbeben/Aussteifung (Platzhalter agR = {n(g.AGR)} m/s²):** F_b ≈ {HR['Fb_kN']} kN ≫ Wind ({HR['F_wind_y_kN']} kN); PH-Torsion (e_x {aus['PH']['ex_m']} m, e_y {aus['PH']['ey_m']} m).
-  7. **Stürze:** {len([s for s in ev])} Eckverglasungen (5,5 m) mit nur 0,5 m Sturzhöhe (inkl. Decke): Querkraft > V_Rd,c → Bügelsturz/Randunterzug; alle {len(tueren)} Türöffnungen in tragenden Wänden sind unkritisch außer **T-PH-06 (Öffnung 2,4 m)**.
+  6. **Erdbeben/Aussteifung (Platzhalter agR = {n(g.AGR)} m/s²):** F_b ≈ {HR['Fb_kN']} kN ≫ Wind ({HR['F_wind_y_kN']} kN); PH-Torsion (e_x {n(aus['PH']['ex_m'], 2)} m, e_y {n(aus['PH']['ey_m'], 2)} m).
+  7. **Stürze:** {len(ev)} Eckverglasungen/raumhohe Öffnungen (bis {n(max(s['b'] for s in ev))} m) und weitere Fenster ≥ 2,8 m mit nur 0,5 m Sturzhöhe (inkl. Decke): Querkraft > V_Rd,c → Bügelsturz/Randunterzug; {len(tueren) - 1} von {len(tueren)} Türöffnungen in tragenden Wänden sind unkritisch, Ausnahme **T-PH-06 (Öffnung 2,4 m)**.
 
 ## 2 Eingangsdaten (aus raumliste.json)
 
@@ -131,7 +131,7 @@ Bemessungslasten je Zone (ULS 1,35 G + 1,5 Q, Terrasse: maßgebende Leitaktion N
 * Horizontal: Wandscheiben in beiden Richtungen; Kern (Stiegenhaus + Lift + Kernquerwände) als Aussteifungskern. Starre Deckenscheiben (28 cm).
 
 {tab(['Geschoss', 'Wände ∥ x: Σl / Σt·l', 'Wände ∥ y: Σl / Σt·l', 'Steifigkeitsmitte (x, y)', 'Massenmitte', 'Exzentrizität e_x / e_y'], [
- (f, f'{aus[f]["x"]["summe_laenge_m"]} m / {aus[f]["x"]["summe_t_l_m2"]} m²', f'{aus[f]["y"]["summe_laenge_m"]} m / {aus[f]["y"]["summe_t_l_m2"]} m²', f'{aus[f]["y"]["steifigkeitsmitte"]} / {aus[f]["x"]["steifigkeitsmitte"]}', f'{aus[f]["masse_mitte"][0]} / {aus[f]["masse_mitte"][1]}', f'{aus[f]["ex_m"]} / {aus[f]["ey_m"]} m') for f in g.FL])}
+ (f, f'{n(aus[f]["x"]["summe_laenge_m"])} m / {n(aus[f]["x"]["summe_t_l_m2"], 2)} m²', f'{n(aus[f]["y"]["summe_laenge_m"])} m / {n(aus[f]["y"]["summe_t_l_m2"], 2)} m²', f'{n(aus[f]["y"]["steifigkeitsmitte"], 2)} / {n(aus[f]["x"]["steifigkeitsmitte"], 2)}', f'{n(aus[f]["masse_mitte"][0], 2)} / {n(aus[f]["masse_mitte"][1], 2)}', f'{n(aus[f]["ex_m"], 2)} / {n(aus[f]["ey_m"], 2)} m') for f in g.FL])}
 
 (Wände ∥ y: aussteifend gegen Wind/Erdbeben in x-Richtung. Fenster/Türen ≥ 1,5 m aus den Wandscheiben abgezogen, kleinere Türen koppelt der Sturz.) EG/OG1 sind symmetrisch (e ≈ 0). Im **PH** liegt die Steifigkeitsmitte um ≈ 1,3 m versetzt (Westseite ohne Wand x = 5,5 für y < 9, Glasfront): Torsion berücksichtigen.
 
@@ -159,7 +159,7 @@ Terrassenstreifen: q_d {n(g.LOADS['terrasse']['qd'], 1)} kN/m² gegenüber {n(g.
 Summe Deckenreaktionen + Wandeigengewichte aller Geschosse an der ungünstigsten Stelle; N_Rd nach EN 1992-1-1 12.6.5 (Φ, α_cc,pl = 0,8, β = 0,85, e₀ = max(t/30; 2 cm)) [A].
 
 {tab(['Wand', 'Typ', 'Achse', 'Stelle [m]', 'N_Ed [kN/m]', 'N_Rd [kN/m]', 'Φ', 'Ausnutzung'], [
- (r['wand'], r['typ'], r['achse'] + f' ({n(r["von"])}–{n(r["bis"])})', n(r['stelle'], 2), r['N_Ed'], r['N_Rd'], n(r['phi'], 2), f'{int(round(r["ausn"] * 100))} %') for r in wpmax[:6]])}
+ (r['wand'], r['typ'], r['achse'].replace('.', ',') + f' ({n(r["von"])}–{n(r["bis"])})', n(r['stelle'], 2), r['N_Ed'], r['N_Rd'], n(r['phi'], 2), f'{int(round(r["ausn"] * 100))} %') for r in wpmax[:6]])}
 
 Außenwand-Pfeiler (Tragschale 20 cm, Lasteinzug mit halber Öffnungsbreite, höchstbelastete):
 
@@ -188,13 +188,13 @@ Insgesamt {len(fenster_krit)} Fenster/Fenstertüren mit Sturzbemessung (b ≥ 2,
 
 **Lastversatz (automatisch aus raumliste):** {', '.join(f"{l['geschoss']} {l['wand']} ({l['typ']}) y = {n(l['c'])}, x {n(l['von'])}–{n(l['bis'])}" for l in g.LASTVERSATZ)} – alle anderen tragenden Wände liegen deckungsgleich übereinander (x = 5,5/20,5 in PH ab y = 9 auf OG1-Wand ab y = 7,8).
 
-**PH-Südfront West (Glasfront, 0,4–10,4 m offen):** {uz['ort']}. Randüberzug im Attikaquerschnitt {n(uz['b'] * 100, 0)}/{n(uz['h'] * 100, 0)} cm (0,25 × [0,28 Decke + 0,50 Attika]), l = {n(uz['l'])} m (Auflager Eckpfeiler x ≈ 0,2 und Kernwand x = 11): w_Ed = {n(uz['w_Ed'])} kN/m, **M_Ed = {uz['M_Ed']} kNm, V_Ed = {uz['V_Ed']} kN** (V_Rd,c {uz['V_Rdc']} kN → Bügel ≈ {n(uz['Buegel_cm2_m'])} cm²/m, V_Rd,max {uz['V_Rdmax']} kN ok), As ≈ {n(uz['As_cm2'])} cm². l/d = {n(uz['ld'])} (Grenze {n(uz['ld_grenz'])}), aber Durchbiegungsnäherung w_qp ≈ {n(uz['w_qp_mm'])} mm = **l/{uz['l_w']}** (> l/250 nicht erfüllt, grenzwertig) → Überhöhung oder b/h 30/85 bzw. **Variante Stützen** in den Fassadenpfeilern x ≈ 2,0/8,0 (Spannweiten 1,8/6,0/3,0 m): M_Ed ≈ {uz['variante_stuetzen']['M_Ed']} kNm, Punktlasten R = {uz['variante_stuetzen']['R_x2']}/{uz['variante_stuetzen']['R_x8']} kN auf die Terrassendecke (Durchstanzen v_Ed ≈ {n(uz['variante_stuetzen']['durchstanz_v_Ed_N_mm2'], 2)} N/mm², Verstärkung, Wärmebrücke). Entscheidung Statiker/Planung (Glasfront-Durchbiegungsgrenze Hersteller).
+**PH-Südfront West (Glasfront, 0,4–10,4 m offen):** {uz['ort'].replace('.', ',')}. Randüberzug im Attikaquerschnitt {n(uz['b'] * 100, 0)}/{n(uz['h'] * 100, 0)} cm (0,25 × [0,28 Decke + 0,50 Attika]), l = {n(uz['l'])} m (Auflager Eckpfeiler x ≈ 0,2 und Kernwand x = 11): w_Ed = {n(uz['w_Ed'])} kN/m, **M_Ed = {uz['M_Ed']} kNm, V_Ed = {uz['V_Ed']} kN** (V_Rd,c {uz['V_Rdc']} kN → Bügel ≈ {n(uz['Buegel_cm2_m'])} cm²/m, V_Rd,max {uz['V_Rdmax']} kN ok), As ≈ {n(uz['As_cm2'])} cm². l/d = {n(uz['ld'])} (Grenze {n(uz['ld_grenz'])}), aber Durchbiegungsnäherung w_qp ≈ {n(uz['w_qp_mm'])} mm = **l/{uz['l_w']}** (> l/250 nicht erfüllt, grenzwertig) → Überhöhung oder b/h 30/85 bzw. **Variante Stützen** in den Fassadenpfeilern x ≈ 2,0/8,0 (Spannweiten 1,8/6,0/3,0 m): M_Ed ≈ {uz['variante_stuetzen']['M_Ed']} kNm, Punktlasten R = {uz['variante_stuetzen']['R_x2']}/{uz['variante_stuetzen']['R_x8']} kN auf die Terrassendecke (Durchstanzen v_Ed ≈ {n(uz['variante_stuetzen']['durchstanz_v_Ed_N_mm2'], 2)} N/mm², Verstärkung, Wärmebrücke). Entscheidung Statiker/Planung (Glasfront-Durchbiegungsgrenze Hersteller).
 
-**PH-Südwand Ost auf der Decke über OG1:** {wt['ort']}. Wandscheibe (Wand 2,62 m + Decke, Fensteröffnungen F-PH-11/13/14) auf den OG1-Wänden x = 15 / 20,5 / 26; mindestens Wandträger 20/{n(wt['h_min'] * 100, 0)} cm (Brüstung + Decke): w_Ed = {n(wt['w_Ed'])} kN/m, M_Stütz = {wt['M_Stuetz']} kNm, M_Feld = {wt['M_Feld']} kNm, **V_Ed = {wt['V_Ed']} kN > V_Rd,c = {wt['V_Rdc']} kN** (Bügel ≈ {n(wt['Buegel_cm2_m'])} cm²/m); As {n(wt['As_Stuetz_cm2'])}/{n(wt['As_Feld_cm2'])} cm² gering (Scheibenwirkung günstiger). Das Fenster {', '.join(wt['fenster_ueber_stuetzung'])} (x 19,3–20,7) liegt **über dem Auflager x = 20,5** → Stabwerkmodell. Im Kernbereich (x 11–15, y = 2,2) liegt die Wand 0,3 m neben der OG1-Kernwand y = 2,5 und spannt 2 m zwischen den Wänden x = 11/13/15 (geringe Last, Wandscheibe).
+**PH-Südwand Ost auf der Decke über OG1:** {wt['ort'].replace('.', ',')}. Wandscheibe (Wand 2,62 m + Decke, Fensteröffnungen F-PH-11/13/14) auf den OG1-Wänden x = 15 / 20,5 / 26; mindestens Wandträger 20/{n(wt['h_min'] * 100, 0)} cm (Brüstung + Decke): w_Ed = {n(wt['w_Ed'])} kN/m, M_Stütz = {wt['M_Stuetz']} kNm, M_Feld = {wt['M_Feld']} kNm, **V_Ed = {wt['V_Ed']} kN > V_Rd,c = {wt['V_Rdc']} kN** (Bügel ≈ {n(wt['Buegel_cm2_m'])} cm²/m); As {n(wt['As_Stuetz_cm2'])}/{n(wt['As_Feld_cm2'])} cm² gering (Scheibenwirkung günstiger). Das Fenster {', '.join(wt['fenster_ueber_stuetzung'])} (x 19,3–20,7) liegt **über dem Auflager x = 20,5** → Stabwerkmodell. Im Kernbereich (x 11–15, y = 2,2) liegt die Wand 0,3 m neben der OG1-Kernwand y = 2,5 und spannt 2 m zwischen den Wänden x = 11/13/15 (geringe Last, Wandscheibe).
 
 **Auflagerlücken** (Wand fehlt, Randstreifen b = 0,6 m, deckengleich, Last beider Felder):
 
-{tab(['Gesch.', 'Achse', 'Lücke [m]', 'R_Ed [kN/m]', 'M_Ed [kNm]', 'V_Ed [kN]', 'As [cm²]', 'V_Rd,c (b=0,6) [kN]'], [(l['geschoss'], l['achse'], f"{n(l['von'])}–{n(l['bis'])} ({n(l['laenge'])})", n(l['R_Ed'], 0), n(l['M_Ed'], 0), n(l['V_Ed'], 0), n(l['As_cm2']), n(l['V_Rdc_06'], 0)) for l in g.LUECKEN])}
+{tab(['Gesch.', 'Achse', 'Lücke [m]', 'R_Ed [kN/m]', 'M_Ed [kNm]', 'V_Ed [kN]', 'As [cm²]', 'V_Rd,c (b=0,6) [kN]'], [(l['geschoss'], l['achse'].replace('.', ','), f"{n(l['von'])}–{n(l['bis'])} ({n(l['laenge'])})", n(l['R_Ed'], 0), n(l['M_Ed'], 0), n(l['V_Ed'], 0), n(l['As_cm2']), n(l['V_Rdc_06'], 0)) for l in g.LUECKEN])}
 
 EG/OG1: Flurlücken 1,3 m (Querkraft ≈ V_Rd,c → Zulagebügel). **PH-Küche (x = 5,5, y 6,5–9, 2,5 m) V_Ed > V_Rd,c: Planung sollte die Wand x = 5,5 im PH bis y = 6,5 verlängern oder die NIW y = 9/Küche konstruktiv anpassen.**
 

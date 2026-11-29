@@ -14,11 +14,11 @@
 * **Kritische Punkte (siehe Abschnitt 7–11):**
   1. **PH-Glasfront West** (Öffnungsanteil 84 %, 10,8 m Spannweite): Randüberzug 25/78 cm im Attikaquerschnitt, M_Ed 562 kNm, Durchbiegungsnäherung l/241 (grenzwertig) – Alternative Fassadenpfeiler als Stützen.
   2. **Lastversatz PH-Südwand Ost** (y = 2,2 steht auf der Terrassendecke): Wandscheibe auf OG1-Wänden x = 15/20,5/26, w_Ed ≈ 51 kN/m, Querkraft > V_Rd,c (Bügel/Stabwerkmodell).
-  3. **Auflagerlücke PH-Küche:** Wand x = 5,5 beginnt im PH erst bei y = 9 → 2,5 m Lücke, deckengleicher Unterzug M_Ed 69.0 kNm, V_Ed 95.1 kN (> V_Rd,c) – Planung prüfen (Wand bis y = 6,5 verlängern). EG/OG1: 1,3 m Flurlücken x = 5,5/20,5 (Randstreifen).
+  3. **Auflagerlücke PH-Küche:** Wand x = 5,5 beginnt im PH erst bei y = 9 → 2,5 m Lücke, deckengleicher Unterzug M_Ed 69 kNm, V_Ed 95 kN (> V_Rd,c 82 kN) – Planung prüfen (Wand bis y = 6,5 verlängern). EG/OG1: 1,3 m Flurlücken x = 5,5/20,5 (Randstreifen).
   4. **Balkone OG1:** Kragplatte 20 cm, l = 2,2 m: m_Ed 38,3 kNm/m, v_Ed 33,4 kN/m; Kippsicherheit 5,6 (Rückverankerung durch Eigengewicht des 6,5-m-Feldes); Isokorb K Hersteller-Nachweis, Dehnfugen bei 11 m Breite.
   5. **Gründung:** Plattengründung 40 cm, σ_k ≈ 57 kN/m² (σ_d 78), Setzung 13–34 mm *[A]*; **Liftgrube −1,50 m als weiße Wanne: Auftriebssicherung bei Grundwasser ≥ −0,5 m nicht erfüllt** (Szenario, Baugrundgutachten).
-  6. **Erdbeben/Aussteifung (Platzhalter agR = 1,0 m/s²):** F_b ≈ 2985 kN ≫ Wind (250 kN); PH-Torsion (e_x 1.33 m, e_y -1.28 m).
-  7. **Stürze:** 11 Eckverglasungen (5,5 m) mit nur 0,5 m Sturzhöhe (inkl. Decke): Querkraft > V_Rd,c → Bügelsturz/Randunterzug; alle 30 Türöffnungen in tragenden Wänden sind unkritisch außer **T-PH-06 (Öffnung 2,4 m)**.
+  6. **Erdbeben/Aussteifung (Platzhalter agR = 1,0 m/s²):** F_b ≈ 2985 kN ≫ Wind (250 kN); PH-Torsion (e_x 1,33 m, e_y -1,28 m).
+  7. **Stürze:** 11 Eckverglasungen/raumhohe Öffnungen (bis 5,5 m) und weitere Fenster ≥ 2,8 m mit nur 0,5 m Sturzhöhe (inkl. Decke): Querkraft > V_Rd,c → Bügelsturz/Randunterzug; 29 von 30 Türöffnungen in tragenden Wänden sind unkritisch, Ausnahme **T-PH-06 (Öffnung 2,4 m)**.
 
 ## 2 Eingangsdaten (aus raumliste.json)
 
@@ -87,9 +87,9 @@ Bemessungslasten je Zone (ULS 1,35 G + 1,5 Q, Terrasse: maßgebende Leitaktion N
 
 | Geschoss | Wände ∥ x: Σl / Σt·l | Wände ∥ y: Σl / Σt·l | Steifigkeitsmitte (x, y) | Massenmitte | Exzentrizität e_x / e_y |
 |---|---|---|---|---|---|
-| EG | 53.5 m / 11.2 m² | 64.9 m / 14.61 m² | 13.0 / 6.57 | 13.0 / 6.5 | 0.0 / 0.07 m |
-| OG1 | 53.5 m / 11.2 m² | 64.9 m / 14.61 m² | 13.0 / 6.57 | 13.0 / 6.5 | 0.0 / 0.07 m |
-| PH | 47.7 m / 9.84 m² | 42.8 m / 9.86 m² | 14.33 / 6.32 | 13.0 / 7.6 | 1.33 / -1.28 m |
+| EG | 53,5 m / 11,20 m² | 64,9 m / 14,61 m² | 13,00 / 6,57 | 13,00 / 6,50 | 0,00 / 0,07 m |
+| OG1 | 53,5 m / 11,20 m² | 64,9 m / 14,61 m² | 13,00 / 6,57 | 13,00 / 6,50 | 0,00 / 0,07 m |
+| PH | 47,7 m / 9,84 m² | 42,8 m / 9,86 m² | 14,33 / 6,32 | 13,00 / 7,60 | 1,33 / -1,28 m |
 
 (Wände ∥ y: aussteifend gegen Wind/Erdbeben in x-Richtung. Fenster/Türen ≥ 1,5 m aus den Wandscheiben abgezogen, kleinere Türen koppelt der Sturz.) EG/OG1 sind symmetrisch (e ≈ 0). Im **PH** liegt die Steifigkeitsmitte um ≈ 1,3 m versetzt (Westseite ohne Wand x = 5,5 für y < 9, Glasfront): Torsion berücksichtigen.
 
@@ -140,10 +140,10 @@ Terrassenstreifen: q_d 19,6 kN/m² gegenüber 15,2 kN/m² Wohnen (Schneeverwehun
 ### 5.3 Dachdecke über PH
 | Feld | Lage [m] | Tragart | l [m] | Ränder W E S N | q_d [kN/m²] | M Feld / Stütz [kNm/m] | As Feld / Stütz [cm²/m] | l/d vorh. / Grenze | w_qp [mm] |
 |---|---|---|---|---|---|---|---|---|---|
-| PH-F1 | x 0,0–11,0, y 2,2–6,5 | einachsig y | 11,0 × 4,3 | W:U E:W S:U N:W | 15,0 | 25,2 / 27,8 | 3,7 / 2,6 | 17,6 / 26,7 | 1,8 (l/2385) |
-| PH-F2 | x 11,0–13,0, y 2,2–6,5 | einachsig x | 2,0 × 4,3 | W:W E:W S:W N:W | 15,0 | 4,3 / 6,0 | 3,7 / 0,6 | 8,2 / 30,8 | 0,1 (l/36604) |
+| PH-F1 | x 0,0–11,0, y 2,2–6,5 | einachsig y | l = 4,3 (einachsig) | W:U E:W S:U N:W | 15,0 | 25,2 / 27,8 | 3,7 / 2,6 | 17,6 / 26,7 | 1,8 (l/2385) |
+| PH-F2 | x 11,0–13,0, y 2,2–6,5 | einachsig x | l = 2,0 (einachsig) | W:W E:W S:W N:W | 15,0 | 4,3 / 6,0 | 3,7 / 0,6 | 8,2 / 30,8 | 0,1 (l/36604) |
 | PH-F3 | x 13,0–15,0, y 2,2–4,0 | zweiachsig | 2,0 × 1,8 | W:W E:W S:W N:W | 15,0 | 2,7 / 2,9 | 3,7 / 0,3 | 7,3 / 26,7 | 0,0 (l/78050) |
-| PH-F4 | x 15,0–26,0, y 2,2–6,5 | einachsig y | 11,0 × 4,3 | W:W E:U S:W N:W | 15,0 | 25,2 / 27,8 | 3,7 / 2,6 | 17,6 / 26,7 | 1,8 (l/2385) |
+| PH-F4 | x 15,0–26,0, y 2,2–6,5 | einachsig y | l = 4,3 (einachsig) | W:W E:U S:W N:W | 15,0 | 25,2 / 27,8 | 3,7 / 2,6 | 17,6 / 26,7 | 1,8 (l/2385) |
 | PH-F5 | x 13,0–15,0, y 4,0–6,5 | zweiachsig | 2,0 × 2,5 | W:W E:W S:W N:W | 15,0 | 3,0 / 4,3 | 3,7 / 0,4 | 8,2 / 30,8 | 0,0 (l/74233) |
 | PH-F6 | x 0,0–5,5, y 6,5–13,0 | zweiachsig | 5,5 × 6,5 | W:U E:W(61 %) S:W N:U | 15,0 | 27,3 / 30,0 | 3,7 / 2,9 | 22,4 / 26,7 | 3,1 (l/1796) |
 | PH-F7 | x 5,5–11,0, y 6,5–13,0 | zweiachsig | 5,5 × 6,5 | W:W(61 %) E:W S:W N:U | 15,0 | 21,5 / 30,0 | 3,7 / 2,9 | 22,4 / 30,8 | 2,2 (l/2458) |
@@ -159,11 +159,11 @@ Summe Deckenreaktionen + Wandeigengewichte aller Geschosse an der ungünstigsten
 
 | Wand | Typ | Achse | Stelle [m] | N_Ed [kN/m] | N_Rd [kN/m] | Φ | Ausnutzung |
 |---|---|---|---|---|---|---|---|
-| W-EG-06 | TIW | y=6.5 (0,0–11,0) | 5,50 | 315 | 1947 | 0,61 | 16 % |
-| W-EG-07 | TIW | y=6.5 (15,0–26,0) | 20,50 | 319 | 1947 | 0,61 | 16 % |
+| W-EG-06 | TIW | y=6,5 (0,0–11,0) | 5,50 | 315 | 1947 | 0,61 | 16 % |
+| W-EG-07 | TIW | y=6,5 (15,0–26,0) | 20,50 | 319 | 1947 | 0,61 | 16 % |
 | W-EG-19 | WTW/KW | x=11 (0,0–13,0) | 6,50 | 416 | 2859 | 0,71 | 15 % |
-| W-EG-15 | TIW | x=5.5 (7,8–13,0) | 9,36 | 273 | 1947 | 0,61 | 14 % |
-| W-EG-26 | TIW | x=20.5 (7,8–13,0) | 8,32 | 276 | 1947 | 0,61 | 14 % |
+| W-EG-15 | TIW | x=5,5 (7,8–13,0) | 9,36 | 273 | 1947 | 0,61 | 14 % |
+| W-EG-26 | TIW | x=20,5 (7,8–13,0) | 8,32 | 276 | 1947 | 0,61 | 14 % |
 | W-EG-21 | WTW/KW | x=15 (0,0–13,0) | 6,50 | 371 | 2859 | 0,71 | 13 % |
 
 Außenwand-Pfeiler (Tragschale 20 cm, Lasteinzug mit halber Öffnungsbreite, höchstbelastete):
@@ -185,7 +185,7 @@ Türhöhe 2,10 m ab OKFF [A] (nicht in raumliste) → Sturz über Türen = Wand 
 
 | Öffnung | Gesch. | Wand | b [m] | h Sturz+Decke [m] | w_Ed [kN/m] | M_Ed [kNm] | V_Ed [kN] | V_Rd,c [kN] | As [cm²] | Bügel [cm²/m] |
 |---|---|---|---|---|---|---|---|---|---|---|
-| T-PH-06 | PH | W-PH-03 (y=6.5) | 2,4 | 0,80 | 64 | 63 | 90 | 54 | 2,1 | 3,1 |
+| T-PH-06 | PH | W-PH-03 (y=6,5) | 2,4 | 0,80 | 64 | 63 | 90 | 54 | 2,1 | 3,1 |
 
 → PH-Öffnung 2,4 m (Wohnen/Küche, Wand y = 6,5, x 3,0–5,4): Sturz 20/80 cm (Wand + Decke) mit Bügeln; Lastsammlung aus Dachfeldern F1/F6. Raumliste-Annahme „Sturz/Unterzug vom Statiker zu bestätigen“ ist damit **grundsätzlich machbar**.
 
@@ -197,12 +197,12 @@ Türhöhe 2,10 m ab OKFF [A] (nicht in raumliste) → Sturz über Türen = Wand 
 | F-OG1-04 | OG1 | W-OG1-12 (x=0) | 5,5 | 0,50 | 34 | 146 | 99 | 54 | 8,3 | 5,6 |
 | F-EG-04 | EG | W-EG-12 (x=0) | 5,5 | 0,50 | 31 | 135 | 91 | 53 | 7,7 | 5,2 |
 | F-EG-14 | EG | W-EG-28 (x=26) | 5,5 | 0,50 | 31 | 135 | 91 | 53 | 7,7 | 5,2 |
-| F-PH-03 | PH | W-PH-01 (y=2.2) | 5,6 | 0,70 | 37 | 167 | 111 | 60 | 6,6 | 4,4 |
+| F-PH-03 | PH | W-PH-01 (y=2,2) | 5,6 | 0,70 | 37 | 167 | 111 | 60 | 6,6 | 4,4 |
 | F-EG-08 | EG | W-EG-12 (x=0) | 3,0 | 0,50 | 34 | 48 | 57 | 38 | 2,7 | 3,2 |
 | F-EG-18 | EG | W-EG-28 (x=26) | 3,0 | 0,50 | 34 | 48 | 57 | 38 | 2,7 | 3,2 |
 | F-OG1-08 | OG1 | W-OG1-12 (x=0) | 3,0 | 0,50 | 33 | 47 | 55 | 37 | 2,7 | 3,1 |
 | F-OG1-18 | OG1 | W-OG1-28 (x=26) | 3,0 | 0,50 | 34 | 48 | 57 | 38 | 2,7 | 3,2 |
-| F-PH-11 | PH | W-PH-01 (y=2.2) | 2,8 | 0,50 | 36 | 46 | 57 | 37 | 2,6 | 3,2 |
+| F-PH-11 | PH | W-PH-01 (y=2,2) | 2,8 | 0,50 | 36 | 46 | 57 | 37 | 2,6 | 3,2 |
 
 Insgesamt 37 Fenster/Fenstertüren mit Sturzbemessung (b ≥ 2,0 m, As > 3 cm² oder V_Ed > V_Rd,c); Schub ohne Bügel bei Eckverglasung (5,5 m) und Fenstern ab ca. 2,8 m nicht erfüllt → **Bügelsturz/Randunterzug im Deckenrand** vorsehen (Plan: violett). Für die Glasfront PH siehe Abschnitt 8.
 
@@ -212,20 +212,20 @@ Insgesamt 37 Fenster/Fenstertüren mit Sturzbemessung (b ≥ 2,0 m, As > 3 cm² 
 
 **Lastversatz (automatisch aus raumliste):** PH W-PH-01 (AW) y = 2,2, x 0,0–26,0 – alle anderen tragenden Wände liegen deckungsgleich übereinander (x = 5,5/20,5 in PH ab y = 9 auf OG1-Wand ab y = 7,8).
 
-**PH-Südfront West (Glasfront, 0,4–10,4 m offen):** PH Dachrand y=2.2, x 0 bis 11 (Glasfront). Randüberzug im Attikaquerschnitt 25/78 cm (0,25 × [0,28 Decke + 0,50 Attika]), l = 10,8 m (Auflager Eckpfeiler x ≈ 0,2 und Kernwand x = 11): w_Ed = 38,5 kN/m, **M_Ed = 562 kNm, V_Ed = 208 kN** (V_Rd,c 106 kN → Bügel ≈ 7,4 cm²/m, V_Rd,max 727 kN ok), As ≈ 19,9 cm². l/d = 15,0 (Grenze 46,9), aber Durchbiegungsnäherung w_qp ≈ 44,8 mm = **l/241** (> l/250 nicht erfüllt, grenzwertig) → Überhöhung oder b/h 30/85 bzw. **Variante Stützen** in den Fassadenpfeilern x ≈ 2,0/8,0 (Spannweiten 1,8/6,0/3,0 m): M_Ed ≈ 111 kNm, Punktlasten R = 165/191 kN auf die Terrassendecke (Durchstanzen v_Ed ≈ 0,19 N/mm², Verstärkung, Wärmebrücke). Entscheidung Statiker/Planung (Glasfront-Durchbiegungsgrenze Hersteller).
+**PH-Südfront West (Glasfront, 0,4–10,4 m offen):** PH Dachrand y=2,2, x 0 bis 11 (Glasfront). Randüberzug im Attikaquerschnitt 25/78 cm (0,25 × [0,28 Decke + 0,50 Attika]), l = 10,8 m (Auflager Eckpfeiler x ≈ 0,2 und Kernwand x = 11): w_Ed = 38,5 kN/m, **M_Ed = 562 kNm, V_Ed = 208 kN** (V_Rd,c 106 kN → Bügel ≈ 7,4 cm²/m, V_Rd,max 727 kN ok), As ≈ 19,9 cm². l/d = 15,0 (Grenze 46,9), aber Durchbiegungsnäherung w_qp ≈ 44,8 mm = **l/241** (> l/250 nicht erfüllt, grenzwertig) → Überhöhung oder b/h 30/85 bzw. **Variante Stützen** in den Fassadenpfeilern x ≈ 2,0/8,0 (Spannweiten 1,8/6,0/3,0 m): M_Ed ≈ 111 kNm, Punktlasten R = 165/191 kN auf die Terrassendecke (Durchstanzen v_Ed ≈ 0,19 N/mm², Verstärkung, Wärmebrücke). Entscheidung Statiker/Planung (Glasfront-Durchbiegungsgrenze Hersteller).
 
-**PH-Südwand Ost auf der Decke über OG1:** Decke über OG1, y=2.2, x 15 bis 26: Last der PH-Südwand (Lastversatz), Auflager OG1-Wände x=15/20,5/26. Wandscheibe (Wand 2,62 m + Decke, Fensteröffnungen F-PH-11/13/14) auf den OG1-Wänden x = 15 / 20,5 / 26; mindestens Wandträger 20/118 cm (Brüstung + Decke): w_Ed = 50,8 kN/m, M_Stütz = 192 kNm, M_Feld = 107 kNm, **V_Ed = 174 kN > V_Rd,c = 73 kN** (Bügel ≈ 3,9 cm²/m); As 4,3/2,4 cm² gering (Scheibenwirkung günstiger). Das Fenster F-PH-13 (x 19,3–20,7) liegt **über dem Auflager x = 20,5** → Stabwerkmodell. Im Kernbereich (x 11–15, y = 2,2) liegt die Wand 0,3 m neben der OG1-Kernwand y = 2,5 und spannt 2 m zwischen den Wänden x = 11/13/15 (geringe Last, Wandscheibe).
+**PH-Südwand Ost auf der Decke über OG1:** Decke über OG1, y=2,2, x 15 bis 26: Last der PH-Südwand (Lastversatz), Auflager OG1-Wände x=15/20,5/26. Wandscheibe (Wand 2,62 m + Decke, Fensteröffnungen F-PH-11/13/14) auf den OG1-Wänden x = 15 / 20,5 / 26; mindestens Wandträger 20/118 cm (Brüstung + Decke): w_Ed = 50,8 kN/m, M_Stütz = 192 kNm, M_Feld = 107 kNm, **V_Ed = 174 kN > V_Rd,c = 73 kN** (Bügel ≈ 3,9 cm²/m); As 4,3/2,4 cm² gering (Scheibenwirkung günstiger). Das Fenster F-PH-13 (x 19,3–20,7) liegt **über dem Auflager x = 20,5** → Stabwerkmodell. Im Kernbereich (x 11–15, y = 2,2) liegt die Wand 0,3 m neben der OG1-Kernwand y = 2,5 und spannt 2 m zwischen den Wänden x = 11/13/15 (geringe Last, Wandscheibe).
 
 **Auflagerlücken** (Wand fehlt, Randstreifen b = 0,6 m, deckengleich, Last beider Felder):
 
 | Gesch. | Achse | Lücke [m] | R_Ed [kN/m] | M_Ed [kNm] | V_Ed [kN] | As [cm²] | V_Rd,c (b=0,6) [kN] |
 |---|---|---|---|---|---|---|---|
-| EG | x=5.5 | 6,5–7,8 (1,3) | 75 | 27 | 64 | 2,8 | 74 |
-| EG | x=20.5 | 6,5–7,8 (1,3) | 75 | 27 | 64 | 2,8 | 74 |
-| OG1 | x=5.5 | 6,5–7,8 (1,3) | 71 | 26 | 61 | 2,7 | 74 |
-| OG1 | x=20.5 | 6,5–7,8 (1,3) | 75 | 27 | 64 | 2,8 | 74 |
-| PH | x=5.5 | 6,5–9,0 (2,5) | 66 | 69 | 95 | 7,2 | 82 |
-| PH | x=20.5 | 6,5–7,8 (1,3) | 66 | 24 | 56 | 2,5 | 74 |
+| EG | x=5,5 | 6,5–7,8 (1,3) | 75 | 27 | 64 | 2,8 | 74 |
+| EG | x=20,5 | 6,5–7,8 (1,3) | 75 | 27 | 64 | 2,8 | 74 |
+| OG1 | x=5,5 | 6,5–7,8 (1,3) | 71 | 26 | 61 | 2,7 | 74 |
+| OG1 | x=20,5 | 6,5–7,8 (1,3) | 75 | 27 | 64 | 2,8 | 74 |
+| PH | x=5,5 | 6,5–9,0 (2,5) | 66 | 69 | 95 | 7,2 | 82 |
+| PH | x=20,5 | 6,5–7,8 (1,3) | 66 | 24 | 56 | 2,5 | 74 |
 
 EG/OG1: Flurlücken 1,3 m (Querkraft ≈ V_Rd,c → Zulagebügel). **PH-Küche (x = 5,5, y 6,5–9, 2,5 m) V_Ed > V_Rd,c: Planung sollte die Wand x = 5,5 im PH bis y = 6,5 verlängern oder die NIW y = 9/Küche konstruktiv anpassen.**
 

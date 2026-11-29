@@ -861,7 +861,9 @@ def fragen():
     uz = UEBERZUG or {}; wt = WANDTRAEGER or {}
     lueck_ph = [l for l in LUECKEN if l['geschoss'] == 'PH' and l['laenge'] > 2]
     f = []
-    def add(prio, bezug, frage, basis): f.append(dict(nr=len(f) + 1, prio=prio, bezug=bezug, frage=frage, basis=basis))
+    def add(prio, bezug, frage, basis):
+        import re
+        f.append(dict(nr=len(f) + 1, prio=prio, bezug=bezug, frage=frage, basis=re.sub(r'(?<=\d)\.(?=\d)', ',', basis)))
     add('K', 'PH Südfront West (Glasfront)', f'Wie wird die {fz(uz.get("l", 0))} m weit gespannte Glasfront (Öffnungsanteil ≥ 84 %) getragen: Randüberzug im Attikaquerschnitt {fz(uz.get("b", 0) * 100, 0)}/{fz(uz.get("h", 0) * 100, 0)} cm oder Stützen in den 0,4-m-Pfeilern x ≈ 2,0/8,0 (Punktlast auf Terrassendecke)? Welche Durchbiegungsgrenze gilt für die Verglasung?',
         f'M_Ed {uz.get("M_Ed")} kNm, V_Ed {uz.get("V_Ed")} kN, Näherung w_qp = {uz.get("w_qp_mm")} mm (l/{uz.get("l_w")}); Variante Stützen: R = {uz.get("variante_stuetzen", {}).get("R_x2")}/{uz.get("variante_stuetzen", {}).get("R_x8")} kN')
     add('K', 'OG1/PH Lastversatz Südwand Ost', 'Die PH-Südwand (y = 2,2, x 15–26, Fenster bis 2,8 m) steht 2,2 m innerhalb der OG1-Südwand auf der Terrassendecke. Wandscheibe auf OG1-Wänden x = 15/20,5/26 (Stabwerkmodell) oder Planung bittet um Wandversatz? Fenster F-PH-13 liegt über dem Auflager x = 20,5.',
