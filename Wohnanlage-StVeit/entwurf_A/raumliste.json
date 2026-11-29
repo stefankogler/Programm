@@ -1,0 +1,2911 @@
+{
+ "EG": {
+  "raeume": [
+   {
+    "id": "K:ST",
+    "name": "Stiegenhaus",
+    "typ": "Stiegenhaus",
+    "rect": [
+     11,
+     6.5,
+     15,
+     13
+    ],
+    "whg": "core",
+    "flaeche": 26.0
+   },
+   {
+    "id": "K:LI",
+    "name": "Lift",
+    "typ": "Lift",
+    "rect": [
+     13,
+     4,
+     15,
+     6.5
+    ],
+    "whg": "core",
+    "flaeche": 5.0
+   },
+   {
+    "id": "K:TE",
+    "name": "Technik",
+    "typ": "Technik",
+    "rect": [
+     11,
+     4,
+     13,
+     6.5
+    ],
+    "whg": "core",
+    "flaeche": 5.0
+   },
+   {
+    "id": "K:HT",
+    "name": "Haustechnik / Abstell",
+    "typ": "Technik",
+    "rect": [
+     11,
+     0,
+     15,
+     4
+    ],
+    "whg": "core",
+    "flaeche": 16
+   },
+   {
+    "id": "Whg 1:WK",
+    "name": "Wohnküche",
+    "typ": "WK",
+    "rect": [
+     0,
+     0,
+     7.5,
+     6.5
+    ],
+    "whg": "Whg 1",
+    "flaeche": 48.75
+   },
+   {
+    "id": "Whg 1:K1",
+    "name": "Kind 1",
+    "typ": "Kind",
+    "rect": [
+     7.5,
+     0,
+     11,
+     6.5
+    ],
+    "whg": "Whg 1",
+    "flaeche": 22.75
+   },
+   {
+    "id": "Whg 1:FL",
+    "name": "Flur",
+    "typ": "Flur",
+    "rect": [
+     3,
+     6.5,
+     11,
+     7.8
+    ],
+    "whg": "Whg 1",
+    "flaeche": 10.4
+   },
+   {
+    "id": "Whg 1:B2",
+    "name": "Bad 2 / HWR",
+    "typ": "Bad",
+    "rect": [
+     0,
+     6.5,
+     3,
+     8.5
+    ],
+    "whg": "Whg 1",
+    "flaeche": 6.0
+   },
+   {
+    "id": "Whg 1:AK",
+    "name": "Ankleide",
+    "typ": "Ankleide",
+    "rect": [
+     0,
+     8.5,
+     3,
+     10.3
+    ],
+    "whg": "Whg 1",
+    "flaeche": 5.4
+   },
+   {
+    "id": "Whg 1:BE",
+    "name": "Bad Eltern",
+    "typ": "Bad",
+    "rect": [
+     0,
+     10.3,
+     3,
+     13
+    ],
+    "whg": "Whg 1",
+    "flaeche": 8.1
+   },
+   {
+    "id": "Whg 1:EL",
+    "name": "Eltern",
+    "typ": "Schlaf",
+    "rect": [
+     3,
+     7.8,
+     7.5,
+     13
+    ],
+    "whg": "Whg 1",
+    "flaeche": 23.4
+   },
+   {
+    "id": "Whg 1:K2",
+    "name": "Kind 2",
+    "typ": "Kind",
+    "rect": [
+     7.5,
+     7.8,
+     11,
+     13
+    ],
+    "whg": "Whg 1",
+    "flaeche": 18.2
+   },
+   {
+    "id": "Whg 2:WK",
+    "name": "Wohnküche",
+    "typ": "WK",
+    "rect": [
+     18.5,
+     0,
+     26.0,
+     6.5
+    ],
+    "whg": "Whg 2",
+    "flaeche": 48.75
+   },
+   {
+    "id": "Whg 2:K1",
+    "name": "Kind 1",
+    "typ": "Kind",
+    "rect": [
+     15.0,
+     0,
+     18.5,
+     6.5
+    ],
+    "whg": "Whg 2",
+    "flaeche": 22.75
+   },
+   {
+    "id": "Whg 2:FL",
+    "name": "Flur",
+    "typ": "Flur",
+    "rect": [
+     15.0,
+     6.5,
+     23.0,
+     7.8
+    ],
+    "whg": "Whg 2",
+    "flaeche": 10.4
+   },
+   {
+    "id": "Whg 2:B2",
+    "name": "Bad 2 / HWR",
+    "typ": "Bad",
+    "rect": [
+     23.0,
+     6.5,
+     26.0,
+     8.5
+    ],
+    "whg": "Whg 2",
+    "flaeche": 6.0
+   },
+   {
+    "id": "Whg 2:AK",
+    "name": "Ankleide",
+    "typ": "Ankleide",
+    "rect": [
+     23.0,
+     8.5,
+     26.0,
+     10.3
+    ],
+    "whg": "Whg 2",
+    "flaeche": 5.4
+   },
+   {
+    "id": "Whg 2:BE",
+    "name": "Bad Eltern",
+    "typ": "Bad",
+    "rect": [
+     23.0,
+     10.3,
+     26.0,
+     13
+    ],
+    "whg": "Whg 2",
+    "flaeche": 8.1
+   },
+   {
+    "id": "Whg 2:EL",
+    "name": "Eltern",
+    "typ": "Schlaf",
+    "rect": [
+     18.5,
+     7.8,
+     23.0,
+     13
+    ],
+    "whg": "Whg 2",
+    "flaeche": 23.4
+   },
+   {
+    "id": "Whg 2:K2",
+    "name": "Kind 2",
+    "typ": "Kind",
+    "rect": [
+     15.0,
+     7.8,
+     18.5,
+     13
+    ],
+    "whg": "Whg 2",
+    "flaeche": 18.2
+   }
+  ],
+  "tueren": [
+   {
+    "a": "K:LI",
+    "b": "K:ST",
+    "o": "h",
+    "c": 6.5,
+    "mid": 14.2,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Lift"
+   },
+   {
+    "a": "K:TE",
+    "b": "K:ST",
+    "o": "h",
+    "c": 6.5,
+    "mid": 12.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "K:TE",
+    "b": "K:HT",
+    "o": "h",
+    "c": 4,
+    "mid": 12.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:WK",
+    "b": "Whg 1:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 6.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:K1",
+    "b": "Whg 1:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 9.6,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:B2",
+    "b": "Whg 1:FL",
+    "o": "v",
+    "c": 3,
+    "mid": 7.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:EL",
+    "b": "Whg 1:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 4.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:EL",
+    "b": "Whg 1:AK",
+    "o": "v",
+    "c": 3,
+    "mid": 9.4,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:EL",
+    "b": "Whg 1:BE",
+    "o": "v",
+    "c": 3,
+    "mid": 11.7,
+    "w": 0.8,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 1:K2",
+    "b": "Whg 1:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 9.6,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "K:ST",
+    "b": "Whg 1:FL",
+    "o": "v",
+    "c": 11,
+    "mid": 7.15,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Wohnungstür"
+   },
+   {
+    "a": "Whg 2:WK",
+    "b": "Whg 2:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 20.0,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 2:K1",
+    "b": "Whg 2:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 16.4,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 2:B2",
+    "b": "Whg 2:FL",
+    "o": "v",
+    "c": 23.0,
+    "mid": 7.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 2:EL",
+    "b": "Whg 2:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 21.9,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 2:EL",
+    "b": "Whg 2:AK",
+    "o": "v",
+    "c": 23.0,
+    "mid": 9.4,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 2:EL",
+    "b": "Whg 2:BE",
+    "o": "v",
+    "c": 23.0,
+    "mid": 11.7,
+    "w": 0.8,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 2:K2",
+    "b": "Whg 2:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 16.4,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "K:ST",
+    "b": "Whg 2:FL",
+    "o": "v",
+    "c": 15,
+    "mid": 7.15,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Wohnungstür"
+   },
+   {
+    "a": "K:ST",
+    "b": "AUSSEN",
+    "o": "h",
+    "c": 13,
+    "mid": 14.3,
+    "w": 1.2,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Haustür"
+   }
+  ],
+  "fenster": [
+   {
+    "room": "K:ST",
+    "o": "h",
+    "c": 13,
+    "a": 11.4,
+    "b": 13.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 1:WK",
+    "o": "h",
+    "c": 0,
+    "a": 0.4,
+    "b": 3.0,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 1:WK",
+    "o": "h",
+    "c": 0,
+    "a": 3.5,
+    "b": 6.9,
+    "kind": "FT"
+   },
+   {
+    "room": "Whg 1:WK",
+    "o": "v",
+    "c": 0,
+    "a": 0.4,
+    "b": 5.9,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 1:K1",
+    "o": "h",
+    "c": 0,
+    "a": 8.2,
+    "b": 10.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 1:EL",
+    "o": "h",
+    "c": 13,
+    "a": 4.0,
+    "b": 6.8,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 1:BE",
+    "o": "h",
+    "c": 13,
+    "a": 0.7,
+    "b": 2.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 1:BE",
+    "o": "v",
+    "c": 0,
+    "a": 11.0,
+    "b": 12.2,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 1:B2",
+    "o": "v",
+    "c": 0,
+    "a": 7.1,
+    "b": 8.0,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 1:K2",
+    "o": "h",
+    "c": 13,
+    "a": 8.2,
+    "b": 10.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 2:WK",
+    "o": "h",
+    "c": 0,
+    "a": 23.0,
+    "b": 25.6,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 2:WK",
+    "o": "h",
+    "c": 0,
+    "a": 19.1,
+    "b": 22.5,
+    "kind": "FT"
+   },
+   {
+    "room": "Whg 2:WK",
+    "o": "v",
+    "c": 26.0,
+    "a": 0.4,
+    "b": 5.9,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 2:K1",
+    "o": "h",
+    "c": 0,
+    "a": 15.7,
+    "b": 17.8,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 2:EL",
+    "o": "h",
+    "c": 13,
+    "a": 19.2,
+    "b": 22.0,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 2:BE",
+    "o": "h",
+    "c": 13,
+    "a": 23.7,
+    "b": 25.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 2:BE",
+    "o": "v",
+    "c": 26.0,
+    "a": 11.0,
+    "b": 12.2,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 2:B2",
+    "o": "v",
+    "c": 26.0,
+    "a": 7.1,
+    "b": 8.0,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 2:K2",
+    "o": "h",
+    "c": 13,
+    "a": 15.7,
+    "b": 17.8,
+    "kind": "F"
+   }
+  ],
+  "moebel": [
+   [
+    "Küche",
+    0.4,
+    5.85,
+    4.6,
+    6.42,
+    "Whg 1:WK"
+   ],
+   [
+    "Insel",
+    1.2,
+    3.9,
+    3.6,
+    4.7,
+    "Whg 1:WK"
+   ],
+   [
+    "Sofa",
+    0.5,
+    1.3,
+    3.1,
+    2.2,
+    "Whg 1:WK"
+   ],
+   [
+    "Couchtisch",
+    1.1,
+    0.45,
+    2.5,
+    0.95,
+    "Whg 1:WK"
+   ],
+   [
+    "Esstisch",
+    4.3,
+    1.9,
+    6.7,
+    2.9,
+    "Whg 1:WK"
+   ],
+   [
+    "Bett",
+    9.9,
+    0.5,
+    10.8,
+    2.5,
+    "Whg 1:K1"
+   ],
+   [
+    "Schreibtisch",
+    7.7,
+    0.2,
+    9.5,
+    0.8,
+    "Whg 1:K1"
+   ],
+   [
+    "Schrank",
+    7.65,
+    3.0,
+    8.25,
+    5.2,
+    "Whg 1:K1"
+   ],
+   [
+    "Sofa",
+    9.9,
+    3.2,
+    10.8,
+    5.0,
+    "Whg 1:K1"
+   ],
+   [
+    "Waschmaschine",
+    0.25,
+    7.8,
+    0.85,
+    8.35,
+    "Whg 1:B2"
+   ],
+   [
+    "Dusche",
+    0.25,
+    6.65,
+    1.15,
+    7.55,
+    "Whg 1:B2"
+   ],
+   [
+    "Waschtisch",
+    1.3,
+    6.65,
+    2.0,
+    7.1,
+    "Whg 1:B2"
+   ],
+   [
+    "WC",
+    2.2,
+    7.9,
+    2.8,
+    8.4,
+    "Whg 1:B2"
+   ],
+   [
+    "Schrank",
+    0.25,
+    8.65,
+    0.85,
+    10.15,
+    "Whg 1:AK"
+   ],
+   [
+    "Schrank",
+    0.95,
+    8.65,
+    2.75,
+    9.15,
+    "Whg 1:AK"
+   ],
+   [
+    "Wanne",
+    0.25,
+    11.0,
+    1.05,
+    12.85,
+    "Whg 1:BE"
+   ],
+   [
+    "Dusche",
+    1.8,
+    12.05,
+    2.75,
+    12.9,
+    "Whg 1:BE"
+   ],
+   [
+    "Waschtisch",
+    1.1,
+    10.4,
+    2.7,
+    10.9,
+    "Whg 1:BE"
+   ],
+   [
+    "WC",
+    2.2,
+    11.0,
+    2.8,
+    11.5,
+    "Whg 1:BE"
+   ],
+   [
+    "Bett",
+    5.45,
+    9.9,
+    7.4,
+    11.7,
+    "Whg 1:EL"
+   ],
+   [
+    "Kommode",
+    3.2,
+    12.3,
+    4.7,
+    12.9,
+    "Whg 1:EL"
+   ],
+   [
+    "Bett",
+    9.9,
+    10.4,
+    10.8,
+    12.4,
+    "Whg 1:K2"
+   ],
+   [
+    "Schreibtisch",
+    7.7,
+    12.3,
+    9.5,
+    12.9,
+    "Whg 1:K2"
+   ],
+   [
+    "Schrank",
+    7.65,
+    8.3,
+    8.25,
+    10.3,
+    "Whg 1:K2"
+   ],
+   [
+    "Küche",
+    21.4,
+    5.85,
+    25.6,
+    6.42,
+    "Whg 2:WK"
+   ],
+   [
+    "Insel",
+    22.4,
+    3.9,
+    24.8,
+    4.7,
+    "Whg 2:WK"
+   ],
+   [
+    "Sofa",
+    22.9,
+    1.3,
+    25.5,
+    2.2,
+    "Whg 2:WK"
+   ],
+   [
+    "Couchtisch",
+    23.5,
+    0.45,
+    24.9,
+    0.95,
+    "Whg 2:WK"
+   ],
+   [
+    "Esstisch",
+    19.3,
+    1.9,
+    21.7,
+    2.9,
+    "Whg 2:WK"
+   ],
+   [
+    "Bett",
+    15.2,
+    0.5,
+    16.1,
+    2.5,
+    "Whg 2:K1"
+   ],
+   [
+    "Schreibtisch",
+    16.5,
+    0.2,
+    18.3,
+    0.8,
+    "Whg 2:K1"
+   ],
+   [
+    "Schrank",
+    17.75,
+    3.0,
+    18.35,
+    5.2,
+    "Whg 2:K1"
+   ],
+   [
+    "Sofa",
+    15.2,
+    3.2,
+    16.1,
+    5.0,
+    "Whg 2:K1"
+   ],
+   [
+    "Waschmaschine",
+    25.15,
+    7.8,
+    25.75,
+    8.35,
+    "Whg 2:B2"
+   ],
+   [
+    "Dusche",
+    24.85,
+    6.65,
+    25.75,
+    7.55,
+    "Whg 2:B2"
+   ],
+   [
+    "Waschtisch",
+    24.0,
+    6.65,
+    24.7,
+    7.1,
+    "Whg 2:B2"
+   ],
+   [
+    "WC",
+    23.2,
+    7.9,
+    23.8,
+    8.4,
+    "Whg 2:B2"
+   ],
+   [
+    "Schrank",
+    25.15,
+    8.65,
+    25.75,
+    10.15,
+    "Whg 2:AK"
+   ],
+   [
+    "Schrank",
+    23.25,
+    8.65,
+    25.05,
+    9.15,
+    "Whg 2:AK"
+   ],
+   [
+    "Wanne",
+    24.95,
+    11.0,
+    25.75,
+    12.85,
+    "Whg 2:BE"
+   ],
+   [
+    "Dusche",
+    23.25,
+    12.05,
+    24.2,
+    12.9,
+    "Whg 2:BE"
+   ],
+   [
+    "Waschtisch",
+    23.3,
+    10.4,
+    24.9,
+    10.9,
+    "Whg 2:BE"
+   ],
+   [
+    "WC",
+    23.2,
+    11.0,
+    23.8,
+    11.5,
+    "Whg 2:BE"
+   ],
+   [
+    "Bett",
+    18.6,
+    9.9,
+    20.55,
+    11.7,
+    "Whg 2:EL"
+   ],
+   [
+    "Kommode",
+    21.3,
+    12.3,
+    22.8,
+    12.9,
+    "Whg 2:EL"
+   ],
+   [
+    "Bett",
+    15.2,
+    10.4,
+    16.1,
+    12.4,
+    "Whg 2:K2"
+   ],
+   [
+    "Schreibtisch",
+    16.5,
+    12.3,
+    18.3,
+    12.9,
+    "Whg 2:K2"
+   ],
+   [
+    "Schrank",
+    17.75,
+    8.3,
+    18.35,
+    10.3,
+    "Whg 2:K2"
+   ]
+  ]
+ },
+ "OG1": {
+  "raeume": [
+   {
+    "id": "K:ST",
+    "name": "Stiegenhaus",
+    "typ": "Stiegenhaus",
+    "rect": [
+     11,
+     6.5,
+     15,
+     13
+    ],
+    "whg": "core",
+    "flaeche": 26.0
+   },
+   {
+    "id": "K:LI",
+    "name": "Lift",
+    "typ": "Lift",
+    "rect": [
+     13,
+     4,
+     15,
+     6.5
+    ],
+    "whg": "core",
+    "flaeche": 5.0
+   },
+   {
+    "id": "K:TE",
+    "name": "Technik",
+    "typ": "Technik",
+    "rect": [
+     11,
+     4,
+     13,
+     6.5
+    ],
+    "whg": "core",
+    "flaeche": 5.0
+   },
+   {
+    "id": "K:HT",
+    "name": "Haustechnik / Abstell",
+    "typ": "Technik",
+    "rect": [
+     11,
+     0,
+     15,
+     4
+    ],
+    "whg": "core",
+    "flaeche": 16
+   },
+   {
+    "id": "Whg 3:WK",
+    "name": "Wohnküche",
+    "typ": "WK",
+    "rect": [
+     0,
+     0,
+     7.5,
+     6.5
+    ],
+    "whg": "Whg 3",
+    "flaeche": 48.75
+   },
+   {
+    "id": "Whg 3:K1",
+    "name": "Kind 1",
+    "typ": "Kind",
+    "rect": [
+     7.5,
+     0,
+     11,
+     6.5
+    ],
+    "whg": "Whg 3",
+    "flaeche": 22.75
+   },
+   {
+    "id": "Whg 3:FL",
+    "name": "Flur",
+    "typ": "Flur",
+    "rect": [
+     3,
+     6.5,
+     11,
+     7.8
+    ],
+    "whg": "Whg 3",
+    "flaeche": 10.4
+   },
+   {
+    "id": "Whg 3:B2",
+    "name": "Bad 2 / HWR",
+    "typ": "Bad",
+    "rect": [
+     0,
+     6.5,
+     3,
+     8.5
+    ],
+    "whg": "Whg 3",
+    "flaeche": 6.0
+   },
+   {
+    "id": "Whg 3:AK",
+    "name": "Ankleide",
+    "typ": "Ankleide",
+    "rect": [
+     0,
+     8.5,
+     3,
+     10.3
+    ],
+    "whg": "Whg 3",
+    "flaeche": 5.4
+   },
+   {
+    "id": "Whg 3:BE",
+    "name": "Bad Eltern",
+    "typ": "Bad",
+    "rect": [
+     0,
+     10.3,
+     3,
+     13
+    ],
+    "whg": "Whg 3",
+    "flaeche": 8.1
+   },
+   {
+    "id": "Whg 3:EL",
+    "name": "Eltern",
+    "typ": "Schlaf",
+    "rect": [
+     3,
+     7.8,
+     7.5,
+     13
+    ],
+    "whg": "Whg 3",
+    "flaeche": 23.4
+   },
+   {
+    "id": "Whg 3:K2",
+    "name": "Kind 2",
+    "typ": "Kind",
+    "rect": [
+     7.5,
+     7.8,
+     11,
+     13
+    ],
+    "whg": "Whg 3",
+    "flaeche": 18.2
+   },
+   {
+    "id": "Whg 4:WK",
+    "name": "Wohnküche",
+    "typ": "WK",
+    "rect": [
+     18.5,
+     0,
+     26.0,
+     6.5
+    ],
+    "whg": "Whg 4",
+    "flaeche": 48.75
+   },
+   {
+    "id": "Whg 4:K1",
+    "name": "Kind 1",
+    "typ": "Kind",
+    "rect": [
+     15.0,
+     0,
+     18.5,
+     6.5
+    ],
+    "whg": "Whg 4",
+    "flaeche": 22.75
+   },
+   {
+    "id": "Whg 4:FL",
+    "name": "Flur",
+    "typ": "Flur",
+    "rect": [
+     15.0,
+     6.5,
+     23.0,
+     7.8
+    ],
+    "whg": "Whg 4",
+    "flaeche": 10.4
+   },
+   {
+    "id": "Whg 4:B2",
+    "name": "Bad 2 / HWR",
+    "typ": "Bad",
+    "rect": [
+     23.0,
+     6.5,
+     26.0,
+     8.5
+    ],
+    "whg": "Whg 4",
+    "flaeche": 6.0
+   },
+   {
+    "id": "Whg 4:AK",
+    "name": "Ankleide",
+    "typ": "Ankleide",
+    "rect": [
+     23.0,
+     8.5,
+     26.0,
+     10.3
+    ],
+    "whg": "Whg 4",
+    "flaeche": 5.4
+   },
+   {
+    "id": "Whg 4:BE",
+    "name": "Bad Eltern",
+    "typ": "Bad",
+    "rect": [
+     23.0,
+     10.3,
+     26.0,
+     13
+    ],
+    "whg": "Whg 4",
+    "flaeche": 8.1
+   },
+   {
+    "id": "Whg 4:EL",
+    "name": "Eltern",
+    "typ": "Schlaf",
+    "rect": [
+     18.5,
+     7.8,
+     23.0,
+     13
+    ],
+    "whg": "Whg 4",
+    "flaeche": 23.4
+   },
+   {
+    "id": "Whg 4:K2",
+    "name": "Kind 2",
+    "typ": "Kind",
+    "rect": [
+     15.0,
+     7.8,
+     18.5,
+     13
+    ],
+    "whg": "Whg 4",
+    "flaeche": 18.2
+   }
+  ],
+  "tueren": [
+   {
+    "a": "K:LI",
+    "b": "K:ST",
+    "o": "h",
+    "c": 6.5,
+    "mid": 14.2,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Lift"
+   },
+   {
+    "a": "K:TE",
+    "b": "K:ST",
+    "o": "h",
+    "c": 6.5,
+    "mid": 12.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "K:TE",
+    "b": "K:HT",
+    "o": "h",
+    "c": 4,
+    "mid": 12.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:WK",
+    "b": "Whg 3:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 6.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:K1",
+    "b": "Whg 3:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 9.6,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:B2",
+    "b": "Whg 3:FL",
+    "o": "v",
+    "c": 3,
+    "mid": 7.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:EL",
+    "b": "Whg 3:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 4.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:EL",
+    "b": "Whg 3:AK",
+    "o": "v",
+    "c": 3,
+    "mid": 9.4,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:EL",
+    "b": "Whg 3:BE",
+    "o": "v",
+    "c": 3,
+    "mid": 11.7,
+    "w": 0.8,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 3:K2",
+    "b": "Whg 3:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 9.6,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "K:ST",
+    "b": "Whg 3:FL",
+    "o": "v",
+    "c": 11,
+    "mid": 7.15,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Wohnungstür"
+   },
+   {
+    "a": "Whg 4:WK",
+    "b": "Whg 4:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 20.0,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 4:K1",
+    "b": "Whg 4:FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 16.4,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 4:B2",
+    "b": "Whg 4:FL",
+    "o": "v",
+    "c": 23.0,
+    "mid": 7.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 4:EL",
+    "b": "Whg 4:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 21.9,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 4:EL",
+    "b": "Whg 4:AK",
+    "o": "v",
+    "c": 23.0,
+    "mid": 9.4,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 4:EL",
+    "b": "Whg 4:BE",
+    "o": "v",
+    "c": 23.0,
+    "mid": 11.7,
+    "w": 0.8,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "Whg 4:K2",
+    "b": "Whg 4:FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 16.4,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "K:ST",
+    "b": "Whg 4:FL",
+    "o": "v",
+    "c": 15,
+    "mid": 7.15,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Wohnungstür"
+   }
+  ],
+  "fenster": [
+   {
+    "room": "K:ST",
+    "o": "h",
+    "c": 13,
+    "a": 11.4,
+    "b": 13.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 3:WK",
+    "o": "h",
+    "c": 0,
+    "a": 0.4,
+    "b": 3.0,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 3:WK",
+    "o": "h",
+    "c": 0,
+    "a": 3.5,
+    "b": 6.9,
+    "kind": "FT"
+   },
+   {
+    "room": "Whg 3:WK",
+    "o": "v",
+    "c": 0,
+    "a": 0.4,
+    "b": 5.9,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 3:K1",
+    "o": "h",
+    "c": 0,
+    "a": 8.2,
+    "b": 10.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 3:EL",
+    "o": "h",
+    "c": 13,
+    "a": 4.0,
+    "b": 6.8,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 3:BE",
+    "o": "h",
+    "c": 13,
+    "a": 0.7,
+    "b": 2.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 3:BE",
+    "o": "v",
+    "c": 0,
+    "a": 11.0,
+    "b": 12.2,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 3:B2",
+    "o": "v",
+    "c": 0,
+    "a": 7.1,
+    "b": 8.0,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 3:K2",
+    "o": "h",
+    "c": 13,
+    "a": 8.2,
+    "b": 10.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 4:WK",
+    "o": "h",
+    "c": 0,
+    "a": 23.0,
+    "b": 25.6,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 4:WK",
+    "o": "h",
+    "c": 0,
+    "a": 19.1,
+    "b": 22.5,
+    "kind": "FT"
+   },
+   {
+    "room": "Whg 4:WK",
+    "o": "v",
+    "c": 26.0,
+    "a": 0.4,
+    "b": 5.9,
+    "kind": "EV"
+   },
+   {
+    "room": "Whg 4:K1",
+    "o": "h",
+    "c": 0,
+    "a": 15.7,
+    "b": 17.8,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 4:EL",
+    "o": "h",
+    "c": 13,
+    "a": 19.2,
+    "b": 22.0,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 4:BE",
+    "o": "h",
+    "c": 13,
+    "a": 23.7,
+    "b": 25.3,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 4:BE",
+    "o": "v",
+    "c": 26.0,
+    "a": 11.0,
+    "b": 12.2,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 4:B2",
+    "o": "v",
+    "c": 26.0,
+    "a": 7.1,
+    "b": 8.0,
+    "kind": "F"
+   },
+   {
+    "room": "Whg 4:K2",
+    "o": "h",
+    "c": 13,
+    "a": 15.7,
+    "b": 17.8,
+    "kind": "F"
+   }
+  ],
+  "moebel": [
+   [
+    "Küche",
+    0.4,
+    5.85,
+    4.6,
+    6.42,
+    "Whg 3:WK"
+   ],
+   [
+    "Insel",
+    1.2,
+    3.9,
+    3.6,
+    4.7,
+    "Whg 3:WK"
+   ],
+   [
+    "Sofa",
+    0.5,
+    1.3,
+    3.1,
+    2.2,
+    "Whg 3:WK"
+   ],
+   [
+    "Couchtisch",
+    1.1,
+    0.45,
+    2.5,
+    0.95,
+    "Whg 3:WK"
+   ],
+   [
+    "Esstisch",
+    4.3,
+    1.9,
+    6.7,
+    2.9,
+    "Whg 3:WK"
+   ],
+   [
+    "Bett",
+    9.9,
+    0.5,
+    10.8,
+    2.5,
+    "Whg 3:K1"
+   ],
+   [
+    "Schreibtisch",
+    7.7,
+    0.2,
+    9.5,
+    0.8,
+    "Whg 3:K1"
+   ],
+   [
+    "Schrank",
+    7.65,
+    3.0,
+    8.25,
+    5.2,
+    "Whg 3:K1"
+   ],
+   [
+    "Sofa",
+    9.9,
+    3.2,
+    10.8,
+    5.0,
+    "Whg 3:K1"
+   ],
+   [
+    "Waschmaschine",
+    0.25,
+    7.8,
+    0.85,
+    8.35,
+    "Whg 3:B2"
+   ],
+   [
+    "Dusche",
+    0.25,
+    6.65,
+    1.15,
+    7.55,
+    "Whg 3:B2"
+   ],
+   [
+    "Waschtisch",
+    1.3,
+    6.65,
+    2.0,
+    7.1,
+    "Whg 3:B2"
+   ],
+   [
+    "WC",
+    2.2,
+    7.9,
+    2.8,
+    8.4,
+    "Whg 3:B2"
+   ],
+   [
+    "Schrank",
+    0.25,
+    8.65,
+    0.85,
+    10.15,
+    "Whg 3:AK"
+   ],
+   [
+    "Schrank",
+    0.95,
+    8.65,
+    2.75,
+    9.15,
+    "Whg 3:AK"
+   ],
+   [
+    "Wanne",
+    0.25,
+    11.0,
+    1.05,
+    12.85,
+    "Whg 3:BE"
+   ],
+   [
+    "Dusche",
+    1.8,
+    12.05,
+    2.75,
+    12.9,
+    "Whg 3:BE"
+   ],
+   [
+    "Waschtisch",
+    1.1,
+    10.4,
+    2.7,
+    10.9,
+    "Whg 3:BE"
+   ],
+   [
+    "WC",
+    2.2,
+    11.0,
+    2.8,
+    11.5,
+    "Whg 3:BE"
+   ],
+   [
+    "Bett",
+    5.45,
+    9.9,
+    7.4,
+    11.7,
+    "Whg 3:EL"
+   ],
+   [
+    "Kommode",
+    3.2,
+    12.3,
+    4.7,
+    12.9,
+    "Whg 3:EL"
+   ],
+   [
+    "Bett",
+    9.9,
+    10.4,
+    10.8,
+    12.4,
+    "Whg 3:K2"
+   ],
+   [
+    "Schreibtisch",
+    7.7,
+    12.3,
+    9.5,
+    12.9,
+    "Whg 3:K2"
+   ],
+   [
+    "Schrank",
+    7.65,
+    8.3,
+    8.25,
+    10.3,
+    "Whg 3:K2"
+   ],
+   [
+    "Küche",
+    21.4,
+    5.85,
+    25.6,
+    6.42,
+    "Whg 4:WK"
+   ],
+   [
+    "Insel",
+    22.4,
+    3.9,
+    24.8,
+    4.7,
+    "Whg 4:WK"
+   ],
+   [
+    "Sofa",
+    22.9,
+    1.3,
+    25.5,
+    2.2,
+    "Whg 4:WK"
+   ],
+   [
+    "Couchtisch",
+    23.5,
+    0.45,
+    24.9,
+    0.95,
+    "Whg 4:WK"
+   ],
+   [
+    "Esstisch",
+    19.3,
+    1.9,
+    21.7,
+    2.9,
+    "Whg 4:WK"
+   ],
+   [
+    "Bett",
+    15.2,
+    0.5,
+    16.1,
+    2.5,
+    "Whg 4:K1"
+   ],
+   [
+    "Schreibtisch",
+    16.5,
+    0.2,
+    18.3,
+    0.8,
+    "Whg 4:K1"
+   ],
+   [
+    "Schrank",
+    17.75,
+    3.0,
+    18.35,
+    5.2,
+    "Whg 4:K1"
+   ],
+   [
+    "Sofa",
+    15.2,
+    3.2,
+    16.1,
+    5.0,
+    "Whg 4:K1"
+   ],
+   [
+    "Waschmaschine",
+    25.15,
+    7.8,
+    25.75,
+    8.35,
+    "Whg 4:B2"
+   ],
+   [
+    "Dusche",
+    24.85,
+    6.65,
+    25.75,
+    7.55,
+    "Whg 4:B2"
+   ],
+   [
+    "Waschtisch",
+    24.0,
+    6.65,
+    24.7,
+    7.1,
+    "Whg 4:B2"
+   ],
+   [
+    "WC",
+    23.2,
+    7.9,
+    23.8,
+    8.4,
+    "Whg 4:B2"
+   ],
+   [
+    "Schrank",
+    25.15,
+    8.65,
+    25.75,
+    10.15,
+    "Whg 4:AK"
+   ],
+   [
+    "Schrank",
+    23.25,
+    8.65,
+    25.05,
+    9.15,
+    "Whg 4:AK"
+   ],
+   [
+    "Wanne",
+    24.95,
+    11.0,
+    25.75,
+    12.85,
+    "Whg 4:BE"
+   ],
+   [
+    "Dusche",
+    23.25,
+    12.05,
+    24.2,
+    12.9,
+    "Whg 4:BE"
+   ],
+   [
+    "Waschtisch",
+    23.3,
+    10.4,
+    24.9,
+    10.9,
+    "Whg 4:BE"
+   ],
+   [
+    "WC",
+    23.2,
+    11.0,
+    23.8,
+    11.5,
+    "Whg 4:BE"
+   ],
+   [
+    "Bett",
+    18.6,
+    9.9,
+    20.55,
+    11.7,
+    "Whg 4:EL"
+   ],
+   [
+    "Kommode",
+    21.3,
+    12.3,
+    22.8,
+    12.9,
+    "Whg 4:EL"
+   ],
+   [
+    "Bett",
+    15.2,
+    10.4,
+    16.1,
+    12.4,
+    "Whg 4:K2"
+   ],
+   [
+    "Schreibtisch",
+    16.5,
+    12.3,
+    18.3,
+    12.9,
+    "Whg 4:K2"
+   ],
+   [
+    "Schrank",
+    17.75,
+    8.3,
+    18.35,
+    10.3,
+    "Whg 4:K2"
+   ]
+  ]
+ },
+ "PH": {
+  "raeume": [
+   {
+    "id": "K:ST",
+    "name": "Stiegenhaus",
+    "typ": "Stiegenhaus",
+    "rect": [
+     11,
+     8,
+     15,
+     13
+    ],
+    "whg": "core",
+    "flaeche": 20
+   },
+   {
+    "id": "K:LI",
+    "name": "Lift",
+    "typ": "Lift",
+    "rect": [
+     13,
+     4,
+     15,
+     6.5
+    ],
+    "whg": "core",
+    "flaeche": 5.0
+   },
+   {
+    "id": "K:TE",
+    "name": "Technik PH",
+    "typ": "Technik",
+    "rect": [
+     11,
+     2.2,
+     13,
+     6.5
+    ],
+    "whg": "core",
+    "flaeche": 8.6
+   },
+   {
+    "id": "K:SC",
+    "name": "Schacht",
+    "typ": "Schacht",
+    "rect": [
+     13,
+     2.2,
+     15,
+     4
+    ],
+    "whg": "core",
+    "flaeche": 3.6
+   },
+   {
+    "id": "PH:Diele",
+    "name": "Diele (privat)",
+    "typ": "Diele",
+    "rect": [
+     11,
+     6.5,
+     15,
+     8
+    ],
+    "whg": "PH",
+    "flaeche": 6.0
+   },
+   {
+    "id": "PH:W_WK",
+    "name": "Wohn-/Essküche",
+    "typ": "WK",
+    "rect": [
+     0,
+     2.2,
+     11,
+     9
+    ],
+    "whg": "PH",
+    "flaeche": 74.8
+   },
+   {
+    "id": "PH:W_AR",
+    "name": "Arbeiten",
+    "typ": "Arbeiten",
+    "rect": [
+     0,
+     9,
+     5,
+     13
+    ],
+    "whg": "PH",
+    "flaeche": 20
+   },
+   {
+    "id": "PH:W_GB",
+    "name": "Gästebad",
+    "typ": "Bad",
+    "rect": [
+     5,
+     9,
+     7.5,
+     13
+    ],
+    "whg": "PH",
+    "flaeche": 10.0
+   },
+   {
+    "id": "PH:W_BI",
+    "name": "Bibliothek",
+    "typ": "Aufenthalt",
+    "rect": [
+     7.5,
+     9,
+     11,
+     13
+    ],
+    "whg": "PH",
+    "flaeche": 14.0
+   },
+   {
+    "id": "PH:E_PK1",
+    "name": "Kind 1",
+    "typ": "Kind",
+    "rect": [
+     21.5,
+     2.2,
+     26.0,
+     6.5
+    ],
+    "whg": "PH",
+    "flaeche": 19.35
+   },
+   {
+    "id": "PH:E_PB",
+    "name": "Bad 2",
+    "typ": "Bad",
+    "rect": [
+     18.5,
+     2.2,
+     21.5,
+     6.5
+    ],
+    "whg": "PH",
+    "flaeche": 12.9
+   },
+   {
+    "id": "PH:E_PK2",
+    "name": "Kind 2",
+    "typ": "Kind",
+    "rect": [
+     15.0,
+     2.2,
+     18.5,
+     6.5
+    ],
+    "whg": "PH",
+    "flaeche": 15.05
+   },
+   {
+    "id": "PH:E_FL",
+    "name": "Flur",
+    "typ": "Flur",
+    "rect": [
+     15.0,
+     6.5,
+     23.0,
+     7.8
+    ],
+    "whg": "PH",
+    "flaeche": 10.4
+   },
+   {
+    "id": "PH:E_B2",
+    "name": "HWR / Abstell",
+    "typ": "Abstell",
+    "rect": [
+     23.0,
+     6.5,
+     26.0,
+     8.5
+    ],
+    "whg": "PH",
+    "flaeche": 6.0
+   },
+   {
+    "id": "PH:E_AK",
+    "name": "Ankleide",
+    "typ": "Ankleide",
+    "rect": [
+     23.0,
+     8.5,
+     26.0,
+     10.3
+    ],
+    "whg": "PH",
+    "flaeche": 5.4
+   },
+   {
+    "id": "PH:E_BE",
+    "name": "Bad Eltern",
+    "typ": "Bad",
+    "rect": [
+     23.0,
+     10.3,
+     26.0,
+     13
+    ],
+    "whg": "PH",
+    "flaeche": 8.1
+   },
+   {
+    "id": "PH:E_EL",
+    "name": "Eltern",
+    "typ": "Schlaf",
+    "rect": [
+     18.5,
+     7.8,
+     23.0,
+     13
+    ],
+    "whg": "PH",
+    "flaeche": 23.4
+   },
+   {
+    "id": "PH:E_K2",
+    "name": "Gast",
+    "typ": "Kind",
+    "rect": [
+     15.0,
+     7.8,
+     18.5,
+     13
+    ],
+    "whg": "PH",
+    "flaeche": 18.2
+   }
+  ],
+  "tueren": [
+   {
+    "a": "K:ST",
+    "b": "PH:Diele",
+    "o": "h",
+    "c": 8,
+    "mid": 12.5,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Wohnungstür"
+   },
+   {
+    "a": "K:LI",
+    "b": "PH:Diele",
+    "o": "h",
+    "c": 6.5,
+    "mid": 14.2,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Lift"
+   },
+   {
+    "a": "K:TE",
+    "b": "PH:Diele",
+    "o": "h",
+    "c": 6.5,
+    "mid": 12.0,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:Diele",
+    "b": "PH:W_WK",
+    "o": "v",
+    "c": 11,
+    "mid": 7.15,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:Diele",
+    "b": "PH:E_FL",
+    "o": "v",
+    "c": 15,
+    "mid": 7.15,
+    "w": 1.0,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:W_WK",
+    "b": "PH:W_AR",
+    "o": "h",
+    "c": 9,
+    "mid": 3.8,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:W_WK",
+    "b": "PH:W_GB",
+    "o": "h",
+    "c": 9,
+    "mid": 6.25,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:W_WK",
+    "b": "PH:W_BI",
+    "o": "h",
+    "c": 9,
+    "mid": 9.8,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_PK1",
+    "b": "PH:E_FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 22.25,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_PB",
+    "b": "PH:E_FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 20.0,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_PK2",
+    "b": "PH:E_FL",
+    "o": "h",
+    "c": 6.5,
+    "mid": 16.4,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_B2",
+    "b": "PH:E_FL",
+    "o": "v",
+    "c": 23.0,
+    "mid": 7.1,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_EL",
+    "b": "PH:E_FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 21.9,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": 1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_EL",
+    "b": "PH:E_AK",
+    "o": "v",
+    "c": 23.0,
+    "mid": 9.4,
+    "w": 0.9,
+    "hinge": "hi",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_EL",
+    "b": "PH:E_BE",
+    "o": "v",
+    "c": 23.0,
+    "mid": 11.7,
+    "w": 0.8,
+    "hinge": "lo",
+    "sw": -1,
+    "kind": "Tür"
+   },
+   {
+    "a": "PH:E_K2",
+    "b": "PH:E_FL",
+    "o": "h",
+    "c": 7.8,
+    "mid": 16.4,
+    "w": 0.9,
+    "hinge": "lo",
+    "sw": 1,
+    "kind": "Tür"
+   }
+  ],
+  "fenster": [
+   {
+    "room": "K:ST",
+    "o": "h",
+    "c": 13,
+    "a": 11.4,
+    "b": 13.3,
+    "kind": "F"
+   },
+   {
+    "room": "PH:W_WK",
+    "o": "h",
+    "c": 2.2,
+    "a": 0.4,
+    "b": 1.8,
+    "kind": "EV"
+   },
+   {
+    "room": "PH:W_WK",
+    "o": "h",
+    "c": 2.2,
+    "a": 2.2,
+    "b": 7.8,
+    "kind": "FT"
+   },
+   {
+    "room": "PH:W_WK",
+    "o": "h",
+    "c": 2.2,
+    "a": 8.2,
+    "b": 10.4,
+    "kind": "F"
+   },
+   {
+    "room": "PH:W_WK",
+    "o": "v",
+    "c": 0,
+    "a": 2.6,
+    "b": 8.4,
+    "kind": "EV"
+   },
+   {
+    "room": "PH:W_AR",
+    "o": "h",
+    "c": 13,
+    "a": 0.8,
+    "b": 4.2,
+    "kind": "F"
+   },
+   {
+    "room": "PH:W_AR",
+    "o": "v",
+    "c": 0,
+    "a": 9.8,
+    "b": 12.2,
+    "kind": "F"
+   },
+   {
+    "room": "PH:W_GB",
+    "o": "h",
+    "c": 13,
+    "a": 5.6,
+    "b": 7.0,
+    "kind": "F"
+   },
+   {
+    "room": "PH:W_BI",
+    "o": "h",
+    "c": 13,
+    "a": 8.2,
+    "b": 10.3,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_PK1",
+    "o": "h",
+    "c": 2.2,
+    "a": 22.1,
+    "b": 25.4,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_PK1",
+    "o": "v",
+    "c": 26.0,
+    "a": 3.0,
+    "b": 5.6,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_PB",
+    "o": "h",
+    "c": 2.2,
+    "a": 19.3,
+    "b": 20.7,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_PK2",
+    "o": "h",
+    "c": 2.2,
+    "a": 15.7,
+    "b": 17.8,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_EL",
+    "o": "h",
+    "c": 13,
+    "a": 19.2,
+    "b": 22.0,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_BE",
+    "o": "h",
+    "c": 13,
+    "a": 23.7,
+    "b": 25.3,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_BE",
+    "o": "v",
+    "c": 26.0,
+    "a": 11.0,
+    "b": 12.2,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_B2",
+    "o": "v",
+    "c": 26.0,
+    "a": 7.1,
+    "b": 8.0,
+    "kind": "F"
+   },
+   {
+    "room": "PH:E_K2",
+    "o": "h",
+    "c": 13,
+    "a": 15.7,
+    "b": 17.8,
+    "kind": "F"
+   }
+  ],
+  "moebel": [
+   [
+    "Küche",
+    10.28,
+    2.4,
+    10.86,
+    5.5,
+    "PH:W_WK"
+   ],
+   [
+    "Insel",
+    8.2,
+    3.4,
+    9.1,
+    5.8,
+    "PH:W_WK"
+   ],
+   [
+    "Esstisch",
+    4.8,
+    3.0,
+    7.2,
+    4.1,
+    "PH:W_WK"
+   ],
+   [
+    "Sofa",
+    0.7,
+    5.6,
+    3.4,
+    6.5,
+    "PH:W_WK"
+   ],
+   [
+    "Sofa",
+    0.7,
+    7.1,
+    1.6,
+    8.6,
+    "PH:W_WK"
+   ],
+   [
+    "Couchtisch",
+    1.2,
+    4.3,
+    2.8,
+    5.0,
+    "PH:W_WK"
+   ],
+   [
+    "Schreibtisch",
+    0.6,
+    12.3,
+    2.6,
+    12.9,
+    "PH:W_AR"
+   ],
+   [
+    "Regal",
+    0.25,
+    9.3,
+    0.8,
+    11.6,
+    "PH:W_AR"
+   ],
+   [
+    "Dusche",
+    6.5,
+    11.9,
+    7.4,
+    12.85,
+    "PH:W_GB"
+   ],
+   [
+    "Waschtisch",
+    5.2,
+    10.6,
+    5.7,
+    11.8,
+    "PH:W_GB"
+   ],
+   [
+    "WC",
+    5.2,
+    12.3,
+    5.8,
+    12.85,
+    "PH:W_GB"
+   ],
+   [
+    "Regal",
+    7.7,
+    9.3,
+    8.3,
+    12.7,
+    "PH:W_BI"
+   ],
+   [
+    "Sessel",
+    9.5,
+    11.6,
+    10.4,
+    12.5,
+    "PH:W_BI"
+   ],
+   [
+    "Bett",
+    21.6,
+    3.0,
+    22.5,
+    5.0,
+    "PH:E_PK1"
+   ],
+   [
+    "Schreibtisch",
+    23.4,
+    2.4,
+    25.2,
+    3.0,
+    "PH:E_PK1"
+   ],
+   [
+    "Schrank",
+    25.1,
+    4.2,
+    25.7,
+    6.0,
+    "PH:E_PK1"
+   ],
+   [
+    "Wanne",
+    19.45,
+    2.4,
+    21.25,
+    3.2,
+    "PH:E_PB"
+   ],
+   [
+    "Dusche",
+    18.65,
+    3.6,
+    19.55,
+    4.5,
+    "PH:E_PB"
+   ],
+   [
+    "Waschtisch",
+    20.7,
+    3.8,
+    21.3,
+    5.2,
+    "PH:E_PB"
+   ],
+   [
+    "WC",
+    18.7,
+    5.4,
+    19.3,
+    5.9,
+    "PH:E_PB"
+   ],
+   [
+    "Bett",
+    15.15,
+    3.0,
+    16.0,
+    5.0,
+    "PH:E_PK2"
+   ],
+   [
+    "Schreibtisch",
+    16.5,
+    2.4,
+    18.3,
+    3.0,
+    "PH:E_PK2"
+   ],
+   [
+    "Schrank",
+    17.75,
+    4.2,
+    18.35,
+    6.0,
+    "PH:E_PK2"
+   ],
+   [
+    "Waschmaschine",
+    25.15,
+    7.8,
+    25.75,
+    8.35,
+    "PH:E_B2"
+   ],
+   [
+    "Dusche",
+    24.85,
+    6.65,
+    25.75,
+    7.55,
+    "PH:E_B2"
+   ],
+   [
+    "Waschtisch",
+    24.0,
+    6.65,
+    24.7,
+    7.1,
+    "PH:E_B2"
+   ],
+   [
+    "WC",
+    23.2,
+    7.9,
+    23.8,
+    8.4,
+    "PH:E_B2"
+   ],
+   [
+    "Schrank",
+    25.15,
+    8.65,
+    25.75,
+    10.15,
+    "PH:E_AK"
+   ],
+   [
+    "Schrank",
+    23.25,
+    8.65,
+    25.05,
+    9.15,
+    "PH:E_AK"
+   ],
+   [
+    "Wanne",
+    24.95,
+    11.0,
+    25.75,
+    12.85,
+    "PH:E_BE"
+   ],
+   [
+    "Dusche",
+    23.25,
+    12.05,
+    24.2,
+    12.9,
+    "PH:E_BE"
+   ],
+   [
+    "Waschtisch",
+    23.3,
+    10.4,
+    24.9,
+    10.9,
+    "PH:E_BE"
+   ],
+   [
+    "WC",
+    23.2,
+    11.0,
+    23.8,
+    11.5,
+    "PH:E_BE"
+   ],
+   [
+    "Bett",
+    18.6,
+    9.9,
+    20.55,
+    11.7,
+    "PH:E_EL"
+   ],
+   [
+    "Kommode",
+    21.3,
+    12.3,
+    22.8,
+    12.9,
+    "PH:E_EL"
+   ],
+   [
+    "Bett",
+    15.2,
+    10.4,
+    16.1,
+    12.4,
+    "PH:E_K2"
+   ],
+   [
+    "Schreibtisch",
+    16.5,
+    12.3,
+    18.3,
+    12.9,
+    "PH:E_K2"
+   ],
+   [
+    "Schrank",
+    17.75,
+    8.3,
+    18.35,
+    10.3,
+    "PH:E_K2"
+   ]
+  ]
+ }
+}

@@ -44,17 +44,17 @@ def west_south_EG():
 
 def west_south_PH_east():      # lokal (Gibel bei u=0): Kind 1 / Bad 2 / Kind 2
     y0 = PHS
-    rooms = [('K1', 'Kind 1', 'Kind', (0, y0, 4.5, 6.5)), ('B2', 'Bad 2', 'Bad', (4.5, y0, 7.5, 6.5)),
-             ('K2', 'Kind 2', 'Kind', (7.5, y0, 11, 6.5))]
-    doors = [dict(a='@K1', b='@FL', o='h', c=6.5, mid=3.75, w=0.9, hinge='lo', sw=-1),
-             dict(a='@B2', b='@FL', o='h', c=6.5, mid=6.0, w=0.9, hinge='lo', sw=-1),
-             dict(a='@K2', b='@FL', o='h', c=6.5, mid=9.6, w=0.9, hinge='hi', sw=-1)]
-    wins = [dict(room='@K1', o='h', c=y0, a=0.6, b=3.9, kind='F'), dict(room='@K1', o='v', c=0, a=3.0, b=5.6, kind='F'),
-            dict(room='@B2', o='h', c=y0, a=5.3, b=6.7, kind='F'), dict(room='@K2', o='h', c=y0, a=8.2, b=10.3, kind='F')]
-    furn = [('Bett', 3.5, 3.0, 4.4, 5.0, '@K1'), ('Schreibtisch', 0.8, 2.4, 2.6, 3.0, '@K1'), ('Schrank', 0.3, 4.2, 0.9, 6.0, '@K1'),
-            ('Wanne', 4.75, 2.4, 6.55, 3.2, '@B2'), ('Dusche', 6.45, 3.6, 7.35, 4.5, '@B2'),
-            ('Waschtisch', 4.7, 3.8, 5.3, 5.2, '@B2'), ('WC', 6.7, 5.4, 7.3, 5.9, '@B2'),
-            ('Bett', 10.0, 3.0, 10.85, 5.0, '@K2'), ('Schreibtisch', 7.7, 2.4, 9.5, 3.0, '@K2'), ('Schrank', 7.65, 4.2, 8.25, 6.0, '@K2')]
+    rooms = [('PK1', 'Kind 1', 'Kind', (0, y0, 4.5, 6.5)), ('PB', 'Bad 2', 'Bad', (4.5, y0, 7.5, 6.5)),
+             ('PK2', 'Kind 2', 'Kind', (7.5, y0, 11, 6.5))]
+    doors = [dict(a='@PK1', b='@FL', o='h', c=6.5, mid=3.75, w=0.9, hinge='lo', sw=-1),
+             dict(a='@PB', b='@FL', o='h', c=6.5, mid=6.0, w=0.9, hinge='lo', sw=-1),
+             dict(a='@PK2', b='@FL', o='h', c=6.5, mid=9.6, w=0.9, hinge='hi', sw=-1)]
+    wins = [dict(room='@PK1', o='h', c=y0, a=0.6, b=3.9, kind='F'), dict(room='@PK1', o='v', c=0, a=3.0, b=5.6, kind='F'),
+            dict(room='@PB', o='h', c=y0, a=5.3, b=6.7, kind='F'), dict(room='@PK2', o='h', c=y0, a=8.2, b=10.3, kind='F')]
+    furn = [('Bett', 3.5, 3.0, 4.4, 5.0, '@PK1'), ('Schreibtisch', 0.8, 2.4, 2.6, 3.0, '@PK1'), ('Schrank', 0.3, 4.2, 0.9, 6.0, '@PK1'),
+            ('Wanne', 4.75, 2.4, 6.55, 3.2, '@PB'), ('Dusche', 6.45, 3.6, 7.35, 4.5, '@PB'),
+            ('Waschtisch', 4.7, 3.8, 5.3, 5.2, '@PB'), ('WC', 6.7, 5.4, 7.3, 5.9, '@PB'),
+            ('Bett', 10.0, 3.0, 10.85, 5.0, '@PK2'), ('Schreibtisch', 7.7, 2.4, 9.5, 3.0, '@PK2'), ('Schrank', 7.65, 4.2, 8.25, 6.0, '@PK2')]
     return rooms, doors, wins, furn
 
 def west_north(kind2name):
@@ -145,18 +145,18 @@ DOORS['PH'] += [
     dict(a='PH:Diele', b='PH:E_FL', o='v', c=15, mid=7.15, w=1.0, hinge='lo', sw=1),
     dict(a='PH:W_WK', b='PH:W_AR', o='h', c=9, mid=3.8, w=0.9, hinge='lo', sw=1),
     dict(a='PH:W_WK', b='PH:W_GB', o='h', c=9, mid=6.25, w=0.9, hinge='lo', sw=1),
-    dict(a='PH:W_WK', b='PH:W_BI', o='h', c=9, mid=9.2, w=0.9, hinge='lo', sw=1)]
+    dict(a='PH:W_WK', b='PH:W_BI', o='h', c=9, mid=9.8, w=0.9, hinge='hi', sw=1)]
 WINS['PH'] += [
     dict(room='PH:W_WK', o='h', c=PHS, a=0.4, b=1.8, kind='EV'), dict(room='PH:W_WK', o='h', c=PHS, a=2.2, b=7.8, kind='FT'),
     dict(room='PH:W_WK', o='h', c=PHS, a=8.2, b=10.4, kind='F'), dict(room='PH:W_WK', o='v', c=0, a=2.6, b=8.4, kind='EV'),
     dict(room='PH:W_AR', o='h', c=13, a=0.8, b=4.2, kind='F'), dict(room='PH:W_AR', o='v', c=0, a=9.8, b=12.2, kind='F'),
     dict(room='PH:W_GB', o='h', c=13, a=5.6, b=7.0, kind='F'), dict(room='PH:W_BI', o='h', c=13, a=8.2, b=10.3, kind='F')]
-FURN['PH'] += [('Küche', 10.28, 2.7, 10.86, 6.1, 'PH:W_WK'), ('Insel', 8.2, 3.4, 9.1, 5.8, 'PH:W_WK'),
+FURN['PH'] += [('Küche', 10.28, 2.4, 10.86, 5.5, 'PH:W_WK'), ('Insel', 8.2, 3.4, 9.1, 5.8, 'PH:W_WK'),
                ('Esstisch', 4.8, 3.0, 7.2, 4.1, 'PH:W_WK'), ('Sofa', 0.7, 5.6, 3.4, 6.5, 'PH:W_WK'),
                ('Sofa', 0.7, 7.1, 1.6, 8.6, 'PH:W_WK'), ('Couchtisch', 1.2, 4.3, 2.8, 5.0, 'PH:W_WK'),
                ('Schreibtisch', 0.6, 12.3, 2.6, 12.9, 'PH:W_AR'), ('Regal', 0.25, 9.3, 0.8, 11.6, 'PH:W_AR'),
-               ('Dusche', 5.15, 11.9, 6.05, 12.85, 'PH:W_GB'), ('Waschtisch', 6.15, 11.9, 7.3, 12.4, 'PH:W_GB'),
-               ('WC', 5.2, 9.4, 5.8, 9.9, 'PH:W_GB'),
+               ('Dusche', 6.5, 11.9, 7.4, 12.85, 'PH:W_GB'), ('Waschtisch', 5.2, 10.6, 5.7, 11.8, 'PH:W_GB'),
+               ('WC', 5.2, 12.3, 5.8, 12.85, 'PH:W_GB'),
                ('Regal', 7.7, 9.3, 8.3, 12.7, 'PH:W_BI'), ('Sessel', 9.5, 11.6, 10.4, 12.5, 'PH:W_BI')]
 COLS['PH'].append((7.5, 5.5))        # Stahlstuetze unter Unterzug (Annahme)
 # Ost-Haelfte PH: lokale Daten gespiegelt (Praefix 'PH:E_')
@@ -375,7 +375,7 @@ def pruefung():
     return rows, ok_all, sums
 
 # ------------------------------------------------------------------ SVG
-S = 38; MX = 70; MT = 95
+S = 38; MX = 70; MT = 150
 def build_svg(fl):
     W = int(MX * 2 + BW * S); H = int(MT + (BD + PHS) * S + 150)
     X = lambda x: MX + x * S
@@ -491,22 +491,23 @@ def build_svg(fl):
         x0, y0, x1, y1 = r['rect']; a = area(r['rect']); cx, cy = X((x0 + x1) / 2), Y((y0 + y1) / 2)
         off = LABEL_OFF.get((fl, r['id']), (0, 0)); cx += off[0] * S; cy -= off[1] * S
         fs = 12 if min(x1 - x0, y1 - y0) > 2.2 else 9.5
+        if (x1 - x0) < 3.1 and len(r['name']) > 8: fs = 9.5
         if r['typ'] in ('Flur', 'Diele'): fs = 10
         nm = r['name']
         o.append(f'<text x="{cx}" y="{cy-2}" text-anchor="middle" font-size="{fs}" font-weight="bold" fill="#111" stroke="#fff" stroke-width="3" paint-order="stroke">{nm}</text>')
         o.append(f'<text x="{cx}" y="{cy+fs}" text-anchor="middle" font-size="{fs-1}" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke">{fm(a)} m²</text>')
     # Wohnungsmarker
-    for whg, (xx, yy) in {'Whg 1': (0.5, 13.5), 'Whg 3': (0.5, 13.5), 'Whg 2': (25.5, 13.5), 'Whg 4': (25.5, 13.5), 'PH': (13, 13.5)}.items():
+    for whg, (xx, yy) in {'Whg 1': (0.5, 13.5), 'Whg 3': (0.5, 13.5), 'Whg 2': (25.5, 13.5), 'Whg 4': (25.5, 13.5), 'PH': (0.5, 13.5)}.items():
         if whg in APT[fl]:
             nm = whg if whg != 'PH' else 'Penthouse (eine Wohnung, Eingang nur über private Diele)'
             o.append(f'<text x="{X(xx)}" y="{Y(yy)+2}" font-size="14" font-weight="bold" fill="#333" text-anchor="{"start" if xx<5 else "end" if xx>20 else "middle"}">{nm}</text>')
     # Masse
-    o.append(f'<g font-size="11" fill="#333"><line x1="{X(0)}" x2="{X(26)}" y1="{Y(BD)-24}" y2="{Y(BD)-24}" stroke="#333"/><text x="{X(13)}" y="{Y(BD)-28}" text-anchor="middle">26,00 m</text>'
-             f'<line x1="{X(11)}" x2="{X(11)}" y1="{Y(BD)-30}" y2="{Y(BD)-18}" stroke="#333"/><line x1="{X(15)}" x2="{X(15)}" y1="{Y(BD)-30}" y2="{Y(BD)-18}" stroke="#333"/>'
-             f'<text x="{X(13)}" y="{Y(BD)-10}" text-anchor="middle" font-size="10">Kern 4,00 m</text></g>')
+    o.append(f'<g font-size="11" fill="#333"><line x1="{X(0)}" x2="{X(26)}" y1="{Y(BD)-48}" y2="{Y(BD)-48}" stroke="#333"/><text x="{X(13)}" y="{Y(BD)-52}" text-anchor="middle">26,00 m</text>'
+             f'<line x1="{X(11)}" x2="{X(11)}" y1="{Y(BD)-54}" y2="{Y(BD)-42}" stroke="#333"/><line x1="{X(15)}" x2="{X(15)}" y1="{Y(BD)-54}" y2="{Y(BD)-42}" stroke="#333"/>'
+             f'<text x="{X(13)}" y="{Y(BD)-32}" text-anchor="middle" font-size="10">Kern 4,00 m</text></g>')
     # Nordpfeil + Legende
-    o.append(f'<g transform="translate({X(26)+8},{Y(BD)+10})"><path d="M0 28 L0 0 M0 0 l-5 9 m5 -9 l5 9" stroke="#000" fill="none" stroke-width="2"/><text x="-4" y="44" font-size="13" font-weight="bold">N</text></g>')
-    ly = Y(ymin(fl) - (0 if fl == 'PH' else PHS)) + 28
+    o.append(f'<g transform="translate({X(26)+30},{Y(BD)+10})"><path d="M0 28 L0 0 M0 0 l-5 9 m5 -9 l5 9" stroke="#000" fill="none" stroke-width="2"/><text x="-4" y="44" font-size="13" font-weight="bold">N</text></g>')
+    ly = Y(0 if fl == 'PH' else -PHS) + 28
     o.append(f'<text x="{MX}" y="{ly}" font-size="13" font-weight="bold">SÜD ↓ (Hauptorientierung)</text>')
     o.append(f'<g font-size="11" fill="#222" transform="translate({MX},{ly+14})">'
              f'<line x1="0" x2="30" y1="6" y2="6" stroke="#2a8cff" stroke-width="3"/><text x="36" y="10">Fenster</text>'
@@ -528,7 +529,7 @@ for _fl in ('EG', 'OG1'):
 # ------------------------------------------------------------------ Hauptprogramm
 if __name__ == '__main__':
     rows, ok, SUMS = pruefung()
-    LABEL_OFF.update({('EG', 'Whg 1:WK'): (1.4, 0.9), ('EG', 'Whg 2:WK'): (-1.4, 0.9), ('OG1', 'Whg 3:WK'): (1.4, 0.9), ('OG1', 'Whg 4:WK'): (-1.4, 0.9)})
+    LABEL_OFF.update({('PH', 'PH:Diele'): (-0.9, -0.2), ('PH', 'PH:W_GB'): (0, 0.8), ('EG', 'Whg 1:WK'): (1.4, 0.9), ('EG', 'Whg 2:WK'): (-1.4, 0.9), ('OG1', 'Whg 3:WK'): (1.4, 0.9), ('OG1', 'Whg 4:WK'): (-1.4, 0.9)})
     for fl in FLOORS:
         svg, W, H = build_svg(fl)
         open(os.path.join(HERE, f'{fl}.svg'), 'w', encoding='utf-8').write(svg)
