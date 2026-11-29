@@ -1,539 +1,826 @@
 #!/usr/bin/env python3
-"""Tragwerks-Vorbemessung Wohnanlage St. Veit - ENTWURF, keine Statik.
-Liest ../geruest.json (nur lesend), rechnet, schreibt tragwerk.json, tragwerk.md, tragwerk_*.svg.
-Koordinaten lokal in m (x West->Ost, y Sued->Nord), wie gen2.py."""
+"""Tragwerks-Vorbemessung v2 (Wohnanlage St. Veit) - ENTWURF fuer den Statiker, keine Statik im rechtlichen Sinn.
+
+Liest AUSSCHLIESSLICH entwurf_final/raumliste.json (Waende, Tueren, Fenster, Raeume, Balkone/Terrassen, Hoehen) und
+aufbauten/aufbauten.json (Schichten/Rohdichten). Schreibt nur nach tragwerk/: tragwerk.json, tragwerk_EG|OG1|PH.svg.
+Annahmen sind im Code und in tragwerk.md mit [A] gekennzeichnet. Normwerte werden NICHT erfunden: Eurocode-Methodik
+mit Platzhaltern (Schnee, Wind, Erdbeben, Baugrund) -> 'zu pruefen'.
+Koordinaten: lokal in m, x West->Ost (0-26), y Sued->Nord (0-13), Wandachsen = Raumkanten."""
 import json, math, os
+
 HERE = os.path.dirname(os.path.abspath(__file__))
-G = json.load(open(os.path.join(HERE, '..', 'geruest.json')))
-BW, BD = G['baukoerper']['breite'], G['baukoerper']['tiefe']
-PHS = G['ph_ruecksprung_sued']
-H = G['hoehen']['EG']            # Geschosshoehe 3.0
-T_DECKE = G['decke']             # 0.28
-T_AW = G['wand_aussen']          # 0.38
-GAM = 25.0                       # kN/m3 Stahlbeton
+RL = json.load(open(os.path.join(HERE, '..', 'entwurf_final', 'raumliste.json')))
+AUF = {a['id']: a for a in json.load(open(os.path.join(HERE, '..', 'aufbauten', 'aufbauten.json')))['aufbauten']}
+FL = ['EG', 'OG1', 'PH']
+HO = RL['meta']['hoehen']
+EPS = 1e-6
 
-# ---------------------------------------------------------------- Raeume (aus gen2.py)
-def mir(r): n, x0, y0, x1, y1 = r; return (n, BW-x1, y0, BW-x0, y1)
-west = [('Wohnen/Essen/Küche',0,0,7.5,7.5),('Schlafen',7.5,0,11,5.5),('Bad',7.5,5.5,11,8.5),
-        ('Flur',7.5,8.5,11,13),('Kind',0,7.5,4.5,13),('Abstell',4.5,7.5,7.5,9.5),('Arbeiten',4.5,9.5,7.5,13)]
-core = [('Technik/Müll',11,0,15,3.5),('Lift/Windfang',11,3.5,15,6.5),('Stiegenhaus',11,6.5,15,13)]
-ph = [('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,7.5,8.5),('Ankleide',7.5,5.5,11,8.5),
-      ('Bad en suite',7.5,8.5,11,13),('Kind 1',0,8.5,7.5,13),('Kind 2',7.5,PHS,11,5.5),
-      ('Gäste-Bad',15,9,19,13),('Arbeiten',19,9,26,13)]
-ROOMS = {}
-for f in ('EG', 'OG1'):
-    ROOMS[f] = [r for r in west] + [mir(r) for r in west]
-ROOMS['PH'] = list(ph)
-CORE_ROOMS = {'EG': core, 'OG1': core, 'PH': [(n, x0, max(y0, PHS), x1, y1) for n, x0, y0, x1, y1 in core]}
-YS = {'EG': 0.0, 'OG1': 0.0, 'PH': PHS}
+# =============================================================== Annahmen / Platzhalter ([A])
+GAM_B = 25.0                     # kN/m3 Stahlbeton (EN 1991-1-1 Anh. A)       [A]
+RHO = 0.00981                    # kg/m3 -> kN/m3
+fck, fyk = 30.0, 500.0          # C30/37, B500B                               [A]
+fcd = 0.85 * fck / 1.5
+fcd_pl = 0.8 * fck / 1.5         # unbewehrte Waende (alpha_cc,pl = 0,8)        [A]
+fyd = fyk / 1.15
+fctm, fctk05 = 2.9, 2.0          # N/mm2 C30/37 (EN 1992-1-1 Tab. 3.1)
+Ecm = 33000.0                    # N/mm2
+PHI_K = 2.5                      # Kriechzahl                                 [A]
+CR = 1.8                         # Faktor Rissbildung auf Durchbiegung        [A]
+D_OFF = 0.035                    # d = h - 3,5 cm (c_nom 25 mm + Eisen)        [A]
+H_TUER = 2.10                    # Tuerhoehe ab OKFF                           [A]
+NIW_AREA = 1.5                   # kN/m2 Wandflaeche leichte Trennwand 11,5 cm [A]
+PUTZ_D = 0.137                   # kN/m2 Deckenputz 1 cm (aufbauten GD)
+Q_WOHN, Q_TREPPE, Q_TECH, Q_BALKON, Q_DACH_H = 2.0, 3.0, 5.0, 4.0, 0.4   # kN/m2 (Kat. A / Treppe / Technik [A] / Balkon / Kat. H) [A]
+PSI0_Q, PSI0_S, PSI2_Q = 0.7, 0.5, 0.3                                       # [A]
+SK = 2.0                         # kN/m2 Schneelast Gelaende - PLATZHALTER, aus ONORM B 1991-1-3 (Zone/Seehoehe ca. 480 m) zu entnehmen
+MU1 = 0.8
+VB0 = 25.0                       # m/s Windgeschwindigkeit - PLATZHALTER
+CE = 1.9                         # Expositionsbeiwert - PLATZHALTER
+CPE_SUM = 1.3                    # Druck + Sog Hauptfassade                    [A]
+AGR = 1.0                        # m/s2 Bemessungs-Bodenbeschleunigung - PLATZHALTER fuer Erdbebenzone St. Veit (ONORM B 1998-1 Karte)
+S_EQ, Q_EQ, GAM_I = 1.5, 1.5, 1.0                                            # [A]
+SIG_R = 250.0                    # kN/m2 Bemessungswert Sohlwiderstand - PLATZHALTER (Baugrundgutachten)
+ES_RANGE = (20.0, 50.0)          # MN/m2 Steifemodul                           [A]
+FROST_T = 1.00                   # m Frosttiefe unter Gelaende                 [A]
+GELAENDE = 0.0                   # OKFF EG = Gelaende (Annahme aus HOEHEN.md)
+GW_SZEN = (-0.5, -1.0, -2.0)     # Grundwasserstand rel. OKFF EG                [A, Szenarien]
+BP_UEBERSTAND = 0.5              # m Bodenplattenueberstand ueber AW-Aussenkante [A]
+UEBERFAHRT = 3.6                 # m Lift-Ueberfahrt ab OKFF PH bis UK Schachtdecke [A]
+SCHACHTDECKE = 0.20              # m                                           [A]
+KRAG_D, KRAG_L = 0.20, 2.2       # Kragplatte aus raumliste (kragplatte_cm, tiefe)
+GELAENDER_G, GELAENDER_Q = 0.5, 0.5   # kN/m Eigengewicht / Holmlast Balkon    [A]
+BALKON_G_BELAG = 0.7             # kN/m2 Belag/Stelzlager/Abdichtung (0,17 m)  [A]
+TOL_BEAR = 0.5                   # Stuetzlinie gilt ab 50 % Wandanteil
+GLAS_ANTEIL = 0.6                # ab 60 % Oeffnungsanteil = Glasfront (Ueberzug/Rahmen) [A]
+NIW_H = None
 
-# ---------------------------------------------------------------- Waende
-SH_X = 12.875   # Liftschacht-Westwand (Vorschlag), Schacht lichte ca. 1,88 x 2,75 m
-def W(f, x0, y0, x1, y1, t, tr, typ, rolle='', aussteifend=None):
-    return dict(geschoss=f, von=[x0, y0], nach=[x1, y1], dicke_m=t, tragend=tr, typ=typ,
-                rolle=rolle, aussteifend=tr if aussteifend is None else aussteifend,
-                laenge_m=round(abs(x1-x0)+abs(y1-y0), 3))
+def rho_of(a, key):
+    for s in AUF[a]['schichten']:
+        if key.lower() in s['material'].lower():
+            return s['dicke_mm'] / 1000, s['rho']
+    raise KeyError(key)
 
-def walls(f):
-    ys = YS[f]; out = []
-    # Aussenwand 0,38 m (Annahme: 20 cm Stahlbeton-Tragschale + 18 cm WDVS/Putz)
-    out += [W(f, 0, ys, BW, ys, T_AW, True, 'Aussenwand', 'Süd'),
-            W(f, 0, BD, BW, BD, T_AW, True, 'Aussenwand', 'Nord'),
-            W(f, 0, ys, 0, BD, T_AW, True, 'Aussenwand', 'West'),
-            W(f, BW, ys, BW, BD, T_AW, True, 'Aussenwand', 'Ost')]
-    # Kern / Wohnungstrennwand 0,25 m
-    out += [W(f, 11, ys, 11, BD, .25, True, 'Wohnungstrennwand/Kern', 'Kernwand West'),
-            W(f, 15, ys, 15, BD, .25, True, 'Wohnungstrennwand/Kern', 'Kernwand Ost')]
-    for y in (3.5, 6.5):
-        if y > ys: out.append(W(f, 11, y, 15, y, .25, True, 'Kern', f'Kern-Querwand y={y}'))
-    out.append(W(f, SH_X, 3.5, SH_X, 6.5, .25, True, 'Liftschacht', 'Schachtwand West (Vorschlag)'))
-    if f in ('EG', 'OG1'):
-        for xb in (7.5, BW-7.5):
-            out.append(W(f, xb, 0, xb, BD, .20, True, 'tragende Innenwand', f'x={xb}'))
-        out.append(W(f, 0, 7.5, 7.5, 7.5, .20, True, 'tragende Innenwand', 'y=7,5 West (Plattenlagerung)'))
-        out.append(W(f, BW-7.5, 7.5, BW, 7.5, .20, True, 'tragende Innenwand', 'y=7,5 Ost (Plattenlagerung)'))
-        for (a, b, c, d) in [(4.5,7.5,4.5,13),(4.5,9.5,7.5,9.5),(7.5,5.5,11,5.5),(7.5,8.5,11,8.5)]:
-            out.append(W(f, a, b, c, d, .115, False, 'Trennwand', 'nichttragend'))
-            out.append(W(f, BW-a, b, BW-c, d, .115, False, 'Trennwand', 'nichttragend'))
+def sum_layers(aid, skip=('Stahlbeton', 'Spachtel', 'Deckenputz', 'WU-Beton'), extra=None):
+    """Flaechengewicht [kN/m2] der Schichten mit Rohdichte (ohne Rohdecke/Putz); extra = {Schicht: kN/m2} fuer Schichten ohne Rohdichte."""
+    g = 0.0; det = []
+    for s in AUF[aid]['schichten']:
+        if any(k.lower() in s['material'].lower() for k in skip): continue
+        if s['rho']:
+            v = s['dicke_mm'] / 1000 * s['rho'] * RHO
+        else:
+            v = (extra or {}).get(s['material'], 0.0)
+        if v: det.append((s['material'], round(v, 3)))
+        g += v
+    return g, det
+
+# Schichten ohne Rohdichte in aufbauten.json -> Annahmen
+G_GD, G_GD_DET = sum_layers('GD')
+G_BP, G_BP_DET = sum_layers('BP', skip=('Stahlbeton', 'WU-Beton', 'Perimeter', 'Sauberkeit', 'Rollierung'))
+G_FD, G_FD_DET = sum_layers('FD', extra={'Extensive Begrünung (Substrat, Vegetation)': 1.4,
+                                         'Filtervlies + Drän-/Speicherschicht': 0.3, 'Wurzelfeste Schutzlage': 0.02})
+G_FD += 0.3                      # Attika-/Kiesstreifen, Installationen, PV-Reserve [A]
+# Terrasse PH: Schichtfolge laut raumliste (v2, verbindlich) - Rohdichten aus aufbauten.json TD
+_ter = RL['PH']['balkone_terrassen'][0]['schichten_aussen_innen']
+_rho_td = {'Feinsteinzeug': 2300, 'Abdichtung': 1200, 'Dämmung': 32, 'Daemmung': 32, 'Dampfsperre': 1200}
+G_TD = 0.0
+for s in _ter:
+    n = s['schicht']
+    if 'Stahlbeton' in n or 'Deckenputz' in n: continue
+    r = next((v for k, v in _rho_td.items() if k.lower() in n.lower()), None)
+    if r: G_TD += s['dicke_mm'] / 1000 * r * RHO
+    elif 'Stelzlager' in n: G_TD += 0.10      # [A]
+    elif 'Drainage' in n: G_TD += 0.02        # [A]
+G_AW_FACE = sum(s['dicke_mm'] / 1000 * s['rho'] * RHO for s in AUF['AW']['schichten'])   # kN/m2 Wandflaeche inkl. WDVS
+G_AW_FACE_STB = G_AW_FACE
+PUTZ_W = 0.4                     # kN/m2 Putz beidseitig Innenwand              [A]
+G_GLAS = 0.5                     # kN/m2 Fenster/Verglasung                     [A]
+
+# =============================================================== Geometrie aus raumliste.json
+def load_walls():
+    W = {}
+    for f in FL:
+        lst = []
+        for w in RL[f]['waende']:
+            (x0, y0), (x1, y1) = w['linienzug']
+            if abs(y1 - y0) < EPS: o, c, a, b = 'h', y0, min(x0, x1), max(x0, x1)
+            else: o, c, a, b = 'v', x0, min(y0, y1), max(y0, y1)
+            lst.append(dict(id=w['id'], typ=w['typ'], t=w['dicke_cm'] / 100, tragend=bool(w['tragend']), o=o, c=c, a=a, b=b,
+                            L=b - a, vs=bool(w['vorsatzschale']), z0=w['z_von_m'], z1=w['z_bis_m'], ops=[]))
+        W[f] = lst
+    return W
+W = load_walls()
+
+def find_wall(f, o, c, pos):
+    cand = [w for w in W[f] if w['o'] == o and abs(w['c'] - c) < EPS and w['a'] - EPS <= pos <= w['b'] + EPS]
+    if not cand: return None
+    cand.sort(key=lambda w: (not w['tragend'], w['L']))
+    return cand[0]
+
+OPENINGS = {f: [] for f in FL}
+for f in FL:
+    okff = HO['okff_m'][f]
+    for t in RL[f]['tueren']:
+        o = 'h' if t['wand_richtung'].startswith('x') else 'v'
+        pos = t['position_mitte'][0] if o == 'h' else t['position_mitte'][1]
+        w = find_wall(f, o, t['wand_koordinate'], pos)
+        op = dict(id=t['id'], art=t['art'], kind='Tür', f=f, o=o, c=t['wand_koordinate'], pos=pos, b=t['breite_m'],
+                  sill=okff, head=okff + H_TUER, wand=w['id'] if w else None)
+        OPENINGS[f].append(op)
+        if w: w['ops'].append(op)
+    for fe in RL[f]['fenster']:
+        o = 'h' if fe['koordinate_laengs'] == 'x' else 'v'
+        pos = (fe['position_von'] + fe['position_bis']) / 2
+        w = find_wall(f, o, fe['achse_koordinate'], pos)
+        op = dict(id=fe['id'], art=fe['art'], kind='Fenster', f=f, o=o, c=fe['achse_koordinate'], pos=pos, b=fe['breite_m'],
+                  von=fe['position_von'], bis=fe['position_bis'], sill=okff + fe['bruestung_m'],
+                  head=okff + fe['bruestung_m'] + fe['hoehe_m'], wand=w['id'] if w else None)
+        OPENINGS[f].append(op)
+        if w: w['ops'].append(op)
+for f in FL:
+    for w in W[f]:
+        for op in w['ops']:
+            if 'von' not in op: op['von'], op['bis'] = op['pos'] - op['b'] / 2, op['pos'] + op['b'] / 2
+
+def footprint(f):
+    aw = [w for w in W[f] if w['typ'] == 'AW']
+    return (min(w['a'] if w['o'] == 'h' else w['c'] for w in aw), min(w['a'] if w['o'] == 'v' else w['c'] for w in aw),
+            max(w['b'] if w['o'] == 'h' else w['c'] for w in aw), max(w['b'] if w['o'] == 'v' else w['c'] for w in aw))
+FP = {f: footprint(f) for f in FL}
+BW = FP['EG'][2] - FP['EG'][0]; BD = FP['EG'][3] - FP['EG'][1]
+PH_Y0 = FP['PH'][1]
+
+def hnet(f): return RL[f]['hoehen']['wand_z_bis_m'] - RL[f]['hoehen']['wand_z_von_m']
+def union(iv):
+    out = []
+    for a, b in sorted(iv):
+        if out and a <= out[-1][1] + EPS: out[-1][1] = max(out[-1][1], b)
+        else: out.append([a, b])
+    return out
+def cover(f, o, c, lo, hi, only_bearing=True):
+    iv = []
+    for w in W[f]:
+        if only_bearing and not w['tragend']: continue
+        if w['o'] == o and abs(w['c'] - c) < EPS and min(w['b'], hi) - max(w['a'], lo) > EPS:
+            iv.append([max(w['a'], lo), min(w['b'], hi)])
+    return sum(b - a for a, b in union(iv)) / (hi - lo)
+def open_ratio(f, o, c, lo, hi):
+    tot = 0.0
+    for w in W[f]:
+        if w['o'] == o and abs(w['c'] - c) < EPS and w['tragend']:
+            for op in w['ops']:
+                if op['kind'] == 'Fenster':
+                    tot += max(0.0, min(op['bis'], hi) - max(op['von'], lo))
+    return tot / (hi - lo)
+
+# =============================================================== Lasten
+def comb_zone(kind):
+    """Rueckgabe: g_k, q_k (Nutzlast), s_k (Schnee), q_d, q_char, q_qp [kN/m2] fuer Decke 28 cm (ohne NIW)."""
+    g = GAM_B * 0.28 + PUTZ_D
+    q = s = 0.0
+    if kind in ('wohnen', 'schacht'): g += G_GD; q = Q_WOHN
+    elif kind == 'treppe': g += 1.0; q = Q_TREPPE                 # Belag Podest 1,0 [A]
+    elif kind == 'technik': g += G_GD; q = Q_TECH
+    elif kind == 'terrasse': g += G_TD; q = Q_BALKON; s = S_TERR_MEAN
+    elif kind == 'dach': g += G_FD; s = MU1 * SK
+    if kind == 'terrasse':
+        qd = 1.35 * g + 1.5 * max(q + PSI0_S * s, s + PSI0_Q * q)
+    elif kind == 'dach':
+        qd = 1.35 * g + 1.5 * s
     else:
-        out.append(W(f, 7.5, ys, 7.5, BD, .20, True, 'tragende Innenwand', 'x=7,5 (über OG1-Wand x=7,5, Lastabtrag direkt)'))
-        out.append(W(f, 15, 9, BW, 9, .20, True, 'tragende Innenwand', 'y=9 Ost (Wandscheibe)'))
-        for (a, b, c, d) in [(0,8.5,11,8.5),(7.5,5.5,11,5.5),(19,9,19,13)]:
-            out.append(W(f, a, b, c, d, .115, False, 'Trennwand', 'nichttragend'))
+        qd = 1.35 * g + 1.5 * q
+    return dict(g=g, q=q, s=s, qd=qd, qk=g + q + (PSI0_S * s if kind == 'terrasse' else s), qqp=g + PSI2_Q * q)
+
+# Schneeverwehung auf der Terrasse am Hoehensprung PH-Wand (EN 1991-1-3 5.3.6 Methodik, Zahlenwerte [A])
+H_STEP = HO['dach']['ok_attika_m'] - HO['terrasse_ph']['belag_ok_m']
+B1 = FP['PH'][3] - FP['PH'][1]; B2 = PH_Y0 - FP['EG'][1]
+MU_W = min(max((B1 + B2) / (2 * H_STEP), 0.8), 2.0 * H_STEP / SK, 4.0)
+LS_DRIFT = min(max(2 * H_STEP, 5.0), 15.0)
+MU_TERR_END = MU_W + (MU1 - MU_W) * min(B2 / LS_DRIFT, 1.0)
+S_WAND = MU_W * SK
+S_TERR_MEAN = (MU_W + MU_TERR_END) / 2 * SK
+LOADS = {k: comb_zone(k) for k in ('wohnen', 'treppe', 'technik', 'schacht', 'terrasse', 'dach')}
+
+def zones(f):
+    z = []
+    if f == 'PH':
+        x0, y0, x1, y1 = FP['PH']; z.append(dict(rect=[x0, y0, x1, y1], kind='dach'))
+    else:
+        above = 'OG1' if f == 'EG' else 'PH'
+        for r in RL[above]['raeume']:
+            kind = {'Stiegenhaus': 'treppe', 'Lift': 'void', 'Technik': 'technik', 'Schacht': 'schacht'}.get(r['nutzung'], 'wohnen')
+            z.append(dict(rect=r['rect'], kind=kind))
+        if f == 'OG1':
+            for b in RL['PH']['balkone_terrassen']: z.append(dict(rect=b['rect'], kind='terrasse'))
+    return z
+ZONES = {f: zones(f) for f in FL}
+
+def inter(r1, r2):
+    return max(0.0, min(r1[2], r2[2]) - max(r1[0], r2[0])) * max(0.0, min(r1[3], r2[3]) - max(r1[1], r2[1]))
+
+def clip_len(w, rect):
+    """Laenge der Wand w innerhalb Rechteck."""
+    x0, y0, x1, y1 = rect
+    if w['o'] == 'h':
+        if not (y0 - EPS <= w['c'] <= y1 + EPS): return 0.0
+        return max(0.0, min(w['b'], x1) - max(w['a'], x0))
+    if not (x0 - EPS <= w['c'] <= x1 + EPS): return 0.0
+    return max(0.0, min(w['b'], y1) - max(w['a'], y0))
+
+# =============================================================== Deckenfelder aus tragenden Waenden
+def panels(f):
+    ws = [w for w in W[f] if w['tragend']]
+    X0, Y0, X1, Y1 = FP[f]
+    xs = sorted({X0, X1} | {w['c'] for w in ws if w['o'] == 'v'})
+    ys = sorted({Y0, Y1} | {w['c'] for w in ws if w['o'] == 'h'})
+    nx, ny = len(xs) - 1, len(ys) - 1
+    par = {(i, j): (i, j) for i in range(nx) for j in range(ny)}
+    def fnd(a):
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    for i in range(nx):
+        for j in range(ny):
+            if i + 1 < nx and cover(f, 'v', xs[i + 1], ys[j], ys[j + 1]) < TOL_BEAR: par[fnd((i, j))] = fnd((i + 1, j))
+            if j + 1 < ny and cover(f, 'h', ys[j + 1], xs[i], xs[i + 1]) < TOL_BEAR: par[fnd((i, j))] = fnd((i, j + 1))
+    groups = {}
+    for (i, j) in par: groups.setdefault(fnd((i, j)), []).append((i, j))
+    P = []
+    for g in groups.values():
+        x0 = xs[min(i for i, j in g)]; x1 = xs[max(i for i, j in g) + 1]
+        y0 = ys[min(j for i, j in g)]; y1 = ys[max(j for i, j in g) + 1]
+        area_cells = sum((xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j]) for i, j in g)
+        P.append(dict(f=f, rect=[x0, y0, x1, y1], rechteckig=abs(area_cells - (x1 - x0) * (y1 - y0)) < 1e-6))
+    P.sort(key=lambda p: (p['rect'][1], p['rect'][0]))
+    return P
+
+def side_info(f, p):
+    x0, y0, x1, y1 = p['rect']; out = {}
+    X0, Y0, X1, Y1 = FP[f]
+    for s, (o, c, lo, hi) in dict(W=('v', x0, y0, y1), E=('v', x1, y0, y1), S=('h', y0, x0, x1), N=('h', y1, x0, x1)).items():
+        cov = cover(f, o, c, lo, hi); orr = open_ratio(f, o, c, lo, hi)
+        boundary = (s == 'W' and abs(c - X0) < EPS) or (s == 'E' and abs(c - X1) < EPS) or (s == 'S' and abs(c - Y0) < EPS) or (s == 'N' and abs(c - Y1) < EPS)
+        if cov < TOL_BEAR: st = 'N'
+        elif orr >= GLAS_ANTEIL: st = 'U'          # Glasfront -> Ueberzug / Randunterzug noetig
+        else: st = 'W'
+        out[s] = dict(status=st, cov=round(cov, 3), offen=round(orr, 3), rand=boundary, o=o, c=c, lo=lo, hi=hi,
+                      luecke_m=round((1 - cov) * (hi - lo), 2) if st != 'N' and cov < 0.95 else 0.0)
     return out
 
-WALLS = {f: walls(f) for f in ('EG', 'OG1', 'PH')}
+ALPHA_SS = {1.0: .00406, 1.2: .00564, 1.4: .00705, 1.6: .00830, 2.0: .01013}   # Platte allseits gelenkig, w = a q l^4 / D (nu = 0,2)
+def alpha_ss(r):
+    ks = sorted(ALPHA_SS)
+    for i in range(len(ks) - 1):
+        if ks[i] <= r <= ks[i + 1]:
+            return ALPHA_SS[ks[i]] + (ALPHA_SS[ks[i + 1]] - ALPHA_SS[ks[i]]) * (r - ks[i]) / (ks[i + 1] - ks[i])
+    return ALPHA_SS[2.0]
 
-# Fensteroeffnungen in Aussenwaenden (Logik wie gen2.py: Raumkante +-0,8 m)
-def openings(f):
-    ys = YS[f]; o = []
-    for n, x0, y0, x1, y1 in ROOMS[f]:
-        y0 = max(y0, ys)
-        if abs(y0-ys) < .01: o.append(('Süd', x0+.8, x1-.8, n))
-        if abs(y1-BD) < .01: o.append(('Nord', x0+.8, x1-.8, n))
-        if x0 == 0: o.append(('West', y0+.8, y1-.8, n))
-        if abs(x1-BW) < .01: o.append(('Ost', y0+.8, y1-.8, n))
-    return o
-OPEN = {f: openings(f) for f in WALLS}
+def as_erf(M, d):          # M in kNm/m -> cm2/m
+    mu = M / (1.0 * d * d * fcd * 1000)
+    if mu > 0.37: return float('inf')
+    om = 1 - math.sqrt(1 - 2 * mu)
+    return om * d * fcd * 1000 / fyd / 1000 * 1e4
+def vrdc(h_d, rho_l, b=1.0):          # kN fuer Breite b, EN 1992-1-1 (6.2.a) Methodik
+    kk = min(1 + math.sqrt(0.2 / h_d), 2.0)
+    v = max((0.18 / 1.5) * kk * (100 * min(rho_l, 0.02) * fck) ** (1 / 3), 0.035 * kk ** 1.5 * fck ** 0.5)
+    return v * 1000 * h_d * b
+def ld_limit(rho, K):
+    rho0 = math.sqrt(fck) * 1e-3
+    rho = max(rho, 1e-4)
+    if rho <= rho0: return K * (11 + 1.5 * math.sqrt(fck) * rho0 / rho + 3.2 * math.sqrt(fck) * (rho0 / rho - 1) ** 1.5)
+    return K * (11 + 1.5 * math.sqrt(fck) * rho0 / rho)
+K_STAT = {0: 1.0, 1: 1.3, 2: 1.5}
+M_FELD = {0: 8.0, 1: 11.0, 2: 14.0}          # Feldmoment q l^2 / m  (Streifen, [A] Naeherung)
+W_COEF = {0: 5 / 384, 1: 1 / 185, 2: 0.0035}
+D_EFF = 0.28 - D_OFF
+EEFF = Ecm / (1 + PHI_K) * 1000             # kN/m2
 
-def piers(f):
-    """Pfeilersegmente der Aussenwaende (Laenge, Position) nach Abzug der Oeffnungen."""
-    ys = YS[f]; res = []
-    for side, (lo, hi, c) in {'Süd': (0, BW, ys), 'Nord': (0, BW, BD), 'West': (ys, BD, 0), 'Ost': (ys, BD, BW)}.items():
-        ops = sorted((a, b) for s, a, b, n in OPEN[f] if s == side)
-        cur = lo
-        for a, b in ops:
-            if a-cur > .01: res.append((side, cur, a, c))
-            cur = b
-        if hi-cur > .01: res.append((side, cur, hi, c))
-    return res
-PIERS = {f: piers(f) for f in WALLS}
-
-# ---------------------------------------------------------------- Lasten (Annahmen)
-fck, fyk = 30.0, 500.0
-fcd = .85*fck/1.5; fyd = fyk/1.15
-L = dict(
-    g_decke=T_DECKE*GAM, g2_wohn=1.8+1.2+0.2,          # Estrich/Belag/Trittschall + Trennwandzuschlag + Installation
-    q_wohn=2.0, q_treppe=3.0, q_terrasse=4.0, q_dachH=0.4,
-    g2_dach=2.5)
-L['g_wohn'] = L['g_decke']+L['g2_wohn']
-L['g_dach'] = L['g_decke']+L['g2_dach']
-A_SEEH = 480.0
-def sk_alpen(Z): return (0.642*Z+0.009)*(1+(A_SEEH/728)**2)
-sk = 2.0                                    # gewaehlt (Z=2 -> 1,86; aufgerundet)
-mu1 = .8
-s_dach = mu1*sk
-# Schneeanhaeufung an Hoehenversprung (EN 1991-1-3, 5.3.6): PH-Wand 3,0 m ueber Terrasse
-hs, gam_s = 3.0, 2.0
-mu_w = min((BW+PHS)/(2*hs), gam_s*hs/sk, 4.0); mu_w = max(mu_w, .8)
-ls = min(max(2*hs, 5.0), 15.0)
-s_wand = mu_w*sk
-s_terr_mittel = (s_wand + (s_wand+(mu1*sk-s_wand)*min(PHS/ls, 1.0)))/2
-s_terr_ende = s_wand+(mu1*sk-s_wand)*min(PHS/ls, 1.0)
-qb = .5*1.25*25.0**2/1000        # kN/m2, vb,0=25 m/s Annahme
-ce = 1.9                         # Gelaendekategorie III, z~9,5 m (Annahme)
-qp = ce*qb
-q_d_wohn = 1.35*L['g_wohn']+1.5*L['q_wohn']
-q_d_terr = 1.35*(L['g_decke']+L['g2_dach'])+1.5*L['q_terrasse']
-q_d_dach = 1.35*L['g_dach']+1.5*s_dach
-q_qp_wohn = L['g_wohn']+.3*L['q_wohn']
-
-# ---------------------------------------------------------------- Decke
-def ld_limit(rho=.005, K=1.3):
-    rho0 = math.sqrt(fck)*1e-3
-    return K*(11+1.5*math.sqrt(fck)*rho0/rho+3.2*math.sqrt(fck)*(rho0/rho-1)**1.5)
-def h_req(leff, K=1.3):
-    lim = ld_limit(K=K)
-    if leff > 7: lim *= 7/leff            # EN 1992-1-1 7.4.2(2) (Trennwaende)
-    return leff/lim+.035, lim
-Ecm = 33000.0                               # N/mm2 C30/37
-phi = 2.5
-Eeff = Ecm/(1+phi)*1000                    # kN/m2
-def plate_w(a, b, q, h, kappa=.65, cr=1.8):
-    """Naeherung vierseitig gelagerte Platte (Eckfeld, 2 Raender durchlaufend), b = kurze Seite."""
-    r = max(a, b)/min(a, b)
-    aSS = {1.0: .00406, 1.2: .00564, 1.4: .00705, 1.6: .00830, 2.0: .01013}
-    ks = sorted(aSS);
-    for i in range(len(ks)-1):
-        if ks[i] <= r <= ks[i+1]:
-            al = aSS[ks[i]]+(aSS[ks[i+1]]-aSS[ks[i]])*(r-ks[i])/(ks[i+1]-ks[i]); break
-    else: al = aSS[2.0]
-    D = Eeff*h**3/(12*(1-.2**2))
-    return kappa*al*q*min(a, b)**4/D*cr
-def w1(l, q, h, fac=1/185., cr=1.8):
-    return fac*q*l**4/(Eeff*h**3/12)*cr
-
-FELDER = {}
-def feld(name, geschoss, x0, y0, x1, y1, rich, l, l2=None, K=1.3, bem=''):
-    h, lim = h_req(l, K)
-    d = dict(name=name, rect=[x0, y0, x1, y1], richtung=rich, spannweite_m=l, spannweite2_m=l2,
-             ld_grenz=round(lim, 1), h_erf_einachsig_m=round(h, 3), bemerkung=bem)
+def analyse(f, p):
+    x0, y0, x1, y1 = p['rect']; lx, ly = x1 - x0, y1 - y0
+    p['si'] = si = side_info(f, p)
+    # Lasten (flaechengewichtet, Lift = Aussparung)
+    area = lx * ly; a_void = 0.0; wsum = {k: 0.0 for k in ('g', 'q', 's', 'qd', 'qk', 'qqp')}; a_used = 0.0; qd_max = 0.0; kinds = {}
+    for z in ZONES[f]:
+        a = inter(p['rect'], z['rect'])
+        if a <= EPS: continue
+        if z['kind'] == 'void' and f != 'PH': a_void += a; continue
+        if z['kind'] == 'void' and f == 'PH': pass
+        kind = z['kind'] if z['kind'] != 'void' else 'dach'
+        L = LOADS[kind]
+        for k in wsum: wsum[k] += L[k] * a
+        a_used += a; qd_max = max(qd_max, L['qd']); kinds[kind] = kinds.get(kind, 0) + a
+    p['kind_flaechen'] = {k: round(v, 2) for k, v in kinds.items()}
+    if a_used < EPS:
+        p.update(typ='Aussparung', bemerkung='Liftschacht (keine Decke)'); return
+    L = {k: v / a_used for k, v in wsum.items()}
+    # Trennwandzuschlag aus Lage der nichttragenden Waende im Geschoss darueber (Rechnung statt Normpauschale)
+    g_niw = 0.0
+    if f != 'PH':
+        above = 'OG1' if f == 'EG' else 'PH'
+        for w in W[above]:
+            if not w['tragend']: g_niw += clip_len(w, p['rect']) * hnet(above) * NIW_AREA
+        g_niw /= a_used
+    L['g'] += g_niw; L['qd'] += 1.35 * g_niw; L['qk'] += g_niw; L['qqp'] += g_niw
+    p['last'] = {k: round(v, 3) for k, v in L.items()}; p['last']['g_niw'] = round(g_niw, 3); p['last']['qd_max_zone'] = round(qd_max, 2)
+    if a_void: p['bemerkung_void'] = f'{a_void:.1f} m² Liftschacht ausgespart'
+    sup_x = si['W']['status'] in 'WU' and si['E']['status'] in 'WU'
+    sup_y = si['S']['status'] in 'WU' and si['N']['status'] in 'WU'
+    ncx = sum(1 for s in 'WE' if not si[s]['rand'] and si[s]['status'] != 'N')
+    ncy = sum(1 for s in 'SN' if not si[s]['rand'] and si[s]['status'] != 'N')
+    if sup_x and sup_y:
+        eps = max(lx, ly) / min(lx, ly)
+        if eps > 2.0: rich = 'x' if lx < ly else 'y'
+        else: rich = 'xy'
+    elif sup_x: rich = 'x'
+    elif sup_y: rich = 'y'
+    else: rich = '?'
+    p['richtung'] = rich; p['lx'] = lx; p['ly'] = ly
+    qd, qk, qqp = L['qd'], L['qk'], L['qqp']
+    res = {}
     if rich == 'xy':
-        a, b = l, l2
-        d['w_qp_mm'] = round(plate_w(a, b, q_qp_wohn, T_DECKE)*1000, 1)
-        d['l_durch_w'] = round(min(a, b)*1000/d['w_qp_mm'])
+        short = min(lx, ly); eps = max(lx, ly) / short
+        al_short = eps ** 4 / (1 + eps ** 4)              # Lastanteil kurze Richtung (Marcus-Naeherung, [A])
+        if lx <= ly: ax, ay = al_short, 1 - al_short
+        else: ax, ay = 1 - al_short, al_short
+        res['x'] = dict(l=lx, a=ax, nc=ncx); res['y'] = dict(l=ly, a=ay, nc=ncy)
+    elif rich in ('x', 'y'):
+        res[rich] = dict(l=lx if rich == 'x' else ly, a=1.0, nc=ncx if rich == 'x' else ncy)
+    p['strips'] = {}
+    for d, r in res.items():
+        l, a, nc = r['l'], r['a'], r['nc']
+        Mf = a * qd * l * l / M_FELD[nc]; Ms = a * qd * l * l / 10.0 if nc > 0 else 0.0
+        Asf, Ass = as_erf(Mf, D_EFF), as_erf(Ms, D_EFF) if Ms else 0.0
+        Vk = (0.6 if nc > 0 else 0.5) * a * qd * l
+        rho = max(Asf, 3.7) * 1e-4 / D_EFF
+        vr = vrdc(D_EFF, rho)
+        K = K_STAT[nc]; lim = ld_limit(rho, K)
+        if l > 7: lim *= 7 / l
+        r2 = dict(l=round(l, 2), anteil=round(a, 3), n_durchl=nc, M_feld=round(Mf, 1), M_stuetz=round(Ms, 1), As_feld=round(Asf, 1), As_stuetz=round(Ass, 1),
+                  V_Ed=round(Vk, 1), V_Rdc=round(vr, 1), ld=round(l / D_EFF, 1), ld_grenz=round(lim, 1),
+                  h_erf=round(l / lim + D_OFF, 3))
+        p['strips'][d] = r2
+    # Durchbiegung (quasi-staendig) - Naeherung
+    D = EEFF * 0.28 ** 3 / (12 * (1 - 0.2 ** 2))
+    if rich == 'xy':
+        short = min(lx, ly); ncs = ncx if lx <= ly else ncy; ncl = ncx if lx > ly else ncy
+        ncs_ = ncx + ncy
+        kappa = 1 - 0.175 * (ncs_ if ncs_ <= 4 else 4)
+        w = kappa * alpha_ss(max(lx, ly) / short) * qqp * short ** 4 / D * CR
+        l_w = short
     else:
-        d['w_qp_mm'] = round(w1(l, q_qp_wohn, T_DECKE)*1000, 1)
-        d['l_durch_w'] = round(l*1000/d['w_qp_mm'])
-    FELDER.setdefault(geschoss, []).append(d)
+        d = rich; l = lx if d == 'x' else ly; nc = res[d]['nc']
+        w = W_COEF[nc] * qqp * l ** 4 / (EEFF * 0.28 ** 3 / 12) * CR; l_w = l
+    p['w_qp_mm'] = round(w * 1000, 1); p['l_durch_w'] = round(l_w * 1000 / max(w * 1000, 0.01)); p['w_ref'] = round(l_w)
+    p['typ'] = 'zweiachsig' if rich == 'xy' else ('einachsig ' + rich if rich in ('x', 'y') else 'unklar')
+    # Auflagerreaktionen je Rand [kN/m]: Ed und k
+    p['R'] = {}
+    for s, (d, edge_len_dir) in dict(W=('x', 'x'), E=('x', 'x'), S=('y', 'y'), N=('y', 'y')).items():
+        if d in res and si[s]['status'] != 'N':
+            r = res[d]; nc_edge = 0 if si[s]['rand'] else 1
+            kk = 0.5 if nc_edge == 0 else 0.6
+            p['R'][s] = dict(Ed=round(kk * r['a'] * qd * r['l'], 1), k=round(kk * r['a'] * qk * r['l'], 1))
+        else: p['R'][s] = dict(Ed=0.0, k=0.0)
 
-for f in ('EG', 'OG1'):
-    for tag, mirrored in (('West', False), ('Ost', True)):
-        def R(x0, y0, x1, y1): return (BW-x1, y0, BW-x0, y1) if mirrored else (x0, y0, x1, y1)
-        feld(f'Whg {tag}: Wohnen 7,5 x 7,5', f, *R(0, 0, 7.5, 7.5), 'xy', 7.5, 7.5, bem='vierseitig (x=0, y=0, x=7,5, y=7,5)')
-        feld(f'Whg {tag}: Kind/Abstell/Arbeiten 7,5 x 5,5', f, *R(0, 7.5, 7.5, 13), 'xy', 7.5, 5.5, bem='vierseitig')
-        feld(f'Whg {tag}: Schlafen/Bad/Flur', f, *R(7.5, 0, 11, 13), 'x', 3.5, K=1.5, bem='einachsig, Streifen 3,5 m')
-    feld('Kern: Technik/Lift/Stiegenhaus', f, 11, 0, 15, 13, 'x', 4.0, K=1.5, bem='einachsig 4,0 m (Podeste/Treppenläufe separat)')
-feld('PH West: Eltern/Kind 1', 'PH', 0, PHS, 7.5, BD, 'x', 7.5, bem='Dach, einachsig x, Wand x=7,5 (über OG1-Wand)')
-feld('PH West: Kind 2/Ankleide/Bad', 'PH', 7.5, PHS, 11, BD, 'x', 3.5, K=1.5, bem='Dach')
-feld('PH Kern', 'PH', 11, PHS, 15, BD, 'x', 4.0, K=1.5, bem='Dach')
-feld('PH Ost: Wohnen', 'PH', 15, PHS, BW, 9, 'y', 6.8, bem='Dach, einachsig y; Auflager Überzug Süd + Wand y=9')
-feld('PH Ost: Gäste-Bad/Arbeiten', 'PH', 15, 9, BW, BD, 'y', 4.0, K=1.5, bem='Dach')
+PAN = {f: panels(f) for f in FL}
+for f in FL:
+    for i, p in enumerate(PAN[f]):
+        p['name'] = f'{f}-F{i + 1}'
+        analyse(f, p)
 
-# Biegung einachsig (konservative Obergrenze) fuer 7,5 m-Streifen: Endfeld 1/11, Stuetzmoment 1/8 (Einspannung)
-l = 7.5
-M_sup = q_d_wohn*l**2/8; M_fld = q_d_wohn*l**2/11
-dd = T_DECKE-.035
-def as_erf(M):
-    mu = M/(1.0*dd**2*fcd*1000)
-    om = 1-math.sqrt(1-2*mu)
-    return om*dd*fcd*1000/fyd/1000*1e4  # cm2/m  (fcd N/mm2 -> kN/m2: *1000; fyd N/mm2)
-as_sup, as_fld = as_erf(M_sup), as_erf(M_fld)
-V_ed = .6*q_d_wohn*l
-kk = min(1+math.sqrt(.2/dd), 2.0); rho_l = min(as_sup*1e-4/dd, .02)
-v_rdc = max((.18/1.5)*kk*(100*rho_l*fck)**(1/3), .035*kk**1.5*fck**.5)*1000*dd  # kN/m
-# Plattenschub kein Problem -> nur Kontrolle
+# =============================================================== Wandlasten
+def wall_self(f, w, with_ops=True):
+    """Eigengewicht Wand kN/m (char.), Wandhoehe netto zwischen den Rohdecken."""
+    h = hnet(f)
+    if w['typ'] == 'AW': return G_AW_FACE * h
+    if not w['tragend']: return NIW_AREA * h
+    return (w['t'] * GAM_B + PUTZ_W) * h
 
-# ---------------------------------------------------------------- Waende / Aussteifung
-def eff_len(f, d):
-    """Summe tragende/aussteifende Wandlaenge (m) und t*l (m2) in Richtung d ('x' = Wand parallel zur x-Achse)."""
-    S = 0; Sk = 0
-    for w in WALLS[f]:
-        if not w['aussteifend']: continue
-        (x0, y0), (x1, y1) = w['von'], w['nach']
-        par = 'x' if abs(y1-y0) < 1e-9 else 'y'
-        if par != d: continue
-        if w['typ'] == 'Aussenwand':
-            continue            # werden ueber Pfeiler gerechnet
-        S += w['laenge_m']
-    return S
-def stiff(f, d):
-    """Steifigkeitsmittelpunkt (t*l^3) der Waende parallel zur Achse d; liefert (sum_len, sum_tl, centre, sumk)."""
-    items = []
-    TA = .20  # Tragschale Aussenwand
-    for side, a, b, c in PIERS[f]:
-        par = 'x' if side in ('Süd', 'Nord') else 'y'
-        if par == d: items.append((TA, b-a, c))
-    for w in WALLS[f]:
-        if not w['aussteifend'] or w['typ'] == 'Aussenwand': continue
-        (x0, y0), (x1, y1) = w['von'], w['nach']
-        par = 'x' if abs(y1-y0) < 1e-9 else 'y'
-        if par != d: continue
-        items.append((w['dicke_m'], w['laenge_m'], y0 if d == 'x' else x0))
-    # Tuer-/Durchgangsoeffnungen in Innenwaenden nicht abgezogen (Annahme: <=1 Tuer je Wand, siehe Bericht)
-    sl = sum(l for t, l, c in items); stl = sum(t*l for t, l, c in items)
-    k = sum(t*l**3 for t, l, c in items)
-    cen = sum(t*l**3*c for t, l, c in items)/k
-    return sl, stl, cen, k
-AUS = {}
-for f in WALLS:
-    ys = YS[f]
-    d = {}
-    for dr in ('x', 'y'):
-        sl, stl, cen, k = stiff(f, dr)
-        d[dr] = dict(summe_laenge_m=round(sl, 1), summe_t_l_m2=round(stl, 2), steifigkeitsmitte=round(cen, 2))
-    d['masse_mitte'] = [BW/2, (ys+BD)/2]
-    d['ex_m'] = round(d['y']['steifigkeitsmitte']-BW/2, 2)
-    d['ey_m'] = round(d['x']['steifigkeitsmitte']-(ys+BD)/2, 2)
-    AUS[f] = d
+def reaction(f, o, c, pos):
+    """Auflagerreaktion (Ed, k) der Decke ueber f auf Wandlinie (o,c) an Stelle pos [kN/m]."""
+    ed = k = 0.0
+    for p in PAN[f]:
+        if 'R' not in p: continue
+        for s, si in p['si'].items():
+            if si['o'] == o and abs(si['c'] - c) < EPS and si['lo'] - EPS <= pos <= si['hi'] + EPS and si['status'] != 'N':
+                ed += p['R'][s]['Ed']; k += p['R'][s]['k']
+    return ed, k
 
-# Gewichte (charakteristisch) je Geschoss
-def wall_weight(f):
-    wsum = 0
-    for w in WALLS[f]:
-        if not w['tragend']: wsum += w['laenge_m']*w['dicke_m']*(H-T_DECKE)*GAM*0.5 / 1.0  # Trennwand ~ Ziegel/GK, halbes STB-Gewicht
-        elif w['typ'] == 'Aussenwand': pass
-        else: wsum += w['laenge_m']*w['dicke_m']*(H-T_DECKE)*GAM
-    for side, a, b, c in PIERS[f]:
-        wsum += (b-a)*.20*(H-T_DECKE)*GAM
-    # Fenster/Brüstung/Sturz-Anteile: Fassade ~ Oeffnungsflaeche * 0.5 kN/m2 vernachlaessigt; Aussenwand ueber Oeffnungen (Sturz/Bruestung):
-    for side, a, b, n in OPEN[f]:
-        wsum += (b-a)*.9*.20*GAM       # Sturz+Decke ueber Oeffnung ca. 0,9 m hoch (Annahme)
-    return wsum
-areaEG = BW*BD; areaPH = BW*(BD-PHS)
-GK = {}
-GK['EG'] = areaEG*(L['g_wohn']) + wall_weight('EG')              # Decke ueber EG + Waende EG
-GK['OG1'] = (areaEG-BW*PHS)*L['g_wohn'] + BW*PHS*(L['g_decke']+L['g2_dach']) + wall_weight('OG1')
-GK['PH'] = areaPH*L['g_dach'] + wall_weight('PH')
-QK = dict(EG=areaEG*L['q_wohn']*.3, OG1=((areaEG-BW*PHS)*L['q_wohn']+BW*PHS*L['q_terrasse'])*.3, PH=0.0)
-W_EQ = {f: GK[f]+QK[f] for f in GK}
-W_tot = sum(W_eq for W_eq in W_EQ.values())
-# Wind
-hg = 3*H+.6
-cpe_sum = 1.3
-F_wind_y = cpe_sum*qp*BW*hg            # Wind auf lange Fassade (Richtung +y) -> Waende parallel x
-F_wind_x = cpe_sum*qp*BD*hg            # Wind auf Giebel (Richtung +x) -> Waende parallel y
-# Erdbeben (vereinfachtes Ersatzkraftverfahren, EN 1998-1 4.3.3.2)
-agR = 1.0            # m/s2 Platzhalter (ca. 0,10 g), aus Erdbebenzonenkarte ONORM B 1998-1 zu entnehmen
-S_eq = 1.5; q_eq = 1.5; gamI = 1.0
-Ct = .05; T1 = Ct*(3*H)**.75
-Sd = agR*gamI*S_eq*2.5/q_eq           # m/s2 (Plateau, T1 zwischen TB und TC)
-Sd_g = Sd/9.81
-Fb = Sd_g*W_tot*.85
-# Schubspannung (Mittel) in EG: Fb / Sum(t*l)
-EGx, EGy = AUS['EG']['x'], AUS['EG']['y']
-tau_EQ_x = Fb/EGx['summe_t_l_m2']/1000   # N/mm2 (Kraft in x -> Waende parallel x)
-tau_EQ_y = Fb/EGy['summe_t_l_m2']/1000
-tau_wind_x = F_wind_y/EGx['summe_t_l_m2']/1000
-tau_wind_y = F_wind_x/EGy['summe_t_l_m2']/1000
-# Wandbeanspruchung vertikal (Beispielwaende, EG-Fuss)
-def Nrd(t, e0, l0=.85*(H-T_DECKE)):
-    ee = e0+l0/400
-    phi_ = min(1.14*(1-2*ee/t)-.02*l0/t, 1-2*ee/t)
-    return phi_*t*1.0*.8*fck/1.5*1000, phi_
-wall_samples = []
-def wall_check(name, t, RW, RD, nwalls=3, e0=.02, wt=None):
-    N = 2*RW + RD + 1.35*nwalls*(wt or t)*(H-T_DECKE)*GAM
-    nrd, ph_ = Nrd(t, e0)
-    wall_samples.append(dict(wand=name, t_m=t, N_Ed_kN_m=round(N), N_Rd_kN_m=round(nrd), phi=round(ph_, 2), ausn=round(N/nrd, 2)))
-wall_check('Außenwand West x=0 (Tragschale 20 cm)', .20, q_d_wohn*.4*7.5, q_d_dach*.4*7.5, e0=.03)
-wall_check('Innenwand x=7,5 (20 cm), PH-Wand x=7,5 liegt darüber', .20, q_d_wohn*1.15*(7.5+3.5)/2, q_d_dach*1.15*(7.5+3.5)/2)
-wall_check('Kern-/Trennwand x=11 (25 cm)', .25, q_d_wohn*1.1*(3.5+4.0)/2, q_d_dach*1.1*(3.5+4.0)/2)
+def wall_at(f, o, c, pos):
+    for w in W[f]:
+        if w['tragend'] and w['o'] == o and abs(w['c'] - c) < EPS and w['a'] - EPS <= pos <= w['b'] + EPS: return w
+    return None
 
-# Ueberzug Glasfront PH (Dach)
-R_roof = .4*q_d_dach*6.8
-b_uz, h_uz = .40, .50
-sw_uz = 1.35*b_uz*h_uz*GAM
-w_uz = R_roof+sw_uz+1.35*1.5     # +Fassade/Attika ~1,5 kN/m
-l_uz = 9.4+.5
-M_uz = w_uz*l_uz**2/8
-d_uz = T_DECKE+h_uz-.05
-As_uz = M_uz/(.9*d_uz*fyd*1000)*1e4
-V_uz = w_uz*l_uz/2
-Pfeiler_R = V_uz
-# Liftschacht / Stiegenhaus
-shaft = dict(lichte_breite_m=round((15-.125)-(SH_X+.125), 3), lichte_tiefe_m=round((6.5-.125)-(3.5+.125), 3))
-treppe = dict(steigungen=17, steigung_m=round(3.0/17, 3), lauflaenge_m=round(8*.28, 2))
-# Gruendung
-t_bp = .40
-A_bp = (BW+1.0)*(BD+1.0)
-G_bp = A_bp*t_bp*GAM
-QKc = areaEG*L['q_wohn']+(areaEG-BW*PHS)*L['q_wohn']+BW*PHS*L['q_terrasse']+areaPH*s_dach*.5   # char. Nutzlast+Schnee (Begleit)
-Nk_total = sum(GK.values())+QKc+G_bp
-sig_mean = Nk_total/A_bp
-Nd_total = 1.35*(sum(GK.values())+G_bp)+1.5*QKc
-sig_d = Nd_total/A_bp
-sigR_ann = 250.0       # kN/m2 Bemessungswert Sohlwiderstand (Annahme!)
-Es = (20.0, 50.0)
-setz = [sig_mean*BD*(1-.3**2)*.9/(e*1000)*1000 for e in Es]  # mm (grobe Groessenordnung)
-frost = 1.0
+def takedown(w0, pos):
+    """N_Ed/N_k am Fuss der EG-Wand w0 bei pos: Summe aus Deckenreaktionen und Wandgewichten aller Geschosse."""
+    ned = nk = 0.0; det = []
+    for f in FL:
+        w = wall_at(f, w0['o'], w0['c'], pos)
+        if not w: continue
+        rd, rk = reaction(f, w['o'], w['c'], pos)
+        sw = wall_self(f, w)
+        ned += rd + 1.35 * sw; nk += rk + sw; det.append(f)
+    return ned, nk, det
 
-R = dict(sk_Z2=sk_alpen(2), sk_Z3=sk_alpen(3), sk=sk, s_dach=s_dach, mu_w=mu_w, s_wand=s_wand, s_terr_ende=s_terr_ende,
-         s_terr_mittel=s_terr_mittel, qb=qb, qp=qp, q_d_wohn=q_d_wohn, q_d_dach=q_d_dach, q_d_terr=q_d_terr,
-         q_qp=q_qp_wohn, M_sup=M_sup, M_fld=M_fld, as_sup=as_sup, as_fld=as_fld, V_ed=V_ed, v_rdc=v_rdc,
-         F_wind_y=F_wind_y, F_wind_x=F_wind_x, T1=T1, Sd=Sd, Sd_g=Sd_g, Fb=Fb, W_tot=W_tot,
-         tau_EQ_x=tau_EQ_x, tau_EQ_y=tau_EQ_y, tau_wind_x=tau_wind_x, tau_wind_y=tau_wind_y,
-         w_uz=w_uz, M_uz=M_uz, As_uz=As_uz, V_uz=V_uz, sig_mean=sig_mean, sig_d=sig_d, setz=setz, Nk_total=Nk_total,
-         GK=GK, QK=QK)
+def n_rd(t, e0, l0, N=None):
+    ee = max(e0, 0.02) + l0 / 400
+    phi = min(1.14 * (1 - 2 * ee / t) - 0.02 * l0 / t, 1 - 2 * ee / t)
+    return phi * t * 1.0 * fcd_pl * 1000, phi
 
-# ---------------------------------------------------------------- Ueberzuege / Sonderelemente fuer Plaene
-SONDER = {
- 'EG': [],
- 'OG1': [
-   dict(art='wandscheibe', von=[15, 9], nach=[BW, 9], label='PH-Wand y=9 als Wandscheibe auf Wänden x=15 / 18,5 / 26'),
-   dict(art='ueberzug', von=[15.8, PHS], nach=[25.2, PHS], label='Auflager Überzug PH (Pfeiler 0,8 m, Last s. Text)', nur_marker=True),
- ],
- 'PH': [
-   dict(art='ueberzug', von=[15.8, PHS], nach=[25.2, PHS], label=f'Überzug 40/50 über Dach, l=9,4 m (Glasfront)'),
- ],
-}
-# Stuerze: Oeffnungen > 2,5 m ausser Glasfront
-STUERZE = {}
-for f in WALLS:
-    st = []
-    for side, a, b, n in OPEN[f]:
-        if b-a > 2.5 and not (f == 'PH' and side == 'Süd' and abs(a-15.8) < .01):
-            st.append(dict(seite=side, von=round(a, 2), bis=round(b, 2), breite=round(b-a, 2), raum=n))
-    STUERZE[f] = st
+WANDPROBEN = []
+L0_EG = 0.85 * hnet('EG')
+for w in W['EG']:
+    if not w['tragend']: continue
+    if w['typ'] == 'AW':
+        continue
+    pts = [w['a'] + (k + 0.5) / 5 * w['L'] for k in range(5)]
+    worst = max(((takedown(w, p) + (p,)) for p in pts), key=lambda r: r[0])
+    ned, nk, det, p = worst
+    nrd, phi = n_rd(w['t'], max(w['t'] / 30, 0.02), L0_EG)
+    WANDPROBEN.append(dict(wand=w['id'], typ=w['typ'], achse=('x' if w['o'] == 'v' else 'y') + f"={w['c']:g}", von=w['a'], bis=w['b'], t_m=w['t'], stelle=round(p, 2),
+                           N_Ed=round(ned), N_Rd=round(nrd), phi=round(phi, 2), ausn=round(ned / nrd, 2)))
+# Pfeiler der Aussenwaende (Tragschale 20 cm), Lasteinzug mit halber Oeffnungsbreite
+TA = 0.20
+PFEILER = []
+for f in ('EG', 'OG1', 'PH'):
+    for w in W[f]:
+        if w['typ'] != 'AW': continue
+        ops = sorted([op for op in w['ops'] if op['kind'] == 'Fenster'], key=lambda o: o['von'])
+        cur = w['a']; segs = []
+        for op in ops:
+            if op['von'] - cur > EPS: segs.append((cur, op['von'], cur - w['a'] < EPS, False, op))
+            cur = op['bis']
+        if w['b'] - cur > EPS: segs.append((cur, w['b'], False, True, None))
+        for i, (a, b, first, last, nxt) in enumerate(segs):
+            left = ops[i - 1]['bis'] - ops[i - 1]['von'] if (i > 0 and not first) else 0.0
+            right = (nxt['bis'] - nxt['von']) if nxt else 0.0
+            left = 0.0 if first else left
+            # linke Oeffnung vor dem Pfeiler
+            lo_ops = [op for op in ops if abs(op['bis'] - a) < EPS]
+            left = (lo_ops[0]['bis'] - lo_ops[0]['von']) if lo_ops else 0.0
+            pl = b - a; trib = pl + 0.5 * left + 0.5 * right
+            pos = (a + b) / 2
+            if f == 'PH': continue
+            ned = 0.0; nk = 0.0
+            for g in FL[FL.index(f):]:
+                ww = wall_at(g, w['o'], w['c'], pos)
+                if not ww: continue
+                rd, rk = reaction(g, ww['o'], ww['c'], pos)
+                sw = wall_self(g, ww); ned += rd + 1.35 * sw; nk += rk + sw
+            Np = ned * trib
+            slender_col = pl < 4 * TA
+            nrd_m, phi = n_rd(TA, 0.03, 0.85 * hnet(f))
+            PFEILER.append(dict(geschoss=f, wand=w['id'], von=round(a, 2), bis=round(b, 2), breite=round(pl, 2), einzug=round(trib, 2),
+                                N_Ed=round(Np), N_Rd=round(nrd_m * pl), ausn=round(Np / (nrd_m * pl), 2), stuetze=slender_col))
+PFEILER.sort(key=lambda r: -r['ausn'])
 
-# ---------------------------------------------------------------- SVG
-S = 34; MX = 70; MT = 90
-def gx(x): return MX+x*S
-def gy(y): return MT+(BD-y)*S
-COL = dict(aussen='#1d1d1d', innen='#3a3a3a', kern='#0e6b6b', nicht='#bdbdbd', arrow='#1f6fb2',
-           ueberzug='#e8710a', unterzug='#c62828', sturz='#7b1fa2', abf='#d81b60', scheibe='#f4a460')
-def wall_rect(w, f):
-    (x0, y0), (x1, y1) = w['von'], w['nach']; t = w['dicke_m']; ys = YS[f]
-    horiz = abs(y1-y0) < 1e-9
-    if w['typ'] == 'Aussenwand':
-        if horiz:
-            ya = y0 if abs(y0-ys) < .01 else y0-t
-            return gx(x0), gy(ya+t), (x1-x0)*S, t*S
-        xa = x0 if abs(x0) < .01 else x0-t
-        return gx(xa), gy(y1), t*S, (y1-y0)*S
-    if horiz: return gx(min(x0, x1)), gy(y0+t/2), abs(x1-x0)*S, t*S
-    return gx(x0-t/2), gy(max(y0, y1)), t*S, abs(y1-y0)*S
-def wcol(w):
-    if not w['tragend']: return COL['nicht']
-    if w['typ'] in ('Kern', 'Liftschacht', 'Wohnungstrennwand/Kern'): return COL['kern']
-    if w['typ'] == 'Aussenwand': return COL['aussen']
-    return COL['innen']
-def arrow(x0, y0, x1, y1, col=COL['arrow'], w=2.2):
-    return (f'<line x1="{x0:.1f}" y1="{y0:.1f}" x2="{x1:.1f}" y2="{y1:.1f}" stroke="{col}" stroke-width="{w}" '
-            f'marker-start="url(#ah)" marker-end="url(#ah)"/>')
-PANELS = {}
-for f in ('EG', 'OG1'):
-    p = []
-    for d in FELDER[f]:
-        x0, y0, x1, y1 = d['rect']; p.append((x0, y0, x1, y1, d['richtung'], d['spannweite_m'], d['spannweite2_m']))
-    PANELS[f] = p
-PANELS['PH'] = [(d['rect'][0], d['rect'][1], d['rect'][2], d['rect'][3], d['richtung'], d['spannweite_m'], d['spannweite2_m']) for d in FELDER['PH']]
+# =============================================================== Oeffnungen / Stuerze in tragenden Waenden
+def sturz(op, w):
+    f = op['f']; hs_w = RL[f]['hoehen']['wand_z_bis_m'] - op['head']
+    h = hs_w + 0.28                            # Sturz + Deckenscheibe (monolithisch) [A]
+    l = op['b'] + 0.4                          # Auflager 0,2 m je Seite [A]
+    t = w['t'] if w['typ'] != 'AW' else TA
+    rd, rk = reaction(f, w['o'], w['c'], op['pos'])
+    sw = 1.35 * (t * h * GAM_B)
+    wed = rd + sw
+    M = wed * l * l / 8; V = wed * l / 2
+    d = h - 0.05; z = min(0.9 * d, 0.6 * l)
+    As = M / (z * fyd * 1000) * 1e4            # cm2
+    rho = As * 1e-4 / (t * d)
+    vr = vrdc(d, rho, t)
+    return dict(id=op['id'], geschoss=f, art=op['art'], wand=w['id'], typ=w['typ'], achse=('x' if w['o'] == 'v' else 'y') + f"={w['c']:g}",
+                lage=round(op['pos'], 2), b=round(op['b'], 2), kopf=round(op['head'] - HO['okff_m'][f], 2), h_sturz=round(h, 2), l_eff=round(l, 2),
+                w_Ed=round(wed, 1), M_Ed=round(M, 1), V_Ed=round(V, 1), As_cm2=round(As, 1), V_Rdc=round(vr, 1), schub_ok=V <= vr, l_h=round(l / h, 2))
+STUERZE = []
+for f in FL:
+    for w in W[f]:
+        if not w['tragend']: continue
+        for op in w['ops']:
+            STUERZE.append(sturz(op, w))
+STUERZE_KRIT = sorted([s for s in STUERZE if (not s['schub_ok']) or s['As_cm2'] > 3.0 or s['b'] >= 2.0], key=lambda s: (-s['As_cm2']))
 
-def fmt(v): return f'{v:.1f}'.replace('.', ',')
-def plan(f):
-    ys = YS[f]
-    Wd = int(gx(BW)+MX); Hd = int(gy(0)+190)
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{Wd}" height="{Hd}" viewBox="0 0 {Wd} {Hd}" font-family="Arial, Helvetica, sans-serif" font-size="11">',
-         '<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
-         f'<path d="M0,0 L10,5 L0,10 z" fill="{COL["arrow"]}"/></marker></defs>',
-         f'<rect width="100%" height="100%" fill="#fff"/>']
-    titel = {'EG': 'Tragwerk EG – Wände EG, Decke über EG', 'OG1': 'Tragwerk 1.OG – Wände 1.OG, Decke über 1.OG (Boden PH / Terrasse)',
-             'PH': 'Tragwerk Penthouse – Wände PH, Dachdecke über PH'}[f]
-    s.append(f'<text x="{MX}" y="30" font-size="18" font-weight="bold">{titel}</text>')
-    s.append(f'<text x="{MX}" y="50" fill="#b00020" font-weight="bold">VORBEMESSUNG – ENTWURF. Keine Statik im rechtlichen Sinn; Prüfung/Bemessung durch Ziviltechniker/Statiker erforderlich.</text>')
-    s.append(f'<text x="{MX}" y="66" fill="#555">Lokale Koordinaten (x West→Ost, y Süd→Nord), Außenwand 0,38 m (Annahme: 20 cm Stahlbeton + 18 cm WDVS), Decke 0,28 m. Maßstab 1 m = {S} px.</text>')
-    # Raeume
-    for n, x0, y0, x1, y1 in ROOMS[f]+CORE_ROOMS[f]:
-        y0 = max(y0, ys)
-        iscore = (n, x0) in [(c[0], c[1]) for c in core]
-        s.append(f'<rect x="{gx(x0)}" y="{gy(y1)}" width="{(x1-x0)*S}" height="{(y1-y0)*S}" fill="{"#e3f0f0" if iscore else "#fbfbf7"}" stroke="#ddd" stroke-width="1"/>')
-    # Terrasse im PH
-    if f == 'PH':
-        s.append(f'<rect x="{gx(0)}" y="{gy(PHS)}" width="{BW*S}" height="{PHS*S}" fill="#dff0d8" opacity=".8"/>')
-        s.append(f'<text x="{gx(13)}" y="{gy(PHS/2)+4}" text-anchor="middle" fill="#2e6b2e">Terrasse auf Dach 1.OG (Decke über 1.OG, Spannrichtung wie 1.OG-Plan)</text>')
-    # Raumnamen klein
-    for n, x0, y0, x1, y1 in ROOMS[f]+CORE_ROOMS[f]:
-        y0 = max(y0, ys)
-        s.append(f'<text x="{gx((x0+x1)/2)}" y="{gy(y1)+27}" text-anchor="middle" fill="#8a8a8a" font-size="10">{n}</text>')
-    # Geisterwaende (Geschoss darunter) im PH und OG1 (Gegenueberstellung)
-    if f in ('OG1', 'PH'):
-        below = 'OG1' if f == 'PH' else 'EG'
-        for w in WALLS[below]:
-            if not w['tragend'] or w['typ'] == 'Aussenwand': continue
-            if f == 'PH': pass
-            x, y, wd, ht = wall_rect(w, below)
-            s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{wd:.1f}" height="{ht:.1f}" fill="none" stroke="#7a8fa6" stroke-width="1.2" stroke-dasharray="4 3"/>')
-    # Deckenfelder: Pfeile
-    for x0, y0, x1, y1, rich, l1, l2 in PANELS[f]:
-        cx, cy = gx((x0+x1)/2), gy((y0+y1)/2)
-        if x0 == 11 and x1 == 15: cy = gy(10.0 if f != 'PH' else 10.5)      # Kern: Pfeil im Stiegenhaus
-        if rich in ('x', 'xy'):
-            half = min(l1/2-.5, (x1-x0)/2-.4)*S
-            s.append(arrow(cx-half, cy+12, cx+half, cy+12))
-        if rich in ('y', 'xy'):
-            l = l1 if rich == 'y' else (l2 if l2 else l1)
-            half = min(l/2-.5, (y1-y0)/2-.6)*S
-            off = 14 if rich == 'xy' else 0
-            s.append(arrow(cx+off, cy-half, cx+off, cy+half))
-        lbl = (f'l = {fmt(l1)} × {fmt(l2)} m (2-achsig)' if rich == 'xy' else f'l = {fmt(l1)} m')
-        s.append(f'<text x="{cx}" y="{cy-4}" text-anchor="middle" fill="{COL["arrow"]}" font-weight="bold" font-size="10">{lbl}</text>')
-    if f == 'PH':
-        s.append(arrow(gx(3), gy(PHS/2)-10, gx(23), gy(PHS/2)-10, col='#2e6b2e'))
-    # Waende
-    for w in sorted(WALLS[f], key=lambda w: (w['tragend'], w['typ'] == 'Aussenwand')):
-        x, y, wd, ht = wall_rect(w, f)
-        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{wd:.1f}" height="{ht:.1f}" fill="{wcol(w)}"/>')
-    # Oeffnungen in Aussenwaenden
-    for side, a, b, n in OPEN[f]:
-        t = T_AW
-        if side == 'Süd': x, y, wd, ht = gx(a), gy(ys+t), (b-a)*S, t*S
-        elif side == 'Nord': x, y, wd, ht = gx(a), gy(BD), (b-a)*S, t*S
-        elif side == 'West': x, y, wd, ht = gx(0), gy(b), t*S, (b-a)*S
-        else: x, y, wd, ht = gx(BW-t), gy(b), t*S, (b-a)*S
-        s.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{wd:.1f}" height="{ht:.1f}" fill="#fff"/>')
-        if side in ('Süd', 'Nord'):
-            s.append(f'<line x1="{x:.1f}" x2="{x+wd:.1f}" y1="{y+ht/2:.1f}" y2="{y+ht/2:.1f}" stroke="#39f" stroke-width="2"/>')
-        else:
-            s.append(f'<line y1="{y:.1f}" y2="{y+ht:.1f}" x1="{x+wd/2:.1f}" x2="{x+wd/2:.1f}" stroke="#39f" stroke-width="2"/>')
-    # Stuerze (violett) > 2,5 m
-    for st in STUERZE[f]:
-        a, b, side = st['von'], st['bis'], st['seite']
-        o = 5
-        if side == 'Süd': s.append(f'<line x1="{gx(a)}" x2="{gx(b)}" y1="{gy(ys)+o}" y2="{gy(ys)+o}" stroke="{COL["sturz"]}" stroke-width="4"/>')
-        if side == 'Nord': s.append(f'<line x1="{gx(a)}" x2="{gx(b)}" y1="{gy(BD)-o}" y2="{gy(BD)-o}" stroke="{COL["sturz"]}" stroke-width="4"/>')
-        if side == 'West': s.append(f'<line y1="{gy(a)}" y2="{gy(b)}" x1="{gx(0)-o}" x2="{gx(0)-o}" stroke="{COL["sturz"]}" stroke-width="4"/>')
-        if side == 'Ost': s.append(f'<line y1="{gy(a)}" y2="{gy(b)}" x1="{gx(BW)+o}" x2="{gx(BW)+o}" stroke="{COL["sturz"]}" stroke-width="4"/>')
-    # Sonderelemente
-    for e in SONDER[f]:
-        (x0, y0), (x1, y1) = e['von'], e['nach']
-        if e['art'] == 'ueberzug':
-            if e.get('nur_marker'):
-                s.append(f'<rect x="{gx(15)}" y="{gy(PHS)-3}" width="{.8*S}" height="8" fill="none" stroke="{COL["ueberzug"]}" stroke-width="2"/>')
-                s.append(f'<rect x="{gx(25.2)}" y="{gy(PHS)-3}" width="{.8*S}" height="8" fill="none" stroke="{COL["ueberzug"]}" stroke-width="2"/>')
-                continue
-            s.append(f'<line x1="{gx(x0)}" y1="{gy(y0)-8}" x2="{gx(x1)}" y2="{gy(y1)-8}" stroke="{COL["ueberzug"]}" stroke-width="8" stroke-linecap="butt"/>')
-            s.append(f'<text x="{gx((x0+x1)/2)}" y="{gy(y0)-16}" text-anchor="middle" fill="{COL["ueberzug"]}" font-weight="bold">{e["label"]}</text>')
-        elif e['art'] == 'abfangung':
-            s.append(f'<line x1="{gx(x0)}" y1="{gy(y0)}" x2="{gx(x1)}" y2="{gy(y1)}" stroke="{COL["abf"]}" stroke-width="5" stroke-dasharray="9 5"/>')
-            s.append(f'<text x="{gx(x0)-6}" y="{gy(BD)+(-10)}" text-anchor="middle" fill="{COL["abf"]}" font-weight="bold" font-size="10" transform="rotate(-90 {gx(x0)-6} {gy(8)})">{e["label"]}</text>')
-        elif e['art'] == 'wandscheibe':
-            s.append(f'<line x1="{gx(x0)}" y1="{gy(y0)}" x2="{gx(x1)}" y2="{gy(y1)}" stroke="{COL["scheibe"]}" stroke-width="6" stroke-dasharray="3 4"/>')
-            s.append(f'<text x="{gx((x0+x1)/2)}" y="{gy(y0)+14}" text-anchor="middle" fill="#a0561c" font-weight="bold" font-size="10">{e["label"]}</text>')
-    # Mass- / Steifigkeitsmitte
-    d = AUS[f]
-    s.append(f'<circle cx="{gx(BW/2)}" cy="{gy(d["masse_mitte"][1])}" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="{gx(BW/2)+8}" y="{gy(d["masse_mitte"][1])-6}" font-size="10">M</text>')
-    cxs = d['y']['steifigkeitsmitte']; cys = d['x']['steifigkeitsmitte']
-    s.append(f'<path d="M{gx(cxs)-6},{gy(cys)-6} l12,12 m0,-12 l-12,12" stroke="#c00" stroke-width="2"/><text x="{gx(cxs)+8}" y="{gy(cys)+16}" font-size="10" fill="#c00">S</text>')
-    # Legende
-    ly = gy(0)+34
-    items = [(COL['aussen'], 'tragende Außenwand 0,38 m (Tragschale 20 cm)'), (COL['kern'], 'Kern / Wohnungstrennwand 25 cm, Liftschacht (Stahlbeton)'),
-             (COL['innen'], 'tragende Innenwand 20 cm'), (COL['nicht'], 'nichttragende Trennwand (11,5 cm, leicht)')]
-    for i, (c, t) in enumerate(items):
-        s.append(f'<rect x="{MX}" y="{ly+i*17-9}" width="30" height="9" fill="{c}"/><text x="{MX+38}" y="{ly+i*17}">{t}</text>')
-    x2 = MX+360
-    s.append(arrow(x2, ly-4, x2+34, ly-4)); s.append(f'<text x="{x2+42}" y="{ly}">Spannrichtung der Decke (zweiachsig = 2 Pfeile)</text>')
-    s.append(f'<line x1="{x2}" y1="{ly+13}" x2="{x2+34}" y2="{ly+13}" stroke="{COL["ueberzug"]}" stroke-width="8"/><text x="{x2+42}" y="{ly+17}">Überzug (nach oben, im Dach/Aufbau)</text>')
-    s.append(f'<line x1="{x2}" y1="{ly+30}" x2="{x2+34}" y2="{ly+30}" stroke="{COL["sturz"]}" stroke-width="4"/><text x="{x2+42}" y="{ly+34}">Sturz/Wandträger über Öffnung &gt; 2,5 m</text>')
-    s.append(f'<text x="{x2}" y="{ly+51}" fill="#2e6b2e">PH-Wand x=7,5 über OG1-Wand x=7,5: Abfangung entfällt (umgesetzt)</text>')
-    x3 = MX+0
-    s.append(f'<rect x="{x3}" y="{ly+62}" width="30" height="9" fill="none" stroke="#7a8fa6" stroke-dasharray="4 3"/><text x="{x3+38}" y="{ly+70}">tragende Wand im Geschoss darunter (Lastabtrag)</text>')
-    s.append(f'<circle cx="{x3+15}" cy="{ly+86}" r="5" fill="none" stroke="#000" stroke-width="1.5"/><text x="{x3+38}" y="{ly+90}">M = Massenmittelpunkt; rotes Kreuz S = Steifigkeitsmittelpunkt (nur Wände, ohne Türen)</text>')
-    s.append(f'<text x="{x2}" y="{ly+70}" fill="#a0561c">Orange gepunktet = PH-Wand als Wandscheibe über darunterliegenden Wänden</text>')
-    s.append(f'<text x="{MX}" y="{Hd-12}" fill="#555">Süd ↓ · blau = Fensteröffnung · Maße/Annahmen siehe tragwerk.md · Stand Entwurf {{HEUTE}}</text>')
-    s.append('</svg>')
-    return '\n'.join(s).replace('{HEUTE}', '2026-11-29')
+# Oeffnungen in tragenden Waenden, Pfeiler < 0,5 m zwischen Oeffnung und Wandende/Kreuzung
+SCHMAL = []
+for f in FL:
+    for w in W[f]:
+        if not w['tragend'] or w['typ'] == 'AW': continue
+        ops = sorted(w['ops'], key=lambda o: o['von'])
+        edges = [w['a']] + [x for op in ops for x in (op['von'], op['bis'])] + [w['b']]
+        for i in range(0, len(edges), 2):
+            a, b = edges[i], edges[i + 1]
+            if 0.05 < b - a < 0.5: SCHMAL.append(dict(geschoss=f, wand=w['id'], von=round(a, 2), bis=round(b, 2), breite=round(b - a, 2)))
 
-for f in WALLS:
-    open(os.path.join(HERE, f'tragwerk_{f}.svg'), 'w').write(plan(f))
+# Auflagerluecken (Wand fehlt in der Stuetzlinie)
+LUECKEN = []
+for f in FL:
+    seen = set()
+    for p in PAN[f]:
+        for s, si in p['si'].items():
+            if si['status'] != 'N' and si['luecke_m'] > 0.05:
+                key = (si['o'], si['c'], si['lo'], si['hi'])
+                if key in seen: continue
+                seen.add(key)
+                # Luecke lokalisieren
+                ivs = union([[max(w['a'], si['lo']), min(w['b'], si['hi'])] for w in W[f] if w['tragend'] and w['o'] == si['o'] and abs(w['c'] - si['c']) < EPS and min(w['b'], si['hi']) - max(w['a'], si['lo']) > EPS])
+                gaps = []; cur = si['lo']
+                for a, b in ivs:
+                    if a - cur > 0.05: gaps.append((cur, a))
+                    cur = b
+                if si['hi'] - cur > 0.05: gaps.append((cur, si['hi']))
+                for a, b in gaps:
+                    # Randstreifen b_s = 0,6 m: Last aus beiden Feldern
+                    rd = sum(q['R'][ss]['Ed'] for q in PAN[f] if 'R' in q for ss, sj in q['si'].items() if sj['o'] == si['o'] and abs(sj['c'] - si['c']) < EPS and sj['lo'] - EPS <= (a + b) / 2 <= sj['hi'] + EPS)
+                    l = (b - a) + 0.4; M = rd * l * l / 8; V = rd * l / 2; bs = 0.6
+                    As = M / (0.9 * D_EFF * fyd * 1000) * 1e4
+                    vr = vrdc(D_EFF, As * 1e-4 / (bs * D_EFF), bs)
+                    LUECKEN.append(dict(geschoss=f, achse=('x' if si['o'] == 'v' else 'y') + f"={si['c']:g}", von=round(a, 2), bis=round(b, 2), laenge=round(b - a, 2),
+                                        R_Ed=round(rd, 1), M_Ed=round(M, 1), V_Ed=round(V, 1), As_cm2=round(As, 1), V_Rdc_06=round(vr, 1), bs=bs))
 
-# ---------------------------------------------------------------- JSON
-def jr(v, n=2):
-    return round(v, n)
-out = dict(
-    _hinweis='ENTWURF / Vorbemessung – keine Statik im rechtlichen Sinn. Alle Werte sind Annahmen und vom Ziviltechniker/Statiker zu prüfen. Quelle der Geometrie: geruest.json/gen2.py (unverändert).',
-    koordinaten='lokal in m, x West→Ost, y Süd→Nord, Haus-Südwest = 0/0',
-    bauweise='Stahlbeton-Massivbau, tragende Wände + wandgestützte Flachdecken (Platten), Kern aus Stahlbeton',
-    baustoffe=dict(beton='C30/37 (Annahme), XC1 innen / XC4,XF1 außen', betonstahl='B500B', expositionsklasse_bodenplatte='XC2'),
-    geschosshoehe_m=H,
-    decken=dict(
-        EG=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Decke über EG, vierseitig gelagerte Felder 7,5 m; 28 cm ausreichend mit Nachweis, Reserve: 30 cm im Wohnbereich', felder=FELDER['EG']),
-        OG1=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Decke über 1.OG = Boden Penthouse + Terrassendach (Süd, 2,2 m)', felder=FELDER['OG1']),
-        PH=dict(staerke_m=T_DECKE, empfohlen_m=0.28, bemerkung='Dachdecke; Feld 6,8 m (PH Ost) und 7,5 m (PH West) grenzwertig nach l/d, Nachweis nötig; Überzug Glasfront', felder=FELDER['PH']),
-        bodenplatte=dict(staerke_m=t_bp, bemerkung='Annahme Plattengründung 40 cm, Überstand 0,5 m'),
-    ),
-    waende={f: WALLS[f] for f in WALLS},
-    aussenwand_aufbau=dict(gesamt_m=T_AW, tragschale_stahlbeton_m=0.20, daemmung_putz_m=0.18, bemerkung='Annahme; U-Wert ca. 0,17 W/m²K mit 18 cm EPS-F (λ=0,032)'),
-    oeffnungen_aussenwand={f: [dict(seite=a, von=round(b, 2), bis=round(c, 2), breite=round(c-b, 2), raum=n) for a, b, c, n in OPEN[f]] for f in OPEN},
-    stuerze_wandtraeger=STUERZE,
-    ueberzuege_unterzuege=[
-        dict(id='UZ-PH-1', art='Überzug (nach oben)', geschoss='PH', von=[15.8, PHS], nach=[25.2, PHS], querschnitt_b_h_m=[b_uz, h_uz], gesamthoehe_inkl_decke_m=T_DECKE+h_uz,
-             spannweite_m=9.4, w_Ed_kN_m=jr(w_uz, 1), M_Ed_kNm=round(M_uz), As_erf_cm2=jr(As_uz, 1), bemerkung='Glasfront Wohnen PH, trägt Dachdecke (Spannrichtung y)'),
-        dict(id='UNTERZUG', art='Unterzüge', bemerkung='Keine vorgesehen (wandgestützte Flachdecke); Unterzug nur falls PH-Wand y=9 nicht als Wandscheibe nachweisbar'),
-    ],
-    sonderpunkte=[
-        dict(id='SP1', ort='PH-Wand x=7,5 / OG1-Wand x=7,5', problem='ehemals Lastversatz 1,0 m (PH-Wand x=6,5 ohne Wand darunter)', empfehlung='UMGESETZT: PH-Wand von x=6,5 auf x=7,5 verschoben (Auftraggeber-Freigabe); liegt über der OG1-Wand x=7,5, keine Abfangung mehr nötig', status='umgesetzt'),
-        dict(id='SP2', ort='PH-Wand y=9 (x 15–26)', problem='liegt über Decke OG1 Whg 4 (Wände dort bei y=8,5 / 9,5)', empfehlung='als Wandscheibe über Wänden x=15/18,5/26 ausbilden, Öffnungen begrenzen'),
-        dict(id='SP3', ort='Liftüberfahrt', problem='Kern muss ca. 0,6–1,0 m über Dach (Annahme Überfahrt ca. 3,6 m über PH-Fußboden)', empfehlung='mit Liftlieferant/Architektur klären'),
-    ],
-    kern=dict(lage='x 11–15, y 0–13 (zentral, durchgehend EG bis Dach)', wandstaerke_m=0.25, bodenplatte_gruben_m=1.5,
-              liftschacht=dict(wand_west_x_m=SH_X, lichte_maße_m=shaft, bemerkung='Vorschlag, mit Liftlieferant (EN 81-20/-50) abstimmen; Schachtgrube ca. 1,5 m'),
-              treppe=dict(**treppe, bemerkung='zweiläufig, Läufe/Podeste Stahlbeton 20 cm, schallentkoppelt (Tronsole)')),
-    lasten_kN_m2=dict(decke_28cm=L['g_decke'], ausbau_wohn_g2=L['g2_wohn'], g_wohn=L['g_wohn'], dach_aufbau_g2=L['g2_dach'], g_dach=L['g_dach'],
-                      nutzlast_A_wohnen=L['q_wohn'], nutzlast_treppe=L['q_treppe'], nutzlast_terrasse=L['q_terrasse'], nutzlast_dach_H=L['q_dachH'],
-                      schnee_sk=sk, schnee_dach_s=jr(s_dach), schnee_verwehung_wandfuss=jr(s_wand), qp_wind=jr(qp, 2), bemessung_decke_wohn=jr(q_d_wohn), bemessung_dach=jr(q_d_dach)),
-    aussteifung={f: AUS[f] for f in AUS},
-    wind_kN=dict(quer_zur_langen_fassade_y=round(F_wind_y), quer_zur_giebelfassade_x=round(F_wind_x)),
-    erdbeben=dict(agR_m_s2_platzhalter=agR, S=S_eq, q=q_eq, T1_s=round(T1, 2), Sd_g=round(Sd_g, 3), Fb_kN=round(Fb), W_kN=round(W_tot), status='Platzhalter – Zone/agR aus ÖNORM B 1998-1 entnehmen'),
-    gruendung=dict(art='Plattengründung (Empfehlung) auf Frostschürze, alternativ Streifenfundamente unter tragenden Wänden', platte_t_m=t_bp, frosttiefe_m=frost,
-                   sohldruck_mittel_kN_m2=round(sig_mean), sohlwiderstand_annahme_kN_m2=sigR_ann, setzung_mm_Es20_Es50=[round(z) for z in setz], bemerkung='Baugrundgutachten zwingend'),
-    wandproben=wall_samples,
-    empfehlungen=['Deckenstärke 28 cm beibehalten (Nachweis im 7,5 m-Feld grenzwertig; Option 30 cm im Wohnbereich)',
-                  'UMGESETZT: PH-Wand x=6,5 → x=7,5 verschoben (Lastabtrag auf OG1-Wand x=7,5, keine Abfangung)', 'Außenwand 38 cm = 20 cm Stahlbeton + 18 cm WDVS; keine Änderung an geruest.json nötig',
-                  'Wohnungstrennwände x=11/x=15 mit 25 cm Stahlbeton (Schallschutz)'],
-)
-json.dump(out, open(os.path.join(HERE, 'tragwerk.json'), 'w'), indent=1, ensure_ascii=False)
-json.dump({k: (v if not isinstance(v, dict) else v) for k, v in R.items()}, open(os.path.join(HERE, '_rechenwerte.json'), 'w'), indent=1, default=str)
-print(json.dumps(R, indent=1, default=lambda o: round(o, 3) if isinstance(o, float) else str(o)))
-for f in AUS: print(f, AUS[f])
-print(json.dumps(FELDER, indent=0, ensure_ascii=False)[:3500])
-print(wall_samples, shaft, STUERZE)
+# Lastversatz: Waende im Geschoss darueber ohne tragende Wand darunter
+LASTVERSATZ = []
+for k in range(1, 3):
+    up, lo_ = FL[k], FL[k - 1]
+    for w in W[up]:
+        if not w['tragend']: continue
+        ivs = union([[max(v['a'], w['a']), min(v['b'], w['b'])] for v in W[lo_] if v['tragend'] and v['o'] == w['o'] and abs(v['c'] - w['c']) < EPS and min(v['b'], w['b']) - max(v['a'], w['a']) > EPS])
+        cur = w['a']; gaps = []
+        for a, b in ivs:
+            if a - cur > 0.05: gaps.append((cur, a))
+            cur = b
+        if w['b'] - cur > 0.05: gaps.append((cur, w['b']))
+        for a, b in gaps:
+            LASTVERSATZ.append(dict(geschoss=up, wand=w['id'], typ=w['typ'], o=w['o'], c=w['c'], von=round(a, 2), bis=round(b, 2), laenge=round(b - a, 2)))
+
+# =============================================================== Sonderbauteile
+def beam_T(b, h, l, w_ed, w_qp, bf=1.0, hf=0.28, nc=0):
+    d = h - 0.06
+    M = w_ed * l * l / 8; V = w_ed * l / 2
+    z = 0.9 * d; As = M / (z * fyd * 1000) * 1e4
+    rho = As * 1e-4 / (b * d); vr = vrdc(d, rho, b)
+    asw = (V - vr) / (z * fyd * 1000) * 1e4 * 100 if V > vr else 0.0     # cm2/m, cot(theta) = 1
+    # Traegheitsmoment T-Querschnitt (brutto)
+    A1, A2 = bf * hf, b * (h - hf); yc = (A1 * hf / 2 + A2 * (hf + (h - hf) / 2)) / (A1 + A2)
+    I = bf * hf ** 3 / 12 + A1 * (yc - hf / 2) ** 2 + b * (h - hf) ** 3 / 12 + A2 * (hf + (h - hf) / 2 - yc) ** 2
+    w = 5 / 384 * w_qp * l ** 4 / (EEFF * I) * CR
+    lim = ld_limit(max(As * 1e-4 / (bf * d), 1e-4), K_STAT[nc])
+    return dict(b=b, h=h, l=round(l, 2), w_Ed=round(w_ed, 1), M_Ed=round(M), V_Ed=round(V), As_cm2=round(As, 1), V_Rdc=round(vr), Bügel_cm2_m=round(asw, 1),
+                w_qp_mm=round(w * 1000, 1), l_w=round(l * 1000 / (w * 1000)), ld=round(l / d, 1), ld_grenz=round(lim, 1))
+
+def panel_by(f, x, y):
+    for p in PAN[f]:
+        if p['rect'][0] - EPS <= x <= p['rect'][2] + EPS and p['rect'][1] - EPS <= y <= p['rect'][3] + EPS and p['rect'][0] < x < p['rect'][2] and p['rect'][1] < y < p['rect'][3]:
+            return p
+    return None
+
+# Ueberzug PH Glasfront West (Dachrand y = PH_Y0, x 0-11) - aus raumliste: Glasanteil >= 60 %
+UEBERZUG = None
+pw = panel_by('PH', 5.5, 4.0)
+if pw and pw['si']['S']['status'] == 'U':
+    x0, x1 = pw['rect'][0], pw['rect'][2]
+    l = (x1 - x0) - 0.2            # Eckpfeiler Mitte x=0,2 bis Kernwand (Auflager Wandachse) [A]
+    att_h = HO['dach']['attika_h_m']; att_d = HO['dach']['attika_dicke_m']
+    h = 0.28 + att_h
+    wk = pw['R']['S']['k']; wed = pw['R']['S']['Ed'] + 1.35 * (att_d * att_h * GAM_B) + 1.35 * 1.5     # + Fassade/Glas 1,5 kN/m [A]
+    wqp = pw['last']['qqp'] * pw['ly'] / 2 + att_d * att_h * GAM_B + 1.5
+    UEBERZUG = dict(id='UZ-PH-1', ort=f'PH Dachrand y={PH_Y0:g}, x {x0:g} bis {x1:g} (Glasfront)', **beam_T(att_d, h, l, wed, wqp, bf=1.2),
+                    auflager_R=round(wed * l / 2), bemerkung='Randüberzug im Attikaquerschnitt (oben, Dachaufbau), Auflager Kernwand x=11 und Eckpfeiler x=0; Pfeiler x≈2,0/8,0 (0,4 m) nicht als Auflager angesetzt [A]')
+# Wandtraeger PH-Suedwand Ost (Lastversatz auf Decke ueber OG1), Wandscheibe auf OG1-Waenden x=15 / 20,5 / 26
+WANDTRAEGER = None
+pe = panel_by('PH', 20.0, 4.0)
+if pe:
+    ph_w = [w for w in W['PH'] if w['typ'] == 'AW' and w['o'] == 'h' and abs(w['c'] - PH_Y0) < EPS][0]
+    ops_e = [op for op in ph_w['ops'] if op['von'] >= 15 - EPS]
+    open_area = sum(op['b'] * (op['head'] - op['sill']) for op in ops_e)
+    lenE = 26 - 15; hh = hnet('PH')
+    wall_w = (G_AW_FACE * (lenE * hh) - (G_AW_FACE - G_GLAS) * open_area) / lenE        # kN/m gemittelt
+    Rd = pe['R']['S']['Ed']; Rk = pe['R']['S']['k']
+    wed = Rd + 1.35 * wall_w + 1.35 * 0.2 * 0.5 * GAM_B * 0.0      # Attika-Gewicht s. u.
+    wed += 1.35 * HO['dach']['attika_h_m'] * HO['dach']['attika_dicke_m'] * GAM_B
+    hb = 0.9 + 0.28                                      # Bruestung + Decke als Mindest-Wandtraeger [A]
+    # Zweifeldtraeger l = 5,5: M_Stuetz = w l^2/8, M_Feld = 0,07 w l^2
+    l = 5.5; Ms = wed * l * l / 8; Mf = 0.07 * wed * l * l; V = 0.625 * wed * l
+    d = hb - 0.05
+    Asf = Mf / (min(0.9 * d, 0.6 * l) * fyd * 1000) * 1e4; Ass = Ms / (min(0.9 * d, 0.6 * l) * fyd * 1000) * 1e4
+    vr = vrdc(d, Ass * 1e-4 / (0.2 * d), 0.2)
+    ueber_stuetz = [op['id'] for op in ops_e if op['von'] < 20.5 < op['bis']]
+    WANDTRAEGER = dict(id='WT-OG1-S', ort=f'Decke über OG1, y={PH_Y0:g}, x 15 bis 26: Last der PH-Südwand (Lastversatz), Auflager OG1-Wände x=15/20,5/26',
+                       w_Ed=round(wed, 1), l=l, b=0.20, h_min=hb, M_Stuetz=round(Ms), M_Feld=round(Mf), V_Ed=round(V), As_Stuetz_cm2=round(Ass, 1), As_Feld_cm2=round(Asf, 1),
+                       V_Rdc=round(vr), schub_ok=V <= vr, fenster_ueber_stuetzung=ueber_stuetz,
+                       bemerkung='Wandscheibe PH-Südwand (Höhe 2,62 m + Decke) mit Fensteröffnungen; Mindest-Wandträger Brüstung+Decke gerechnet, Stabwerkmodell erforderlich [A]')
+
+# Kragplatte Balkon OG1
+def kragplatte():
+    b = [x for x in RL['OG1']['balkone_terrassen'] if 'kragplatte_cm' in x][0]
+    d_k = b['kragplatte_cm'] / 100; l = b['tiefe_m']
+    gk = d_k * GAM_B + BALKON_G_BELAG; qk = Q_BALKON; sk_ = MU1 * SK
+    qd = 1.35 * gk + 1.5 * max(qk + PSI0_S * sk_, sk_ + PSI0_Q * qk)
+    qd = max(qd, 1.35 * gk + 1.5 * qk)
+    M = qd * l * l / 2 + 1.35 * GELAENDER_G * l + 1.5 * GELAENDER_Q * 1.0     # Holmlast 0,5 kN/m x 1,0 m Hebelarm
+    V = qd * l + 1.35 * GELAENDER_G
+    d = d_k - 0.03; As = as_erf(M, d)
+    rho = max(As, 3.0) * 1e-4 / d; lim = ld_limit(rho, 0.4)
+    # Durchbiegung Kragarm (quasi-staendig), Einspannung starr; Isokorb-Verdrehung zusaetzlich (Hersteller)
+    qqp = gk + PSI2_Q * qk
+    w = qqp * l ** 4 / (8 * EEFF * d_k ** 3 / 12) * CR
+    # Rueckverankerung: Kippen um Wandachse y=0 (EQU, gamma 1,1 / 0,9 / 1,5 [A]); Gegengewicht Feld y 0-6,5 auf Deckenstreifen
+    pn = panel_by('EG', 2.75, 3.25)
+    lback = pn['ly'] if pn else 6.5
+    g_back = (pn['last']['g'] if pn else 9.0)
+    M_dst = (1.1 * gk + 1.5 * qk) * l * l / 2 + 1.5 * GELAENDER_Q
+    M_stb = 0.9 * g_back * lback * lback / 2
+    T = M / 0.14 if True else 0           # Zugkraft Isokorb-Zugstaebe, Hebelarm ca. 0,14 m [A]
+    return dict(id=b['id'], tiefe_m=l, d_m=d_k, breite_m=b['breite_m'], g_k=round(gk, 2), q_k=qk, schnee_k=round(sk_, 2), q_d=round(qd, 2),
+                M_Ed_kNm_m=round(M, 1), V_Ed_kN_m=round(V, 1), As_cm2_m=round(As, 1), ld=round(l / d, 1), ld_grenz=round(lim, 1),
+                w_qp_Kragende_mm=round(w * 1000, 1), l_w=round(l * 1000 / (w * 1000)), kipp_dst=round(M_dst, 1), kipp_stb=round(M_stb, 1),
+                kipp_sicherheit=round(M_stb / M_dst, 1), Z_Isokorb_kN_m=round(T), lback=lback)
+KRAG = kragplatte()
+
+# Liftschacht / Kern / Ueberfahrt
+def kern():
+    li = [r for r in RL['EG']['raeume'] if r['nutzung'] == 'Lift'][0]
+    x0, y0, x1, y1 = li['rect']
+    tw = [w for w in W['EG'] if w['o'] == 'v' and w['tragend'] and w['c'] in (x0, x1) and w['a'] <= y0 and w['b'] >= y1]
+    th = [w for w in W['EG'] if w['o'] == 'h' and w['tragend'] and w['c'] in (y0, y1) and w['a'] <= x0 and w['b'] >= x1]
+    lb = (x1 - x0) - (tw[0]['t'] + tw[1]['t']) / 2; lt = (y1 - y0) - (th[0]['t'] + th[1]['t']) / 2
+    okff_ph = HO['okff_m']['PH']; ok_schacht = okff_ph + UEBERFAHRT + SCHACHTDECKE
+    over_roof = ok_schacht - HO['dach']['okrd_dach_m']
+    grube = HO['bodenplatte']['liftgrube_uk_m']
+    return dict(rect=[x0, y0, x1, y1], lichte_breite=round(lb, 3), lichte_tiefe=round(lt, 3), wandt=[w['t'] for w in tw + th],
+                grube_ok=grube, grube_uk=round(grube - 0.40, 2), uk_bp=HO['bodenplatte']['bp_uk_m'], grube_unter_bp=round(HO['bodenplatte']['bp_uk_m'] - (grube - 0.40), 2),
+                ok_schachtkopf=round(ok_schacht, 2), schachtkopf_ueber_dach=round(over_roof, 2), schachtkopf_ueber_attika=round(ok_schacht - HO['dach']['ok_attika_m'], 2),
+                ok_substrat=HO['dach']['ok_substrat_m'], schachtwand_hoehe_ph=round(ok_schacht - SCHACHTDECKE - HO['okrd_m']['PH'], 2))
+KERN = kern()
+
+# Treppe (Annahme: gegenlaeufig, Steigung aus Geschosshoehe)
+def treppe():
+    H = HO['geschosshoehe_m']; n = math.ceil(H / 0.18); s = H / n; auf = 0.28
+    l_lauf = (n / 2 - 1) * auf; alpha = math.atan(s / auf)
+    d = 0.20; g = d * GAM_B / math.cos(alpha) + s / 2 * 24 * 0.5 / 1 * 0 + 0.5 * s * 24 * 0.5 + 1.0
+    g = d * GAM_B / math.cos(alpha) + 0.5 * s * 24 + 1.0       # Platte + Stufen (Beton 24) + Belag [A]
+    qd = 1.35 * g + 1.5 * Q_TREPPE
+    lh = l_lauf + 1.0   # + halbe Podesttiefe als Auflager [A]
+    M = qd * lh * lh / 8 if False else qd * (l_lauf + 0.9) ** 2 / 8
+    As = as_erf(M, d - D_OFF)
+    return dict(steigungen=n, steigung_m=round(s, 3), auftritt_m=auf, lauflaenge_m=round(l_lauf, 2), d_m=d, g_k=round(g, 2), q_d=round(qd, 2), M_Ed=round(M, 1), As_cm2_m=round(As, 1),
+                bemerkung='Annahme: zweiläufig gegenläufig, Läufe auf Podesten gelagert; Maße aus raumliste nicht ableitbar -> [A]; schallentkoppelte Lagerung (Tronsole o. ä.)')
+TREPPE = treppe()
+
+# =============================================================== Gruendung
+def gruendung():
+    hb = HO['bodenplatte']
+    x0, y0, x1, y1 = FP['EG']; a_o = 0.19 + BP_UEBERSTAND
+    Bx, By = (x1 - x0) + 2 * a_o, (y1 - y0) + 2 * a_o; A = Bx * By
+    G = Qn = S = 0.0
+    for f in FL:
+        # Decken
+        for p in PAN[f]:
+            if 'last' not in p: continue
+            a = (p['rect'][2] - p['rect'][0]) * (p['rect'][3] - p['rect'][1])
+            for z in ZONES[f]:
+                aa = inter(p['rect'], z['rect'])
+                if aa <= EPS or z['kind'] == 'void': continue
+                Lz = LOADS[z['kind']]; G += Lz['g'] * aa; Qn += Lz['q'] * aa; S += Lz['s'] * aa
+            G += p['last']['g_niw'] * a
+        # Waende
+        for w in W[f]:
+            h = hnet(f)
+            if w['typ'] == 'AW':
+                open_a = sum((op['head'] - op['sill']) * op['b'] for op in w['ops'] if op['kind'] == 'Fenster')
+                G += G_AW_FACE * h * w['L'] - (G_AW_FACE - G_GLAS) * open_a
+            else:
+                open_a = sum((op['head'] - op['sill']) * op['b'] for op in w['ops'])
+                G += wall_self(f, w) * w['L'] - wall_self(f, w) / h * open_a
+    # Balkone (Kragplatten), Attika, Bodenplatte
+    nb = len([b for b in RL['OG1']['balkone_terrassen'] if 'kragplatte_cm' in b])
+    area_b = sum(b['flaeche_m2'] for b in RL['OG1']['balkone_terrassen'] if 'kragplatte_cm' in b)
+    G += area_b * (KRAG['g_k'] + 0.0) + nb * 11.0 * GELAENDER_G; Qn += area_b * Q_BALKON
+    perim = 2 * ((FP['PH'][2] - FP['PH'][0]) + (FP['PH'][3] - FP['PH'][1]))
+    G += perim * HO['dach']['attika_h_m'] * HO['dach']['attika_dicke_m'] * GAM_B
+    area_eg = (x1 - x0) * (y1 - y0)
+    G_bp = A * hb['bodenplatte_dicke_m'] * GAM_B + area_eg * G_BP
+    Gk = G + G_bp; Nk = Gk + Qn + PSI0_S * S
+    Nd = 1.35 * Gk + 1.5 * (Qn + PSI0_S * S)
+    sig_k = Nk / A; sig_d = Nd / A
+    setz = [sig_k * min(Bx, By) * (1 - 0.3 ** 2) * 0.9 / (e * 1000) * 1000 for e in ES_RANGE]
+    # Bodenplatte als umgekehrte Decke zwischen den Wandlinien (Spannweite 5,5 m) - Naeherung
+    g_floor = G_BP + 0.0
+    p_net = sig_d - (1.35 * (hb['bodenplatte_dicke_m'] * GAM_B + G_BP) + 1.5 * Q_WOHN)
+    l = 5.5; M = p_net * l * l / 12; d = hb['bodenplatte_dicke_m'] - 0.06
+    As = as_erf(M, d); V = 0.5 * p_net * l; vr = vrdc(d, max(As, 5.0) * 1e-4 / d)
+    # Auftrieb (Szenarien Grundwasser)
+    auft = []
+    for gw in GW_SZEN:
+        h_pl = max(0.0, hb['bp_uk_m'] - gw) * -1 if False else max(0.0, gw - hb['bp_uk_m']) * -1 if False else max(0.0, (gw - hb['bp_uk_m']) * -1)
+        # Wasserdruckhoehe ueber UK Platte: GW-Stand ueber UK Platte (gw > bp_uk) -> h = gw - bp_uk
+        h_pl = max(0.0, gw - hb['bp_uk_m']); h_gr = max(0.0, gw - (KERN['grube_uk']))
+        up_pl = 1.1 * 10.0 * h_pl; up_gr = 1.1 * 10.0 * h_gr
+        stab_pl = 0.9 * (Gk / A)            # Mittel ueber Gebaeude
+        stab_gr = 0.9 * (0.40 * GAM_B + 1.0)
+        auft.append(dict(gw_m=gw, h_platte_m=round(h_pl, 2), auftrieb_platte_kN_m2=round(up_pl, 1), stab_gebaeude_kN_m2=round(stab_pl, 1),
+                         h_grube_m=round(h_gr, 2), auftrieb_grube_kN_m2=round(up_gr, 1), stab_grube_kN_m2=round(stab_gr, 1),
+                         platte_ok=up_pl <= stab_pl, grube_ok=up_gr <= stab_gr))
+    return dict(art='Plattengründung (WU-Stahlbeton, „weiße Wanne“) mit Frostschürze', platte_dicke_m=hb['bodenplatte_dicke_m'], okrd=hb['okrd_m'], ok=hb['bp_ok_m'], uk=hb['bp_uk_m'],
+                abmessung=[round(Bx, 2), round(By, 2)], flaeche_m2=round(A, 1), ueberstand_m=BP_UEBERSTAND, G_k_gesamt_kN=round(Gk), Q_k_kN=round(Qn + PSI0_S * S), N_k_kN=round(Nk),
+                sig_k_kN_m2=round(sig_k), sig_d_kN_m2=round(sig_d), sig_Rd_platzhalter=SIG_R, ausn_sohle=round(sig_d / SIG_R, 2), setzung_mm=[round(s) for s in setz],
+                frosttiefe_m=FROST_T, frostschuerze_uk_m=round(GELAENDE - FROST_T, 2), frostschuerze_h_ueber_plattenuk_m=round(hb['bp_uk_m'] - (GELAENDE - FROST_T), 2),
+                platte_feld=dict(p_net_Ed=round(p_net, 1), l=l, M_Ed=round(M), As_cm2_m=round(As, 1), V_Ed=round(V), V_Rdc=round(vr), ld=round(l / d, 1)),
+                auftrieb=auft, G_gesamt_ohne_BP_kN=round(G))
+GRUEND = gruendung()
+
+# =============================================================== Aussteifung, Wind, Erdbeben
+def aussteifung():
+    out = {}
+    for f in FL:
+        res = {}
+        x0, y0, x1, y1 = FP[f]
+        for d in ('x', 'y'):                    # d = Richtung der WAND (x: Wand parallel x-Achse)
+            items = []
+            for w in W[f]:
+                if not w['tragend']: continue
+                if ('x' if w['o'] == 'h' else 'y') != d: continue
+                if w['typ'] == 'AW':
+                    ops = sorted([op for op in w['ops'] if op['kind'] == 'Fenster'], key=lambda o: o['von'])
+                    cur = w['a']
+                    for op in ops + [None]:
+                        end = op['von'] if op else w['b']
+                        if end - cur > EPS: items.append((TA, end - cur, w['c']))
+                        cur = op['bis'] if op else cur
+                else:
+                    ops = sorted([op for op in w['ops'] if op['b'] >= 1.5], key=lambda o: o['von'])   # Tueren < 1,5 m: Sturzkopplung angenommen
+                    cur = w['a']
+                    for op in ops + [None]:
+                        end = op['von'] if op else w['b']
+                        if end - cur > EPS: items.append((w['t'], end - cur, w['c']))
+                        cur = op['bis'] if op else cur
+            sl = sum(l for t, l, c in items); stl = sum(t * l for t, l, c in items); k = sum(t * l ** 3 for t, l, c in items)
+            cen = sum(t * l ** 3 * c for t, l, c in items) / k
+            res[d] = dict(summe_laenge_m=round(sl, 1), summe_t_l_m2=round(stl, 2), steifigkeitsmitte=round(cen, 2))
+        # Massenmittelpunkt Rechteck-Footprint (Naeherung)
+        res['masse_mitte'] = [round((x0 + x1) / 2, 2), round((y0 + y1) / 2, 2)]
+        res['ex_m'] = round(res['y']['steifigkeitsmitte'] - res['masse_mitte'][0], 2)
+        res['ey_m'] = round(res['x']['steifigkeitsmitte'] - res['masse_mitte'][1], 2)
+        out[f] = res
+    return out
+AUS = aussteifung()
+
+def horizontal():
+    H = HO['gebaeudehoehe_m']; hg = HO['gebaeudehoehe_mit_attika_m']
+    qb = 0.5 * 1.25 * VB0 ** 2 / 1000; qp = CE * qb
+    Fy = CPE_SUM * qp * BW * hg           # Wind quer zur langen Fassade (Waende parallel x)
+    Fx = CPE_SUM * qp * BD * hg
+    # Gewichte je Geschoss (Eigengewicht + psi2*Nutzlast) aus Deckenfeldern und Waenden
+    Wg = {}
+    for f in FL:
+        g = q = 0.0
+        for p in PAN[f]:
+            if 'last' not in p: continue
+            for z in ZONES[f]:
+                aa = inter(p['rect'], z['rect'])
+                if aa <= EPS or z['kind'] == 'void': continue
+                Lz = LOADS[z['kind']]; g += Lz['g'] * aa; q += Lz['q'] * aa
+            g += p['last']['g_niw'] * (p['rect'][2] - p['rect'][0]) * (p['rect'][3] - p['rect'][1])
+        for w in W[f]:
+            h = hnet(f) / 2                   # halbe Wandhoehe ueber, halbe unter Decke
+            if w['typ'] == 'AW': g += G_AW_FACE * h * w['L'] * 1.0
+            else: g += wall_self(f, w) / hnet(f) * h * w['L']
+        Wg[f] = g + PSI2_Q * q
+    Wg['EG'] += 0.0
+    # Wandhaelfte unter EG-Decke (obere Haelfte EG + untere Haelfte OG1) ist oben enthalten; Dach: + Attika
+    perim = 2 * ((FP['PH'][2] - FP['PH'][0]) + (FP['PH'][3] - FP['PH'][1]))
+    Wg['PH'] += perim * HO['dach']['attika_h_m'] * HO['dach']['attika_dicke_m'] * GAM_B
+    Wtot = sum(Wg.values())
+    zs = {'EG': HO['okrd_m']['OG1'], 'OG1': HO['okrd_m']['PH'], 'PH': HO['okrd_m']['PH'] + 3.10}
+    Tn = 0.05 * H ** 0.75
+    Sd = AGR * GAM_I * S_EQ * 2.5 / Q_EQ; Sdg = Sd / 9.81
+    Fb = Sdg * Wtot * 0.85
+    Fi = {f: Fb * Wg[f] * zs[f] / sum(Wg[g] * zs[g] for g in FL) for f in FL}
+    Meq = sum(Fi[f] * zs[f] for f in FL)
+    Mwx = Fx * hg / 2; Mwy = Fy * hg / 2
+    N_stab = 0.9 * GRUEND['G_k_gesamt_kN']
+    e_eq_x = Meq / N_stab; e_eq_y = Meq / N_stab
+    EGx, EGy = AUS['EG']['x'], AUS['EG']['y']
+    return dict(qb=round(qb, 3), qp=round(qp, 3), F_wind_y_kN=round(Fy), F_wind_x_kN=round(Fx), M_wind_y_kNm=round(Mwy), M_wind_x_kNm=round(Mwx),
+                T1_s=round(Tn, 2), Sd_g=round(Sdg, 3), W_geschosse={f: round(v) for f, v in Wg.items()}, W_ges_kN=round(Wtot), Fb_kN=round(Fb), F_geschoss={f: round(v) for f, v in Fi.items()},
+                M_EQ_kNm=round(Meq), N_stab_kN=round(N_stab), e_EQ_m=round(e_eq_x, 2), kern_B_6=round(min(BW, BD) / 6, 2),
+                tau_EQ_x=round(Fb / EGx['summe_t_l_m2'] / 1000, 3), tau_EQ_y=round(Fb / EGy['summe_t_l_m2'] / 1000, 3),
+                tau_wind_x=round(Fy / EGx['summe_t_l_m2'] / 1000, 3), tau_wind_y=round(Fx / EGy['summe_t_l_m2'] / 1000, 3),
+                f_ctd=round(fctk05 / 1.5, 2), wind_domin=Fy * 1.5 > Fb)
+HOR = horizontal()
+
+# =============================================================== Zusammenfassung Felder / Fragen
+def feld_rows():
+    rows = []
+    for f in FL:
+        for p in PAN[f]:
+            if 'strips' not in p: rows.append(dict(geschoss=f, name=p['name'], rect=p['rect'], typ=p.get('typ', 'Aussparung'), bemerkung=p.get('bemerkung', ''))); continue
+            st = p['strips']; dm = max(st, key=lambda d: st[d]['l'] if p['richtung'] != 'xy' else st[d]['anteil'] * st[d]['M_feld'])
+            maxM = max(st.values(), key=lambda s: s['M_feld'])
+            rows.append(dict(geschoss=f, name=p['name'], rect=p['rect'], typ=p['typ'], lx=round(p['lx'], 2), ly=round(p['ly'], 2), last=p['last'], streifen=st,
+                             seiten={s: dict(status=v['status'], cov=v['cov'], rand=v['rand']) for s, v in p['si'].items()}, R=p['R'], kind_flaechen=p['kind_flaechen'],
+                             w_qp_mm=p['w_qp_mm'], l_durch_w=p['l_durch_w'], w_ref_mm=p['w_ref'] * 1000 if False else p['w_ref'],
+                             h_erf_max=max(s['h_erf'] for s in st.values()), nicht_rechteckig=not p['rechteckig']))
+    return rows
+FELDER = feld_rows()
+MAX_HERF = max(r['h_erf_max'] for r in FELDER if 'h_erf_max' in r)
+MAX_L = max((r['l_durch_w'] and r['w_qp_mm']) for r in FELDER if 'w_qp_mm' in r)
+
+if __name__ == '__main__':
+    import tragwerk_out as OUT
+    OUT.write_all(globals())

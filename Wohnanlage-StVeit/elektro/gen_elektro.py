@@ -1,275 +1,602 @@
-# Elektro-Grundplanung (ENTWURF). Raeume/Koordinaten aus gen2.py uebernommen (unveraendert).
-import json, os
-from collections import OrderedDict
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
-BW,BD,PHS=26.0,13.0,2.2
-bx0,by0=12.0,8.0
-def mir(r): n,x0,y0,x1,y1=r; return (n,BW-x1,y0,BW-x0,y1)
-west=[('Wohnen/Essen/Küche',0,0,7.5,7.5),('Schlafen',7.5,0,11,5.5),('Bad',7.5,5.5,11,8.5),
-      ('Flur',7.5,8.5,11,13),('Kind',0,7.5,4.5,13),('Abstell',4.5,7.5,7.5,9.5),('Arbeiten',4.5,9.5,7.5,13)]
-core=[('Technik/Müll',11,0,15,3.5),('Lift/Windfang',11,3.5,15,6.5),('Stiegenhaus',11,6.5,15,13)]
-ph=[('Wohnen/Essen/Küche',15,PHS,26,9),('Eltern',0,PHS,7.5,8.5),('Ankleide',7.5,5.5,11,8.5),
-    ('Bad en suite',7.5,8.5,11,13),('Kind 1',0,8.5,7.5,13),('Kind 2',7.5,PHS,11,5.5),
-    ('Gäste-Bad',15,9,19,13),('Arbeiten',19,9,26,13)]
-FL={}
-def fl(a,b):
-    R=[]
-    for n,*c in west: R.append((n,*c,a))
-    for r in map(mir,west): R.append((r[0],*r[1:],b))
-    for n,*c in core: R.append((n,*c,'Kern'))
-    return R
-FL['EG']=fl('Whg 1','Whg 2'); FL['OG1']=fl('Whg 3','Whg 4')
-FL['PH']=[(n,x0,y0,x1,y1,'Penthouse') for n,x0,y0,x1,y1 in ph]+[(n,x0,max(y0,PHS),x1,y1,'Kern') for n,x0,y0,x1,y1 in core]
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Elektro-Grundplanung (ENTWURF, vom Elektroplaner zu pruefen) - v2.
 
-# ---- Symbolkatalog: kind -> (Name, Farbe, Form, Label)
-SYM=OrderedDict([
- ('L',('Lichtauslass (Decke/Wand)','#d98e00','circ','')),
- ('S',('Schalter / Taster','#1f5fbf','rect','S')),
- ('ST',('Steckdose (Schuko, 1-fach/2-fach je Stelle)','#2a8a3a','circ','')),
- ('H',('Herdanschluss (Kraft 3~)','#c0392b','sq','H')),
- ('SP',('Geschirrspüler-Anschluss','#c0392b','sq','GSP')),
- ('WM',('Waschmaschinen-Anschluss','#c0392b','sq','WM')),
- ('TR',('Trockner-Anschluss','#c0392b','sq','TR')),
- ('D',('Datendose (Cat.-Verkabelung)','#0e8a8a','tri','D')),
- ('TV',('TV/SAT-Dose','#0e8a8a','tri','TV')),
- ('GS',('Gegensprechstelle innen mit Türöffner','#7b3fa0','sq','GS')),
- ('K',('Wohnungsklingel (Taster Stiegenhaus)','#7b3fa0','circ','K')),
- ('GA',('Außensprechstelle / Klingeltableau Haustür','#7b3fa0','sq','GA')),
- ('RM',('Rauchmelder','#d01010','circ','R')),
- ('LF',('Ventilator-/Lüfteranschluss','#3a7ca5','sq','LF')),
- ('BM',('Bewegungsmelder (Stiegenhaus/Windfang)','#c2185b','circ','BM')),
- ('UV',('Wohnungsverteiler (UV)','#111','rect','UV')),
- ('ZV',('Zähler-/Hauptverteiler','#111','rect','ZV')),
- ('HAK',('Hausanschlusskasten (Annahme)','#111','sq','HAK')),
- ('SL',('Steigleitung im Schacht (Annahme: Technik Westecke)','#111','sq','SL')),
- ('LI',('Lift-Anschluss (Steuerung/Schachtkopf bzw. -grube)','#5d6d7e','sq','LI')),
- ('AL',('Außenleuchte','#d98e00','circ','A')),
- ('AS',('Außensteckdose (Terrasse/Garten)','#2a8a3a','circ','A')),
-])
-def W(*items):  # items: (kind,x,y)
-    return list(items)
-# ---- Westwohnung (Whg 1/3), Koordinaten lokal (x,y); Ostwohnung gespiegelt ----
-WEST={
-'Wohnen/Essen/Küche':[('L',3.8,1.8),('L',3.8,4.3),('L',4.5,6.3),('S',7.2,6.9),('S',7.2,4.6),('S',0.35,6.9),
-  ('ST',0.4,1.2),('ST',0.4,3.6),('ST',2.5,0.4),('ST',5.5,0.4),('ST',7.1,3.2),
-  ('ST',2.9,7.2),('ST',3.7,7.2),('ST',2.1,7.2),('ST',6.9,7.2),('ST',7.1,1.4),
-  ('H',5.9,7.2),('SP',4.9,7.2),('TV',0.4,2.4),('D',0.4,3.0)],
-'Schlafen':[('L',9.2,2.8),('S',7.7,5.2),('S',10.7,5.2),('ST',7.7,0.8),('ST',7.7,3.5),('ST',10.7,0.8),
-  ('ST',10.7,3.5),('ST',9.0,0.3),('ST',10.7,2.2),('TV',9.2,5.1),('RM',9.9,4.0)],
-'Bad':[('L',9.2,6.2),('L',8.0,7.9),('S',9.4,8.3),('ST',7.7,7.0),('ST',10.7,7.0),('LF',10.4,6.0)],
-'Flur':[('L',9.2,9.8),('L',9.2,12.0),('S',7.9,9.0),('S',10.7,11.4),('GS',10.7,9.6),('UV',10.45,12.5),
-  ('RM',9.2,10.9),('ST',7.7,11.6),('D',7.7,12.5)],
-'Kind':[('L',2.2,10.2),('S',4.3,7.9),('ST',0.4,8.5),('ST',0.4,11.5),('ST',2.0,12.8),('ST',4.2,10.0),
-  ('ST',4.2,12.0),('D',0.4,9.5),('TV',0.4,10.3),('RM',3.2,9.2)],
-'Abstell':[('L',6.0,8.5),('S',7.3,8.1),('WM',4.85,7.95),('TR',4.85,9.05),('ST',7.2,9.2)],
-'Arbeiten':[('L',6.0,11.3),('S',7.3,9.9),('ST',4.7,10.0),('ST',4.7,12.6),('ST',7.2,12.6),('ST',6.0,12.8),
-  ('D',4.7,11.0),('D',4.7,11.8)],
-}
-PHI={
-'Wohnen/Essen/Küche':[('L',17.5,6.2),('L',22.0,6.2),('L',20.0,3.8),('L',24.5,3.9),('L',17.5,3.8),
-  ('S',15.3,8.6),('S',25.7,8.6),('S',15.3,2.7),('S',25.7,3.0),
-  ('ST',15.3,7.6),('ST',16.5,8.8),('ST',19.0,8.8),('ST',22.0,8.8),('ST',25.7,6.5),('ST',25.7,4.5),
-  ('ST',16.5,2.4),('ST',22.0,2.4),('ST',18.5,5.0),
-  ('ST',17.5,8.8),('ST',20.5,8.8),('ST',23.5,8.8),('ST',24.8,8.8),
-  ('H',21.2,8.8),('SP',22.9,8.8),('TV',25.7,5.5),('TV',25.7,7.5),('D',24.6,2.4),('D',20.0,2.4),
-  ('GS',15.3,4.2),('UV',15.45,6.0),('RM',20.5,5.2)],
-'Eltern':[('L',3.7,5.2),('L',1.0,5.2),('S',7.2,8.1),('S',0.4,2.7),('ST',0.4,4.0),('ST',0.4,6.5),('ST',2.5,2.4),
-  ('ST',5.0,2.4),('ST',7.2,4.0),('ST',7.2,6.5),('ST',3.7,8.2),('ST',1.5,8.2),('TV',7.2,5.2),('D',7.2,5.9),('RM',3.7,6.6)],
-'Ankleide':[('L',9.2,7.0),('S',7.8,8.2),('ST',10.7,6.0),('ST',10.7,8.0)],
-'Bad en suite':[('L',9.2,10.2),('L',8.2,12.6),('L',9.9,12.6),('S',7.8,8.9),('S',10.7,9.2),('ST',8.0,12.8),('ST',9.4,12.8),
-  ('ST',10.7,11.0),('LF',10.4,10.0)],
-'Kind 1':[('L',3.7,10.8),('S',7.2,8.9),('ST',0.4,9.6),('ST',0.4,12.0),('ST',2.5,12.8),('ST',5.3,12.8),
-  ('ST',7.2,11.0),('ST',3.0,8.7),('D',0.4,10.8),('TV',0.4,11.4),('RM',4.7,9.8)],
-'Kind 2':[('L',9.2,3.8),('S',10.7,5.2),('ST',7.7,3.0),('ST',7.7,4.8),('ST',10.7,2.8),('ST',8.6,5.2),
-  ('ST',9.6,2.4),('D',7.7,4.0),('TV',7.7,3.6),('RM',9.7,4.6)],
-'Gäste-Bad':[('L',17.0,11.0),('L',16.0,12.6),('S',15.3,9.4),('ST',15.3,11.0),('ST',18.7,11.0),('LF',18.4,12.4),
-  ('WM',18.6,9.4),('TR',18.6,10.1)],
-'Arbeiten':[('L',21.0,11.0),('L',24.0,11.0),('S',19.3,9.4),('S',25.7,9.4),('ST',19.3,10.4),('ST',19.3,12.5),
-  ('ST',22.0,12.8),('ST',24.0,12.8),('ST',25.7,10.8),('ST',25.7,12.4),('D',20.5,12.8),('D',22.8,12.8),('D',25.0,12.8)],
-'Terrasse Süd':[('AL',4.0,0.9),('AL',22.0,0.9),('AS',13.0,0.9)],
-}
-SCH=(11.55,2.95)  # Schacht
-CORE={
-'EG':{'Technik/Müll':[('HAK',12.6,0.35),('ZV',14.45,1.7),('SL',11.6,3.0),('L',12.8,1.8),('S',11.3,3.3),('ST',11.4,0.8),('ST',12.8,3.3)],
- 'Lift/Windfang':[('L',12.5,5.0),('L',13.5,5.0),('BM',13.0,4.2),('LI',14.4,6.2),('ST',11.3,4.0)],
- 'Stiegenhaus':[('L',12.2,8.2),('L',13.8,10.0),('L',12.2,11.8),('BM',12.2,7.2),('BM',13.8,12.2),('RM',13.0,9.0),
-   ('GA',13.0,13.35),('AL',14.4,13.35)]},
-'OG1':{'Technik/Müll':[('L',12.8,1.8),('S',11.3,3.3),('SL',11.6,3.0)],
- 'Lift/Windfang':[('L',13.0,5.0),('BM',13.0,4.2)],
- 'Stiegenhaus':[('L',12.2,8.2),('L',13.8,10.0),('L',12.2,11.8),('BM',12.2,7.2),('BM',13.8,12.2),('RM',13.0,9.0)]},
-'PH':{'Technik/Müll':[('L',13.0,2.9),('SL',11.6,3.0)],
- 'Lift/Windfang':[('L',13.0,5.0),('BM',13.0,4.2),('LI',14.4,6.2)],
- 'Stiegenhaus':[('L',12.2,8.2),('L',13.8,10.0),('L',12.2,11.8),('BM',12.2,7.2),('BM',13.8,12.2),('RM',13.0,9.0)]},
-}
-def room_of(f,x,y):
-    for n,x0,y0,x1,y1,w in FL[f]:
-        if x0-1e-6<=x<=x1+1e-6 and y0-1e-6<=y<=y1+1e-6: return n,w
-    return None,None
-def build(f):
-    """returns list of (kind,x,y,roomname,owner)"""
-    out=[]
-    if f=='PH':
-        for rn,its in PHI.items():
-            for k,x,y in its:
-                out.append((k,x,y,rn,'Penthouse'))
-    else:
-        a,b=('Whg 1','Whg 2') if f=='EG' else ('Whg 3','Whg 4')
-        for rn,its in WEST.items():
-            for k,x,y in its:
-                out.append((k,x,y,rn,a)); out.append((k,BW-x,y,rn,b))
-    for rn,its in CORE[f].items():
-        for k,x,y in its: out.append((k,x,y,rn,'Kern'))
-    return out
-ITEMS={f:build(f) for f in FL}
-# Kontrolle: jedes Symbol liegt (ausser Aussen-/Klingelsymbole) im Raum
-chk_ok=('GA','AL','AS','K')
-for f,L in ITEMS.items():
-    for k,x,y,rn,ow in L:
-        if k in chk_ok: continue
-        ok=any(n==rn and x0-1e-6<=x<=x1+1e-6 and y0-1e-6<=y<=y1+1e-6 for n,x0,y0,x1,y1,w in FL[f])
-        assert ok,(f,k,x,y,rn,ow)
-# Klingel je Whg-Eingang (EG/OG: aussen im Stiegenhaus an Tuer x=11 bzw. 15)
-for f in ('EG','OG1'):
-    a,b=('Whg 1','Whg 2') if f=='EG' else ('Whg 3','Whg 4')
-    ITEMS[f]+= [('K',11.35,10.0,'Flur(Eingang)',a),('K',BW-11.35,10.0,'Flur(Eingang)',b)]
-ITEMS['PH']+=[('K',14.7,4.6,'Wohnen/Essen/Küche(Eingang)','Penthouse')]
-# AL/AS Terrasse im PH liegen im Terrassenstreifen y<2.2 (Raumname Terrasse Süd)
-# EG: Garten Aussen je Whg
-for ow,xs in (('Whg 1',3.0),('Whg 2',BW-3.0)):
-    ITEMS['EG']+=[('AL',xs,-0.55,'Garten Süd (Aussen)',ow),('AS',xs+(1.2 if ow=='Whg 1' else -1.2),-0.55,'Garten Süd (Aussen)',ow)]
+Liest ausschliesslich ../entwurf_final/raumliste.json (Raeume, Tueren, Fenster, Moebel, Hoehen,
+Nebengebaeude) und ../lageplan/lageplan.json und platziert Symbole regelbasiert.
+Ausgabe: elektro_EG|OG1|PH.svg, elektro_Lageplan.svg, elektro.json, elektro.md (Zahlenteil wird
+mit dem handgeschriebenen Konzepttext aus elektro_text.md zusammengesetzt - hier generiert).
+PNG: node render.js
+"""
+import json, math, os, sys
+from collections import OrderedDict, defaultdict, Counter
 
-# ---------------- SVG ----------------
-S=30; M=60; H=BD
-def Gx(x): return M+x*S
-def Gy(y): return M+(H-y)*S
-OWNC={'Whg 1':'#fff3cf','Whg 2':'#dcefff','Whg 3':'#fff3cf','Whg 4':'#dcefff','Penthouse':'#ffe0e0','Kern':'#e5e5e5'}
-def sym(k,x,y,leg=False):
-    n,c,shape,lab=SYM[k]; cx,cy=Gx(x),Gy(y); s=''
-    if shape=='circ':
-        if k=='L':
-            s=f'<circle cx="{cx}" cy="{cy}" r="6" fill="#fff" stroke="{c}" stroke-width="2"/><path d="M{cx-4},{cy-4}L{cx+4},{cy+4}M{cx-4},{cy+4}L{cx+4},{cy-4}" stroke="{c}" stroke-width="1.5"/>'
-        elif k=='ST':
-            s=f'<circle cx="{cx}" cy="{cy}" r="5" fill="{c}" stroke="#fff" stroke-width="1"/><path d="M{cx-2},{cy-2}v4M{cx+2},{cy-2}v4" stroke="#fff" stroke-width="1.2"/>'
-        else:
-            s=f'<circle cx="{cx}" cy="{cy}" r="7" fill="{c}" stroke="#fff" stroke-width="1"/><text x="{cx}" y="{cy+3}" text-anchor="middle" fill="#fff" font-size="8" font-weight="bold">{lab}</text>'
-    elif shape in('sq','rect'):
-        w,h=(16,16) if shape=='sq' else (14,14)
-        if k in('UV','ZV'): w,h=(22,14) if (k=='UV' or leg) else (20,46)
-        if k=='HAK': w,h=26,13
-        s=f'<rect x="{cx-w/2}" y="{cy-h/2}" width="{w}" height="{h}" fill="{c if k not in ("S",) else "#fff"}" stroke="{c}" stroke-width="2"/>'
-        col='#fff' if k!='S' else c
-        fs=7 if len(lab)>2 else 8
-        if k=='ZV' and not leg: s+=f'<text x="{cx}" y="{cy+3}" text-anchor="middle" fill="{col}" font-size="9" font-weight="bold" transform="rotate(-90 {cx} {cy})">ZV/HV</text>'
-        else: s+=f'<text x="{cx}" y="{cy+3}" text-anchor="middle" fill="{col}" font-size="{fs}" font-weight="bold">{lab}</text>'
-    elif shape=='tri':
-        s=f'<path d="M{cx},{cy-7}L{cx+7},{cy+6}L{cx-7},{cy+6}Z" fill="{c}" stroke="#fff" stroke-width="1"/><text x="{cx}" y="{cy+5}" text-anchor="middle" fill="#fff" font-size="6.5" font-weight="bold">{lab}</text>'
-    return s
-def count(f):
-    d=OrderedDict()
-    for k,x,y,rn,ow in ITEMS[f]: d[k]=d.get(k,0)+1
-    return d
-def plan(f):
-    R=FL[f]; ys=PHS if f=='PH' else 0
-    legend_rows=[k for k in SYM if k in count(f)]
-    extra=[]
-    pw=Gx(BW)+M
-    top=Gy(0)+50
-    leg_h=30+((len(legend_rows)+1)//2)*22+120
-    inset_h=360 if f=='EG' else 0
-    Hh=top+max(leg_h,inset_h)+40
-    s=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{pw}" height="{Hh}" font-family="Arial" font-size="11"><rect width="100%" height="100%" fill="#fff"/>']
-    s.append(f'<text x="{M}" y="28" font-size="18" font-weight="bold">Elektro-Grundplanung {f} – ENTWURF (vom Elektroplaner/Elektriker zu prüfen)</text>')
-    s.append(f'<text x="{M}" y="46" fill="#a00" font-size="11">Symbolpositionen indikativ; Türen/Küchenzeilen im freigegebenen Grundriss nicht dargestellt (Annahmen), Normbezug ÖVE/ÖNORM E 8015-1 / E 8001 zu prüfen.</text>')
-    for n,x0,y0,x1,y1,w in R:
-        s.append(f'<rect x="{Gx(x0)}" y="{Gy(y1)}" width="{(x1-x0)*S}" height="{(y1-y0)*S}" fill="#f4f4f4" stroke="#aaa" stroke-width="1.5"/>')
-        s.append(f'<text x="{Gx((x0+x1)/2)}" y="{Gy((y0+y1)/2)+4}" text-anchor="middle" fill="#bbb" font-size="12">{n}</text>')
-    s.append(f'<rect x="{Gx(0)}" y="{Gy(H)}" width="{BW*S}" height="{(H-ys)*S}" fill="none" stroke="#888" stroke-width="6"/>')
-    if f=='PH':
-        s.append(f'<rect x="{Gx(0)}" y="{Gy(PHS)}" width="{BW*S}" height="{PHS*S}" fill="#e6f1e2" opacity=".8"/><text x="{Gx(13)}" y="{Gy(PHS/2)+4}" text-anchor="middle" fill="#9a9" font-size="12">Terrasse Süd (Dach 1.OG)</text>')
-    if f=='EG':
-        s.append(f'<rect x="{Gx(0)}" y="{Gy(0)}" width="{BW*S}" height="26" fill="#eef5e6" opacity=".8"/><text x="{Gx(13)}" y="{Gy(0)+20}" text-anchor="middle" fill="#9a9" font-size="12">Garten Süd</text>')
-    # Zuleitung Steigleitung -> UV (strichliert)
-    SC=SCH
-    def poly(pts,col='#111',dash='6 4',w=2):
-        return '<polyline points="'+' '.join(f'{Gx(x)},{Gy(y)}' for x,y in pts)+f'" fill="none" stroke="{col}" stroke-width="{w}" stroke-dasharray="{dash}"/>'
-    if f in('EG','OG1'):
-        s.append(poly([SC,(13.0,3.0),(13.0,12.5),(10.45,12.5)]))
-        s.append(poly([(13.0,12.5),(BW-10.45,12.5)]))
-    else:
-        s.append(poly([SC,(13.0,3.0),(13.0,6.0),(15.45,6.0)]))
-    if f=='EG':
-        s.append(poly([(14.45,1.7),(13.0,1.7),(13.0,3.0)],'#111','2 0',2))  # ZV -> Schacht
-    # Symbole
-    for k,x,y,rn,ow in ITEMS[f]: s.append(sym(k,x,y))
-    s.append(f'<text x="{Gx(13)}" y="{Gy(0)+42}" text-anchor="middle" font-size="10" fill="#555">SÜD ↓ · schwarz strichliert = Zuleitung/Kabeltrasse ab Steigleitung (Annahme) · Raumumrisse grau</text>')
-    # Legende
-    lx=M; ly=top+16
-    s.append(f'<text x="{lx}" y="{ly}" font-size="14" font-weight="bold">Legende (mit Anzahl in diesem Plan)</text>')
-    cnt=count(f)
-    for i,k in enumerate(legend_rows):
-        col=i%2; row=i//2
-        x=lx+col*215; y=ly+24+row*22
-        s.append(sym_legend(k,x+10,y-4))
-        s.append(f'<text x="{x+26}" y="{y}" font-size="10">{SYM[k][0].split(" (")[0]}: <tspan font-weight="bold">{cnt[k]}</tspan></text>')
-    yb=ly+24+((len(legend_rows)+1)//2)*22+10
-    notes=['Steckdosen: je Stelle gezählt (1-/2-fach siehe elektro.md); FI-/Leitungsschutz je Kreis zu prüfen.',
-           'Steigleitung (SL) im Schacht Technik/Müll-Westecke (Annahme); Zähler in EG-Technik.',
-           'Alle Mengen indikativ, Entwurf – keine Ausführungsplanung.']
-    for i,t in enumerate(notes): s.append(f'<text x="{lx}" y="{yb+i*15}" font-size="10" fill="#444">{t}</text>')
-    if f=='EG': s+=inset(Gx(0)+450,top+4)
-    s.append('</svg>')
-    open(f'elektro_{f}.svg','w').write('\n'.join(s))
-def sym_legend(k,x,y):
-    # Symbol an Position (x,y) in Pixel: Hilfsumrechnung ueber lokale Koordinaten
-    return sym(k,(x-M)/S,H-(y-M)/S,True)
-def inset(ox,oy):
-    k=6.2  # px/m
-    def X(x): return ox+x*k
-    def Y(y): return oy+20+(40-y)*k
-    s=[f'<text x="{ox}" y="{oy+10}" font-size="14" font-weight="bold">Lageplan-Hinweis (schematisch, nicht maßstäblich)</text>']
-    s.append(f'<rect x="{X(0)}" y="{Y(40)}" width="{50*k}" height="{40*k}" fill="#eef5e6" stroke="#000"/>')
-    s.append(f'<rect x="{X(0)}" y="{Y(40)}" width="{50*k}" height="{4*k}" fill="#bbb"/><text x="{X(25)}" y="{Y(40)+14}" font-size="9" text-anchor="middle">Straße (Annahme, Netzanschluss Kärnten Netz)</text>')
-    s.append(f'<rect x="{X(41)}" y="{Y(40)}" width="{4*k}" height="{14*k}" fill="#999"/><rect x="{X(9)}" y="{Y(35)}" width="{36*k}" height="{5.5*k}" fill="#999"/>')
-    for i in range(12):
-        s.append(f'<rect x="{X(bx0+i*2.5)}" y="{Y(29.5)}" width="{2.5*k}" height="{5*k}" fill="#ddd" stroke="#555"/><text x="{X(bx0+i*2.5+1.25)}" y="{Y(27)+3}" text-anchor="middle" font-size="7">{i+1}</text>')
-    s.append(f'<rect x="{X(bx0)}" y="{Y(by0+BD)}" width="{BW*k}" height="{BD*k}" fill="#f4d9a8" stroke="#000" stroke-width="2"/><text x="{X(bx0+13)}" y="{Y(by0+6)}" text-anchor="middle" font-size="10">Wohnhaus</text>')
-    def pl(pts,col,dash,w=2):
-        return '<polyline points="'+' '.join(f'{X(x)},{Y(y)}' for x,y in pts)+f'" fill="none" stroke="{col}" stroke-width="{w}" stroke-dasharray="{dash}"/>'
-    # Hausanschluss (Annahme): Strasse -> HAK Technik Suedseite, gemeinsame Kuenette West
-    s.append(pl([(9,36),(9,by0-0.8),(13,by0-0.8),(13,by0)],'#111','0'))
-    # Leerverrohrung E-Ladung: Abzweig auf y=23.5 entlang Stellplaetze
-    s.append(pl([(9,23.5),(43,23.5)],'#2a8a3a','5 3',3))
-    for i in range(12): s.append(pl([(bx0+i*2.5+1.25,23.5),(bx0+i*2.5+1.25,24.5)],'#2a8a3a','0',1.5))
-    for x in (10,24,41): s.append(f'<circle cx="{X(x)}" cy="{Y(23)}" r="4" fill="#d98e00"/>')
-    s.append(f'<circle cx="{X(13)}" cy="{Y(21.5)}" r="4" fill="#d98e00"/>')
-    s.append(f'<rect x="{X(12.3)}" y="{Y(by0)-2}" width="{1.4*k}" height="6" fill="#111"/><text x="{X(14.3)}" y="{Y(by0)+14}" font-size="9">HAK/Zähler (Technik EG)</text>')
-    ly=Y(0)+22
-    items=[('#111','0','Hausanschlusskabel (Annahme, Trasse zu klären)',2),('#2a8a3a','5 3','Leerverrohrung E-Ladung 12 Stellplätze (nur Leerrohr, keine Wallboxen)',3)]
-    for i,(c,d,t,w) in enumerate(items):
-        s.append(f'<line x1="{ox}" x2="{ox+30}" y1="{ly+i*16}" y2="{ly+i*16}" stroke="{c}" stroke-width="{w}" stroke-dasharray="{d}"/><text x="{ox+36}" y="{ly+i*16+4}" font-size="10">{t}</text>')
-    s.append(f'<circle cx="{ox+15}" cy="{ly+32}" r="4" fill="#d98e00"/><text x="{ox+36}" y="{ly+36}" font-size="10">Außenleuchte Mast/Wand (4 Stk., Position/Anzahl Annahme)</text>')
-    return s
-for f in FL: plan(f)
+HERE = os.path.dirname(os.path.abspath(__file__))
+RL = json.load(open(os.path.join(HERE, '..', 'entwurf_final', 'raumliste.json'), encoding='utf-8'))
+LPJ = json.load(open(os.path.join(HERE, '..', 'lageplan', 'lageplan.json'), encoding='utf-8'))
+EPS = 1e-6
+SIDE_N = {'S': (0, 1), 'N': (0, -1), 'W': (1, 0), 'E': (-1, 0)}
+WSIDE = {'Nord': 'N', 'Süd': 'S', 'Ost': 'E', 'West': 'W'}
+FLOORS = ['EG', 'OG1', 'PH']
+BW, BD, PHS = 26.0, 13.0, 2.2
+OFFX, OFFY = LPJ['nebengebaeude']['haus']['lokal_offset']
+fm = lambda v, d=1: f'{v:.{d}f}'.replace('.', ',')
 
-# ---------------- JSON ----------------
-def per_room(f):
-    rooms=OrderedDict()
-    for k,x,y,rn,ow in ITEMS[f]:
-        key=f'{ow}: {rn}'
-        rooms.setdefault(key,OrderedDict())
-        rooms[key][k]=rooms[key].get(k,0)+1
+# ------------------------------------------------------------------ Symbolkatalog
+K = OrderedDict()
+def kd(code, name, kat, color, shape, label, kw, h):
+    K[code] = dict(name=name, kat=kat, color=color, shape=shape, label=label, kw=kw, h=h)
+OR, BL, GR, RD, TL, BK, GY = '#d98e00', '#1f5fbf', '#2a8a3a', '#c0392b', '#0e8a8a', '#111111', '#5d6d7e'
+kd('L',  'Lichtauslass Decke', 'Beleuchtung', OR, 'lamp', '', 0.015, 'Decke')
+kd('LP', 'Pendel-/Haengeleuchte (Auslass)', 'Beleuchtung', OR, 'lampP', '', 0.02, 'Decke')
+kd('LW', 'Wandauslass (Spiegel-/Arbeitsplatten-/Wandleuchte)', 'Beleuchtung', OR, 'lampW', '', 0.015, '1,90 / Arbeitsplatte 0,50')
+kd('LA', 'Aussenleuchte Fassade/Terrasse/Balkon', 'Beleuchtung', '#b86e00', 'lampA', '', 0.02, '2,20')
+kd('LM', 'Mast-/Pollerleuchte Aussenanlage', 'Beleuchtung', '#b86e00', 'lampM', '', 0.03, 'Poller 0,8 / Mast 3,5')
+kd('LN', 'Sicherheitsleuchte (Erfordernis zu pruefen)', 'Beleuchtung', '#a0522d', 'lampN', 'N', 0.005, 'Decke')
+kd('S',  'Schalter/Taster (Aus/Wechsel/Serie)', 'Schalten', BL, 'rect', 'S', 0.0, '1,05')
+kd('BM', 'Bewegungs-/Praesenzmelder', 'Schalten', '#c2185b', 'circ', 'BM', 0.002, 'Decke')
+kd('ST', 'Steckdose (Schuko, Stelle 1-3fach)', 'Steckdosen', GR, 'sock', '', 0.30, '0,30 (Bad 1,10)')
+kd('SK', 'Steckdose Arbeitsplatte Kueche', 'Steckdosen', GR, 'sockK', 'K', 0.60, '1,10')
+kd('SI', 'Steckdose Kuecheninsel (Insel/Bodendose)', 'Steckdosen', GR, 'sockK', 'I', 0.30, 'Insel')
+kd('SA', 'Aussensteckdose Terrasse/Balkon/Carport (spritzwassergeschuetzt)', 'Steckdosen', GR, 'sockK', 'A', 0.30, '0,50')
+kd('SF', 'Ladesteckdose E-Bike (Fahrradraum)', 'Steckdosen', GR, 'sockK', 'F', 0.30, '1,00')
+kd('H',  'Herdanschluss (Kraft 3~)', 'Geraete', RD, 'sq', 'H', 9.0, '0,30')
+kd('GSP', 'Geschirrspueler-Anschluss', 'Geraete', RD, 'sq', 'GS', 2.0, '0,30')
+kd('WM', 'Waschmaschinen-Anschluss', 'Geraete', RD, 'sq', 'WM', 2.2, '1,10')
+kd('TR', 'Trockner-Anschluss', 'Geraete', RD, 'sq', 'TR', 1.0, '1,10')
+kd('KS', 'Kuehlschrank-Anschluss', 'Geraete', RD, 'sq', 'KS', 0.15, '0,30')
+kd('DA', 'Dunstabzug-Anschluss', 'Geraete', RD, 'sq', 'DA', 0.15, '2,00')
+kd('LF', 'Ventilator-/Lueftungsanschluss', 'Geraete', '#3a7ca5', 'sq', 'LF', 0.03, 'Decke/Wand')
+kd('RT', 'Raumthermostat Fussbodenheizung', 'Geraete', '#8e44ad', 'circ', 'RT', 0.005, '1,50')
+kd('D',  'Datendose (Cat.-Verkabelung)', 'Kommunikation', TL, 'tri', 'D', 0.01, '0,30')
+kd('TV', 'TV/SAT-Dose', 'Kommunikation', TL, 'tri', 'TV', 0.01, '0,30')
+kd('MV', 'Multimedia-/Medienverteiler Wohnung', 'Kommunikation', TL, 'box', 'MV', 0.05, '1,50')
+kd('GS', 'Gegensprechstelle (Video) innen', 'Kommunikation', '#7b3fa0', 'sq', 'GS', 0.01, '1,50')
+kd('TOE', 'Tueroeffner-Taster Wohnungseingang', 'Kommunikation', '#7b3fa0', 'sq', 'TÖ', 0.0, '1,50')
+kd('KL', 'Klingeltaster Wohnungstuer (Stiegenhaus)', 'Kommunikation', '#7b3fa0', 'circ', 'K', 0.0, '1,50')
+kd('GA', 'Aussensprechstelle/Klingeltableau Haustuer', 'Kommunikation', '#7b3fa0', 'sq', 'GA', 0.02, '1,50')
+kd('EOE', 'Elektr. Tueroeffner Haustuer (Tuerbeschlag)', 'Kommunikation', '#7b3fa0', 'sq', 'EÖ', 0.02, 'Tuerrahmen')
+kd('RM', 'Rauchmelder (vernetzt, Annahme)', 'Sicherheit', '#d01010', 'circ', 'R', 0.0, 'Decke')
+kd('UV', 'Wohnungsverteiler (UV)', 'Verteiler', BK, 'box', 'UV', 0.0, '1,50')
+kd('ZV', 'Zaehlerverteiler (5 Whg + Allgemein + WP/Lift/Reserve)', 'Verteiler', BK, 'box', 'ZV', 0.0, '1,50')
+kd('HV', 'Hauptverteiler Allgemeinstrom', 'Verteiler', BK, 'box', 'HV', 0.0, '1,50')
+kd('HAK', 'Hausanschlusskasten', 'Verteiler', BK, 'box', 'HAK', 0.0, '1,50')
+kd('SL', 'Steigleitung/Abzweigkasten im Schacht', 'Verteiler', BK, 'box', 'SL', 0.0, '1,50')
+kd('DV', 'Datenverteiler/Glasfaser-Hausuebergabe', 'Verteiler', TL, 'box', 'DV', 0.05, '1,50')
+kd('UVN', 'Unterverteiler Nebengebaeude (Garage/Carport/Aussen)', 'Verteiler', BK, 'box', 'UVN', 0.0, '1,50')
+kd('LV', 'Verteiler Ladeinfrastruktur (Lastmanagement)', 'Verteiler', BK, 'box', 'LV', 0.0, '1,50')
+kd('WR', 'PV-Wechselrichter/Speicher (Platzhalter)', 'Verteiler', BK, 'box', 'WR', 0.0, '1,50')
+kd('WP', 'Waermepumpe Inneneinheit (el. Anschluss)', 'Technik', GY, 'floor', 'WP', 8.0, 'Boden')
+kd('PU', 'Pufferspeicher (Heizstab/Pumpe, Annahme)', 'Technik', GY, 'floorR', 'PU', 3.0, 'Boden')
+kd('LI', 'Lift-Anschluss (Antrieb/Steuerung bzw. Grube)', 'Technik', GY, 'box', 'LI', 7.5, 'Hersteller')
+kd('GT', 'Garagentorantrieb (Sektionaltor)', 'Technik', GY, 'sq', 'GT', 0.5, 'Decke')
+kd('EV', 'E-Ladeinfrastruktur: Leerrohr-Ende je Stellplatz', 'Technik', '#00897b', 'ev', 'EV', 11.0, '1,20')
+kd('PVL', 'PV-DC-Leerrohr Dachdurchfuehrung', 'Technik', '#e6a800', 'box', 'PV', 0.0, 'Schacht')
+kd('HE', 'Hauseinfuehrung Mehrspartenhaus (Bodenplatte)', 'Technik', BK, 'sq', 'HE', 0.0, 'unter BP')
+kd('NAP', 'Netzanschlusspunkt (Annahme, Ostgrenze)', 'Technik', BK, 'sq', 'NA', 0.0, 'Grenze')
+CEIL = {'L', 'LP', 'RM', 'BM', 'LN', 'LF_C', 'GT'}
+# Kinds mit zulaessiger Moebel-Ueberdeckung (Anschluss gehoert zum Moebel)
+FURN_OK = {'SK', 'SI', 'H', 'GSP', 'WM', 'TR', 'KS', 'DA', 'LW', 'LI', 'PU', 'WP', 'ZV', 'HV', 'HAK', 'WR', 'DV'}
+
+# ------------------------------------------------------------------ Geometrie
+class Room:
+    pass
+
+def build_floor(fl):
+    G = RL[fl]
+    walls = G['waende']
+    def wall_t(orient, coord, a, b):
+        t = 0
+        for w in walls:
+            (x0, y0), (x1, y1) = w['linienzug']
+            if orient == 'h' and abs(y0 - coord) < EPS and abs(y1 - coord) < EPS: lo, hi = sorted((x0, x1))
+            elif orient == 'v' and abs(x0 - coord) < EPS and abs(x1 - coord) < EPS: lo, hi = sorted((y0, y1))
+            else: continue
+            if min(hi, b) - max(lo, a) > 0.05: t = max(t, w['dicke_cm'] / 100)
+        return t or 0.115
+    rooms = OrderedDict()
+    for r in G['raeume']:
+        R = Room(); R.fl = fl; R.id = r['id']; R.name = r['name']; R.whg = r['wohnung']; R.typ = r['typ']
+        R.nutz = r['nutzung']; R.rect = tuple(r['rect']); R.A = r['flaeche_m2']
+        x0, y0, x1, y1 = R.rect
+        R.t = {'S': wall_t('h', y0, x0, x1), 'N': wall_t('h', y1, x0, x1), 'W': wall_t('v', x0, y0, y1), 'E': wall_t('v', x1, y0, y1)}
+        R.ri = (x0 + R.t['W'] / 2, y0 + R.t['S'] / 2, x1 - R.t['E'] / 2, y1 - R.t['N'] / 2)
+        R.furn = []; R.doors = []; R.wins = []
+        R.cx, R.cy = (R.ri[0] + R.ri[2]) / 2, (R.ri[1] + R.ri[3]) / 2
+        R.role = None
+        rooms[R.id] = R
+    for m in G['moebel']:
+        rooms[m['raum']].furn.append(dict(art=m['art'], rect=tuple(m['rect'])))
+    for f in G['fenster']:
+        rooms[f['raum']].wins.append(dict(id=f['id'], side=WSIDE[f['wand']], lo=f['position_von'], hi=f['position_bis'], art=f['art'], sill=f['bruestung_m']))
+    for t in G['tueren']:
+        orient = 'h' if t['wand_richtung'].startswith('x') else 'v'
+        c = t['wand_koordinate']; mid = t['position_mitte'][0 if orient == 'h' else 1]; w = t['breite_m']
+        lo, hi = mid - w / 2, mid + w / 2
+        auf = t['aufschlag']
+        hinge_lo = ('kleiner' in auf['angel']) if auf else None
+        for rid in t['verbindung']:
+            if rid == 'AUSSEN': continue
+            R = rooms[rid]; x0, y0, x1, y1 = R.rect; side = None
+            if orient == 'h':
+                if abs(y0 - c) < EPS and x0 - EPS <= mid <= x1 + EPS: side = 'S'
+                elif abs(y1 - c) < EPS and x0 - EPS <= mid <= x1 + EPS: side = 'N'
+            else:
+                if abs(x0 - c) < EPS and y0 - EPS <= mid <= y1 + EPS: side = 'W'
+                elif abs(x1 - c) < EPS and y0 - EPS <= mid <= y1 + EPS: side = 'E'
+            assert side, (t['id'], rid)
+            d = dict(id=t['id'], art=t['art'], side=side, orient=orient, c=c, lo=lo, hi=hi, w=w, mid=mid,
+                     partner=[x for x in t['verbindung'] if x != rid][0],
+                     swing=bool(auf and auf['schwenkt_in_raum'] == rid), hinge_lo=hinge_lo, room=rid)
+            if hinge_lo is not None:
+                d['hinge'] = lo if hinge_lo else hi; d['latch'] = hi if hinge_lo else lo
+            else:
+                d['hinge'] = lo; d['latch'] = hi
+            R.doors.append(d)
+    for R in rooms.values():
+        if R.id.startswith('K:') and R.nutz == 'Stiegenhaus':
+            R.furn.append(dict(art='Treppe', rect=(11.15, 9.4, 13.55, R.rect[3])))
     return rooms
-res=OrderedDict()
-res['status']='ENTWURF - nicht ausfuehrungsreif, vom Elektroplaner/Elektriker zu pruefen'
-res['symbole']={k:v[0] for k,v in SYM.items()}
-res['geschosse']=OrderedDict((f,per_room(f)) for f in FL)
-perwhg=OrderedDict(); tot=OrderedDict()
-for f in FL:
-    for k,x,y,rn,ow in ITEMS[f]:
-        perwhg.setdefault(ow,OrderedDict()); perwhg[ow][k]=perwhg[ow].get(k,0)+1
-        tot[k]=tot.get(k,0)+1
-res['je_wohnung_bzw_kern']=perwhg
-res['gesamt']=tot
-res['lageplan']={'ladeinfrastruktur_leerrohr_stellplaetze':12,'aussenleuchten_masten_annahme':4,'hausanschluss':'Annahme'}
-json.dump(res,open('elektro.json','w'),ensure_ascii=False,indent=1)
-print(json.dumps(perwhg,ensure_ascii=False)); print(json.dumps(tot,ensure_ascii=False))
+
+def sector(d, P, m):
+    """P im Schwenkbereich (Viertelkreis) der Tuer d (nur fuer Tueren, die in den Raum d['room'] aufschlagen)?"""
+    if not d['swing']: return False
+    n = SIDE_N[d['side']]
+    if d['orient'] == 'h':
+        H = (d['hinge'], d['c']); u = (1 if d['hinge_lo'] else -1, 0)
+    else:
+        H = (d['c'], d['hinge']); u = (0, 1 if d['hinge_lo'] else -1)
+    dx, dy = P[0] - H[0], P[1] - H[1]
+    a = dx * u[0] + dy * u[1]; b = dx * n[0] + dy * n[1]
+    return a >= -m and b >= -m and math.hypot(a, b) <= d['w'] + m
+
+def in_rect(P, r, m=0.0):
+    return r[0] - m <= P[0] <= r[2] + m and r[1] - m <= P[1] <= r[3] + m
+
+def face_pt(R, side, s):
+    x0, y0, x1, y1 = R.ri
+    return {'S': (s, y0), 'N': (s, y1), 'W': (x0, s), 'E': (x1, s)}[side]
+
+CC, OFF, STEP = 0.20, 0.15, 0.05
+
+class Plan:
+    def __init__(self, fl):
+        self.fl = fl; self.rooms = build_floor(fl); self.syms = []; self.warn = []
+        self.cache = {}
+        self.cnt = 0
+
+    # ---- Kandidaten (statisch)
+    def blocked(self, R, side, s, face, pos, mw, allow):
+        for d in R.doors:
+            if d['side'] == side and d['lo'] - 0.12 <= s <= d['hi'] + 0.12: return True
+            if sector(d, pos, 0.12) or sector(d, face, 0.12): return True
+        for w in R.wins:
+            if w['side'] == side and w['lo'] - mw <= s <= w['hi'] + mw: return True
+        for f in R.furn:
+            if f['art'] in allow: continue
+            fx0, fy0, fx1, fy1 = f['rect']
+            if in_rect(pos, f['rect'], 0.03): return True
+            if side == 'S' and fy0 <= face[1] + 0.08 and fy1 > face[1] + 0.01 and fx0 - 0.15 <= s <= fx1 + 0.15: return True
+            if side == 'N' and fy1 >= face[1] - 0.08 and fy0 < face[1] - 0.01 and fx0 - 0.15 <= s <= fx1 + 0.15: return True
+            if side == 'W' and fx0 <= face[0] + 0.08 and fx1 > face[0] + 0.01 and fy0 - 0.15 <= s <= fy1 + 0.15: return True
+            if side == 'E' and fx1 >= face[0] - 0.08 and fx0 < face[0] - 0.01 and fy0 - 0.15 <= s <= fy1 + 0.15: return True
+        return False
+
+    def cands(self, R, allow=(), mw=0.10):
+        key = (R.id, tuple(allow), mw)
+        if key in self.cache: return self.cache[key]
+        out = []; x0, y0, x1, y1 = R.ri
+        for side in 'SNWE':
+            lo, hi = (x0, x1) if side in 'SN' else (y0, y1)
+            n = int((hi - lo - 2 * CC) / STEP + 1e-9)
+            for i in range(n + 1):
+                s = round(lo + CC + i * STEP, 3)
+                face = face_pt(R, side, s); nx, ny = SIDE_N[side]
+                pos = (face[0] + nx * OFF, face[1] + ny * OFF)
+                if self.blocked(R, side, s, face, pos, mw, allow): continue
+                out.append(dict(side=side, s=s, face=face, pos=pos))
+        self.cache[key] = out
+        return out
+
+    # ---- Registrierung
+    def add(self, kind, R, x, y, **kw):
+        self.cnt += 1
+        S = dict(id=f'{self.fl}-{self.cnt:04d}', kind=kind, geschoss=self.fl, raum=R.id if hasattr(R, 'id') else R, x=round(x, 3), y=round(y, 3),
+                 r=kw.pop('r', 0.17), wall=kw.pop('wall', None), sub=kw.pop('sub', ''), note=kw.pop('note', ''), ausnahme=kw.pop('ausnahme', ''),
+                 dims=kw.pop('dims', None), h=kw.pop('h', None))
+        S.update(kw)
+        self.syms.append(S)
+        return S
+
+    def room_syms(self, R, kinds=None):
+        return [s for s in self.syms if s['raum'] == R.id and (kinds is None or s['kind'] in kinds)]
+
+    def place(self, R, kind, pref=None, side=None, maxd=99, allow=(), r=0.17, sub='', note='', mw=0.10, span=None,
+              pref_s=None, need_free=0.0, keepout=None, dims=None, h=None, fallback=True, ausnahme=''):
+        if pref is None and pref_s is not None and side: pref = face_pt(R, side, pref_s)
+        base = self.cands(R, allow, mw)
+        keyset = [(c['side'], c['s']) for c in base] if need_free else None
+        placed = [s for s in self.syms if s['raum'] == R.id and s['wall']]
+        best = None; bd = 1e9
+        for c in base:
+            if side and c['side'] != side: continue
+            if span and not (span[0] - 0.05 <= c['s'] <= span[1] + 0.05): continue
+            if need_free:
+                ok = all(any(k2[0] == c['side'] and abs(k2[1] - (c['s'] + dd)) < 0.026 for k2 in keyset) for dd in (-need_free, need_free))
+                if not ok: continue
+            if any(math.hypot(c['pos'][0] - q['x'], c['pos'][1] - q['y']) < r + q['r'] + 0.04 for q in placed): continue
+            if keepout and any(self.rdist(c['pos'], kr) < kd_ for kr, kd_ in keepout): continue
+            dist = math.hypot(c['face'][0] - pref[0], c['face'][1] - pref[1]) if pref else 0
+            if dist < bd - 1e-9 and dist <= maxd: bd = dist; best = c
+        if best is None:
+            if fallback and (side is not None or span is not None or maxd < 90):
+                return self.place(R, kind, pref=pref, side=None, maxd=99, allow=allow, r=r, sub=sub, note=(note + ' (Ausweichposition)').strip(), mw=mw,
+                                  span=None, need_free=need_free, keepout=keepout, dims=dims, h=h, fallback=False, ausnahme=ausnahme)
+            self.warn.append(f'{self.fl} {R.id} {kind}: keine freie Wandstelle')
+            return None
+        return self.add(kind, R, best['pos'][0], best['pos'][1], r=r, wall=dict(side=best['side'], s=best['s'], face=best['face']),
+                        sub=sub, note=note, dims=dims, h=h, ausnahme=ausnahme)
+
+    @staticmethod
+    def rdist(P, r):
+        dx = max(r[0] - P[0], 0, P[0] - r[2]); dy = max(r[1] - P[1], 0, P[1] - r[3])
+        return math.hypot(dx, dy)
+
+    def spread(self, R, kind, n, allow=(), r=0.17, sub='', note='', keepout=None, against=('ST', 'SK'), h=None):
+        out = []
+        for _ in range(n):
+            base = self.cands(R, allow)
+            placed = [s for s in self.syms if s['raum'] == R.id and s['wall']]
+            ref = [s for s in self.syms if s['raum'] == R.id and s['kind'] in against]
+            best = None; bv = -1
+            for c in base:
+                if any(math.hypot(c['pos'][0] - q['x'], c['pos'][1] - q['y']) < r + q['r'] + 0.04 for q in placed): continue
+                if keepout and any(self.rdist(c['pos'], kr) < kd_ for kr, kd_ in keepout): continue
+                if ref: v = min(math.hypot(c['pos'][0] - q['x'], c['pos'][1] - q['y']) for q in ref)
+                else:
+                    v = min([math.hypot(c['pos'][0] - (d['mid'] if d['side'] in 'SN' else d['c']), c['pos'][1] - (d['c'] if d['side'] in 'SN' else d['mid'])) for d in R.doors] or [1])
+                if v > bv + 1e-9: bv = v; best = c
+            if best is None:
+                self.warn.append(f'{self.fl} {R.id} {kind}: nur {len(out)} von {n} Stellen frei'); break
+            out.append(self.add(kind, R, best['pos'][0], best['pos'][1], r=r, wall=dict(side=best['side'], s=best['s'], face=best['face']), sub=sub, note=note, h=h))
+        return out
+
+    # ---- Decke
+    def ceil(self, R, kind, wish, r=0.2, sep=0.55, sub='', note='', sw=0.2, free=True):
+        x0, y0, x1, y1 = R.ri; mg = 0.30
+        others = [s for s in self.syms if s['raum'] == R.id and s['kind'] in CEIL]
+        best = None; bd = 1e9
+        for ix in range(-20, 21):
+            for iy in range(-20, 21):
+                P = (wish[0] + ix * 0.1, wish[1] + iy * 0.1)
+                if not (x0 + mg <= P[0] <= x1 - mg and y0 + mg <= P[1] <= y1 - mg): continue
+                if any(sector(d, P, sw) for d in R.doors): continue
+                if any(math.hypot(P[0] - q['x'], P[1] - q['y']) < sep for q in others): continue
+                dd = math.hypot(P[0] - wish[0], P[1] - wish[1])
+                if dd < bd - 1e-9: bd = dd; best = P
+        if best is None:
+            self.warn.append(f'{self.fl} {R.id} {kind}: kein Deckenplatz'); return None
+        return self.add(kind, R, best[0], best[1], r=r, sub=sub, note=note)
+
+    def grid(self, R, n):
+        x0, y0, x1, y1 = R.ri; w, h = x1 - x0, y1 - y0
+        best = None
+        for nx in range(1, 9):
+            for ny in range(1, 9):
+                if nx * ny < n or nx * ny > n + 1: continue
+                cell = (w / nx, h / ny); asp = max(cell) / min(cell)
+                sc = (nx * ny - n) * 10 + asp
+                if best is None or sc < best[0]: best = (sc, nx, ny)
+        _, nx, ny = best
+        return [(x0 + (i + .5) * w / nx, y0 + (j + .5) * h / ny) for j in range(ny) for i in range(nx)]
+
+# ------------------------------------------------------------------ Mindestausstattung (ANNAHME, Normbezug zu pruefen)
+ROLE_TEXT = OrderedDict([
+ ('Wohnkueche', 'Deckenauslaesse 1 je 12 m2 (min. 2), Pendelauslass ueber Esstisch und 2 ueber Insel, Wandauslass Arbeitsplatte; Serienschalter an Klinkenseite Tuer + Schalter Terrassenleuchte; Steckdosenstellen min. 5 (1 je 3 m freie Wand), davon 2 am Sofa, 1 am Esstisch; Kueche: 3 Arbeitsplattendosen, Herd, Geschirrspueler, Kuehlschrank, Dunstabzug, 1 Inselsteckdose; 2 Datendosen + 1 TV/SAT; Raumthermostat'),
+ ('Wohnen', 'wie Wohnkueche ohne Kuechenanschluesse: Deckenauslaesse 1 je 12 m2, Pendel Esstisch, Steckdosenstellen min. 6, 3 Datendosen, 2 TV/SAT, Raumthermostat'),
+ ('Kueche', 'Deckenauslaesse 1 je 12 m2, Pendel ueber Insel, Wandauslass Arbeitsplatte, Herd, Geschirrspueler, Kuehlschrank, Dunstabzug, 4 Arbeitsplattendosen, Inselsteckdose, Raumthermostat'),
+ ('Schlafzimmer', 'Decke 1 je 14 m2 (min. 1), Schalter Tuer + Wechselschalter am Bett, 5 Steckdosenstellen (2 am Bett), 1 Datendose, 1 TV/SAT, Rauchmelder, Raumthermostat'),
+ ('Kinderzimmer', 'Decke 1 je 14 m2 (min. 1), Schalter Tuer, 4 Steckdosenstellen (2 am Schreibtisch, 1 am Bett), 2 Datendosen, Rauchmelder, Raumthermostat'),
+ ('Gastzimmer', 'wie Kinderzimmer (PH Gast)'),
+ ('Arbeiten', 'Decke 1 je 12 m2 (min. 2), Schalter, 5 Steckdosenstellen (3 am Schreibtisch), 3 Datendosen, Raumthermostat'),
+ ('Bibliothek', 'Decke 1, Schalter, 3 Steckdosenstellen, 1 Datendose, 1 TV/SAT, Raumthermostat'),
+ ('Bad', 'Decke 1 je 6 m2 (min. 1), Spiegel-Wandauslass je Waschtisch, Steckdose je Waschtisch (Schutzbereich 0,6 m um Wanne/Dusche freigehalten, zu pruefen), Ventilatoranschluss, Raumthermostat, Schalter Klinkenseite'),
+ ('Flur', 'Decke 1 je 2,8 m Laenge, Taster Wohnungstuer + 2 Taster Flurenden/-mitte, Rauchmelder (2 ab 6 m Laenge), 2 Steckdosen, Raumthermostat; mit Wohnungstuer: Wohnungsverteiler, Medienverteiler, Gegensprechstelle, Tueroeffner-Taster'),
+ ('Ankleide', 'Decke 1, Schalter, 2 Steckdosen'),
+ ('Abstell', 'Decke 1, Schalter, 1 Steckdose'),
+ ('HWR', 'Decke 1, Schalter, 2 Steckdosen, Waschmaschinen- und Trockneranschluss (Moebel-Standort), Ventilatoranschluss'),
+ ('Technik', 'EG: Hausanschluss, Zaehler-/Hauptverteiler, Datenverteiler/Glasfaser-Uebergabe, Waermepumpe-Inneneinheit; OG1: Reserve + Pufferspeicher; PH: PV-Wechselrichter/Speicher; je 2 Leuchten, 2 Steckdosen, Schalter'),
+ ('Schacht', 'Steigleitung/Abzweigkasten je Geschoss, 1 Leuchte'),
+ ('Lift', 'EG: Schachtgrube (Leuchte, Steckdose, Revisionsanschluss); PH: Antrieb/Steuerung im Schachtkopf (Hersteller)'),
+ ('Stiegenhaus', 'Leuchten mit Bewegungsmeldern (1 Melder je ca. 12 m2), Taster an Wohnungs-/Haustuer, Klingel je Wohnungstuer, Rauchmelder, 1 Sicherheitsleuchte (Erfordernis zu pruefen), 1 Reinigungssteckdose, EG: Haustuer-Sprechstelle, Tueroeffner'),
+])
+
+def role(P, R):
+    fa = {f['art'] for f in R.furn}; n = R.nutz
+    if R.id.startswith('K:'): return {'Stiegenhaus': 'Stiegenhaus', 'Lift': 'Lift', 'Technik': 'Technik', 'Schacht': 'Schacht'}[n]
+    if n == 'WK':
+        if 'Küche' in fa and 'Sofa' in fa: return 'Wohnkueche'
+        return 'Kueche' if 'Küche' in fa else 'Wohnen'
+    if n == 'Schlaf': return 'Schlafzimmer' if R.name == 'Eltern' else 'Gastzimmer'
+    if n == 'Kind': return 'Kinderzimmer'
+    if n == 'Arbeiten': return 'Arbeiten'
+    if n == 'Aufenthalt': return 'Bibliothek'
+    if n == 'Bad': return 'Bad'
+    if n in ('Flur', 'Diele'): return 'Flur'
+    if n == 'HWR': return 'HWR'
+    if n == 'Abstell': return 'Ankleide' if R.name == 'Ankleide' else 'Abstell'
+    raise ValueError(R.id)
+
+def rect_center(r): return ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
+def furn(R, art): return [f for f in R.furn if f['art'] == art]
+def door_pt(d): return (d['mid'], d['c']) if d['orient'] == 'h' else (d['c'], d['mid'])
+
+def entry_doors(P, R):
+    out = []
+    for d in R.doors:
+        if d['art'] == 'Lift': continue
+        pr = P.rooms[d['partner']].role if d['partner'] in P.rooms else 'Aussen'
+        if d['swing'] or d['art'] == 'Öffnung' or pr in ('Flur', 'Stiegenhaus') or R.role == 'Schacht':
+            out.append(d)
+    return out
+
+def switches(P, R, sub=None, taster=False):
+    ds = entry_doors(P, R); n = len(ds); res = []
+    for d in ds:
+        s_ = sub or ('Wechselschalter' if n >= 2 else 'Ausschalter')
+        if taster: s_ = 'Taster'
+        sign = 1 if d['latch'] > d['hinge'] else -1
+        res.append(P.place(R, 'S', side=d['side'], pref_s=d['latch'] + sign * 0.2, maxd=1.6, mw=0.05, sub=s_, note='Klinkenseite ' + d['id']))
+    return res
+
+def lights(P, R, n, kind='L'):
+    for w in P.grid(R, n): P.ceil(R, kind, w)
+
+def kueche_runs(P, R, kit, ins):
+    """Geraeteanschluesse entlang Kuechenzeile(n)."""
+    runs = sorted(kit, key=lambda f: -(max(f['rect'][2] - f['rect'][0], f['rect'][3] - f['rect'][1])))
+    def run_side(f):
+        x0, y0, x1, y1 = f['rect']; ri = R.ri
+        cands = {'S': abs(y0 - ri[1]), 'N': abs(y1 - ri[3]), 'W': abs(x0 - ri[0]), 'E': abs(x1 - ri[2])}
+        return min(cands, key=cands.get)
+    def at(f, frac):
+        x0, y0, x1, y1 = f['rect']; sd = run_side(f)
+        lo, hi = (x0, x1) if sd in 'SN' else (y0, y1)
+        return sd, lo + frac * (hi - lo), (lo, hi)
+    plan = []
+    if len(runs) == 1:
+        plan = [(runs[0], 'KS', .10), (runs[0], 'GSP', .30), (runs[0], 'SK', .44), (runs[0], 'H', .58), (runs[0], 'DA', .70), (runs[0], 'SK', .82), (runs[0], 'SK', .94)]
+    else:
+        a, b = runs[0], runs[1]
+        plan = [(a, 'KS', .10), (a, 'GSP', .38), (a, 'SK', .62), (a, 'SK', .90), (b, 'H', .45), (b, 'DA', .68), (b, 'SK', .88), (b, 'SK', .15)]
+    for f, k, fr in plan:
+        sd, s, span = at(f, fr)
+        P.place(R, k, side=sd, pref_s=s, span=span, allow=('Küche',), maxd=2.0, mw=0.05, r=0.16, note='Kuechenzeile (Moebel-Standort)', h=1.10 if k == 'SK' else None)
+    for f in ins:
+        cx, cy = rect_center(f['rect'])
+        P.add('SI', R, cx, cy, r=0.16, ausnahme='Moebel-Anschluss (Insel)', note='Inselsteckdose')
+
+def eq_rooms(P):
+    for R in P.rooms.values(): R.role = role(P, R)
+    for R in P.rooms.values():
+        r = R.role; A = R.A
+        ess = furn(R, 'Esstisch'); ins = furn(R, 'Insel'); kit = furn(R, 'Küche'); sofa = furn(R, 'Sofa')
+        bed = furn(R, 'Bett'); desk = furn(R, 'Schreibtisch'); wt = furn(R, 'Waschtisch')
+        keep = [(f['rect'], 0.6) for f in R.furn if f['art'] in ('Wanne', 'Dusche')]
+        if r in ('Wohnkueche', 'Wohnen', 'Kueche'):
+            lights(P, R, max(2, round(A / 12)))
+            for f in ess: cx, cy = rect_center(f['rect']); P.ceil(R, 'LP', (cx, cy), r=0.2, sep=0.5, sub='Esstisch')
+            for f in ins:
+                x0, y0, x1, y1 = f['rect']
+                for fr in (1 / 3, 2 / 3): P.ceil(R, 'LP', (x0 + fr * (x1 - x0), (y0 + y1) / 2), r=0.2, sep=0.5, sub='Insel')
+            for f in kit:
+                x0, y0, x1, y1 = f['rect']; cx, cy = rect_center(f['rect'])
+                sd = min({'S': abs(y0 - R.ri[1]), 'N': abs(y1 - R.ri[3]), 'W': abs(x0 - R.ri[0]), 'E': abs(x1 - R.ri[2])}.items(), key=lambda kv: kv[1])[0]
+                P.place(R, 'LW', side=sd, pref_s=(cx if sd in 'SN' else cy), allow=('Küche',), sub='Arbeitsplatte', mw=0.05, h=0.5)
+            if kit: kueche_runs(P, R, kit, ins)
+            switches(P, R, sub='Serienschalter' if r != 'Kueche' else None)
+            # Terrassen-/Balkontuer: Schalter fuer Aussenleuchte
+            for w in R.wins:
+                if w['art'] == 'FT':
+                    sign = 1
+                    P.place(R, 'S', side=w['side'], pref_s=w['hi'] + 0.15, maxd=1.2, mw=0.05, sub='Schalter Aussenleuchte', note='neben ' + w['id'])
+                    break
+            free = len(P.cands(R)) * STEP
+            nst = {'Wohnkueche': max(5, math.ceil(free / 3)), 'Wohnen': max(6, math.ceil(free / 3)), 'Kueche': 0}[r]
+            for f in sofa[:1]:
+                c = rect_center(f['rect']); 
+                for k_ in range(2): P.place(R, 'ST', pref=c, maxd=3.5, note='Sofa')
+                nst -= 2
+            for f in ess[:1]:
+                P.place(R, 'ST', pref=rect_center(f['rect']), maxd=3.5, note='Esstisch'); nst -= 1
+            if nst > 0: P.spread(R, 'ST', nst)
+            if r != 'Kueche':
+                c = rect_center(sofa[0]['rect']) if sofa else (R.cx, R.cy)
+                nd = 2 if r == 'Wohnkueche' else 3; ntv = 1 if r == 'Wohnkueche' else 2
+                for _ in range(nd): P.place(R, 'D', pref=c, maxd=4.0, r=0.14)
+                for _ in range(ntv): P.place(R, 'TV', pref=c, maxd=4.0, r=0.14)
+            else:
+                for _ in range(2): P.place(R, 'SK', pref=rect_center(kit[0]['rect']), side=None, allow=('Küche',), maxd=3.0, r=0.16, note='Kuechenzeile', h=1.10)
+            P.place(R, 'RT', pref=door_pt(entry_doors(P, R)[0]) if entry_doors(P, R) else (R.cx, R.cy), maxd=3.0, r=0.14, mw=0.05)
+        elif r in ('Schlafzimmer', 'Kinderzimmer', 'Gastzimmer'):
+            lights(P, R, max(1, round(A / 14)))
+            switches(P, R)
+            nst = 5 if r == 'Schlafzimmer' else 4
+            if bed:
+                c = rect_center(bed[0]['rect'])
+                P.place(R, 'S', pref=c, maxd=3.0, sub='Wechselschalter Bett', mw=0.05, note='Bett')
+                for k_ in range(2 if r == 'Schlafzimmer' else 1): P.place(R, 'ST', pref=c, maxd=3.0, note='Bett'); nst -= 1
+            for f in desk:
+                if r != 'Schlafzimmer':
+                    for k_ in range(2): P.place(R, 'ST', pref=rect_center(f['rect']), maxd=2.5, note='Schreibtisch'); nst -= 1
+            if nst > 0: P.spread(R, 'ST', nst)
+            c = rect_center(desk[0]['rect']) if desk else (R.cx, R.cy)
+            for _ in range(2 if r != 'Schlafzimmer' else 1): P.place(R, 'D', pref=c, maxd=4.0, r=0.14)
+            if r == 'Schlafzimmer': P.place(R, 'TV', pref=rect_center(bed[0]['rect']), maxd=4.0, r=0.14)
+            P.ceil(R, 'RM', (R.cx, R.cy), r=0.15, sep=0.8)
+            P.place(R, 'RT', pref=(R.cx, R.cy), maxd=9, r=0.14, mw=0.05)
+        elif r in ('Arbeiten', 'Bibliothek'):
+            lights(P, R, max(2, round(A / 12)) if r == 'Arbeiten' else 1)
+            switches(P, R)
+            nst = 5 if r == 'Arbeiten' else 3
+            for f in desk:
+                for k_ in range(3): P.place(R, 'ST', pref=rect_center(f['rect']), maxd=3.0, note='Schreibtisch'); nst -= 1
+            if nst > 0: P.spread(R, 'ST', nst)
+            c = rect_center(desk[0]['rect']) if desk else (R.cx, R.cy)
+            for _ in range(3 if r == 'Arbeiten' else 1): P.place(R, 'D', pref=c, maxd=4.0, r=0.14)
+            if r == 'Bibliothek': P.place(R, 'TV', pref=(R.cx, R.cy), maxd=9, r=0.14)
+            P.place(R, 'RT', pref=(R.cx, R.cy), maxd=9, r=0.14, mw=0.05)
+        elif r == 'Bad':
+            lights(P, R, max(1, round(A / 6)))
+            switches(P, R, sub='Serienschalter' if wt else None)
+            for f in wt:
+                x0, y0, x1, y1 = f['rect']; cx, cy = rect_center(f['rect'])
+                sd = min({'S': abs(y0 - R.ri[1]), 'N': abs(y1 - R.ri[3]), 'W': abs(x0 - R.ri[0]), 'E': abs(x1 - R.ri[2])}.items(), key=lambda kv: kv[1])[0]
+                P.place(R, 'LW', side=sd, pref_s=(cx if sd in 'SN' else cy), allow=('Waschtisch',), sub='Spiegelleuchte', mw=0.05, h=1.9)
+                P.place(R, 'ST', pref=(cx, cy), maxd=2.5, keepout=keep, note='Waschtisch', h=1.10)
+            if A >= 10: P.spread(R, 'ST', 1, keepout=keep, h=1.10)
+            P.ceil(R, 'LF_C', (R.cx, R.cy), r=0.16, sep=0.5, note='Ventilatoranschluss') if False else P.place(R, 'LF', pref=(R.cx, R.cy), maxd=9, r=0.16, mw=0.05, note='Ventilator')
+            P.place(R, 'RT', pref=(R.cx, R.cy), maxd=9, r=0.14, mw=0.05)
+        elif r == 'Flur':
+            ex = max(R.ri[2] - R.ri[0], R.ri[3] - R.ri[1]); horiz = (R.ri[2] - R.ri[0]) >= (R.ri[3] - R.ri[1])
+            n = max(1, math.ceil(ex / 2.8))
+            for i in range(n):
+                wish = (R.ri[0] + (i + .5) * (R.ri[2] - R.ri[0]) / n, R.cy) if horiz else (R.cx, R.ri[1] + (i + .5) * (R.ri[3] - R.ri[1]) / n)
+                P.ceil(R, 'L', wish, sw=0.25)
+            nrm = 2 if ex > 6 else 1
+            for i in range(nrm):
+                wish = (R.ri[0] + (i + .5) * (R.ri[2] - R.ri[0]) / nrm, R.cy) if horiz else (R.cx, R.ri[1] + (i + .5) * (R.ri[3] - R.ri[1]) / nrm)
+                if nrm == 1: wish = (R.cx, R.cy)
+                P.ceil(R, 'RM', (wish[0] + (0.9 if horiz else 0), wish[1] + (0 if horiz else 0.9)), r=0.15, sep=0.8)
+            sw = switches(P, R, taster=True)
+            if ex > 3.0:
+                ends = [((R.ri[0] + 0.3, R.cy) if horiz else (R.cx, R.ri[1] + 0.3)), ((R.ri[2] - 0.3, R.cy) if horiz else (R.cx, R.ri[3] - 0.3))]
+                if ex > 6: ends.append((R.cx, R.cy))
+                for e in ends: P.place(R, 'S', pref=e, maxd=1.5, sub='Taster', mw=0.05, note='Flurende/-mitte')
+            wtuer = [d for d in R.doors if d['art'] == 'Wohnungstür']
+            if wtuer:
+                d = wtuer[0]; sign = 1 if d['latch'] > d['hinge'] else -1
+                P.place(R, 'UV', pref=door_pt(d), maxd=99, r=0.30, need_free=0.30, dims=(0.60, 0.25), mw=0.05)
+                uv = [s for s in P.syms if s['raum'] == R.id and s['kind'] == 'UV'][0]
+                P.place(R, 'MV', pref=(uv['wall']['face']), maxd=99, r=0.25, need_free=0.2, dims=(0.40, 0.20), mw=0.05)
+                P.place(R, 'GS', pref=door_pt(d), maxd=2.5, r=0.15, mw=0.05, note='Wohnungseingang')
+                P.place(R, 'TOE', pref=door_pt(d), maxd=2.5, r=0.15, mw=0.05, note='Wohnungseingang')
+            for k_ in range(max(2, round(ex / 4))): pass
+            P.spread(R, 'ST', max(2, round(ex / 4)), against=('ST',))
+            P.place(R, 'RT', pref=(R.cx, R.cy), maxd=9, r=0.14, mw=0.05)
+        elif r in ('Ankleide', 'Abstell', 'HWR'):
+            lights(P, R, 1); switches(P, R)
+            if r == 'HWR':
+                for art, k in (('Waschmaschine', 'WM'), ('Trockner', 'TR')):
+                    for f in furn(R, art):
+                        P.place(R, k, pref=rect_center(f['rect']), maxd=2.0, allow=(art, 'Waschmaschine', 'Trockner'), r=0.16, mw=0.05, note='Geraete-Standort', h=1.1)
+                P.spread(R, 'ST', 2, against=('ST', 'WM', 'TR'))
+                P.place(R, 'LF', pref=(R.cx, R.cy), maxd=9, r=0.16, mw=0.05, note='Ventilator')
+            else:
+                P.spread(R, 'ST', 2 if r == 'Ankleide' else 1, against=('ST',))
+
+def eq_core(P):
+    fl = P.fl
+    for R in P.rooms.values():
+        r = R.role
+        if r == 'Stiegenhaus':
+            if fl == 'PH':
+                Ls = [(13.0, 8.8), (13.2, 11.6)]; BMs = [(12.4, 10.2)]; RMw = (14.2, 10.2); LNw = (14.2, 12.2)
+            else:
+                Ls = [(13.0, 7.9), (14.2, 10.0), (14.2, 12.0)]; BMs = [(12.3, 8.4), (14.0, 11.0)]; RMw = (14.2, 9.0); LNw = (13.0, 12.3)
+            for w in Ls: P.ceil(R, 'L', w)
+            for w in BMs: P.ceil(R, 'BM', w, r=0.15, sep=0.45, note='Bewegungsmelder Stiegenhaus')
+            P.ceil(R, 'RM', RMw, r=0.15, sep=0.8, note='Stiegenhaus (brandschutzrechtlich zu pruefen)')
+            P.ceil(R, 'LN', LNw, r=0.15, sep=0.6, note='Erfordernis zu pruefen')
+            switches(P, R, taster=True)
+            for d in R.doors:
+                if d['art'] == 'Wohnungstür':
+                    sign = 1 if d['latch'] > d['hinge'] else -1
+                    P.place(R, 'KL', side=d['side'], pref_s=d['latch'] + sign * 0.65, maxd=2.0, r=0.14, mw=0.05, note='Klingel ' + d['id'])
+            P.spread(R, 'ST', 1, against=('ST',), note='Reinigungssteckdose')
+            if fl == 'EG':
+                ht = [d for d in R.doors if d['art'] == 'Haustür'][0]
+                P.add('EOE', R, ht['latch'] + 0.02, R.ri[3] - 0.05, r=0.12, ausnahme='Tuerbeschlag am Tuerrahmen', note='Haustuer ' + ht['id'])
+        elif r == 'Technik':
+            ph = fl == 'PH'
+            y0 = R.ri[1]
+            if fl == 'EG':
+                P.place(R, 'HAK', side='W', pref_s=y0 + 0.45, r=0.28, dims=(0.45, 0.25), mw=0.05, note='Hauseinfuehrung ueber Bodenplatte (Annahme)')
+                P.place(R, 'ZV', side='W', pref_s=y0 + 1.75, r=0.65, dims=(1.20, 0.30), mw=0.05, note='5 Whg + Allgemein + WP + Lift + Reserve')
+                P.place(R, 'HV', side='W', pref_s=y0 + 2.95, r=0.45, dims=(0.80, 0.30), mw=0.05)
+                P.place(R, 'DV', side='S', pref_s=R.cx, r=0.30, dims=(0.50, 0.25), mw=0.05, note='Glasfaser-Uebergabe/Datenverteiler')
+                P.add('WP', R, 12.45, 5.25, r=0.4, dims=(0.60, 0.60), note='Waermepumpe-Inneneinheit (Annahme), Platz knapp')
+            elif fl == 'OG1':
+                P.add('PU', R, 12.40, 5.15, r=0.4, dims=(0.75, 0.75), note='Pufferspeicher ca. 500 l (Annahme) - Reserveflaeche')
+            else:
+                P.place(R, 'WR', side='W', pref_s=y0 + 1.6, r=0.45, dims=(0.80, 0.30), mw=0.05, note='PV-Wechselrichter/Speicher (Annahme)')
+            for w in ((R.cx, R.cy - 0.9), (R.cx, R.cy + 0.9)): P.ceil(R, 'L', w, sw=0.2, sep=0.8, note='Technik')
+            switches(P, R)
+            ag = ('ST', 'HAK', 'ZV', 'HV', 'DV', 'WR')
+            P.spread(R, 'ST', 2, against=ag)
+        elif r == 'Schacht':
+            P.place(R, 'SL', side='E', pref_s=R.cy, r=0.30, dims=(0.50, 0.20), mw=0.05, note='Steigleitung (Annahme)')
+            if fl == 'PH': P.place(R, 'PVL', side='E', pref_s=R.cy, r=0.22, dims=(0.30, 0.20), mw=0.05, note='2 DC-Leerrohre Dach -> Technik PH')
+            P.ceil(R, 'L', (R.cx, R.cy), sw=0.1, note='Wartungsleuchte')
+            if R.doors: switches(P, R)
+        elif r == 'Lift':
+            if fl == 'EG':
+                P.place(R, 'LI', side='W', pref_s=R.cy, r=0.30, dims=(0.50, 0.20), mw=0.05, note='Schachtgrube -1,50: Leuchte/Steckdose/Revision (Annahme)')
+                P.place(R, 'ST', side='E', pref_s=R.cy, r=0.17, mw=0.05, note='Revisionssteckdose')
+            elif fl == 'PH':
+                P.place(R, 'LI', side='W', pref_s=R.cy, r=0.30, dims=(0.50, 0.20), mw=0.05, note='Antrieb/Steuerung Schachtkopf (Annahme, Hersteller)')
+                P.place(R, 'ST', side='E', pref_s=R.cy, r=0.17, mw=0.05, note='Revisionssteckdose')
+
+def facade_terrace(P, T):
+    """Symbole an der Fassade fuer Terrasse/Balkon T (aus raumliste)."""
+    x0, y0, x1, y1 = T['rect']; rid = T['id']
+    south = abs(y1 - 0.0) < EPS            # Terrasse unter dem Haus (y<0)
+    fy = 0.0 if south else y1             # Fassadenachse (Wandachse)
+    t = 0.38
+    face = fy - t / 2 if not south else fy - t / 2
+    yc = (fy - t / 2 - OFF) if True else None
+    if south: yc = fy - t / 2 - OFF        # y<0
+    else: yc = fy - t / 2 - OFF            # PH-Terrasse liegt Sued (y<fy)
+    wins = []
+    ftr = []
+    for R in P.rooms.values():
+        if abs(R.rect[1] - fy) < EPS:
+            for w in R.wins:
+                if w['side'] == 'S' and w['hi'] > x0 and w['lo'] < x1:
+                    wins.append((w['lo'], w['hi'])); 
+                    if w['art'] == 'FT': ftr.append((w['lo'], w['hi'], R))
+    def free(s, mw=0.12): return x0 + 0.3 <= s <= x1 - 0.3 and not any(a - mw <= s <= b + mw for a, b in wins)
+    cand = [round(x0 + 0.3 + i * 0.05, 3) for i in range(int((x1 - x0 - 0.6) / 0.05) + 1)]
+    cand = [s for s in cand if free(s)]
+    placed = []
+    def put(kind, wish, **kw):
+        best = None; bd = 1e9
+        for s in cand:
+            if any(abs(s - q) < 0.45 for q in placed): continue
+            if abs(s - wish) < bd: bd = abs(s - wish); best = s
+        if best is None: P.warn.append(f'{P.fl} {rid} {kind}: keine freie Fassadenstelle'); return None
+        placed.append(best)
+        return P.add(kind, rid, best, yc, r=0.17, wall=dict(side='FASSADE', s=best, face=(best, fy - t / 2)), **kw)
+    w = x1 - x0
+    nl = max(2, round(w / 5.0)); ns = 3 if w > 20 else 2
+    # Steckdosen an den Terrassentueren bevorzugt
+    wishes_s = []
+    for lo, hi, R in ftr[:ns]: wishes_s.append(hi + 0.3)
+    while len(wishes_s) < ns: wishes_s.append(x0 + (len(wishes_s) + .5) * w / ns)
+    for ws in wishes_s: put('SA', ws, note='Terrasse/Balkon, schaltbar (Annahme)', h=0.5)
+    for i in range(nl): put('LA', x0 + (i + .5) * w / nl, note='Wandleuchte Terrasse/Balkon', h=2.2)
+    return wins
+
+def eq_exterior_house(P):
+    fl = P.fl; G = RL[fl]
+    P.ext = []
+    for T in G['balkone_terrassen']:
+        P.ext.append(dict(id=T['id'], name=T['name'], rect=tuple(T['rect']), whg=T['wohnung'], kind='terrasse', wins=None))
+        P.ext[-1]['wins'] = facade_terrace(P, T)
+    if fl == 'EG':
+        ht = [d for R in P.rooms.values() for d in R.doors if d['art'] == 'Haustür'][0]
+        rect = (13.0, 13.19, 16.0, 14.7)
+        P.ext.append(dict(id='A-HT', name='Vorbereich Haustuer', rect=rect, whg='Allgemein', kind='eingang', wins=[]))
+        P.add('GA', 'A-HT', 15.15, 13.19 + 0.15, r=0.15, note='neben Haustuer, Fensterlaibung ausgespart (Annahme)', h=1.5)
+        P.add('LA', 'A-HT', ht['mid'], 13.19 + 0.30, r=0.17, note='ueber Haustuer', h=2.4)
+        P.add('BM', 'A-HT', 13.5, 13.19 + 0.30, r=0.15, note='Bewegungsmelder Eingang', h=2.4)

@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Rechnet die U-Werte der Aufbauten neu (EN ISO 6946) und erzeugt aufbauten.json,
-archicad_aufbauten.json, aufbauten.md (Tabellen/Zahlen) und die Schichtdiagramme (SVG).
-PNG: render_png.js (Playwright). Hinweis: der Markdown-Teil patcht die Fassung vom 2026-11-29 (vor Angleichung) einmalig; JSON/SVG/Archicad-JSON sind beliebig oft reproduzierbar. Vorgabe: ../wandtypen.md (WTW/STW 25 cm STB, BP 40 cm)."""
+"""Aufbauten v2 (Höhensystem entwurf_final/HOEHEN.md): rechnet U-Werte nach EN ISO 6946 neu,
+schreibt aufbauten.json, archicad_aufbauten.json, die Schichtdiagramme (SVG) und gleicht die Tabellen in
+aufbauten.md ab. PNG: render_png.js (Playwright). Der Lauf ist idempotent (v2-Änderungen werden per ID gesetzt).
+Alle Werte ANNAHME ([A]) bzw. Vorentwurf, zu prüfen."""
 import json, re, html, os
 from decimal import Decimal, ROUND_HALF_UP
 HERE = os.path.dirname(os.path.abspath(__file__))
 P = lambda f: os.path.join(HERE, f)
 d = json.load(open(P('aufbauten.json'), encoding='utf-8'))
+A = {a['id']: a for a in d['aufbauten']}
 
-# --- Änderungen nach wandtypen.md ------------------------------------------------
+def L(nr, material, dicke, lam, kat, in_u=True, anm='', rho=None, **kw):
+    s = {'nr': nr, 'material': material, 'dicke_mm': float(dicke), 'lambda_': lam, 'rho': rho,
+         'kategorie': kat, 'in_u_wert_enthalten': in_u, 'anmerkung': anm}
+    s.update(kw)
+    return s
+
+# --- v2-Änderungen ------------------------------------------------------------------------------
+# Wandtypen laut wandtypen.md (idempotent)
 for a in d['aufbauten']:
     for s in a['schichten']:
         if a['id'] in ('WTW', 'STW') and s['material'] == 'Stahlbeton':
@@ -17,73 +26,202 @@ for a in d['aufbauten']:
             s['dicke_mm'] = 400.0
             s['material'] = 'WU-Beton-Bodenplatte 40 (weiße Wanne)'
 
-ARCH = {  # Bauteilbezeichnung in Archicad
-    'AW': 'AW 38 STB-WDVS', 'WTW': 'WTW 34 STB-VS', 'STW': 'STW 37 STB-MW',
-    'GD': 'GD 49 STB-FBH', 'FD': 'FD 64 STB-Gruendach', 'TD': 'TD 53 STB-Terrasse',
-    'BP': 'BP 80 WU-XPS'}
+# GD: Wärmestrom nach oben (Wohnung unten -> oben), konservativ: Rsi = Rse = 0,10 (EN ISO 6946 Tab. 7); bisher 0,17/0,17
+A['GD'].update(rsi=0.10, rse=0.10)
+A['GD']['name'] = 'Geschossdecke EG/1.OG mit Fußbodenheizung (Fußbodenaufbau 20 cm)'
+A['GD']['hoehen'] = {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 2.90, 'okff_m': 3.10, 'uk_tragschicht_m': 2.62,
+                     'lichte_hoehe_m': 2.61, 'hinweis': 'Beispiel Decke über EG: OKRD +2,90 = OKFF OG1 − 0,20; UK Rohdecke +2,62; Putz bis +2,61'}
+A['BP']['name'] = 'Bodenplatte gegen Erdreich (EG, Fußbodenaufbau 16 cm auf der Platte)'
+A['BP']['hoehen'] = {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': -0.16, 'okff_m': 0.0, 'uk_tragschicht_m': -0.56,
+                     'hinweis': 'Fußbodenaufbau 15+65+30+50 mm = 0,16 m, OKRD −0,16; XPS UK −0,70; Magerbeton UK −0,80; Kies UK −1,00'}
+A['FD']['hoehen'] = {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 9.10, 'hinweis': 'OKRD Dach +9,10; Dachaufbau 0,348; OK Substrat +9,448; OK Attika +9,948 (H 0,50 über Substrat)'}
+
+TD = {
+    'id': 'TD', 'name': 'Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR)',
+    'richtung': 'außen (oben) -> innen (unten)', 'rsi': 0.10, 'rse': 0.04,
+    'schichten': [
+        L(1, 'Feinsteinzeugplatte', 20, 1.3, 'belag', rho=2300),
+        L(2, 'Stelzlager niedrig, höhenverstellbar (Luft)', 20, None, 'luft', False, 'nicht angerechnet; Höhe 20 mm an der Tür'),
+        L(3, 'Schutz-/Drainagematte', 5, None, 'drain', False, 'nicht angerechnet'),
+        L(4, 'Abdichtung Bitumen 2-lagig', 8, 0.17, 'abd', rho=1200),
+        L(5, 'Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel)', 132, 0.022, 'daemm',
+          anm='[A] Herstellerwert zu prüfen; 110 mm an der Tür (Rinne, tiefste Stelle), 154 mm am Südrand; Mittel 132 mm',
+          rho=32, dicke_hoehe_mm=110.0, dicke_min_mm=110.0, dicke_max_mm=154.0),
+        L(6, 'Dampfsperre Bitumen', 5, 0.17, 'abd', rho=1200),
+        L(7, 'Stahlbeton', 280, 2.5, 'beton', rho=2400),
+        L(8, 'Spachtel/Deckenputz', 10, 0.7, 'putz', rho=1400)],
+    'oib_rl6': {'u_max': 0.2, 'bauteil': 'Decke gegen Außenluft (Terrasse)', 'eingehalten': True, 'status': 'nicht verifiziert'},
+    'archicad_hinweis': 'Bauteilprofil an der Tür (PIR 110 mm); Dämmung variiert 110 bis 154 mm (Gefälle 2 % zur Rinne), Belag mit Gefälle',
+    'hoehen': {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 6.00, 'okff_m': 6.20,
+               'aufbau_ueber_rohdecke_tuer_m': 0.168, 'belag_ok_tuer_m': 6.168, 'belag_unter_okff_cm': 3.2,
+               'belag_ok_suedrand_m': 6.212, 'lichte_hoehe_darunter_m': 2.61,
+               'hinweis': 'Belag folgt dem Gefälle (2 % zur Rinne an der Tür): Tür 6,168, Südrand 6,212 (Stelzlager konstant 20 mm). '
+                          'Ein ebener Belag bei Gefälle in der Dämmung bräuchte 20 bis 64 mm Stelzlager: Aufbau 21,2 cm, Belag +1,2 cm über OKFF (siehe aufbauten.md).'},
+}
+BA = {
+    'id': 'BA', 'name': 'Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])',
+    'richtung': 'außen (oben) -> unten (Kragplatte, kalt/unbeheizt)', 'rsi': 0.0, 'rse': 0.0, 'u_nicht_erforderlich': True,
+    'schichten': [
+        L(1, 'Feinsteinzeugplatte', 20, 1.3, 'belag', rho=2300),
+        L(2, 'Stelzlager höhenverstellbar (Luft, Gefälleausgleich)', 130, None, 'luft', False, 'nicht angerechnet; ca. 13 cm laut HOEHEN.md'),
+        L(3, 'Abdichtung (Bitumen/Flüssigkunststoff)', 8, 0.17, 'abd', anm='[A] Aufteilung Abdichtung/Gefälle 8 + 12 mm Annahme'),
+        L(4, 'Gefälleschicht (Gefällemörtel) 2 %', 12, 1.4, 'estrich', anm='[A] 2 % über 2,2 m = 44 mm: Gefälle in Kragplatte oder Stelzhöhe, zu klären'),
+        L(5, 'Stahlbeton-Kragplatte 20 cm (Isokorb K [A])', 200, 2.5, 'beton', rho=2400)],
+    'oib_rl6': None,
+    'archicad_hinweis': 'Auskragende Platte, thermisch getrennt (Isokorb K [A], Dämmkörper ca. 80 mm, Herstellerwert zu prüfen); U-Wert nicht erforderlich',
+    'anschluss': {'isokorb': 'Typ K (Annahme), Dämmkörper ca. 80 mm, in der Dämmebene (Herstellerangaben zu prüfen)',
+                  'psi_annahme_w_mk': 0.15, 'psi_status': 'Annahme [A], Herstellerwert/Energieausweis',
+                  'detail': 'siehe DETAILS.md, Detail Balkon-Isokorb (detail_balkon.svg)'},
+    'hoehen': {'bezug': 'OKFF EG = ±0,00 m', 'z_ok_tragschicht_m': 2.90, 'okff_m': 3.10, 'uk_tragschicht_m': 2.70,
+               'belag_ok_m': 3.07, 'belag_unter_okff_cm': 3.0, 'gelaender_ok_m': 4.07,
+               'hinweis': 'Kragplatte OK = OKRD OG1 +2,90, UK +2,70; Belagaufbau 0,17 m; Belag-OK +3,07 (3 cm unter OKFF OG1); 2 Balkone je 2,2 x 11 m'},
+}
+d['aufbauten'] = [a for a in d['aufbauten'] if a['id'] not in ('TD', 'BA')]
+d['aufbauten'].insert([a['id'] for a in d['aufbauten']].index('BP'), TD)   # Reihenfolge ... FD, TD, BP
+d['aufbauten'].append(BA)
+A = {a['id']: a for a in d['aufbauten']}
+
+ARCH = {'AW': 'AW 38 STB-WDVS', 'WTW': 'WTW 34 STB-VS', 'STW': 'STW 37 STB-MW', 'GD': 'GD 49 STB-FBH',
+        'FD': 'FD 64 STB-Gruendach', 'TD': 'TD 46 STB-Terrasse', 'BP': 'BP 80 WU-XPS', 'BA': 'BA 37 STB-Kragplatte'}
 ROHBAU = {'AW': 'Rohbau 20 cm STB (Wandtyp AW 38)', 'WTW': 'Rohbau 25 cm STB (Wandtyp WTW/KW 25)',
           'STW': 'Rohbau 25 cm STB (Wandtyp WTW/KW 25)', 'GD': 'Rohdecke 28 cm STB (Wandtyp GD 28)',
-          'FD': 'Rohdecke 28 cm STB', 'TD': 'Rohdecke 28 cm STB', 'BP': 'Bodenplatte 40 cm WU-STB (Wandtyp BP 40)'}
+          'FD': 'Rohdecke 28 cm STB', 'TD': 'Rohdecke 28 cm STB', 'BP': 'Bodenplatte 40 cm WU-STB (Wandtyp BP 40)',
+          'BA': 'Kragplatte 20 cm STB'}
 
 def fmt(x, n=1):
     return f"{x:.{n}f}".replace('.', ',')
+def r2(x): return float(Decimal(x).quantize(Decimal('0.01'), ROUND_HALF_UP))
+def dh(s): return s.get('dicke_hoehe_mm', s['dicke_mm'])   # Dicke für Höhen/Gesamtdicke (TD: Tür-Dämmdicke)
 
+# --- Rechnung (EN ISO 6946: R_T = Rsi + Σ d/λ + Rse) -------------------------------------------
 for a in d['aufbauten']:
+    a['archicad_name'] = ARCH[a['id']]
+    a['gesamtdicke_mm'] = round(sum(dh(s) for s in a['schichten'] if s['kategorie'] not in ('folie', 'erde')), 1)
+    if a.get('u_nicht_erforderlich'):
+        for k in ('R_schichten', 'R_T', 'U', 'U_2stellig'):
+            a.pop(k, None)
+        continue
     R = sum(s['dicke_mm'] / 1000 / s['lambda_'] for s in a['schichten'] if s['in_u_wert_enthalten'])
-    a['gesamtdicke_mm'] = round(sum(s['dicke_mm'] for s in a['schichten'] if s['kategorie'] not in ('folie', 'erde')), 1)  # wie bisher: ohne PE-Folie und Erdreich/Kies
     a['R_schichten'] = round(R, 3)
     a['R_T'] = round(a['rsi'] + R + a['rse'], 3)
     a['U'] = round(1 / (a['rsi'] + R + a['rse']), 3)
-    a['_U2'] = float(Decimal(1 / (a['rsi'] + R + a['rse'])).quantize(Decimal('0.01'), ROUND_HALF_UP))  # Anzeige 2 Stellen
+    a['U_2stellig'] = r2(1 / (a['rsi'] + R + a['rse']))
     a['oib_rl6']['eingehalten'] = a['U'] <= a['oib_rl6']['u_max']
-    a['archicad_name'] = ARCH[a['id']]
     if a['id'] == 'BP':
         a['erdreichwirkung'] = 'nicht berücksichtigt (Rse = 0, Bauteil-U-Wert ohne Erdreich; Nachweis nach EN ISO 13370 zu prüfen)'
-d['stand'] = '2026-11-29'
-d['bezug'] = 'Angeglichen an ../wandtypen.md: WTW/STW Stahlbeton 25 cm, Bodenplatte 40 cm, Dach (FD 63,8 cm) und Fußboden (GD 20 cm Aufbau) unverändert laut Wandtypen'
+
+def u_of(a, dpir_mm=None, lam_pir=None):
+    R = 0.0
+    for s in a['schichten']:
+        if not s['in_u_wert_enthalten']: continue
+        dd, ll = s['dicke_mm'], s['lambda_']
+        if s['kategorie'] == 'daemm' and 'dicke_min_mm' in s:
+            dd = dpir_mm if dpir_mm is not None else dd
+            ll = lam_pir if lam_pir is not None else ll
+        R += dd / 1000 / ll
+    return 1 / (a['rsi'] + R + a['rse'])
+
+# TD: Sonderwerte (dünnste Stelle, λ-Empfindlichkeit, Flächenmittel über das Gefälle)
+td = A['TD']
+pir = [s for s in td['schichten'] if 'dicke_min_mm' in s][0]
+n = 2000
+umean = sum(u_of(td, pir['dicke_min_mm'] + (pir['dicke_max_mm'] - pir['dicke_min_mm']) * (i + .5) / n) for i in range(n)) / n
+td['U_varianten'] = {
+    'mittlere_dicke_132mm': round(u_of(td), 3),
+    'flaechenmittel_ueber_gefaelle': round(umean, 3),
+    'duennste_stelle_110mm_lambda_0022': round(u_of(td, 110), 3),
+    'duennste_stelle_110mm_lambda_0023': round(u_of(td, 110, 0.023), 3),
+    'duennste_stelle_110mm_lambda_0025': round(u_of(td, 110, 0.025), 3),
+    'dicke_fuer_u_020_bei_lambda_0022_mm': round(((1 / 0.20) - td['rsi'] - td['rse'] - sum(s['dicke_mm'] / 1000 / s['lambda_'] for s in td['schichten'] if s['in_u_wert_enthalten'] and 'dicke_min_mm' not in s)) * 0.022 * 1000, 1),
+    'u_grenze': 0.20,
+    'hinweis': 'EN ISO 6946, nur Schichten mit λ; Korrekturen nach Anhang F (Befestiger) und Alterung PIR nicht berücksichtigt; λ 0,022 [A] Herstellerwert.'}
+td['U_duennste_stelle'] = td['U_varianten']['duennste_stelle_110mm_lambda_0022']
+td['zusatz'] = (f"U dünnste Stelle (PIR 110 mm an der Tür) = {fmt(td['U_duennste_stelle'],3)}; mit λ 0,023 = "
+                f"{fmt(td['U_varianten']['duennste_stelle_110mm_lambda_0023'],3)}; Mittel (132 mm) = {fmt(td['U'],3)}  |  alle ≤ 0,20")
+
+# Höhen je Schicht (Oberkante), vom Tragschicht-Niveau ausgehend
 for a in d['aufbauten']:
-    U2 = a.pop('_U2'); a['U_2stellig'] = U2
+    h = a.get('hoehen')
+    if not h or 'z_ok_tragschicht_m' not in h: continue
+    sl = a['schichten']
+    si = [i for i, s in enumerate(sl) if s['kategorie'] == 'beton' and s['dicke_mm'] >= 200 and 'Stahlbeton' in s['material'] + 'Stahlbeton' and 'Magerbeton' not in s['material']][0]
+    z0 = h['z_ok_tragschicht_m']
+    for i, s in enumerate(sl):
+        if i < si:
+            z = z0 + sum(dh(sl[j]) * (0 if sl[j]['kategorie'] == 'folie' else 1) for j in range(i, si)) / 1000
+        else:
+            z = z0 - sum(dh(sl[j]) for j in range(si, i)) / 1000
+        s['ok_m'] = round(z, 4)
+
+d['stand'] = '2026-11-29'
+d['bezug'] = ('Höhensystem v2 (entwurf_final/HOEHEN.md): BP Fußbodenaufbau 16 cm (OKRD −0,16), GD 20 cm, Terrasse TD neu (PIR λ 0,022 [A], Aufbau 16,8 cm), '
+              'Balkon BA neu, lichte Höhe 2,61 m; Wandtypen laut ../wandtypen.md. [A] = Annahme.')
 json.dump(d, open(P('aufbauten.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-# --- archicad_aufbauten.json -------------------------------------------------------
-arch = [{'name': a['archicad_name'], 'beschreibung': a['name'], 'richtung': a['richtung'],
-         'gesamtdicke_mm': a['gesamtdicke_mm'],
-         'schichten': [{'baustoff': s['material'], 'dicke_mm': s['dicke_mm'], 'lambda': s['lambda_']} for s in a['schichten']],
-         'u_wert': a['U']} for a in d['aufbauten']]
-for x in arch:
-    if x['name'].startswith('BP'):
-        x['hinweis'] = 'U-Wert ohne Erdreichwirkung (Rse = 0)'
+# --- archicad_aufbauten.json -------------------------------------------------------------------
+arch = []
+for a in d['aufbauten']:
+    e = {'name': a['archicad_name'], 'beschreibung': a['name'], 'richtung': a['richtung'], 'gesamtdicke_mm': a['gesamtdicke_mm'],
+         'schichten': [], 'u_wert': a.get('U')}
+    for s in a['schichten']:
+        x = {'baustoff': s['material'], 'dicke_mm': dh(s), 'lambda': s['lambda_']}
+        if 'ok_m' in s: x['ok_m'] = s['ok_m']
+        if 'dicke_max_mm' in s:
+            x['dicke_max_mm'] = s['dicke_max_mm']; x['dicke_mittel_mm'] = s['dicke_mm']
+        e['schichten'].append(x)
+    if a['id'] == 'BP': e['hinweis'] = 'U-Wert ohne Erdreichwirkung (Rse = 0); OK Platte −0,16, Fußbodenaufbau 0,16'
+    if a['id'] == 'GD': e['hinweis'] = 'Wärmestrom nach oben, Rsi = Rse = 0,10; OK Rohdecke = OKFF − 0,20'
+    if a['id'] == 'TD':
+        e['u_wert_duennste_stelle'] = a['U_duennste_stelle']
+        e['hinweis'] = ('Profil an der Tür (PIR 110 mm); Dämmung 110 bis 154 mm (Gefälle 2 % zur Rinne), U-Wert für Mittel 132 mm; '
+                        'Belag-OK +6,168 = 3,2 cm unter OKFF PH; Rinne vor den Türen')
+    if a['id'] == 'BA':
+        e['hinweis'] = 'U-Wert nicht erforderlich; Isokorb K [A]; Belag-OK +3,07; Geländer 1,00 m; Details DETAILS.md'
+        e['anschluss'] = a['anschluss']
+    arch.append(e)
 json.dump(arch, open(P('archicad_aufbauten.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-# --- SVG ----------------------------------------------------------------------------
+# --- SVG ---------------------------------------------------------------------------------------
 COL = {'putz': '#efe6d6', 'daemm': '#f2d95c', 'beton': '#b8b8b8', 'gk': '#e4eef2', 'belag': '#c79b6a',
        'estrich': '#d2d2c0', 'folie': '#7fb3d5', 'trittschall': '#f0b770', 'schuett': '#c9c2a8',
        'gruen': '#7fbf5f', 'drain': '#4f9a8a', 'abd': '#2f2f2f', 'beton2': '#9a9a9a', 'erde': '#9c7a52', 'luft': '#ffffff'}
 E_ = lambda t: html.escape(t, quote=True)
-
 def lam(s): return f" | λ {s['lambda_']:.3f}".replace('.', ',') if s['in_u_wert_enthalten'] else ''
+def fz(z):
+    t = f"{z:+.3f}"
+    if abs(round(z, 2) - z) < 0.0006: t = f"{z:+.2f}"
+    return ('±0,00' if abs(z) < 0.0006 else t).replace('.', ',').replace('-', '−')
 
 def svg(a):
     wall = a['id'] in ('AW', 'WTW', 'STW')
+    ba = a.get('u_nicht_erforderlich')
+    if ba:
+        l2 = 'U-Wert nicht erforderlich (auskragend, thermisch getrennt) | Isokorb K [A] | Belag-OK +3,07 = 3 cm unter OKFF OG1'
+        l3 = 'Kein OIB-RL-6-Richtwert für dieses Bauteil angesetzt; Anschluss siehe DETAILS.md (Balkon-Isokorb), ψ nur Annahme, zu prüfen'
+    else:
+        l2 = f'U = {fmt(a["U_2stellig"],2)} W/(m²K)  |  R_T = {fmt(a["R_T"],2)} m²K/W  |  Rsi {fmt(a["rsi"],2)} / Rse {fmt(a["rse"],2)}'
+        l3 = (f'OIB-RL 6 Richtwert U ≤ {fmt(a["oib_rl6"]["u_max"],2)} ({E_(a["oib_rl6"]["bauteil"])}): '
+              f'{"erfüllt" if a["oib_rl6"]["eingehalten"] else "NICHT erfüllt"} - Wert nicht verifiziert, zu prüfen')
     head = (f'<text x="30" y="36" font-size="20" font-weight="bold">{E_(a["name"])}</text>'
-            f'<text x="30" y="62" font-size="14">U = {fmt(a["U_2stellig"],2)} W/(m²K)  |  R_T = {fmt(a["R_T"],2)} m²K/W  |  Rsi {fmt(a["rsi"],2)} / Rse {fmt(a["rse"],2)}</text>'
-            f'<text x="30" y="84" font-size="13" fill="#333">OIB-RL 6 Richtwert U ≤ {fmt(a["oib_rl6"]["u_max"],2)} ({E_(a["oib_rl6"]["bauteil"])}): {"erfüllt" if a["oib_rl6"]["eingehalten"] else "NICHT erfüllt"} - Wert nicht verifiziert, zu prüfen</text>'
-            f'<text x="30" y="106" font-size="12" fill="#a00">ANNAHME/Richtwert, Vorentwurf. Schichtdarstellung nicht maßstäblich. Gestrichelt = nicht in U-Wert angerechnet.'
+            f'<text x="30" y="62" font-size="14">{E_(l2)}</text>'
+            f'<text x="30" y="84" font-size="13" fill="#333">{E_(l3)}</text>'
+            f'<text x="30" y="106" font-size="12" fill="#a00">ANNAHME [A]/Richtwert, Vorentwurf. Schichtdarstellung nicht maßstäblich. Gestrichelt = nicht in U-Wert angerechnet.'
             f'{" Bodenplatte: U ohne Erdreichwirkung (Rse = 0)." if a["id"]=="BP" else ""}</text>')
+    if a.get('zusatz'):
+        head += f'<text x="30" y="126" font-size="12.5" fill="#064">{E_(a["zusatz"])}</text>'
     body = ''
     tot = fmt(a['gesamtdicke_mm'] / 10)
     ends = a['richtung'].replace(' -> ', '|').split('|')
     if wall:
-        x = 60.0; n = len(a['schichten'])
+        x = 60.0; n_ = len(a['schichten'])
         for i, s in enumerate(a['schichten']):
-            w = max(16, 4.5 * s['dicke_mm'] / 10); ly = 360 + 28 * (n - 1 - i)
+            w = max(16, 4.5 * s['dicke_mm'] / 10); ly = 360 + 28 * (n_ - 1 - i)
             cx = x + w / 2
             body += (f'<rect x="{x:g}" y="160" width="{w:g}" height="170" fill="{COL[s["kategorie"]]}" stroke="#222" stroke-width="1"/>'
                      f'<polyline points="{cx:g},330 {cx:g},{ly} 512,{ly}" fill="none" stroke="#555" stroke-width="0.8"/>'
                      f'<text x="520" y="{ly+4}" font-size="13" fill="#111">{s["nr"]}. {E_(s["material"])} - {fmt(s["dicke_mm"]/10)} cm{lam(s)}</text>')
             x += w
-        first = ends[0].replace(' (unbeheizt angenommen)', '')
-        last = ends[1].replace(' (unbeheizt angenommen)', '')
+        first = ends[0].replace(' (unbeheizt angenommen)', ''); last = ends[1].replace(' (unbeheizt angenommen)', '')
         body += (f'<text x="60" y="148" font-size="13" fill="#333">{E_(first)}</text>'
                  f'<text x="{x:g}" y="148" font-size="13" text-anchor="end" fill="#333">{E_(last)}</text>'
                  f'<line x1="60" y1="344" x2="{x:g}" y2="344" stroke="#222"/>'
@@ -92,18 +230,28 @@ def svg(a):
     else:
         y = 160.0
         for s in a['schichten']:
-            dc = s['dicke_mm'] / 10
+            dc = dh(s) / 10
             h = 14 if dc < 0.1 else min(110, max(26, 4.2 * dc))
+            if dc < 1.0 and dc >= 0.1: h = max(h, 18)
             cy = y + h / 2; dash = '' if s['in_u_wert_enthalten'] else ' stroke-dasharray="4 3"'
-            lbl = E_(s['material'])
+            t = f"{s['nr']}. {E_(s['material'])} - {fmt(s['dicke_mm']/10, 2 if s['dicke_mm']/10<0.1 else 1)} cm{lam(s)}"
+            if 'dicke_max_mm' in s:
+                t = f"{s['nr']}. {E_(s['material'])} - Ø {fmt(s['dicke_mm']/10)} cm{lam(s)}"
             body += (f'<rect x="70" y="{y:g}" width="230" height="{h:g}" fill="{COL[s["kategorie"]]}" stroke="#222" stroke-width="1"{dash}/>'
                      f'<line x1="300" y1="{cy:g}" x2="382" y2="{cy:g}" stroke="#555" stroke-width="0.8"/>'
-                     f'<text x="390" y="{cy+4:g}" font-size="13" fill="#111">{s["nr"]}. {lbl} - {fmt(dc, 2 if dc<0.1 else 1)} cm{lam(s)}</text>')
+                     f'<text x="390" y="{cy+4:g}" font-size="13" fill="#111">{t}</text>')
+            if 'ok_m' in s and s['kategorie'] != 'folie':
+                body += f'<text x="304" y="{y+h/2-3 if h>=18 else y+h-2:g}" font-size="10.5" fill="#06c">OK {fz(s["ok_m"])}</text>'
             y += h
+        # Unterkante
+        sl = a['schichten']
+        if 'ok_m' in sl[-1]:
+            ukz = sl[-1]['ok_m'] - dh(sl[-1]) / 1000
+            body += f'<text x="304" y="{y+13:g}" font-size="10.5" fill="#06c">UK {fz(ukz)} (m, Bezug OKFF EG)</text>'
         body += (f'<text x="70" y="148" font-size="13" fill="#333">{E_(ends[0])}</text>'
                  f'<text x="70" y="{y+22:g}" font-size="13" fill="#333">{E_(ends[1])}</text>'
                  f'<text x="58" y="{(160+y)/2:g}" font-size="14" font-weight="bold" text-anchor="middle" transform="rotate(-90 58 {(160+y)/2:g})">Gesamt {tot} cm</text>')
-        H = round(y + 22 + 88 - 22)
+        H = round(y + 22 + 66)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="980" height="{H}" viewBox="0 0 980 {H}" font-family="Arial, Helvetica, sans-serif">'
             f'<rect width="980" height="{H}" fill="#fff"/>{head}{body}</svg>'), H
 
@@ -114,79 +262,67 @@ for a in d['aufbauten']:
     sizes[a['id']] = [980, H]
 json.dump(sizes, open(P('.svg_sizes.json'), 'w'))
 
-# --- Markdown -----------------------------------------------------------------------
+# --- aufbauten.md: Tabellen, U-Zeilen, Archicad-Zeilen und Abschnitt 6 abgleichen -----------------------
 md = open(P('aufbauten.md'), encoding='utf-8').read()
-A = {a['id']: a for a in d['aufbauten']}
 cm = lambda mm: fmt(mm / 10) if mm >= 1 else fmt(mm / 10, 2)
 
 def rows(a):
     out = []
     for s in a['schichten']:
         an = s['anmerkung']
-        if s['in_u_wert_enthalten']:
-            out.append(f"| {s['nr']} | {s['material']}{f' ({an})' if an else ''} | {cm(s['dicke_mm'])} | {fmt(s['lambda_'],3)} | {fmt(s['dicke_mm']/1000/s['lambda_'],3)} |")
+        dd = cm(s['dicke_mm'])
+        if a.get('u_nicht_erforderlich'):
+            lm = fmt(s['lambda_'], 3) if s['lambda_'] else '-'
+            nm = s['material'] if s['lambda_'] else f"*{s['material']}* - nicht angerechnet"
+            out.append(f"| {s['nr']} | {nm}{f' ({an})' if an else ''} | {dd} | {lm} | - |")
+        elif s['in_u_wert_enthalten']:
+            if 'dicke_max_mm' in s: dd = f"{cm(s['dicke_mm'])} (Mittel; {cm(s['dicke_min_mm'])} bis {cm(s['dicke_max_mm'])})"
+            out.append(f"| {s['nr']} | {s['material']}{f' ({an})' if an else ''} | {dd} | {fmt(s['lambda_'],3)} | {fmt(s['dicke_mm']/1000/s['lambda_'],3)} |")
         else:
-            out.append(f"| {s['nr']} | *{s['material']}* - nicht angerechnet{f' ({an})' if an else ''} | {cm(s['dicke_mm'])} | - | - |")
+            out.append(f"| {s['nr']} | *{s['material']}* - nicht angerechnet{f' ({an})' if an and an != 'nicht angerechnet' else ''} | {dd} | - | - |")
     return out
 
 for a in d['aufbauten']:
-    i = md.index(f"![{a['id']}](aufbau_{a['id']}.png)")
+    tag = f"![{a['id']}](aufbau_{a['id']}.png)"
+    if tag not in md:
+        print('WARN md ohne Abschnitt', a['id']); continue
+    i = md.index(tag)
     t0 = md.index('| Nr |', i); t1 = md.index('| | **Summe**', t0); t2 = md.index('\n', t1) + 1
     hdr = md[t0:md.index('\n', t0) + 1]
     sep = '|---|---|---:|---:|---:|\n'
-    ri = f"| | Rsi / Rse (EN ISO 6946) | | | {fmt(a['rsi'],2)} / {fmt(a['rse'],2)} |\n"
-    tab = hdr + sep + ri + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}** | | **R_T = {fmt(a['R_T'],2)}** |\n"
+    if a.get('u_nicht_erforderlich'):
+        tab = hdr + sep + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}** | | U nicht erforderlich |\n"
+    else:
+        ri = f"| | Rsi / Rse (EN ISO 6946) | | | {fmt(a['rsi'],2)} / {fmt(a['rse'],2)} |\n"
+        tab = hdr + sep + ri + '\n'.join(rows(a)) + f"\n| | **Summe** | **{fmt(a['gesamtdicke_mm']/10)}** | | **R_T = {fmt(a['R_T'],2)}** |\n"
     md = md[:t0] + tab + md[t2:]
-    # U-Zeile
-    j = md.index('**U = 1 / R_T', t0)
-    je = md.index('**', j + 4) + 2
-    u = f"**U = 1 / R_T = 1 / {fmt(a['R_T'],2)} = {fmt(a['U_2stellig'],2)} W/(m²K)**"
-    md = md[:j] + u + md[je:]
-    # Archicad-Zeile direkt nach der U-Zeile (Absatzende)
-    pe = md.index('\n', j)
-    zeile = f"\n\nArchicad-Bauteilbezeichnung: **`{a['archicad_name']}`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: {ROHBAU[a['id']]})."
-    md = md[:pe] + zeile + md[pe:]
+    if not a.get('u_nicht_erforderlich'):
+        j = md.index('**U = 1 / R_T', t0); je = md.index('**', j + 4) + 2
+        md = md[:j] + f"**U = 1 / R_T = 1 / {fmt(a['R_T'],2)} = {fmt(a['U_2stellig'],2)} W/(m²K)**" + md[je:]
+    m = re.search(r'Archicad-Bauteilbezeichnung: \*\*`[^`]*`\*\*', md[t0:])
+    if m and md.index('### ', t0) > t0 + m.start():
+        md = md[:t0 + m.start()] + f"Archicad-Bauteilbezeichnung: **`{a['archicad_name']}`**" + md[t0 + m.end():]
 
-# Übersicht
-def ov(a, label, lim):
-    return f"| {label} | {fmt(a['gesamtdicke_mm']/10)} | **{fmt(a['U_2stellig'],2)}** | ≤ {fmt(lim,2)} | ok |"
-lines = md.split('\n')
-for k, l in enumerate(lines):
-    for aid, key in (('WTW', '| Wohnungstrennwand (Stahlbeton + Vorsatzschale) |'), ('STW', '| Stiegenhauswand (Wohnung zu Stiegenhaus) |'),
-                     ('BP', '| Bodenplatte gegen Erdreich')):
-        if l.startswith(key) and 'ok |' in l and '**' in l:
-            a = A[aid]; lines[k] = f"{l.split('|')[1].join(['|','|'])} {fmt(a['gesamtdicke_mm']/10)} | **{fmt(a['U_2stellig'],2)}** | ≤ {fmt(a['oib_rl6']['u_max'],2)} | ok |"
-    m = re.match(r'\| (AW|WTW|STW|GD|FD|TD|BP) (.*) \| (\d,\d+) \| ([\d,]+) \| ≤ ([\d,]+) \| ([\d,]+) \|$', l)
-    if m:
-        a = A[m.group(1)]
-        lines[k] = f"| {m.group(1)} {m.group(2)} | {fmt(a['U_2stellig'],2)} | ≤ {m.group(5)} | {fmt(a['oib_rl6']['u_max']-a['U_2stellig'],2)} |"
-md = '\n'.join(lines)
-
-def rep(old, new):
-    global md
-    assert old in md, old
-    md = md.replace(old, new)
-rep("Grundlage: `../geruest.json`", "Abgeglichen mit `../wandtypen.md` (verbindlich): Wohnungstrenn-/Stiegenhauswand Stahlbeton 25 cm, Bodenplatte WU-Beton 40 cm, Dach FD 63,8 cm und Geschossdecke/Fußboden (Aufbau 20 cm) unverändert. Skript: `gen_aufbauten.py` (Rechnung, JSON, SVG, Tabellen) + `render_png.js` (PNG).\nGrundlage: `../geruest.json`")
-rep("ca. 528 kg/m² (22 cm Stahlbeton", "ca. 600 kg/m² (25 cm Stahlbeton")
-rep("ca. 2,56 W/m²K", "ca. 2,49 W/m²K")
-rep("Bodenplatte als WU-Beton (weiße Wanne) mit", "Plattendicke 40 cm laut `wandtypen.md` (Tragwerk-Empfehlung Plattengründung, Statik bestätigt noch nicht, zu prüfen). U-Wert ohne Erdreichwirkung (Rse = 0), kein Nachweis nach EN ISO 13370. Bodenplatte als WU-Beton (weiße Wanne) mit")
-rep("Bauteilstärken 38 cm Außenwand / 28 cm Decke bestätigen", "Bauteilstärken 38 cm Außenwand / 25 cm Wohnungstrenn- und Stiegenhauswand / 28 cm Decke / 40 cm Bodenplatte bestätigen")
-rep("- `aufbauten.json` - maschinenlesbar", "- `archicad_aufbauten.json` - Liste für die Archicad-Sitzung (name, schichten [baustoff, dicke_mm, lambda], u_wert)\n- `gen_aufbauten.py`, `render_png.js` - Rechnung/Diagramme reproduzierbar erzeugen\n- `aufbauten.json` - maschinenlesbar")
 dirs = {'AW': 'von außen nach innen', 'WTW': 'von Wohnung A nach Wohnung B', 'STW': 'von Wohnung nach Stiegenhaus',
         'GD': 'von oben (Wohnung oben) nach unten', 'FD': 'von außen (oben) nach innen (unten)', 'TD': 'von außen (oben) nach innen (unten)',
-        'BP': 'von innen (oben) nach Erdreich (unten)'}
-sec = ("\n## 6. Archicad-Aufbauten\n\n"
+        'BP': 'von innen (oben) nach Erdreich (unten)', 'BA': 'von oben (Belag) nach unten (Kragplatte)'}
+sec = ("## 6. Archicad-Aufbauten\n\n"
        "Verbundbauteile für die lokale Archicad-Sitzung (Tapir/Python). Schichtfolge wie im Diagramm, Dicken in mm, Baustoff wie in `archicad_aufbauten.json`. "
-       "Alle Werte Vorentwurfsannahmen. Schichten mit λ \"-\" sind in Archicad als Skin ohne Wärmeleitfähigkeit anzulegen (nicht in U angerechnet). "
+       "Alle Werte Vorentwurfsannahmen [A]. Schichten mit λ \"-\" sind in Archicad als Skin ohne Wärmeleitfähigkeit anzulegen (nicht in U angerechnet). "
        "Die PE-Folie (0,2 mm) ist keine eigene Skin-Dicke von Belang, Umgang in Archicad (eigene Skin oder weglassen) ist **zu prüfen**. "
-       "Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Kies unter der Bodenplatte ist in der Gesamtdicke nicht enthalten.\n")
+       "Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Kies unter der Bodenplatte ist in der Gesamtdicke nicht enthalten. "
+       "Spalte OK: Oberkante der Schicht in m über OKFF EG (nur Schichten mit Höhenbezug, Höhensystem v2).\n")
 for a in d['aufbauten']:
-    sec += f"\n### {a['archicad_name']} - {a['name']}\n\nSchichtfolge {dirs[a['id']]}; U = {fmt(a['U_2stellig'],2)} W/(m²K){' (ohne Erdreichwirkung)' if a['id']=='BP' else ''}; Gesamtdicke {fmt(a['gesamtdicke_mm'])} mm.\n\n| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |\n|---|---|---:|---:|---|\n"
+    u = '' if a.get('u_nicht_erforderlich') else f"; U = {fmt(a['U_2stellig'],2)} W/(m²K){' (ohne Erdreichwirkung)' if a['id']=='BP' else ''}"
+    sec += f"\n### {a['archicad_name']} - {a['name']}\n\nSchichtfolge {dirs[a['id']]}{u}; Gesamtdicke {fmt(a['gesamtdicke_mm'])} mm.\n\n| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |\n|---|---|---:|---:|---:|---|\n"
     for s_ in a['schichten']:
-        hin = s_['anmerkung'] if s_['in_u_wert_enthalten'] else ('nicht angerechnet' + (f"; {s_['anmerkung']}" if s_['anmerkung'] and s_['anmerkung'] != 'nicht angerechnet' else ''))
-        dm = f"{s_['dicke_mm']:g}".replace('.', ',')
-        sec += f"| {s_['nr']} | {s_['material']} | {dm} | {fmt(s_['lambda_'],3) if s_['lambda_'] else '-'} | {hin} |\n"
-md = md.rstrip('\n') + '\n' + sec
+        hin = s_['anmerkung'] if (s_['in_u_wert_enthalten'] or a.get('u_nicht_erforderlich') and s_['lambda_']) else ('nicht angerechnet' + (f"; {s_['anmerkung']}" if s_['anmerkung'] and s_['anmerkung'] != 'nicht angerechnet' else ''))
+        dm = f"{dh(s_):g}".replace('.', ',')
+        if 'dicke_max_mm' in s_: dm += f" (bis {s_['dicke_max_mm']:g})".replace('.', ',')
+        sec += f"| {s_['nr']} | {s_['material']} | {dm} | {fmt(s_['lambda_'],3) if s_['lambda_'] else '-'} | {fz(s_['ok_m']) if 'ok_m' in s_ else '-'} | {hin} |\n"
+k = md.index('## 6. Archicad-Aufbauten')
+md = md[:k] + sec
 open(P('aufbauten.md'), 'w', encoding='utf-8').write(md)
 for a in d['aufbauten']:
-    print(a['id'], a['archicad_name'], a['gesamtdicke_mm'], a['R_T'], a['U'])
+    print(a['id'], a['archicad_name'], a['gesamtdicke_mm'], a.get('R_T'), a.get('U'))
+print(json.dumps(td['U_varianten'], ensure_ascii=False, indent=1))

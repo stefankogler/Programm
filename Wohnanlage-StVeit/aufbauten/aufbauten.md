@@ -81,7 +81,7 @@ Annahme: Stiegenhaus unbeheizt/nicht gedämmte Hülle. Ist das Stiegenhaus behei
 
 | Nr | Schicht (von Wohnung oben nach Wohnung unten) | d [cm] | λ [W/mK] | R [m²K/W] |
 |---|---|---:|---:|---:|
-| | Rsi / Rse (EN ISO 6946) | | | 0,17 / 0,17 |
+| | Rsi / Rse (EN ISO 6946) | | | 0,10 / 0,10 |
 | 1 | Parkett | 1,5 | 0,130 | 0,115 |
 | 2 | Heizestrich Zement (inkl. Heizrohre, Fußbodenheizung) | 6,5 | 1,400 | 0,046 |
 | 3 | *PE-Folie* - nicht angerechnet | 0,02 | - | - |
@@ -90,9 +90,9 @@ Annahme: Stiegenhaus unbeheizt/nicht gedämmte Hülle. Ist das Stiegenhaus behei
 | 6 | Ausgleichsschüttung gebunden | 5,0 | 0,160 | 0,312 |
 | 7 | Stahlbeton | 28,0 | 2,500 | 0,112 |
 | 8 | Spachtel/Deckenputz | 1,0 | 0,700 | 0,014 |
-| | **Summe** | **49,0** | | **R_T = 2,74** |
+| | **Summe** | **49,0** | | **R_T = 2,60** |
 
-**U = 1 / R_T = 1 / 2,74 = 0,36 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,90 (Decke zwischen Wohn-/Betriebseinheiten): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+**U = 1 / R_T = 1 / 2,60 = 0,38 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,90 (Decke zwischen Wohn-/Betriebseinheiten): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
 Archicad-Bauteilbezeichnung: **`GD 49 STB-FBH`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohdecke 28 cm STB (Wandtyp GD 28)).
 
@@ -105,8 +105,8 @@ Flächenmasse STB-Decke 28 cm: ca. 672 kg/m² (ρ 2400 angenommen). Schwimmender
 |---|---|---:|---:|---:|
 | | Rsi / Rse (EN ISO 6946) | | | 0,10 / 0,04 |
 | 1 | *Extensive Begrünung (Substrat, Vegetation)* - nicht angerechnet (nicht angerechnet (Konvention, zu prüfen)) | 10,0 | - | - |
-| 2 | *Filtervlies + Drän-/Speicherschicht* - nicht angerechnet (nicht angerechnet) | 3,0 | - | - |
-| 3 | *Wurzelfeste Schutzlage* - nicht angerechnet (nicht angerechnet) | 0,5 | - | - |
+| 2 | *Filtervlies + Drän-/Speicherschicht* - nicht angerechnet | 3,0 | - | - |
+| 3 | *Wurzelfeste Schutzlage* - nicht angerechnet | 0,5 | - | - |
 | 4 | Abdichtung Bitumen 2-lagig, wurzelfest | 0,8 | 0,170 | 0,047 |
 | 5 | Gefälledämmung EPS-W 25, mittlere Dicke 20 (14 bis 26, 2 % Gefälle) | 20,0 | 0,038 | 5,263 |
 | 6 | Dampfsperre Bitumen | 0,5 | 0,170 | 0,029 |
@@ -127,20 +127,34 @@ Flachdach Penthouse als Warmdach mit extensivem Gründach. Gefälle 2 % durch Ge
 |---|---|---:|---:|---:|
 | | Rsi / Rse (EN ISO 6946) | | | 0,10 / 0,04 |
 | 1 | Feinsteinzeugplatte | 2,0 | 1,300 | 0,015 |
-| 2 | *Stelzlager (Luftschicht, offene Fugen)* - nicht angerechnet (nicht angerechnet) | 4,0 | - | - |
-| 3 | *Schutz-/Drainagematte* - nicht angerechnet (nicht angerechnet) | 1,0 | - | - |
+| 2 | *Stelzlager niedrig, höhenverstellbar (Luft)* - nicht angerechnet (nicht angerechnet; Höhe 20 mm an der Tür) | 2,0 | - | - |
+| 3 | *Schutz-/Drainagematte* - nicht angerechnet | 0,5 | - | - |
 | 4 | Abdichtung Bitumen 2-lagig | 0,8 | 0,170 | 0,047 |
-| 5 | Gefälledämmung PIR druckfest, mittlere Dicke 16 (12 bis 20) | 16,0 | 0,026 | 6,154 |
+| 5 | Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel) ([A] Herstellerwert zu prüfen; 110 mm an der Tür (Rinne, tiefste Stelle), 154 mm am Südrand; Mittel 132 mm) | 13,2 (Mittel; 11,0 bis 15,4) | 0,022 | 6,000 |
 | 6 | Dampfsperre Bitumen | 0,5 | 0,170 | 0,029 |
 | 7 | Stahlbeton | 28,0 | 2,500 | 0,112 |
 | 8 | Spachtel/Deckenputz | 1,0 | 0,700 | 0,014 |
-| | **Summe** | **53,3** | | **R_T = 6,51** |
+| | **Summe** | **45,8** | | **R_T = 6,36** |
 
-**U = 1 / R_T = 1 / 6,51 = 0,15 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,20 (Decke gegen Außenluft (Terrasse)): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
+**U = 1 / R_T = 1 / 6,36 = 0,16 W/(m²K)** - OIB-RL 6 Richtwert ≤ 0,20 (Decke gegen Außenluft (Terrasse)): **eingehalten** (Grenzwert nicht verifiziert, zu prüfen).
 
-Archicad-Bauteilbezeichnung: **`TD 53 STB-Terrasse`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohdecke 28 cm STB).
+Archicad-Bauteilbezeichnung: **`TD 46 STB-Terrasse`** (Verbundbauteil, Schichtfolge siehe Abschnitt 6; Rohbau-Tragschicht: Rohdecke 28 cm STB).
 
 Terrasse (Rücksprung Süd ca. 2,2 m laut geruest.json) auf dem Dach des 1.OG über beheizter Wohnung. Warmdach mit druckfester Gefälledämmung (PIR, λ 0,026 angenommen; Hersteller prüfen, Alterung/Bemessungswert), Plattenbelag auf Stelzlagern. Schwellenhöhen und Anschluss Fenstertür barrierefrei (Anschlusshöhe ≥ 15 cm bzw. Ausnahme mit Rinne, ÖNORM B 7220, zu prüfen). Trittschall der Terrasse gegenüber der darunterliegenden Wohnung (OIB-RL 5), Brand (Dämmstoff PIR B/C: Abschottung am Fassadenanschluss, OIB-RL 2) jeweils zu prüfen. Schneelast Terrasse inkl. Verkehrslast in der Statik zu prüfen.
+
+### Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])
+![BA](aufbau_BA.png)
+
+| Nr | Schicht (von oben nach unten) | d [cm] | λ [W/mK] | R [m²K/W] |
+|---|---|---:|---:|---:|
+| 1 | Feinsteinzeugplatte | 2,0 | 1,300 | - |
+| 2 | *Stelzlager höhenverstellbar (Luft, Gefälleausgleich)* - nicht angerechnet (nicht angerechnet; ca. 13 cm laut HOEHEN.md) | 13,0 | - | - |
+| 3 | Abdichtung (Bitumen/Flüssigkunststoff) ([A] Aufteilung Abdichtung/Gefälle 8 + 12 mm Annahme) | 0,8 | 0,170 | - |
+| 4 | Gefälleschicht (Gefällemörtel) 2 % ([A] 2 % über 2,2 m = 44 mm: Gefälle in Kragplatte oder Stelzhöhe, zu klären) | 1,2 | 1,400 | - |
+| 5 | Stahlbeton-Kragplatte 20 cm (Isokorb K [A]) | 20,0 | 2,500 | - |
+| | **Summe** | **37,0** | | U nicht erforderlich |
+
+BA_TEXT
 
 ### Bodenplatte gegen Erdreich (EG, Fußbodenheizung)
 ![BP](aufbau_BP.png)
@@ -218,98 +232,110 @@ Quellen (Websuche, Original-PDFs nicht abrufbar): OIB-Richtlinien Ausgabe Mai 20
 
 ## 6. Archicad-Aufbauten
 
-Verbundbauteile für die lokale Archicad-Sitzung (Tapir/Python). Schichtfolge wie im Diagramm, Dicken in mm, Baustoff wie in `archicad_aufbauten.json`. Alle Werte Vorentwurfsannahmen. Schichten mit λ "-" sind in Archicad als Skin ohne Wärmeleitfähigkeit anzulegen (nicht in U angerechnet). Die PE-Folie (0,2 mm) ist keine eigene Skin-Dicke von Belang, Umgang in Archicad (eigene Skin oder weglassen) ist **zu prüfen**. Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Kies unter der Bodenplatte ist in der Gesamtdicke nicht enthalten.
+Verbundbauteile für die lokale Archicad-Sitzung (Tapir/Python). Schichtfolge wie im Diagramm, Dicken in mm, Baustoff wie in `archicad_aufbauten.json`. Alle Werte Vorentwurfsannahmen [A]. Schichten mit λ "-" sind in Archicad als Skin ohne Wärmeleitfähigkeit anzulegen (nicht in U angerechnet). Die PE-Folie (0,2 mm) ist keine eigene Skin-Dicke von Belang, Umgang in Archicad (eigene Skin oder weglassen) ist **zu prüfen**. Bodenplatte: U-Wert ohne Erdreichwirkung. Die Gesamtdicke der Wandverbundbauteile ist die Rohbaudicke aus `wandtypen.md` plus Putz/WDVS/Vorsatzschale; Kies unter der Bodenplatte ist in der Gesamtdicke nicht enthalten. Spalte OK: Oberkante der Schicht in m über OKFF EG (nur Schichten mit Höhenbezug, Höhensystem v2).
 
 ### AW 38 STB-WDVS - Außenwand 38 cm (Stahlbeton + WDVS Mineralwolle)
 
 Schichtfolge von außen nach innen; U = 0,21 W/(m²K); Gesamtdicke 380,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Außenputz (Silikonharz, armiert) | 5 | 0,800 |  |
-| 2 | Mineralwolle-Fassadendämmplatte (WDVS) | 160 | 0,036 | Brandschutz: A1; Brandriegel bei EPS nicht nötig |
-| 3 | Stahlbeton | 200 | 2,500 |  |
-| 4 | Innenputz Kalk-Gips | 15 | 0,700 |  |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Außenputz (Silikonharz, armiert) | 5 | 0,800 | - |  |
+| 2 | Mineralwolle-Fassadendämmplatte (WDVS) | 160 | 0,036 | - | Brandschutz: A1; Brandriegel bei EPS nicht nötig |
+| 3 | Stahlbeton | 200 | 2,500 | - |  |
+| 4 | Innenputz Kalk-Gips | 15 | 0,700 | - |  |
 
 ### WTW 34 STB-VS - Wohnungstrennwand (Stahlbeton + Vorsatzschale)
 
 Schichtfolge von Wohnung A nach Wohnung B; U = 0,58 W/(m²K); Gesamtdicke 340,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Innenputz Kalk-Gips | 15 | 0,700 |  |
-| 2 | Stahlbeton | 250 | 2,500 |  |
-| 3 | Mineralwolle-Dämmplatte | 50 | 0,040 | in Federschiene/Ständer, Ständeranteil nicht berücksichtigt |
-| 4 | Gipskartonplatte 2 x 1,25 cm | 25 | 0,250 |  |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Innenputz Kalk-Gips | 15 | 0,700 | - |  |
+| 2 | Stahlbeton | 250 | 2,500 | - |  |
+| 3 | Mineralwolle-Dämmplatte | 50 | 0,040 | - | in Federschiene/Ständer, Ständeranteil nicht berücksichtigt |
+| 4 | Gipskartonplatte 2 x 1,25 cm | 25 | 0,250 | - |  |
 
 ### STW 37 STB-MW - Stiegenhauswand (Wohnung zu Stiegenhaus)
 
 Schichtfolge von Wohnung nach Stiegenhaus; U = 0,32 W/(m²K); Gesamtdicke 370,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Innenputz Kalk-Gips | 15 | 0,700 |  |
-| 2 | Stahlbeton | 250 | 2,500 |  |
-| 3 | Mineralwolle-Dämmplatte A1 (Fluchtweg) | 100 | 0,036 |  |
-| 4 | Dünnputz/Spachtel | 5 | 0,800 |  |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Innenputz Kalk-Gips | 15 | 0,700 | - |  |
+| 2 | Stahlbeton | 250 | 2,500 | - |  |
+| 3 | Mineralwolle-Dämmplatte A1 (Fluchtweg) | 100 | 0,036 | - |  |
+| 4 | Dünnputz/Spachtel | 5 | 0,800 | - |  |
 
-### GD 49 STB-FBH - Geschossdecke EG/1.OG mit Fußbodenheizung
+### GD 49 STB-FBH - Geschossdecke EG/1.OG mit Fußbodenheizung (Fußbodenaufbau 20 cm)
 
-Schichtfolge von oben (Wohnung oben) nach unten; U = 0,36 W/(m²K); Gesamtdicke 490,0 mm.
+Schichtfolge von oben (Wohnung oben) nach unten; U = 0,38 W/(m²K); Gesamtdicke 490,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Parkett | 15 | 0,130 |  |
-| 2 | Heizestrich Zement | 65 | 1,400 | inkl. Heizrohre, Fußbodenheizung |
-| 3 | PE-Folie | 0,2 | - | nicht angerechnet |
-| 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 30 | 0,040 |  |
-| 5 | EPS-W 20 Heizrohrdämmung | 40 | 0,038 |  |
-| 6 | Ausgleichsschüttung gebunden | 50 | 0,160 |  |
-| 7 | Stahlbeton | 280 | 2,500 |  |
-| 8 | Spachtel/Deckenputz | 10 | 0,700 |  |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Parkett | 15 | 0,130 | +3,10 |  |
+| 2 | Heizestrich Zement | 65 | 1,400 | +3,085 | inkl. Heizrohre, Fußbodenheizung |
+| 3 | PE-Folie | 0,2 | - | +3,02 | nicht angerechnet |
+| 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 30 | 0,040 | +3,02 |  |
+| 5 | EPS-W 20 Heizrohrdämmung | 40 | 0,038 | +2,99 |  |
+| 6 | Ausgleichsschüttung gebunden | 50 | 0,160 | +2,95 |  |
+| 7 | Stahlbeton | 280 | 2,500 | +2,90 |  |
+| 8 | Spachtel/Deckenputz | 10 | 0,700 | +2,62 |  |
 
 ### FD 64 STB-Gruendach - Flachdach Penthouse (Gründach, Warmdach)
 
 Schichtfolge von außen (oben) nach innen (unten); U = 0,18 W/(m²K); Gesamtdicke 638,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Extensive Begrünung (Substrat, Vegetation) | 100 | - | nicht angerechnet; nicht angerechnet (Konvention, zu prüfen) |
-| 2 | Filtervlies + Drän-/Speicherschicht | 30 | - | nicht angerechnet |
-| 3 | Wurzelfeste Schutzlage | 5 | - | nicht angerechnet |
-| 4 | Abdichtung Bitumen 2-lagig, wurzelfest | 8 | 0,170 |  |
-| 5 | Gefälledämmung EPS-W 25, mittlere Dicke 20 (14 bis 26, 2 % Gefälle) | 200 | 0,038 |  |
-| 6 | Dampfsperre Bitumen | 5 | 0,170 |  |
-| 7 | Stahlbeton | 280 | 2,500 |  |
-| 8 | Spachtel/Deckenputz | 10 | 0,700 |  |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Extensive Begrünung (Substrat, Vegetation) | 100 | - | +9,448 | nicht angerechnet; nicht angerechnet (Konvention, zu prüfen) |
+| 2 | Filtervlies + Drän-/Speicherschicht | 30 | - | +9,348 | nicht angerechnet |
+| 3 | Wurzelfeste Schutzlage | 5 | - | +9,318 | nicht angerechnet |
+| 4 | Abdichtung Bitumen 2-lagig, wurzelfest | 8 | 0,170 | +9,313 |  |
+| 5 | Gefälledämmung EPS-W 25, mittlere Dicke 20 (14 bis 26, 2 % Gefälle) | 200 | 0,038 | +9,305 |  |
+| 6 | Dampfsperre Bitumen | 5 | 0,170 | +9,105 |  |
+| 7 | Stahlbeton | 280 | 2,500 | +9,10 |  |
+| 8 | Spachtel/Deckenputz | 10 | 0,700 | +8,82 |  |
 
-### TD 53 STB-Terrasse - Terrasse auf Dach 1.OG (Warmdach, Plattenbelag)
+### TD 46 STB-Terrasse - Terrasse Penthouse auf Dach 1.OG (Warmdach, Plattenbelag, PIR)
 
-Schichtfolge von außen (oben) nach innen (unten); U = 0,15 W/(m²K); Gesamtdicke 533,0 mm.
+Schichtfolge von außen (oben) nach innen (unten); U = 0,16 W/(m²K); Gesamtdicke 458,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Feinsteinzeugplatte | 20 | 1,300 |  |
-| 2 | Stelzlager (Luftschicht, offene Fugen) | 40 | - | nicht angerechnet |
-| 3 | Schutz-/Drainagematte | 10 | - | nicht angerechnet |
-| 4 | Abdichtung Bitumen 2-lagig | 8 | 0,170 |  |
-| 5 | Gefälledämmung PIR druckfest, mittlere Dicke 16 (12 bis 20) | 160 | 0,026 |  |
-| 6 | Dampfsperre Bitumen | 5 | 0,170 |  |
-| 7 | Stahlbeton | 280 | 2,500 |  |
-| 8 | Spachtel/Deckenputz | 10 | 0,700 |  |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Feinsteinzeugplatte | 20 | 1,300 | +6,168 |  |
+| 2 | Stelzlager niedrig, höhenverstellbar (Luft) | 20 | - | +6,148 | nicht angerechnet; nicht angerechnet; Höhe 20 mm an der Tür |
+| 3 | Schutz-/Drainagematte | 5 | - | +6,128 | nicht angerechnet |
+| 4 | Abdichtung Bitumen 2-lagig | 8 | 0,170 | +6,123 |  |
+| 5 | Gefälledämmung PIR λ 0,022 [A], 11,0 bis 15,4 cm (Mittel) | 110 (bis 154) | 0,022 | +6,115 | [A] Herstellerwert zu prüfen; 110 mm an der Tür (Rinne, tiefste Stelle), 154 mm am Südrand; Mittel 132 mm |
+| 6 | Dampfsperre Bitumen | 5 | 0,170 | +6,005 |  |
+| 7 | Stahlbeton | 280 | 2,500 | +6,00 |  |
+| 8 | Spachtel/Deckenputz | 10 | 0,700 | +5,72 |  |
 
-### BP 80 WU-XPS - Bodenplatte gegen Erdreich (EG, Fußbodenheizung)
+### BP 80 WU-XPS - Bodenplatte gegen Erdreich (EG, Fußbodenaufbau 16 cm auf der Platte)
 
 Schichtfolge von innen (oben) nach Erdreich (unten); U = 0,16 W/(m²K) (ohne Erdreichwirkung); Gesamtdicke 800,0 mm.
 
-| Nr | Baustoff | Dicke [mm] | λ [W/mK] | Hinweis |
-|---|---|---:|---:|---|
-| 1 | Parkett | 15 | 0,130 |  |
-| 2 | Heizestrich Zement | 65 | 1,400 | inkl. Heizrohre |
-| 3 | PE-Folie | 0,2 | - | nicht angerechnet |
-| 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 30 | 0,040 |  |
-| 5 | EPS-W 20 Heizrohrdämmung | 50 | 0,038 |  |
-| 6 | WU-Beton-Bodenplatte 40 (weiße Wanne) | 400 | 2,500 |  |
-| 7 | XPS Perimeterdämmung unter Platte, druckfest | 140 | 0,036 |  |
-| 8 | Sauberkeitsschicht Magerbeton | 100 | - | nicht angerechnet; nicht angerechnet (gegen Erdreich) |
-| 9 | Rollierung/Tragschicht Kies | 200 | - | nicht angerechnet; Erdreich |
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Parkett | 15 | 0,130 | ±0,00 |  |
+| 2 | Heizestrich Zement | 65 | 1,400 | −0,015 | inkl. Heizrohre |
+| 3 | PE-Folie | 0,2 | - | −0,08 | nicht angerechnet |
+| 4 | EPS-T Trittschalldämmung (s' <= 10 MN/m3) | 30 | 0,040 | −0,08 |  |
+| 5 | EPS-W 20 Heizrohrdämmung | 50 | 0,038 | −0,11 |  |
+| 6 | WU-Beton-Bodenplatte 40 (weiße Wanne) | 400 | 2,500 | −0,16 |  |
+| 7 | XPS Perimeterdämmung unter Platte, druckfest | 140 | 0,036 | −0,56 |  |
+| 8 | Sauberkeitsschicht Magerbeton | 100 | - | −0,70 | nicht angerechnet; nicht angerechnet (gegen Erdreich) |
+| 9 | Rollierung/Tragschicht Kies | 200 | - | −0,80 | nicht angerechnet; Erdreich |
+
+### BA 37 STB-Kragplatte - Balkon OG1 (Kragplatte 20 cm, Isokorb K [A])
+
+Schichtfolge von oben (Belag) nach unten (Kragplatte); Gesamtdicke 370,0 mm.
+
+| Nr | Baustoff | Dicke [mm] | λ [W/mK] | OK [m] | Hinweis |
+|---|---|---:|---:|---:|---|
+| 1 | Feinsteinzeugplatte | 20 | 1,300 | +3,07 |  |
+| 2 | Stelzlager höhenverstellbar (Luft, Gefälleausgleich) | 130 | - | +3,05 | nicht angerechnet; nicht angerechnet; ca. 13 cm laut HOEHEN.md |
+| 3 | Abdichtung (Bitumen/Flüssigkunststoff) | 8 | 0,170 | +2,92 | [A] Aufteilung Abdichtung/Gefälle 8 + 12 mm Annahme |
+| 4 | Gefälleschicht (Gefällemörtel) 2 % | 12 | 1,400 | +2,912 | [A] 2 % über 2,2 m = 44 mm: Gefälle in Kragplatte oder Stelzhöhe, zu klären |
+| 5 | Stahlbeton-Kragplatte 20 cm (Isokorb K [A]) | 200 | 2,500 | +2,90 |  |
