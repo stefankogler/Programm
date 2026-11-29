@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, '..')
 R = json.load(open(os.path.join(D, 'entwurf_final', 'raumliste.json'), encoding='utf-8'))
 AUF = {a['name']: a for a in json.load(open(os.path.join(D, 'aufbauten', 'archicad_aufbauten.json'), encoding='utf-8'))}
+BPN = next(n for n in AUF if n.startswith('BP '))                 # Bodenplatten-Verbund (v3: 'BP 100 FBH-WU-XPS')
 M = R['meta']; H = M['hoehen']; BPD = H['bodenplatte']
 OX, OY = R['nebengebaeude']['haus']['lokal_offset']          # 12, 8
 GESCH = ('EG', 'OG1', 'PH')
@@ -190,9 +191,9 @@ def add_zone(n, e):
 # ------------------------------------------------------------------ Bodenplatte EG mit Schichtaufbau
 SE = ST['EG']
 bp = mk('IfcSlab', 'Bodenplatte EG (WU-Beton 40, OK -0,16)', SE, [(X0, Y0, X1, Y1, BPD['bp_uk_m'], BPD['bp_ok_m'])], predef='BASESLAB')
-pset(bp, 'Pset_SlabCommon', {'IsExternal': False, 'LoadBearing': True, 'Reference': 'BP 80 WU-XPS (Rohbauplatte 40 cm)'})
+pset(bp, 'Pset_SlabCommon', {'IsExternal': False, 'LoadBearing': True, 'Reference': BPN + ' (Rohbauplatte 40 cm)'})
 pset(bp, 'Pset_Wohnanlage', {'OK_m': BPD['bp_ok_m'], 'UK_m': BPD['bp_uk_m'], 'Dicke_m': BPD['bodenplatte_dicke_m'],
-                              'Archicad_Bauteil': 'BP 80 WU-XPS',
+                              'Archicad_Bauteil': BPN,
                               'Aufbau_von_oben': 'Fußbodenaufbau 16 cm (OKRD -0,16 bis OKFF ±0,00) / WU-Beton 40 (-0,16 bis -0,56) / XPS 14 (bis -0,70) / Magerbeton 10 (bis -0,80) / Kies 20 (bis -1,00)',
                               'Liftgrube_UK_m': BPD['liftgrube_uk_m'], 'Liftgrube_Annahme': BPD['liftgrube_annahme']})
 qto(bp, 'Qto_SlabBaseQuantities', {'Width': BPD['bodenplatte_dicke_m'], 'GrossArea': round((X1 - X0) * (Y1 - Y0), 3)})
@@ -201,7 +202,7 @@ for nm, ptype, ot, z0, z1, mat in (('XPS Perimeterdämmung unter Bodenplatte 14 
                                    ('Sauberkeitsschicht Magerbeton 10 cm', 'USERDEFINED', 'Sauberkeitsschicht', BPD['magerbeton_uk_m'], BPD['xps_uk_m'], 'Magerbeton'),
                                    ('Rollierung/Tragschicht Kies 20 cm', 'USERDEFINED', 'Rollierung', BPD['kies_uk_m'], BPD['magerbeton_uk_m'], 'Kies')):
     c = mk('IfcCovering', nm, SE, [(X0, Y0, X1, Y1, z0, z1)], predef=ptype, objtype=ot)
-    pset(c, 'Pset_Wohnanlage', {'Schicht': mat, 'OK_m': z1, 'UK_m': z0, 'Archicad_Bauteil': 'BP 80 WU-XPS'})
+    pset(c, 'Pset_Wohnanlage', {'Schicht': mat, 'OK_m': z1, 'UK_m': z0, 'Archicad_Bauteil': BPN})
     layers(c, mat, [(mat, round((z1 - z0) * 1000))])
 
 lift = next(r for r in R['EG']['raeume'] if r['id'] == 'K:LI')
@@ -377,7 +378,7 @@ for g in GESCH:
         fb = FUSS_EG if g == 'EG' else FUSS_OG
         fc = mk('IfcCovering', f"Fußbodenaufbau {g} {nm}", S, [(nx0, ny0, nx1, ny1, hh['okrd_m'], hh['okff_m'])], predef='FLOORING')
         pset(fc, 'Pset_Wohnanlage', {'Dicke_m': hh['fussbodenaufbau_m'], 'OKRD_m': hh['okrd_m'], 'OKFF_m': hh['okff_m'], 'Aufbau': stext(fb), 'Raum': r['id'],
-                                     'Archicad_Bauteil': 'BP 80 WU-XPS (Fußbodenanteil)' if g == 'EG' else 'GD 49 STB-FBH (Fußbodenanteil)'})
+                                     'Archicad_Bauteil': BPN + ' (Fußbodenanteil)' if g == 'EG' else 'GD 49 STB-FBH (Fußbodenanteil)'})
         layers(fc, 'Fußbodenaufbau EG' if g == 'EG' else 'Fußbodenaufbau OG', fb)
         covers(sp, fc)
     # --- Fenster
@@ -503,7 +504,7 @@ td_pts = [(Y0, t_ok(Y0) - t_dk), (KNICK, tb['rohdecke_uk_tuer_m']), (KNICK, tb['
 slab('Terrassendecke über OG1 (STB 28, 2 % nach Süden geneigt)', ST['PH'], (X0, Y0, X1, KNICK, tb['rohdecke_uk_tuer_m'], tb['rohdecke_ok_tuer_m']), 'ROOF',
      {'UK_m': tb['rohdecke_uk_tuer_m'], 'OKRD_m': tb['rohdecke_ok_tuer_m'], 'OK_Südrand_y0_m': tb['rohdecke_ok_suedrand_m'], 'UK_Südrand_y0_m': tb['rohdecke_uk_suedrand_m'],
       'OK_Außenkante_y-0,19_m': round(t_ok(Y0), 4), 'Neigung_Prozent': GT, 'Neigung_Grad': round(math.degrees(math.atan(sl)), 3), 'Neigungsrichtung': 'nach Süden (-y), Knick bei y = 2,2',
-      'Plattendicke_vertikal_m': t_dk, 'Archicad_Bauteil': 'TD 46 STB-Terrasse (v3: Gefälle in der Rohdecke, Verbund anpassen)', 'Deckenversprung': False,
+      'Plattendicke_vertikal_m': t_dk, 'Archicad_Bauteil': 'TD 46 STB-Terrasse (v3: Verbund auf geneigter Rohdecke)', 'Deckenversprung': False,
       'Entwässerung': tb['rinne'], 'Gefälle': tb['gefaelle'], 'U_Wert_mittel_W_m2K': tb['u_wert_w_m2k'], 'U_Wert_dünnste_Stelle': tb['u_wert_duennste_stelle_w_m2k'],
       'Lichte_Höhe_OG1_Südrand_m': tb['lichte_hoehe_darunter_suedrand_m'], 'Statik': 'Knick/Bewehrung/Durchbiegung, Überzug unter PH-Südwand y = 2,2 (Statiker)'},
      solid=yz_item(ST['PH'], X0, X1, td_pts), width=t_dk, area=round((X1 - X0) * (KNICK - Y0), 3))

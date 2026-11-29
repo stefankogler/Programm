@@ -42,3 +42,43 @@ Sobald Archicad ein Geschoss fertig hat: IFC aus Archicad exportieren und `pytho
 2. Raumliste entsprechend anpassen und `gen_final.py` laufen lassen.
 3. Tragwerk, Elektro, Schnitte, Türen, IFC aus der neuen Raumliste erzeugen (A1–A3).
 4. Archicad aufbauen und mit dem Vergleichsskript prüfen.
+
+---
+
+# Nachprüfung Stand v3 (2026-11-29/30)
+
+Grundlage: `entwurf_final/raumliste.json` v3. Tragwerk, Elektro, Schnitte/Ansichten, Aufbauten/Details, IFC und Archicad-Bauplan wurden daraus neu erzeugt (Erzeugungszeiten 22:14–22:28, einheitlicher Stand). Veraltete Unterlagen (alter Grundriss, `gen2.py`, `geruest.json`, alte Türpläne, Lageplan v1/v2) liegen in `archiv_alt_v0/`, ältere Entwürfe in `entwurf_A/`, `entwurf_B/`, `entwurf_final/v1/`, `v2/`.
+
+## Datenkonsistenz
+| Prüfung | Ergebnis |
+|---|---|
+| IFC gegen Raumliste (`vergleich_archicad_vs_raumliste.py`) | ALLES STIMMT: Wände 28/28/23, Türen 26/25/18, Fenster 21/21/18, Räume 26/26/19 |
+| IFC-Validierung (ifcopenshell, EXPRESS) | 0 Meldungen |
+| Höhensystem (OKFF 0 / 3,10 / 6,20, lichte Höhe 2,61, Bodenplatte OK −0,16) | in Raumliste, Schnitten, IFC, Aufbauten und Tragwerk gleich |
+| Wandtypen (AW 38, WTW/KW 25, TIW 20, NIW 11,5) | einheitlich; `wandtypen.md/json` an die tatsächlichen Achsen x = 5,5/20,5, y = 6,5 angepasst |
+| Bodenplatte EG | Fußboden liegt jetzt über der Platte (OKRD −0,16, Platte −0,56…−0,16, XPS −0,70, Magerbeton −0,80, Kies −1,00); Verbund „BP 100 FBH-WU-XPS“ (1000 mm) |
+
+## Stand der Befunde aus dem ersten Bericht
+| # | Befund | Stand |
+|---|---|---|
+| A1–A3 | veraltete Gewerke | behoben (alles aus v3 erzeugt) |
+| B1 | lichte Höhe 2,51 m | behoben: Geschosshöhe 3,10 m, 2,61 m (am Terrassen-Südrand 2,566 m) |
+| B2 | Terrassenanschluss PH | gelöst als Ausnahme mit Rinne und Überdachung, **Abdichter/Statiker bestätigen**; Rohdecke mit 2 % Gefälle |
+| B3 | Balkone OG1 | Kragplatte 20 cm, Isokorb K als Annahme, Gefälle 2 %; Statik und Hersteller offen |
+| B4 | Schall Lift/Technik | Lift/Technik grenzen nur noch an Bad, Dusche/WC, Ankleide, Stiegenhaus; Nachweis offen |
+| B5 | Technik/Müll/Fahrrad | Müll- und Fahrradraum im Nebengebäude; Technik 8 m² (Hausanschluss, Verteiler, Wärmepumpe), Pufferspeicher in der Technik OG1, Außeneinheit nicht verortet |
+| B6 | Fenster | weiter offen (Uw, g-Wert, sommerlicher Wärmeschutz: Fenster 39 % der Außenwandfläche, Wohnküchen 64 %) |
+| B7 | Attika/Dach | Details in `aufbauten/DETAILS.md`; Schachtkopf OK 10,35 (Annahme) |
+| B8 | Sockel/Gründung | Gelände −0,30, Sockel +0,30, Frostschürze UK −1,30; Baugrundgutachten offen, Liftgrube bei Grundwasser ≥ −0,5 m nicht auftriebssicher |
+| B9/B10/B11 | Schall Trennwand, Brandschutz, Höhe/Abstände | offen (Nachweise), Gebäudehöhe über Gelände 9,75 m, mit Attika 10,25 m, mit Schachtkopf 10,65 m gegen Bebauungsplan prüfen |
+
+## Neue offene Punkte
+1. Terrassen-U-Wert 0,187 hat nur bis λ 0,0237 Reserve (Annahme λ 0,022).
+2. Sockelabdichtung (±0,00) fällt mit OKFF und Arbeitsfuge zusammen.
+3. Garage ohne Gehtür, Revisionszugang Schacht PH, Stufe/Rampe zur EG-Terrassentür, Höhenlage Garage/Weg.
+4. Statik: Überzug über dem OG1-Flur (Wandstück y 6,5–7,8), Überzug unter der PH-Südwand, Knick der geneigten Rohdecke bei y = 2,2, Randüberzug PH-Glasfront West, Sturz des 1,3-m-Durchgangs.
+5. Lage des öffentlichen Weges (Ostgrenze, Annahme) und Garagenabstände (3 m statt 5 m) laut Bauordnung.
+6. Wärmebrücken Σψ·l ≈ 35,6 W/K, alle ψ-Werte Annahmen.
+7. Wohnküche 35,8 m² (statt 48,8 m² in v1) als bewusster Kompromiss für den Schallschutz am Kern.
+
+Alle Werte sind Entwurfsannahmen. Norm- und Gesetzeswerte wurden nicht am Normtext verifiziert.

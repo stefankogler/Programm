@@ -450,7 +450,7 @@
    "id": "PL-BP",
    "name": "Bodenplatte EG",
    "geschoss": "EG",
-   "archicad_bauteil": "BP 80 WU-XPS",
+   "archicad_bauteil": "BP 100 FBH-WU-XPS",
    "polygon": [
     [
      -0.19,
@@ -476,7 +476,7 @@
    "magerbeton_uk_m": -0.8,
    "kies_uk_m": -1.0,
    "ok_verbund_m": 0.0,
-   "hinweis": "Verbund BP 80 enthält Fußbodenaufbau 0,16 + WU 0,40 + XPS 0,14 + Magerbeton 0,10 = 0,80; Kies 0,20 (UK -1,00) als eigene Schicht/Platte; WU-Beton OK muss -0,16 sein"
+   "hinweis": "Verbund BP 100 FBH-WU-XPS (1000 mm): Fußbodenaufbau 0,16 + WU 0,40 + XPS 0,14 + Magerbeton 0,10 + Kies 0,20 (UK -1,00); alternativ getrennte Bauteile Fussbodenaufbau EG 160 / Bodenplatte-Rohbau 400 / Unterbau 440 (nicht zusätzlich zum Gesamtverbund); WU-Beton OK muss -0,16 sein"
   },
   {
    "id": "PL-GD1",
@@ -585,7 +585,7 @@
    "id": "PL-TD",
    "name": "Terrassendecke PH (Dach über OG1), 2 % nach Süden geneigt",
    "geschoss": "PH",
-   "archicad_bauteil": "TD 46 STB-Terrasse (v3: Verbund anpassen, siehe verbund_v3_ueberschreibung)",
+   "archicad_bauteil": "TD 46 STB-Terrasse (v3: Verbund auf geneigter Rohdecke)",
    "polygon": [
     [
      -0.19,
@@ -918,8 +918,8 @@
    "offen": "OFFENE ANNAHME: Stufe 0,20 m (oder Rampe/Podest) zwischen Terrassenbelag und Terrassentuer-Schwelle (OKFF +-0,00) ist zu klaeren (barrierefreier Zugang? Podest/Stelzenterrasse auf -0,03 waere Alternative, dann Gelaende-Anschluss/Abgrenzung pruefen)"
   }
  },
- "verbund_v3_ueberschreibung": {
-  "hinweis": "archicad_aufbauten.json (nicht geändert, außerhalb von ifc/ und archicad/) ist für TD 46 und BA 37 noch Stand v2; für den Archicad-Aufbau gelten diese v3-Werte aus raumliste.json",
+ "verbund_v3_kontrolle": {
+  "hinweis": "Kontrollwerte aus raumliste.json (v3). aufbauten/archicad_aufbauten.json ist auf v3 nachgeführt (TD 46 auf geneigter Rohdecke, BA 37 geneigt, BP 100 FBH-WU-XPS 1000 mm); bei Abweichung gilt die Raumliste.",
   "TD 46 STB-Terrasse": {
    "schichten_oben_unten_mm": [
     [
@@ -956,7 +956,7 @@
     ]
    ],
    "stelzlager_variabel_mm": "20 (Tür) bis 64 (Südrand)",
-   "abweichung_zu_json": "archicad_aufbauten.json: Gefälledämmung PIR 110 bis 154 (Gefälle in der Dämmung); v3: PIR konstant 110, Gefälle in der Rohdecke (2 %), Belag eben"
+   "hinweis": "v3: PIR konstant 110, Gefälle in der Rohdecke (2 %), Belag eben; in der JSON-Datei steht der Verbund an der Tür (Stelzlager 20), am Südrand 64 mm (Belag/Stelzlager ggf. als eigene ebene Schicht)"
   },
   "BA 37 STB-Kragplatte": {
    "kragplatte_mm": 200,
@@ -968,7 +968,7 @@
     "stelzlager_rand": 174,
     "abdichtung_schutzlage": 20
    },
-   "abweichung_zu_json": "archicad_aufbauten.json: Stelzlager 130 + Gefällemörtel 12 + Abdichtung 8; v3: Platte selbst geneigt (2 %), Stelzlager 130 (Anschluss) bis 174 (Rand), Abdichtung/Schutzlage 20, Belag eben"
+   "hinweis": "v3: Platte selbst geneigt (2 %), Stelzlager 130 (Anschluss) bis 174 (Rand), Abdichtung/Schutzlage 20, Belag eben; JSON-Verbund 370 mm am Anschluss, 414 mm am Rand"
   }
  },
  "wandzuordnung_wtw_kw": {

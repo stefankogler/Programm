@@ -32,7 +32,7 @@
    "aufbau": "Stahlbeton 20 cm (Rohbau), C30/37",
    "tragschicht_cm": 20.0,
    "quelle": "tragwerk.json (tragende Innenwand 20 cm)",
-   "lage": "EG/1.OG: x = 7,5 und x = 18,5 (ganze Tiefe), y = 7,5 (x 0–7,5 und 18,5–26); PH: x = 7,5 (über OG1-Wand), y = 9 (x 15–26, Wandscheibe)",
+   "lage": "EG/1.OG: x = 5,5 und x = 20,5 (y 0–6,5 und 7,8–13), Längsachse y = 6,5 (x 0–11 und 15–26); PH: x = 5,5 (y 6,5–13), x = 20,5 (y 7,8–13), y = 6,5 (x 0–11 und 15–26)",
    "skripte": "IFC 0,20 · Schnitte IT 0,20 · Tragwerk 0,20"
   },
   {

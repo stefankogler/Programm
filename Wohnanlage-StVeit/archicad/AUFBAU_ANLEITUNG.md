@@ -61,7 +61,7 @@ Vorlage: `aufbauten/archicad_aufbauten.json` (Schichten außen→innen bzw. oben
 | GD 49 STB-FBH | Geschossdecken über EG und OG1 | 490 mm | Stahlbeton 280; Fußbodenaufbau 200 oben, Putz 10 unten |
 | FD 64 STB-Gruendach | Dachplatte Penthouse | 638 mm | Stahlbeton 280; Dachaufbau 348 |
 | TD 46 STB-Terrasse | Terrassendecke PH (Dach über OG1) | 458 mm | Stahlbeton 280; Aufbau 168 (Belag-OK +6,168). **v3: Rohdecke selbst 2 % geneigt, PIR konstant 110, Belag eben (siehe unten)** |
-| BP 80 WU-XPS | Bodenplatte EG | 800 mm (Schichtsumme 1000,2 mit Kies) | WU-Beton 400; siehe Hinweis |
+| BP 100 FBH-WU-XPS | Bodenplatte EG (v3-Stand der JSON; vorher „BP 80“) | 1000 mm (Schichtsumme 1000,2 mit Fußbodenaufbau und Kies) | WU-Beton 400; siehe Hinweis |
 | BA 37 STB-Kragplatte | Balkone OG1 | 370 mm | Stahlbeton-Kragplatte 200, **v3: 2 % geneigt**; Belagaufbau 170 (Anschluss) bis 214 (Rand) darüber |
 
 **Nicht in `archicad_aufbauten.json` enthalten, daher als Einfachbauteile anzulegen** (Werte aus `wandtypen.md`/`wandtypen.json`):
@@ -72,12 +72,12 @@ Vorlage: `aufbauten/archicad_aufbauten.json` (Schichten außen→innen bzw. oben
 | NIW 11,5 | nichttragende Innenwand (Ziegel/Trockenbau inkl. Putz) | 115 mm |
 | KW 25 STB | Kernwand Kern↔Kern (Lift/Technik/Schacht/Stiegenhaus untereinander), nur Stahlbeton | 250 mm |
 
-**Hinweis Bodenplatte:** Der Name „BP 80“ meint 0,80 m (Fußbodenaufbau 0,16 + WU-Beton 0,40 + XPS 0,14 + Magerbeton 0,10); die Rollierung Kies 0,20 steht zusätzlich in der Schichtliste (Summe 1,0002 m). Entscheiden: Kies als letzte Schicht im Verbund (dann Gesamtdicke 1,00) oder als eigene Platte darunter. Dem Auftraggeber melden; die Datei `archicad_aufbauten.json` wurde nicht verändert.
+**Hinweis Bodenplatte:** `archicad_aufbauten.json` führt die Bodenplatte jetzt als **BP 100 FBH-WU-XPS** mit 1000 mm Gesamtdicke (Fußbodenaufbau 160 + WU-Beton 400 + XPS 140 + Magerbeton 100 + Kies 200). Alternativ stehen dort getrennte Bauteile „Fussbodenaufbau EG 160“, „Bodenplatte-Rohbau 400“, „Unterbau 440“ (nicht zusätzlich zum Gesamtverbund verwenden). Welche Variante in Archicad gebaut wird (ein Verbund oder drei Platten), mit dem Auftraggeber abstimmen; Kontrolle: WU-Beton OK −0,16 / UK −0,56. Der Name „BP 80“ aus älteren Ständen gilt nicht mehr.
 
-**Stand v3 von TD 46 und BA 37:** `aufbauten/archicad_aufbauten.json` wurde nicht verändert (außerhalb von `ifc/` und `archicad/`) und beschreibt TD 46 / BA 37 noch nach v2 (Gefälle in der Dämmung bzw. Gefällemörtel). Maßgeblich sind die v3-Werte in `build_plan.json → verbund_v3_ueberschreibung` bzw. `raumliste.json → PH.balkone_terrassen / OG1.balkone_terrassen`:
+**Stand v3 von TD 46 und BA 37:** `aufbauten/archicad_aufbauten.json` ist auf v3 nachgeführt (TD 46 auf geneigter Rohdecke mit PIR 110 konstant, BA 37 geneigt). Zur Kontrolle gelten die Werte aus `raumliste.json → PH.balkone_terrassen / OG1.balkone_terrassen` (`build_plan.json → verbund_v3_kontrolle`); bei Abweichung gilt die Raumliste:
 - **TD 46 (v3), von oben nach unten:** Feinsteinzeug 20 · Stelzlager höhenverstellbar **20 (Tür, y = 2,2) bis 64 (Südrand, y = 0)** · Schutz-/Drainagematte 5 · Abdichtung Bitumen 8 · PIR 110 (konstant, parallel zur Rohdecke) · Dampfsperre 5 · Stahlbeton 280 (2 % nach Süden geneigt, Dicke konstant) · Deckenputz 10. Belag eben auf +6,168.
 - **BA 37 (v3):** Feinsteinzeug 20 · Stelzlager **130 (Anschluss) bis 174 (Rand)** · Abdichtung/Schutzlage 20 · Stahlbeton-Kragplatte 200, 2 % nach außen geneigt. Belag eben auf +3,07.
-In Archicad ist ein Verbundbauteil mit **konstanter** Schichtdicke nicht beliebig variabel: Die geneigte Stahlbetonplatte wird als Decke mit Neigung gebaut, die darüberliegenden Schichten (Stelzlagerzone variabel, Belag eben) sind getrennte Flächen oder ein vereinfachter Verbund. Das mit dem Auftraggeber abstimmen, nicht selbst vereinfachen.
+Die JSON-Verbünde beschreiben TD 46 an der Tür (Stelzlager 20, Gesamt 458 mm) und BA 37 am Anschluss (370 mm). In Archicad hat ein Verbundbauteil konstante Schichtdicken: Die geneigte Stahlbetonplatte wird als Decke mit Neigung gebaut, die darüberliegenden Schichten (Stelzlagerzone 20–64 bzw. 130–174 mm variabel, Belag eben) sind getrennte Flächen oder ein vereinfachter Verbund (so auch der Hinweis in der JSON für TD 46). Das mit dem Auftraggeber abstimmen, nicht selbst vereinfachen.
 
 ### Referenzlinie der Verbundwände (Kernwand IFC 25 cm gegen Archicad-Verbund 34 / 37 cm) – zuerst Probewand bauen
 
@@ -148,7 +148,7 @@ Die Zuordnung ist abgeleitet (die Raumliste unterscheidet nur „WTW/KW“); bei
 Immer ein Geschoss abschließen und prüfen (Abschnitt 8), dann das nächste.
 
 **6.1 Bodenplatte (EG-Ebene, vor den EG-Wänden)**
-- Platte mit Verbund BP 80 WU-XPS, Umriss `build_plan.json → platten[PL-BP].polygon` (−0,19/−0,19 bis 26,19/13,19).
+- Platte mit Verbund BP 100 FBH-WU-XPS (bzw. getrennte Bauteile, siehe Abschnitt 4), Umriss `build_plan.json → platten[PL-BP].polygon` (−0,19/−0,19 bis 26,19/13,19).
 - **Höhen:** WU-Beton-Bodenplatte **Oberkante −0,16, Unterkante −0,56**; darüber Fußbodenaufbau 0,16 bis OKFF ±0,00; darunter XPS bis −0,70, Magerbeton bis −0,80, Kies bis −1,00. Die Oberkante des Verbundbauteils liegt damit bei ±0,00 (Fußbodenaufbau ist Teil des Verbunds). Nach dem Setzen die Höhe der WU-Beton-Schicht kontrollieren: OK −0,16, nicht ±0,00.
 - Liftgrube: Annahme −1,50 unter OKFF im Schacht K:LI (x 13–15, y 4–6,5), nur falls modelliert; als Annahme kennzeichnen.
 
@@ -263,7 +263,7 @@ Wie EG: Wände (28, Basis −0,20, Höhe 2,82), Fenster 21, Türen 25, Zonen 26.
 
 ## 9. Offene Punkte (an den Auftraggeber melden, nicht selbst entscheiden)
 
-- `archicad_aufbauten.json`: BP 80 – Gesamtdicke 800 gegen Schichtsumme 1000,2 (Kies 200 zusätzlich); TD 46 und BA 37 sind dort noch Stand v2 (v3-Werte in `build_plan.json → verbund_v3_ueberschreibung`); Datei bewusst nicht geändert.
+- Bodenplatte: Verbund BP 100 FBH-WU-XPS (1000 mm) oder drei getrennte Bauteile (Fussbodenaufbau EG 160 / Bodenplatte-Rohbau 400 / Unterbau 440): Entscheidung des Auftraggebers. `archicad_aufbauten.json` ist (parallel) auf v3 nachgeführt; `ifc/` und `archicad/` lesen den aktuellen Stand.
 - Wanddicke Raumliste (25 cm Rohbau) gegen Verbunddicke WTW 34 / STW 37 und Lage des Stahlbetonkerns im Verbund (30 / 45 mm gegen Verbundmitte): Probewand und Referenzlinie (Abschnitt 4) – Ergebnis melden.
 - Wandtypen TIW 20, NIW 11,5, KW 25 existieren noch nicht als Verbundbauteile.
 - Mapping WTW/KW → WTW 34 / STW 37 / KW 25 ist abgeleitet (Abschnitt 5, je Wand die höchste Klasse; Wände mit gemischten Abschnitten bleiben eine Wand).
@@ -292,9 +292,9 @@ Du baust in Archicad 29 das Modell des Mehrparteienhauses St. Veit an der Glan n
 ## Schritte
 1. Vorbereitung: Archicad-Projekt (Meter, 3 Nachkommastellen), Projektnullpunkt = Haus-Ursprung (0|0|0). Tapir-Schema lesen und Verbindung testen (nur lesender Befehl, falls vorhanden); Ergebnis dokumentieren.
 2. Geschosse EG (±0,00), OG1 (+3,10), PH (+6,20) mit exakt diesen Namen.
-3. Verbundbauteile anlegen: AW 38 STB-WDVS, WTW 34 STB-VS, STW 37 STB-MW, GD 49 STB-FBH, FD 64 STB-Gruendach, TD 46 STB-Terrasse, BA 37 STB-Kragplatte, BP 80 WU-XPS aus `aufbauten/archicad_aufbauten.json`; TD 46 und BA 37 nach den v3-Werten in `build_plan.json → verbund_v3_ueberschreibung` (Rohdecke geneigt, PIR konstant 110, Belag eben). Zusätzlich Einfachbauteile TIW 20 STB (200 mm), NIW 11,5 (115 mm), KW 25 STB (250 mm). Kernschicht (Stahlbeton) markieren. Die Dickenabweichung BP 80 (800 gegen 1000,2 mm) melden und nicht selbst entscheiden.
+3. Verbundbauteile anlegen: AW 38 STB-WDVS, WTW 34 STB-VS, STW 37 STB-MW, GD 49 STB-FBH, FD 64 STB-Gruendach, TD 46 STB-Terrasse, BA 37 STB-Kragplatte, BP 100 FBH-WU-XPS aus `aufbauten/archicad_aufbauten.json` (Stand v3; Kontrollwerte `build_plan.json → verbund_v3_kontrolle`: Rohdecke geneigt, PIR konstant 110, Belag eben). Zusätzlich Einfachbauteile TIW 20 STB (200 mm), NIW 11,5 (115 mm), KW 25 STB (250 mm). Kernschicht (Stahlbeton) markieren. Ob die Bodenplatte als ein Verbund oder als drei getrennte Bauteile gebaut wird, melde ich dem Auftraggeber zur Entscheidung (nicht selbst festlegen).
 4. **Probewand und Referenzlinie** (vor dem Massenaufbau): je eine Probewand AW 38 (W-EG-01), WTW 34 (W-EG-04) und STW 37 (W-EG-19) bauen. Referenzlinie so wählen (falls Archicad eine Lage am Kern anbietet, z. B. Kernmitte), dass bei WTW/STW die Stahlbetonkern-Mitte (25 cm) auf der Achse der Raumliste liegt (Kernoberflächen ±12,5 cm zur Achse), bei der AW die Gesamtmitte (19 cm je Seite). Lage nachmessen, Spiegelung/Seite (Vorsatzschale, Mineralwolle) prüfen und mir das Ergebnis (Referenzlinie, Versatz, gemessene Werte) melden. Der IFC-Kern ist 25 cm, die Archicad-Verbünde sind 34/37 cm dick: Kern- und Achslage dürfen nicht verrutschen. Erst danach weiterbauen.
-5. Bodenplatte BP 80 WU-XPS laut `platten[PL-BP]`: WU-Beton OK −0,16, UK −0,56, XPS bis −0,70, Magerbeton bis −0,80, Kies bis −1,00. Höhe der WU-Schicht prüfen.
+5. Bodenplatte (BP 100 FBH-WU-XPS bzw. getrennte Bauteile) laut `platten[PL-BP]`: WU-Beton OK −0,16, UK −0,56, XPS bis −0,70, Magerbeton bis −0,80, Kies bis −1,00. Höhe der WU-Schicht prüfen.
 6. EG: 28 Wände aus `elemente.EG.waende` (Linienzug = Achse, Bauteil `archicad_bauteil`, Basis −0,16, Höhe 2,78, AW-Enden 0,19 m verlängert), 21 Fenster, 26 Türen, 26 Zonen. Je Raumlisten-Wand genau eine Archicad-Wand. Wandzuordnung STW/WTW/KW exakt nach `build_plan.json → wandzuordnung_wtw_kw` (STW: W-EG-19, W-EG-21; WTW: W-EG-04, W-EG-20; KW: W-EG-05, W-EG-08). Prüfung nach Abschnitt 8 der Anleitung, dann IFC-Export und Vergleichsskript.
 7. Geschossdecke über EG (GD 49, `PL-GD1`) mit Treppenöffnung; Terrassen auf Gelände EG mit Belag-OK −0,20 an der Fassade, 2 % von der Fassade weg (Stufe/Rampe zur Terrassentür ist offen: nicht selbst entscheiden, melden).
 8. OG1: 28 Wände (Basis −0,20, Höhe 2,82; Wände im Südstreifen y 0–2,2 mit Wandkopf +5,72 → +5,676 an die geneigte Deckenunterkante), 21 Fenster, 25 Türen, 26 Zonen; Wandzuordnung (STW: W-OG1-19, W-OG1-21; WTW: W-OG1-04, W-OG1-20; KW: W-OG1-05, W-OG1-08). Balkone OG1 als **Decke mit Neigung**: Kragplatte 20 cm Dicke konstant, OK +2,900 am Anschluss → +2,856 am Rand (2 % nach Süden), Belag eben OK +3,07, Geländer OK +4,07, Isokorb nur als Vermerk.

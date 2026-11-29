@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(HERE, '..')
 R = json.load(open(os.path.join(D, 'entwurf_final', 'raumliste.json'), encoding='utf-8'))
 AUF = json.load(open(os.path.join(D, 'aufbauten', 'archicad_aufbauten.json'), encoding='utf-8'))
+BPN = next(a['name'] for a in AUF if a['name'].startswith('BP '))      # v3: 'BP 100 FBH-WU-XPS'
 M = R['meta']; H = M['hoehen']; BP = H['bodenplatte']; DK = H['dach']; TH = H['terrasse_ph']; GEL = M['gelaende']; KNICK = 2.2; Y0_ = 0.0
 GESCH = ('EG', 'OG1', 'PH')
 OUT = 0.19
@@ -131,14 +132,14 @@ for i, g in enumerate(GESCH):
 rect = lambda x0, y0, x1, y1: [[r3(x0), r3(y0)], [r3(x1), r3(y0)], [r3(x1), r3(y1)], [r3(x0), r3(y1)]]
 okrd = H['okrd_m']; uk = H['uk_rohdecke_m']
 platten = [
-    {'id': 'PL-BP', 'name': 'Bodenplatte EG', 'geschoss': 'EG', 'archicad_bauteil': 'BP 80 WU-XPS', 'polygon': rect(X0, Y0, X1, Y1),
+    {'id': 'PL-BP', 'name': 'Bodenplatte EG', 'geschoss': 'EG', 'archicad_bauteil': BPN, 'polygon': rect(X0, Y0, X1, Y1),
      'wu_beton_ok_m': BP['bp_ok_m'], 'wu_beton_uk_m': BP['bp_uk_m'], 'fussbodenaufbau_darueber_m': BP['okrd_m'] * -1, 'xps_uk_m': BP['xps_uk_m'], 'magerbeton_uk_m': BP['magerbeton_uk_m'], 'kies_uk_m': BP['kies_uk_m'],
-     'ok_verbund_m': 0.0, 'hinweis': 'Verbund BP 80 enthält Fußbodenaufbau 0,16 + WU 0,40 + XPS 0,14 + Magerbeton 0,10 = 0,80; Kies 0,20 (UK -1,00) als eigene Schicht/Platte; WU-Beton OK muss -0,16 sein'},
+     'ok_verbund_m': 0.0, 'hinweis': 'Verbund ' + BPN + ' (1000 mm): Fußbodenaufbau 0,16 + WU 0,40 + XPS 0,14 + Magerbeton 0,10 + Kies 0,20 (UK -1,00); alternativ getrennte Bauteile Fussbodenaufbau EG 160 / Bodenplatte-Rohbau 400 / Unterbau 440 (nicht zusätzlich zum Gesamtverbund); WU-Beton OK muss -0,16 sein'},
     {'id': 'PL-GD1', 'name': 'Geschossdecke über EG', 'geschoss': 'OG1', 'archicad_bauteil': 'GD 49 STB-FBH', 'polygon': rect(X0, Y0, X1, Y1),
      'rohdecke_uk_m': uk['ueber_EG'], 'rohdecke_ok_m': okrd['OG1'], 'ok_verbund_m': H['okff_m']['OG1'], 'dicke_verbund_m': 0.49, 'oeffnungen': [{'name': 'Treppenöffnung', 'polygon': rect(11.125, 8.4, 14.875, 12.875)}]},
     {'id': 'PL-GD2', 'name': 'Geschossdecke über OG1', 'geschoss': 'PH', 'archicad_bauteil': 'GD 49 STB-FBH', 'polygon': rect(X0, KNICK, X1, Y1), 'hinweis': 'v3: beginnt am Knick y = 2,2 (davor Terrassen-Rohdecke geneigt)',
      'rohdecke_uk_m': uk['ueber_OG1'], 'rohdecke_ok_m': okrd['PH'], 'ok_verbund_m': H['okff_m']['PH'], 'dicke_verbund_m': 0.49, 'oeffnungen': [{'name': 'Treppenöffnung', 'polygon': rect(11.125, 8.4, 14.875, 12.875)}]},
-    {'id': 'PL-TD', 'name': 'Terrassendecke PH (Dach über OG1), 2 % nach Süden geneigt', 'geschoss': 'PH', 'archicad_bauteil': 'TD 46 STB-Terrasse (v3: Verbund anpassen, siehe verbund_v3_ueberschreibung)',
+    {'id': 'PL-TD', 'name': 'Terrassendecke PH (Dach über OG1), 2 % nach Süden geneigt', 'geschoss': 'PH', 'archicad_bauteil': 'TD 46 STB-Terrasse (v3: Verbund auf geneigter Rohdecke)',
      'polygon': rect(X0, Y0, X1, KNICK), 'geneigt': True, 'neigung_prozent': TH['gefaelle_prozent'], 'neigung_richtung': 'nach Süden (-y), Knick bei y = 2,2 (Fußlinie der Neigung)',
      'rohdecke_dicke_m': TH['rohdecke_dicke_m'], 'dicke_konstant': True,
      'rohdecke_ok_tuer_m': TH['rohdecke_ok_tuer_m'], 'rohdecke_uk_tuer_m': TH['rohdecke_uk_tuer_m'], 'rohdecke_ok_suedrand_y0_m': TH['rohdecke_ok_suedrand_m'], 'rohdecke_uk_suedrand_y0_m': TH['rohdecke_uk_suedrand_m'],
@@ -185,11 +186,11 @@ gelaende = {
     'terrassen_eg': GEL['terrassen_eg'],
 }
 verbund_v3 = {
-    'hinweis': 'archicad_aufbauten.json (nicht geändert, außerhalb von ifc/ und archicad/) ist für TD 46 und BA 37 noch Stand v2; für den Archicad-Aufbau gelten diese v3-Werte aus raumliste.json',
+    'hinweis': 'Kontrollwerte aus raumliste.json (v3). aufbauten/archicad_aufbauten.json ist auf v3 nachgeführt (TD 46 auf geneigter Rohdecke, BA 37 geneigt, BP 100 FBH-WU-XPS 1000 mm); bei Abweichung gilt die Raumliste.',
     'TD 46 STB-Terrasse': {'schichten_oben_unten_mm': [[l['schicht'], l['dicke_mm']] for l in R['PH']['balkone_terrassen'][0]['schichten_aussen_innen']], 'stelzlager_variabel_mm': '20 (Tür) bis 64 (Südrand)',
-                           'abweichung_zu_json': 'archicad_aufbauten.json: Gefälledämmung PIR 110 bis 154 (Gefälle in der Dämmung); v3: PIR konstant 110, Gefälle in der Rohdecke (2 %), Belag eben'},
+                           'hinweis': 'v3: PIR konstant 110, Gefälle in der Rohdecke (2 %), Belag eben; in der JSON-Datei steht der Verbund an der Tür (Stelzlager 20), am Südrand 64 mm (Belag/Stelzlager ggf. als eigene ebene Schicht)'},
     'BA 37 STB-Kragplatte': {'kragplatte_mm': 200, 'neigung_prozent': 2.0, 'belag_ok_m': H['balkon_og1']['belag_ok_m'], 'schichten_mm': H['balkon_og1']['schichten_mm'],
-                             'abweichung_zu_json': 'archicad_aufbauten.json: Stelzlager 130 + Gefällemörtel 12 + Abdichtung 8; v3: Platte selbst geneigt (2 %), Stelzlager 130 (Anschluss) bis 174 (Rand), Abdichtung/Schutzlage 20, Belag eben'},
+                             'hinweis': 'v3: Platte selbst geneigt (2 %), Stelzlager 130 (Anschluss) bis 174 (Rand), Abdichtung/Schutzlage 20, Belag eben; JSON-Verbund 370 mm am Anschluss, 414 mm am Rand'},
 }
 
 elemente = {}
@@ -258,7 +259,7 @@ plan = {
     'dach_hilfsebene': {'okrd_dach_m': DK['okrd_dach_m'], 'ok_substrat_m': DK['ok_substrat_m'], 'ok_attika_m': DK['ok_attika_m'], 'ok_schachtkopf_m': DK['liftschachtkopf']['ok_m'], 'hinweis': 'optionales Archicad-Geschoss "Dach" bei +9,10 nur falls nötig; sonst Dachplatte im Geschoss PH mit Versatz'},
     'wandtypen': wandtypen,
     'verbundbauteile': verbund, 'verbundbauteile_extra_anzulegen': EXTRA,
-    'platten': platten, 'balkone_og1': balkone, 'terrassen_eg': terrassen_eg, 'gelaende': gelaende, 'verbund_v3_ueberschreibung': verbund_v3,
+    'platten': platten, 'balkone_og1': balkone, 'terrassen_eg': terrassen_eg, 'gelaende': gelaende, 'verbund_v3_kontrolle': verbund_v3,
     'wandzuordnung_wtw_kw': {'regel': zuordnung_regel, 'je_bauteil_und_geschoss': zuordnung},
     'liftschacht': {'raum': 'K:LI', 'rect': next(r for r in R['EG']['raeume'] if r['id'] == 'K:LI')['rect'], 'grube_uk_m': BP['liftgrube_uk_m'], 'schachtkopf_ok_m': DK['liftschachtkopf']['ok_m'], 'schachtkopf_ueber_dach_m': DK['liftschachtkopf']['hoehe_ueber_dach_m'], 'schachtkopf_ueber_attika_m': DK['liftschachtkopf']['ueber_attika_m'], 'hinweis': DK['liftschachtkopf']['annahme']},
     'stiegenhaus': {'raum': 'K:ST', 'treppe': 'zweiläufig, 2 x 9 Steigungen (17,2 cm), Auftritt 28 cm, Laufbreite 1,20 m, Zwischenpodest; Lauf 1 x 11,25-12,45 ab y 8,4; Lauf 2 x 13,55-14,75; Treppenöffnung x 11,125-14,875 / y 8,4-12,875 (schematisch, EG->OG1 und OG1->PH)'},

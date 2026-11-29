@@ -1,24 +1,16 @@
 # Startanleitung für die lokale Claude-Code-Sitzung (Archicad)
 
-## Einrichten (einmalig, auf dem Windows-Rechner)
-1. Claude Code installieren (Anleitung: code.claude.com/docs).
-2. Terminal öffnen im Ordner `KI Archicad`.
-3. Repository holen:
-   `git clone -b claude/gallant-gauss-60r2gv https://github.com/stefankogler/Programm.git`
-4. In den Ordner `Programm/Wohnanlage-StVeit` wechseln und `claude` starten.
-5. Archicad: Tapir-Add-on installieren (passend zur Archicad-Version), Python 3 installieren.
+Stand: Planung v3. Verbindliche Quelle ist `entwurf_final/raumliste.json` (Höhen in `entwurf_final/HOEHEN.md`).
+Alte Entwürfe liegen nur zur Nachvollziehbarkeit in `archiv_alt_v0/`, `entwurf_A/`, `entwurf_B/`, `entwurf_final/v1/`, `entwurf_final/v2/` und dürfen NICHT zum Bauen verwendet werden.
 
-## Text zum Einfügen in die neue Sitzung
-Projekt: Mehrparteienhaus St. Veit an der Glan (EG 2 Whg, 1.OG 2 Whg, Penthouse), Grundstück 50 x 40 m, GFZ 0,48.
-Alle Planungsdaten liegen in diesem Ordner: `geruest.json`, `gen2.py` (Räume), `grundriss_*.svg`, `ifc/wohnhaus.ifc`,
-`schnitte_ansichten/`, `aufbauten/`, `elektro/`, `tragwerk/` (falls vorhanden).
-Das Raumprogramm ist freigegeben und darf nicht geändert werden.
+## Einrichten (einmalig)
+1. Repository klonen: `git clone -b claude/gallant-gauss-60r2gv https://github.com/stefankogler/Programm.git` (später `git pull`).
+2. Im Ordner `Programm` `claude` starten. Archicad 29 mit Tapir-Add-on, Python 3 und Paket `archicad` müssen laufen.
 
-Aufgaben der Reihe nach:
-1. Archicad per Python-API/Tapir ansprechen und Verbindung testen.
-2. Widersprüche bereinigen: Innenwand 11,5 cm (IFC) gegen 20 cm (Schnitt), Bodenplatte, Dachaufbau gegen `aufbauten/aufbauten.json`.
-3. Türen mit Aufschlag, Treppe und Lift im Kern ergänzen.
-4. Modell in Archicad aufbauen (Wände, Decken, Fenster, Türen, Zonen) oder `ifc/wohnhaus.ifc` importieren und bereinigen.
-5. Layouts mit Plankopf für Grundrisse, Schnitte und Ansichten vorbereiten, Export als PDF.
+## Bauen
+Folge `Wohnanlage-StVeit/archicad/AUFBAU_ANLEITUNG.md` (Abschnitt 10 enthält den fertigen Bauauftrag) und `archicad/STIL_ENTWURF.md` (Darstellung). Nach jedem Geschoss: IFC aus Archicad exportieren und
+`python Wohnanlage-StVeit/pruefung/vergleich_archicad_vs_raumliste.py export.ifc` ausführen.
 
-Hinweis: Aufbauten, Tragwerk und Elektro sind Entwürfe mit Annahmen. Freigabe durch Planverfasser, Statiker und Elektroplaner nötig.
+## Weitere Unterlagen
+`pruefung/PRUEFBERICHT_BAUTECHNIK.md` (Befunde), `aufbauten/`, `tragwerk/`, `elektro/`, `schnitte_ansichten/`, `lageplan/`, `ifc/`.
+Aufbauten, Tragwerk und Elektro sind Entwürfe mit Annahmen und brauchen Freigabe durch Planverfasser, Statiker, Elektroplaner und Bauphysiker.
