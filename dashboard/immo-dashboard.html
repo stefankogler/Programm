@@ -173,6 +173,13 @@ main{padding-block:16px 40px}
 .proc ul{margin:6px 0 0;padding-left:18px}.proc li{margin-bottom:4px}.proc .pro{color:var(--good)}.proc .con{color:var(--bad)}
 .einsch-kurz{margin:0 0 12px;font-size:14px;line-height:1.55}
 .k-kurz{font-size:12px;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plaene{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.plan{position:relative;border:1px solid var(--line);border-radius:var(--r);background:var(--surface2);cursor:zoom-in;overflow:hidden;margin:0}
+.plan img{display:block;width:100%;height:auto;background:#fff}
+.plan figcaption{padding:6px 9px}
+.plan button{position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(18,22,20,.6);color:#fff;cursor:pointer;font-size:15px;line-height:1;padding:0;opacity:0;transition:opacity .12s}
+.plan:hover button,.plan button:focus{opacity:1}
+@media (hover:none){.plan button{opacity:1}}
 .gruppenkopf{margin:16px 0 6px;display:flex;gap:8px;align-items:center}
 input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
 
@@ -616,6 +623,11 @@ function eckHtml(o){
   const a=o.eckdaten;if(!a||!a.length)return"";
   return `<div class="panel"><h3>Eckdaten laut Gutachten</h3><dl class="eck">${a.map(x=>`<dt>${esc(x.l)}</dt><dd>${esc(x.v)}</dd>`).join("")}</dl></div>`;
 }
+function grundHtml(o){
+  const g=o.grundrisse||[];
+  return `<div class="panel"><h3>Grundriss <span class="zaehler">${g.length}</span><span><input type="file" id="grundInput" accept="image/*" multiple hidden><button class="btn klein" data-act="grundWahl" ${assets?"":"disabled"}>+ Hochladen</button></span></h3>
+    ${g.length?`<div class="plaene">${g.map((x,i)=>`<figure class="plan" data-act="lichtG" data-i="${i}"><img src="${esc(x.url)}" alt="${esc(x.name||"Grundriss")}" loading="lazy"><figcaption class="hinweis">${esc(x.name||"")}</figcaption><button data-act="grundWeg" data-i="${i}" aria-label="Grundriss entfernen">×</button></figure>`).join("")}</div>`:`<div class="leer" style="padding:12px"><b>Kein Grundriss vorhanden</b>Im Gutachten war kein Plan der Wohnung. Du kannst einen hochladen.</div>`}</div>`;
+}
 function dokHtml(o){
   const d=o.dokumente||[];
   return `<div class="panel"><h3>Gutachten &amp; Dokumente <span class="zaehler">${d.length}</span></h3>${d.length?`<div style="display:grid;gap:7px">${d.map(x=>`<div class="dokzeile"><span style="min-width:0"><span class="z-titel">${esc(x.name||"Dokument")}</span><div class="z-sub">${ok(x.bytes)?nf0.format(Math.round(x.bytes/1024))+" KB":"PDF"}</div></span><a class="btn klein haupt" href="${esc(x.url)}" target="_blank" rel="noopener">Öffnen</a></div>`).join("")}</div>`:`<div class="leer" style="padding:12px"><b>Kein Gutachten abgelegt</b>${o.ediktUrl?"Das Gutachten hängt am Edikt-Link in den Details.":"Schick mir Edikt-Link oder PDF, dann lege ich es hier ab."}</div>`}</div>`;
@@ -660,7 +672,7 @@ function detailHtml(o){
     body=`<div class="ticket"><div style="display:grid;gap:14px;min-width:0">
       ${einschHtml(o)}
       <div class="panel"><h3>Beschreibung &amp; Notizen</h3><textarea class="beschr" data-k="notiz" aria-label="Beschreibung">${esc(o.notiz||"")}</textarea></div>
-      ${eckHtml(o)}${dokHtml(o)}${fotoHtml(o)}${aktivHtml(o)}</div>
+      ${eckHtml(o)}${grundHtml(o)}${dokHtml(o)}${fotoHtml(o)}${aktivHtml(o)}</div>
       <aside style="display:grid;gap:14px;min-width:0">
         <div class="panel"><h3>Kalkulation</h3><div id="kalkKurz">${kalkKurz(o)}</div><button class="btn haupt" style="width:100%;margin-top:10px;justify-content:center" data-act="dtab" data-t="calc">Kalkulation öffnen</button></div>
         <div class="panel"><h3>Details</h3><div class="feldspalte">
@@ -735,13 +747,14 @@ function verdrahteDrawer(o){
   });
   $("#dStatus").addEventListener("change",e=>{logVerlauf(o,"Status: "+stLabel(o.status)+" → "+stLabel(e.target.value));o.status=e.target.value;sichern("objekte",o,true);render()});
   const fi=$("#fotoInput");if(fi)fi.addEventListener("change",()=>ladeFotos(o,fi.files));
+  const gi=$("#grundInput");if(gi)gi.addEventListener("change",()=>ladeFotos(o,gi.files,"grundrisse"));
 }
-async function ladeFotos(o,files){
+async function ladeFotos(o,files,feld){feld=feld||"fotos";
   if(!assets||!files.length)return;toast("Lade "+files.length+" Foto(s) hoch …");
   for(const f of files){
     try{
       const blob=await verkleinern(f);const r=await assets.upload(blob);
-      (o.fotos=o.fotos||[]).push({id:r.id,url:r.url,name:f.name});
+      (o[feld]=o[feld]||[]).push({id:r.id,url:r.url,name:f.name});
     }catch(e){toast("Upload fehlgeschlagen: "+(e&&e.code||e&&e.message||"Fehler"))}
   }
   sichern("objekte",o,true);renderDrawer();
@@ -850,6 +863,7 @@ document.addEventListener("click",ev=>{
   const t=ev.target.closest("[data-act]");if(!t)return;
   const act=t.dataset.act,id=t.dataset.id;
   if(t.matches("input[type=checkbox]")&&act==="haken"){const a=S.aufgaben.find(x=>x.id===id);if(a){a.erledigt=t.checked;sichern("aufgaben",a,true);render();if(UI.offen)renderDrawer()}return}
+  if(act==="grundWeg"){ev.stopPropagation();const o=objekt(UI.offen);o.grundrisse.splice(+t.dataset.i,1);sichern("objekte",o,true);renderDrawer();return}
   if(act==="fotoWeg"){ev.stopPropagation();const o=objekt(UI.offen);o.fotos.splice(+t.dataset.i,1);sichern("objekte",o,true);renderDrawer();return}
   switch(act){
     case"oeffne":oeffneObjekt(id);break;
@@ -875,6 +889,8 @@ document.addEventListener("click",ev=>{
     case"kommentarWeg":loeschen("kommentare",id);aktivNeu();break;
     case"atab":UI.aktTab=t.dataset.t;aktivNeu();break;
     case"fotosAlle":UI.fotosAlle=!UI.fotosAlle;renderDrawer();break;
+    case"grundWahl":$("#grundInput").click();break;
+    case"lichtG":{const o=objekt(UI.offen),f=o.grundrisse[+t.dataset.i];const sc=$("#lichtSchleier");sc.innerHTML=`<div style="display:grid;gap:10px;justify-items:center;max-height:94vh;overflow:auto"><img class="lichtbild" style="background:#fff;max-width:min(1400px,96vw);max-height:84vh;object-fit:contain" src="${esc(f.url)}" alt="${esc(f.name||"Grundriss")}"><a class="btn" href="${esc(f.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">In neuem Tab öffnen (Zoom)</a></div>`;sc.hidden=false;break}
     case"fotoWahl":$("#fotoInput").click();break;
     case"licht":{const o=objekt(UI.offen),f=o.fotos[+t.dataset.i];const s=$("#lichtSchleier");s.innerHTML=`<img class="lichtbild" src="${esc(f.url)}" alt="${esc(f.name||"Foto")}">`;s.hidden=false;break}
     case"lageSetzen":UI.setzen=id;schliesse();location.hash="karte";if(UI.view==="karte")render();break;
