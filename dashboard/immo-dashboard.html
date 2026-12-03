@@ -407,6 +407,22 @@ label.f input:focus,label.f select:focus,label.f textarea:focus,.beschr:focus,.k
   .strip img{height:120px}
   .pal-art{display:none}
 }
+
+/* Karte: Adresse zuerst, dann Zahlen */
+.k-bild{height:92px}
+.k-adresse{font:800 17px/1.22 var(--disp);letter-spacing:-.015em;color:var(--ink)}
+.k-ort{font-size:13px;font-weight:700;color:var(--accent)}
+.k-sub{font-size:12px;color:var(--ink3);font-weight:500}
+.k-zahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:2px 0}
+.k-zahl{background:var(--surface2);padding:8px 8px 7px;display:grid;gap:1px;min-width:0}
+.k-zahl b{font:800 15px var(--disp);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-zahl span{font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-zahl i{font-size:10.5px;color:var(--ink3);font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-nr,.k-fazit{top:9px}
+.fgruppe{margin-bottom:16px}
+.fgruppe-kopf{display:flex;align-items:center;gap:10px;margin:2px 0 10px;flex-wrap:wrap}
+.fgruppe-kopf b{font-size:13px}
+.foto figcaption{font-size:11px;color:var(--ink3);padding:6px 9px;line-height:1.3}
 </style>
 
 <div id="band" class="hinweisband" hidden></div>
@@ -600,23 +616,32 @@ function sichtbar(o){
   return true;
 }
 const IC=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
+function coverFoto(o){const f=o.fotos||[];return f.find(x=>x.gruppe==="wohnung")||f.find(x=>x.gruppe==="haus")||f.find(x=>!x.gruppe)||f[0]||null}
 function coverStyle(o){
-  const f=(o.fotos||[])[0];
+  const f=coverFoto(o);
   if(f&&/^\/_blob\/[0-9a-f]+$/.test(f.url||""))return `background-image:url('${f.url}')`;
   const h=((hash(o.id)%360)+360)%360;
   return `background-image:linear-gradient(135deg,hsl(${h} 50% 34%),hsl(${(h+52)%360} 56% 22%))`;
 }
+const ZLAB={san:"Sanierungsbedürftig",geb:"Gebraucht",gut:"Gut / saniert"};
 function kartenHtml(o){
   const r=rechne(o),a=ampelVon(o),n=naechsterTermin(o),vor=versteigerungVorbei(o),e=o.einschaetzung,fz=e&&FAZIT[e.fazit];
-  const meta=[o.bezirk?plzVon(o.bezirk):"Wien",ok(num(o.flaeche))?nf0.format(num(o.flaeche))+" m²":null,ok(num(o.zimmer))?nf0.format(num(o.zimmer))+" Zi":null].filter(Boolean).join(" · ");
-  return `<div class="karte ${a||""}" draggable="true" tabindex="0" role="button" data-id="${esc(o.id)}" data-act="oeffne">
-    <div class="k-bild" style="${coverStyle(o)}"><span class="k-nr">IMM-${esc(o.nr||"?")}</span>${fz?`<span class="k-fazit ${fz[1]}">${fz[0]}</span>`:""}<span class="k-preis">${ok(num(o.preis))?eur(num(o.preis)):"Preis offen"}</span></div>
+  const adr=o.adresse||o.titel||"Ohne Adresse";
+  const ort=o.bezirk&&WIEN_GEO.bez[o.bezirk]?plzVon(o.bezirk)+" "+WIEN_GEO.bez[o.bezirk].n:"Wien";
+  const fl=num(o.flaeche),preis=num(o.preis);
+  let miete=null,ml="Miete";
+  if(ok(num(o.istMiete))){miete=num(o.istMiete);ml="Miete (Ist)"}else if(r&&r.miete!=null){miete=r.miete;ml=r.mieteAuto?"Miete (Annahme)":"Miete (Ansatz)"}
+  const sub=[ZLAB[o.zustand],o.bestand].filter(Boolean).join(" · ");
+  const zahl=(w,l,s2)=>`<div class="k-zahl"><b>${w}</b><span>${l}</span>${s2?`<i>${s2}</i>`:""}</div>`;
+  return `<div class="karte ${a||""}" draggable="true" tabindex="0" role="button" data-id="${esc(o.id)}" data-act="oeffne" ${e&&e.kurz?`title="${esc(e.kurz)}"`:""}>
+    <div class="k-bild" style="${coverStyle(o)}"><span class="k-nr">IMM-${esc(o.nr||"?")}</span>${fz?`<span class="k-fazit ${fz[1]}">${fz[0]}</span>`:""}</div>
     <div class="k-ampelband"></div>
     <div class="k-body">
-      <div class="k-titel">${esc(o.titel||"Ohne Titel")}</div>
-      <div class="k-meta">${esc(meta)}</div>
-      ${e&&e.kurz?`<div class="k-kurz">${esc(e.kurz)}</div>`:""}
-      <div class="k-zeile">${r&&r.cf!=null?`<span class="pille ${a||""}">CF ${eurV(r.cf)}/Mon</span><span class="pille alt" title="Preis, bei dem der Cashflow 0 wird">Richtpreis ${eur(richtpreis(o))}</span>`:`<span class="pille alt">Daten fehlen</span>`}${r&&r.mieteAuto?`<span class="pille alt">Miete angenommen</span>`:""}</div>
+      <div class="k-adresse">${esc(adr)}</div>
+      <div class="k-ort">${esc(ort)}</div>
+      ${sub?`<div class="k-sub">${esc(sub)}</div>`:""}
+      <div class="k-zahlen">${zahl(ok(fl)?nf0.format(fl)+" m²":"–","Fläche",ok(fl)&&ok(preis)&&fl>0?nf0.format(Math.round(preis/fl))+" €/m²":"")}${zahl(ok(preis)?eur(preis):"–","Kaufpreis")}${zahl(ok(miete)?eur(miete):"–",ml,ok(miete)&&r&&r.brutto!=null?pct(r.brutto)+" brutto":"")}</div>
+      <div class="k-zeile">${r&&r.cf!=null?`<span class="pille ${a||""}">CF ${eurV(r.cf)}/Mon</span><span class="pille alt" title="Preis, bei dem der Cashflow 0 wird">Richtpreis ${eur(richtpreis(o))}</span>`:`<span class="pille alt">Daten fehlen</span>`}</div>
       <div class="k-fuss">${n?`<span class="pille blau">${IC("clock")} ${esc(datumKurz(n.datum))}${n.zeit?" "+esc(n.zeit):""} · ${esc(TYP_L[n.typ]||"")}</span>`:(vor?`<span class="pille alt">Termin vorbei</span>`:"<span></span>")}<button class="btn klein" data-act="kalk" data-id="${esc(o.id)}">${IC("calc")}Kalkulation</button></div>
     </div></div>`;
 }
@@ -851,9 +876,13 @@ function dokHtml(o){
   return `<div class="panel"><h3>Gutachten &amp; Dokumente <span class="zaehler">${d.length}</span></h3>${d.length?`<div style="display:grid;gap:7px">${d.map(x=>`<div class="dokzeile"><span style="min-width:0"><span class="z-titel">${esc(x.name||"Dokument")}</span><div class="z-sub">${ok(x.bytes)?nf0.format(Math.round(x.bytes/1024))+" KB":"PDF"}</div></span><span class="zeile-aktionen"><button class="btn klein haupt" data-act="dokLesen" data-url="${esc(x.url)}" data-name="${esc(x.name||"Gutachten")}">Lesen</button><button class="btn klein" data-act="dokLaden" data-url="${esc(x.url)}" data-name="${esc(x.name||"Gutachten")}">Laden</button></span></div>`).join("")}</div>`:`<div class="leer" style="padding:12px"><b>Kein Gutachten abgelegt</b>${o.ediktUrl?"Das Gutachten hängt am Edikt-Link in den Details.":"Schick mir Edikt-Link oder PDF, dann lege ich es hier ab."}</div>`}</div>`;
 }
 function fotoHtml(o){
-  const f=o.fotos||[],zeig=UI.fotosAlle?f:f.slice(0,12);
+  const f=(o.fotos||[]).map((x,i)=>({x,i}));
+  const g=n=>f.filter(p=>(p.x.gruppe||"")===n);
+  const wo=g("wohnung"),ha=g("haus"),un=g("ungeprueft"),rest=f.filter(p=>!["wohnung","haus","ungeprueft"].includes(p.x.gruppe||""));
+  const bild=p=>`<figure class="foto" style="margin:0" data-act="licht" data-i="${p.i}"><img src="${esc(p.x.url)}" alt="${esc(p.x.name||"Foto")}" loading="lazy"><figcaption>${esc(p.x.name||"")}</figcaption><button data-act="fotoWeg" data-i="${p.i}" aria-label="Foto entfernen">×</button></figure>`;
+  const sec=(t,l,h2)=>l.length?`<div class="fgruppe"><div class="fgruppe-kopf"><b>${t}</b><span class="zaehler">${l.length}</span>${h2?`<span class="hinweis">${h2}</span>`:""}</div><div class="fotos">${l.map(bild).join("")}</div></div>`:"";
   return `<div class="panel"><h3>Fotos <span class="zaehler">${f.length}</span><span><input type="file" id="fotoInput" accept="image/*" multiple hidden><button class="btn klein haupt" data-act="fotoWahl" ${assets?"":"disabled"}>${assets?"+ Hochladen":"Upload nicht verfügbar"}</button></span></h3>
-    ${f.length?`<div class="fotos">${zeig.map((x,i)=>`<figure class="foto" style="margin:0" data-act="licht" data-i="${i}"><img src="${esc(x.url)}" alt="${esc(x.name||"Foto")}" loading="lazy"><button data-act="fotoWeg" data-i="${i}" aria-label="Foto entfernen">×</button></figure>`).join("")}</div>${f.length>12?`<div style="margin-top:10px"><button class="btn klein leise" data-act="fotosAlle">${UI.fotosAlle?"Weniger anzeigen":"Alle "+f.length+" anzeigen"}</button></div>`:""}`:
+    ${f.length?sec("Diese Wohnung",wo,"laut Überschrift im Gutachten")+sec("Haus &amp; Allgemeinflächen",ha,"gehören zum ganzen Haus")+sec("Fotos",rest,"")+sec("Nicht geprüft",un,"Zuordnung zur Wohnung nicht überprüft, Gutachten nicht abgelegt")+(!wo.length&&ha.length?`<div class="hinweis">Das Gutachten enthält keine eigenen Fotos dieser Wohnung.</div>`:""):
     `<div class="leer"><b>Noch keine Fotos</b>Lade eigene Fotos hoch oder lass sie aus dem Gutachten übernehmen.</div>`}</div>`;
 }
 function aktivHtml(o){
@@ -889,7 +918,8 @@ function detailHtml(o){
   if(tab==="ticket"){
     const nt=naechsterTermin(o),zl={san:"Sanierungsbedürftig",geb:"Gebraucht",gut:"Gut / saniert"}[o.zustand];
     const chips=`<div class="chips">${ok(num(o.preis))?`<span class="chip2 stark">${eur(num(o.preis))}</span>`:""}${o.bezirk?`<span class="chip2">${IC("map")}${esc(bezName(o.bezirk))}</span>`:""}${ok(num(o.flaeche))?`<span class="chip2">${nf0.format(num(o.flaeche))} m²</span>`:""}${ok(num(o.zimmer))?`<span class="chip2">${nf0.format(num(o.zimmer))} Zimmer</span>`:""}${zl?`<span class="chip2">${zl}</span>`:""}${o.bestand?`<span class="chip2">${esc(o.bestand)}</span>`:""}${nt?`<span class="chip2">${IC("clock")}${esc(datumKurz(nt.datum))}${nt.zeit?" "+esc(nt.zeit):""} · ${esc(TYP_L[nt.typ]||"")}</span>`:""}</div>`;
-    const strip=(o.fotos&&o.fotos.length)?`<div class="strip">${o.fotos.slice(0,10).filter(x=>/^\/_blob\/[0-9a-f]+$/.test(x.url||"")).map((x,i)=>`<img src="${x.url}" alt="Foto ${i+1}" loading="lazy" data-act="licht" data-i="${i}">`).join("")}</div>`:"";
+    const prio={wohnung:0,haus:1};const sf=(o.fotos||[]).map((x,i)=>({x,i})).filter(p=>/^\/_blob\/[0-9a-f]+$/.test(p.x.url||"")&&p.x.gruppe!=="ungeprueft").sort((a,b)=>(prio[a.x.gruppe]??2)-(prio[b.x.gruppe]??2)||a.i-b.i);
+    const strip=sf.length?`<div class="strip">${sf.slice(0,10).map(p=>`<img src="${p.x.url}" alt="${esc(p.x.name||"Foto")}" title="${esc(p.x.name||"")}" loading="lazy" data-act="licht" data-i="${p.i}">`).join("")}</div>`:"";
     body=`${chips}${strip}<div class="ticket"><div style="display:grid;gap:14px;min-width:0">
       ${einschHtml(o)}${ediktHtml(o)}
       <div class="panel"><h3>Beschreibung &amp; Notizen</h3><textarea class="beschr" data-k="notiz" aria-label="Beschreibung">${esc(o.notiz||"")}</textarea></div>
@@ -1021,7 +1051,7 @@ async function ladeFotos(o,files,feld){feld=feld||"fotos";
   for(const f of files){
     try{
       const blob=await verkleinern(f);const r=await assets.upload(blob);
-      (o[feld]=o[feld]||[]).push({id:r.id,url:r.url,name:f.name});
+      (o[feld]=o[feld]||[]).push(feld==="fotos"?{id:r.id,url:r.url,name:f.name,gruppe:"wohnung"}:{id:r.id,url:r.url,name:f.name});
     }catch(e){toast("Upload fehlgeschlagen: "+(e&&e.code||e&&e.message||"Fehler"))}
   }
   sichern("objekte",o,true);renderDrawer();
