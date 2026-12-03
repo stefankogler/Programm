@@ -423,6 +423,17 @@ label.f input:focus,label.f select:focus,label.f textarea:focus,.beschr:focus,.k
 .fgruppe-kopf{display:flex;align-items:center;gap:10px;margin:2px 0 10px;flex-wrap:wrap}
 .fgruppe-kopf b{font-size:13px}
 .foto figcaption{font-size:11px;color:var(--ink3);padding:6px 9px;line-height:1.3}
+
+/* Archiv & Statistik */
+.segment{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:3px;gap:2px}
+.segment button{border:none;background:none;padding:7px 14px;border-radius:11px;font-weight:700;color:var(--ink2);cursor:pointer}
+.segment button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(12,26,43,.12)}
+.hist{display:grid;gap:10px}
+.hist-row{display:grid;grid-template-columns:96px minmax(0,1fr) 28px;gap:10px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.hist-bar{height:14px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.hist-bar i{display:block;height:100%;background:var(--grad);border-radius:99px;min-width:2px}
+[data-spalte=interessiert]{--sp:#8B6CF6}[data-spalte=kalkuliert]{--sp:#4C8DF6}[data-spalte=besichtigt]{--sp:#F5A524}[data-spalte=geboten]{--sp:#F0615A}[data-spalte=ersteigert]{--sp:#16B880}[data-spalte=nicht_interessiert],[data-spalte=nicht_geboten]{--sp:#A3B0C0}
+@media (max-width:980px){#v-archiv .uebersicht{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 
 <div id="band" class="hinweisband" hidden></div>
@@ -431,6 +442,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus,.beschr:focus,.k
 <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></symbol>
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17.5 14c2.6 0 4 1.8 4 4.5"/></symbol>
+<symbol id="i-archiv" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4"/></symbol>
 <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -450,6 +462,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus,.beschr:focus,.k
     <a href="#kalender" data-v="kalender"><svg class="ic"><use href="#i-cal"/></svg><span>Termine</span></a>
     <a href="#kontakte" data-v="kontakte"><svg class="ic"><use href="#i-users"/></svg><span>Kontakte</span></a>
     <a href="#regionen" data-v="regionen"><svg class="ic"><use href="#i-chart"/></svg><span>Regionen</span></a>
+    <a href="#archiv" data-v="archiv"><svg class="ic"><use href="#i-archiv"/></svg><span>Archiv</span></a>
     <span class="seite-fuss"><button type="button" data-act="einst" title="Rechenannahmen"><svg class="ic"><use href="#i-gear"/></svg><span>Annahmen</span></button><button type="button" data-act="theme" title="Hell / Dunkel"><svg class="ic"><use href="#i-moon"/></svg><span>Design</span></button></span>
   </nav>
   <div class="inhalt">
@@ -464,6 +477,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus,.beschr:focus,.k
       <section class="ansicht" id="v-kalender" hidden></section>
       <section class="ansicht" id="v-kontakte" hidden></section>
       <section class="ansicht" id="v-regionen" hidden></section>
+      <section class="ansicht" id="v-archiv" hidden></section>
     </main>
   </div>
 </div>
@@ -491,9 +505,13 @@ const WIEN_GEO={"lon0":16.18,"lat0":48.33,"k":1000.0,"cos":0.66653,"bez":{"8":{"
 
 /* ---------- Konstanten ---------- */
 const SPALTEN=[
-  {v:"beobachtet",l:"Beobachtet"},{v:"geprueft",l:"Geprüft"},{v:"besichtigung",l:"Besichtigung"},
-  {v:"bieten",l:"Bieten / Kauf"},{v:"gekauft",l:"Gekauft"},{v:"abgelegt",l:"Abgelegt"}
+  {v:"beobachtet",l:"Beobachtet"},{v:"interessiert",l:"Interessiert"},{v:"kalkuliert",l:"Kalkuliert"},{v:"besichtigt",l:"Besichtigt"},
+  {v:"geboten",l:"Geboten"},{v:"ersteigert",l:"Ersteigert"},
+  {v:"nicht_interessiert",l:"Nicht interessiert",zu:true},{v:"nicht_geboten",l:"Nicht geboten",zu:true},{v:"abgelegt",l:"Abgelegt / Archiv",zu:true}
 ];
+const LEGACY={geprueft:"kalkuliert",besichtigung:"besichtigt",bieten:"geboten",gekauft:"ersteigert",verloren:"abgelegt"};
+const stat=o=>LEGACY[o.status]||o.status||"beobachtet";
+const ERG_ARTEN=["Zuschlag ohne Überbot","Zuschlag mit Überbot","Meistbotsverteilung","kein Zuschlag / eingestellt","Termin entfallen"];
 const ZUSTAND=[{v:"",l:"–"},{v:"san",l:"Sanierungsbedürftig"},{v:"geb",l:"Gebraucht / durchschnittlich"},{v:"gut",l:"Gut / saniert"}];
 const BESTAND=["","leer / bestandfrei","befristet vermietet","unbefristet vermietet (MRG)","unbefristet vermietet (freier Zins)","Eigennutzer / Wohnrecht","unklar"];
 const REGIME=["","MRG Richtwert","MRG Kategorie","Freier Mietzins","unklar"];
@@ -531,7 +549,7 @@ function hash(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;ret
 const S={objekte:[],aufgaben:[],kontakte:[],regionen:{},kommentare:[],verlauf:[],einst:{...EINST_DEF}};
 let ME={name:"Ich",id:null};
 let db=null,assets=null,downloads=null,speicher={};
-const UI={aktTab:"alle",fotosAlle:false,view:"uebersicht",offen:null,offenTab:"calc",filter:{q:"",bez:"",alt:false,abgelegt:false},monat:new Date(),tagSel:null,setzen:null,kartenFokus:null,regionOffen:null};
+const UI={aktTab:"alle",fotosAlle:false,view:"uebersicht",offen:null,offenTab:"calc",filter:{q:"",bez:"",alt:false,abgelegt:false},offeneSp:{},arch:{art:"wohnung",bez:""},monat:new Date(),tagSel:null,setzen:null,kartenFokus:null,regionOffen:null};
 
 function bereinigen(o){return JSON.parse(JSON.stringify(o))}
 function sichern(coll,obj,sofort){
@@ -546,7 +564,7 @@ function loeschen(coll,id){const i=S[coll].findIndex(x=>x.id===id);if(i>=0)S[col
 const objekt=id=>S.objekte.find(o=>o.id===id);
 const kontakt=id=>S.kontakte.find(o=>o.id===id);
 const E=()=>({...EINST_DEF,...S.einst});
-const stLabel=v=>(SPALTEN.find(x=>x.v===(v||"beobachtet"))||{}).l||v;
+const stLabel=v=>(SPALTEN.find(x=>x.v===(LEGACY[v]||v||"beobachtet"))||{}).l||v;
 const LOGK={preis:"Preis",mieteM2:"Miete €/m²",versteigerung:"Versteigerungstermin",sanierung:"Sanierungskosten",zins:"Zins",geringstesGebot:"Geringstes Gebot",schaetzwert:"Schätzwert"};
 function zeitFmt(iso){if(!iso)return"";const d=new Date(iso);if(isNaN(d))return"";return pad(d.getDate())+"."+pad(d.getMonth()+1)+"."+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes())}
 function logVerlauf(o,text){const v={id:uid("v"),objektId:o.id,text,autor:ME.name||"Ich",zeit:new Date().toISOString()};S.verlauf.push(v);sichern("verlauf",v,true)}
@@ -610,9 +628,10 @@ function position(o){
 /* ---------- Rendern: Übersicht ---------- */
 function sichtbar(o){
   const f=UI.filter;
+  if(o.archiv)return false;
   if(f.bez&&String(o.bezirk)!==f.bez)return false;
   if(f.q){const q=f.q.toLowerCase();if(!((o.titel||"")+" "+(o.adresse||"")+" "+(o.aktenzahl||"")+" "+(o.notiz||"")).toLowerCase().includes(q))return false}
-  if(!f.alt&&versteigerungVorbei(o)&&["beobachtet","geprueft"].includes(o.status))return false;
+  if(!f.alt&&versteigerungVorbei(o)&&["beobachtet","kalkuliert"].includes(stat(o)))return false;
   return true;
 }
 const IC=n=>`<svg class="ic"><use href="#i-${n}"/></svg>`;
@@ -647,7 +666,7 @@ function kartenHtml(o){
 }
 function renderUebersicht(){
   const h=heuteStr();
-  const aktiv=S.objekte.filter(o=>!["abgelegt","gekauft"].includes(o.status)&&!(versteigerungVorbei(o)&&["beobachtet","geprueft"].includes(o.status)));
+  const aktiv=S.objekte.filter(o=>!o.archiv&&!["abgelegt","ersteigert","nicht_interessiert","nicht_geboten"].includes(stat(o))&&!(versteigerungVorbei(o)&&["beobachtet","kalkuliert"].includes(stat(o))));
   const pos=aktiv.filter(o=>{const r=rechne(o);return r&&r.cf!=null&&r.cf>=0});
   const kommende=termine().filter(t=>!t.fertig&&t.datum>=h);
   const offene=S.aufgaben.filter(a=>!a.erledigt);
@@ -655,16 +674,16 @@ function renderUebersicht(){
   const nx=kommende[0];
   const bezOpt=Object.keys(WIEN_GEO.bez).map(Number).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${String(n)===UI.filter.bez?"selected":""}>${esc(bezName(n))}</option>`).join("");
   const spalten=SPALTEN.map(sp=>{
-    const liste=S.objekte.filter(o=>(o.status||"beobachtet")===sp.v&&sichtbar(o)).sort((a,b)=>(a.versteigerung||"9").localeCompare(b.versteigerung||"9"));
-    const zu=sp.v==="abgelegt"&&!UI.filter.abgelegt;
+    const liste=S.objekte.filter(o=>stat(o)===sp.v&&sichtbar(o)).sort((a,b)=>(a.versteigerung||"9").localeCompare(b.versteigerung||"9"));
+    const zu=sp.zu&&!UI.offeneSp[sp.v];
     return `<div class="spalte" data-spalte="${sp.v}"><div class="spalte-kopf"><span>${sp.l}</span><span class="zaehler">${liste.length}</span></div>
-      <div class="spalte-karten">${zu?`<button class="btn klein leise" data-act="abgelegtZeigen">${liste.length} anzeigen</button>`:(liste.length?liste.map(kartenHtml).join(""):`<div class="leer" style="padding:10px">leer</div>`)}</div></div>`;
+      <div class="spalte-karten">${zu?`<button class="btn klein leise" data-act="spZeigen" data-sp="${sp.v}">${liste.length} anzeigen</button>`:(liste.length?liste.map(kartenHtml).join(""):`<div class="leer" style="padding:10px">leer</div>`)}</div></div>`;
   }).join("");
   const naechste=kommende.slice(0,7).map(t=>zeileTermin(t)).join("");
   const todos=offene.filter(a=>!a.faellig||a.faellig.slice(0,10)<=h).slice(0,6).map(a=>`<li class="aufgabenzeile ueberfaellig" style="grid-template-columns:auto minmax(0,1fr)"><input type="checkbox" data-act="haken" data-id="${esc(a.id)}" aria-label="Erledigt"><div style="min-width:0;cursor:pointer" data-act="editAufgabe" data-id="${esc(a.id)}"><div class="z-titel">${esc(a.titel)}</div><div class="z-sub">${a.faellig?esc(datumKurz(a.faellig)):"ohne Datum"}${a.objektId&&objekt(a.objektId)?" · IMM-"+esc(objekt(a.objektId).nr):""}</div></div></li>`).join("");
   $("#v-uebersicht").innerHTML=`
     <div class="kpis">
-      <div class="kpi hell"><span class="kpi-ic">${IC("grid")}</span><div class="eyebrow">Im Rennen</div><div class="kpi-w">${aktiv.length}</div><div class="kpi-s">von ${S.objekte.length} Objekten</div></div>
+      <div class="kpi hell"><span class="kpi-ic">${IC("grid")}</span><div class="eyebrow">Im Rennen</div><div class="kpi-w">${aktiv.length}</div><div class="kpi-s">von ${S.objekte.filter(o=>!o.archiv).length} Objekten</div></div>
       <div class="kpi"><span class="kpi-ic">${IC("check")}</span><div class="eyebrow">Cashflow ≥ 0</div><div class="kpi-w" style="color:var(--good)">${pos.length}</div><div class="kpi-s">bei ${pct(E().zins)} Zins, ${E().laufzeit} J.</div></div>
       <div class="kpi"><span class="kpi-ic">${IC("clock")}</span><div class="eyebrow">Nächster Termin</div><div class="kpi-w">${nx?esc(datumKurz(nx.datum)):"–"}</div><div class="kpi-s">${nx?esc((nx.zeit?nx.zeit+" · ":"")+nx.titel):"keiner geplant"}</div></div>
       <div class="kpi ${ueberf.length?"bad":""}"><span class="kpi-ic">${IC("flag")}</span><div class="eyebrow">Offene To-Dos</div><div class="kpi-w">${offene.length}</div><div class="kpi-s" style="${ueberf.length?"color:var(--bad);font-weight:700":""}">${ueberf.length?ueberf.length+" überfällig":"nichts überfällig"}</div></div>
@@ -846,6 +865,62 @@ function grundHtml(o){
   return `<div class="panel"><h3>Grundriss <span class="zaehler">${g.length}</span><span><input type="file" id="grundInput" accept="image/*" multiple hidden><button class="btn klein" data-act="grundWahl" ${assets?"":"disabled"}>+ Hochladen</button></span></h3>
     ${g.length?`<div class="plaene">${g.map((x,i)=>`<figure class="plan" data-act="lichtG" data-i="${i}"><img src="${esc(x.url)}" alt="${esc(x.name||"Grundriss")}" loading="lazy"><figcaption class="hinweis">${esc(x.name||"")}</figcaption><button data-act="grundWeg" data-i="${i}" aria-label="Grundriss entfernen">×</button></figure>`).join("")}</div>`:`<div class="leer" style="padding:12px"><b>Kein Grundriss vorhanden</b>Im Gutachten war kein Plan der Wohnung. Du kannst einen hochladen.</div>`}</div>`;
 }
+function ergDaten(o){
+  const e=o.ergebnis||{},m=num(e.meistbot),sw=num(o.schaetzwert),gg=num(o.geringstesGebot),fl=num(o.flaeche);
+  return {m,sw,gg,fl,rSW:ok(m)&&ok(sw)&&sw>0?m/sw:null,rGG:ok(m)&&ok(gg)&&gg>0?m/gg:null,pm2:ok(m)&&ok(fl)&&fl>0?m/fl:null};
+}
+const PROZ=v=>v==null?"–":nf0.format(Math.round(v*100))+" %";
+function ergRech(o){
+  const d=ergDaten(o),e=o.ergebnis||{};
+  if(!ok(d.m))return `<div class="hinweis">Noch kein Meistbot eingetragen. Trage es ein, sobald das Ergebnis bekannt ist.</div>`;
+  const z=(w,l,s2)=>`<div class="k-zahl"><b>${w}</b><span>${l}</span>${s2?`<i>${s2}</i>`:""}</div>`;
+  return `<div class="k-zahlen" style="grid-template-columns:repeat(auto-fit,minmax(135px,1fr))">${z(eur(d.m),"Meistbot",e.art&&e.art.includes("mit Überbot")?"noch Überbote möglich":"")}${z(ok(d.sw)?eur(d.sw):"–","Schätzwert")}${z(PROZ(d.rSW),"Meistbot / Schätzwert",d.rSW==null?"":(d.rSW>=1?"über Schätzwert":"unter Schätzwert"))}${z(ok(d.gg)?eur(d.gg):"–","Mindestgebot",d.rGG!=null?"Faktor "+nf2.format(d.rGG):"")}${z(ok(d.pm2)?eur(d.pm2):"–","Meistbot pro m²")}</div>`;
+}
+function ergebnisHtml(o){
+  const e=o.ergebnis||{};
+  if(!o.ergebnis&&!(o.versteigerung&&versteigerungVorbei(o)))return "";
+  return `<div class="panel" id="ergBox"><h3>Versteigerungsergebnis ${e.art?`<span class="pille ${e.art.includes("mit Überbot")?"gelb":"blau"}">${esc(e.art)}</span>`:""}</h3>
+    <div id="ergRech">${ergRech(o)}</div>
+    <div class="felder" style="margin-top:12px">
+      <label class="f"><span>Meistbot <span class="einh">€</span></span><input data-ek="meistbot" data-t="n" inputmode="decimal" value="${esc(e.meistbot==null?"":e.meistbot)}"></label>
+      <label class="f"><span>Art des Ergebnisses</span><select data-ek="art"><option value=""></option>${ERG_ARTEN.map(a=>`<option ${e.art===a?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
+      <label class="f"><span>Datum</span><input data-ek="datum" type="date" value="${esc(e.datum||"")}"></label>
+      <label class="f"><span>Mein Gebot <span class="einh">€</span></span><input data-ek="meinGebot" data-t="n" inputmode="decimal" value="${esc(e.meinGebot==null?"":e.meinGebot)}"></label>
+      <label class="f" style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-ek="dabei" ${e.dabei?"checked":""} style="width:auto"><span>Ich war bei der Versteigerung dabei</span></label>
+      <label class="f breit"><span>Bemerkung</span><textarea data-ek="bemerkung" style="min-height:56px">${esc(e.bemerkung||"")}</textarea></label></div>
+    ${/^https:\/\//.test(e.url||"")?`<div class="zeile-aktionen" style="margin-top:8px"><a class="btn klein" href="${esc(e.url)}" target="_blank" rel="noopener">Ergebnis-Edikt öffnen</a>${e.stand?`<span class="hinweis">Stand ${esc(e.stand)}</span>`:""}</div>`:""}</div>`;
+}
+function renderArchiv(){
+  const f=UI.arch;
+  const bezOpt=Object.keys(WIEN_GEO.bez).map(Number).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${String(n)===f.bez?"selected":""}>${esc(bezName(n))}</option>`).join("");
+  const alle=S.objekte.filter(o=>o.ergebnis&&ok(num(o.ergebnis.meistbot)));
+  const rows=alle.filter(o=>(f.art==="alle"||(o.art||"wohnung")===f.art)&&(!f.bez||String(o.bezirk)===f.bez)).map(o=>({o,d:ergDaten(o)})).sort((a,b)=>(b.o.ergebnis.datum||"").localeCompare(a.o.ergebnis.datum||""));
+  const mitSW=rows.filter(r=>r.d.rSW!=null),mitM2=rows.filter(r=>r.d.pm2!=null&&(r.o.art||"wohnung")==="wohnung");
+  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+  const med=a=>{if(!a.length)return null;const q=[...a].sort((x,y)=>x-y),h=Math.floor(q.length/2);return q.length%2?q[h]:(q[h-1]+q[h])/2};
+  const rs=mitSW.map(r=>r.d.rSW),ueber=rs.filter(x=>x>=1).length;
+  const B=[["unter 50 %",0,.5],["50 bis 75 %",.5,.75],["75 bis 100 %",.75,1],["100 bis 125 %",1,1.25],["über 125 %",1.25,99]];
+  const hist=B.map(([l,a,b])=>({l,n:rs.filter(x=>x>=a&&x<b).length})),mx=Math.max(1,...hist.map(h=>h.n));
+  const bz={};rows.forEach(r=>{const b=r.o.bezirk||0;(bz[b]=bz[b]||[]).push(r)});
+  const bzRows=Object.keys(bz).map(Number).sort((a,b)=>a-b).map(b=>{const l=bz[b],r1=l.filter(x=>x.d.rSW!=null).map(x=>x.d.rSW),r2=l.filter(x=>x.d.pm2!=null).map(x=>x.d.pm2);return `<tr><td>${esc(bezName(b))}</td><td class="z">${l.length}</td><td class="z">${r1.length?PROZ(avg(r1)):"–"}</td><td class="z">${r2.length?eur(avg(r2)):"–"}</td></tr>`}).join("");
+  const kt=(ic,l,w,s2,kl)=>`<div class="kpi ${kl||""}"><span class="kpi-ic">${IC(ic)}</span><div class="eyebrow">${l}</div><div class="kpi-w">${w}</div><div class="kpi-s">${s2||""}</div></div>`;
+  const zeilen=rows.map(r=>{const o=r.o,d=r.d,e=o.ergebnis,kl=d.rSW==null?"":(d.rSW>=1?"gruen":d.rSW>=.75?"gelb":"rot");
+    return `<tr class="klick" tabindex="0" data-act="oeffne" data-id="${esc(o.id)}"><td class="z">${esc(e.datum?datumLang(e.datum).slice(0,10):"–")}</td><td><b>${esc(o.adresse||o.titel||"")}</b><div class="hinweis">${esc(o.bezirk?plzVon(o.bezirk)+" "+(WIEN_GEO.bez[o.bezirk]||{n:""}).n:"Wien")} · ${esc(({wohnung:"Wohnung",haus:"Haus",lokal:"Lokal/Büro",stellplatz:"Stellplatz",bauland:"Bauland",zinshaus:"Zinshaus",sonstiges:"Sonstiges"})[o.art||"wohnung"]||o.art)}</div></td><td class="z">${ok(d.fl)?nf0.format(d.fl):"–"}</td><td class="z">${ok(d.sw)?eur(d.sw):"–"}</td><td class="z"><b>${eur(d.m)}</b></td><td class="z">${d.rSW!=null?`<span class="pille ${kl}">${PROZ(d.rSW)}</span>`:"–"}</td><td class="z">${ok(d.pm2)?eur(d.pm2):"–"}</td><td>${esc(e.art||"")}${e.dabei?` <span class="pille blau">dabei</span>`:""}${ok(num(e.meinGebot))?` <span class="pille gelb">mein Gebot ${eur(num(e.meinGebot))}</span>`:""}</td><td>${esc(stLabel(o.status))}</td></tr>`}).join("");
+  $("#v-archiv").innerHTML=`
+    <div class="werkzeug"><span class="segment" role="group" aria-label="Art"><button data-act="archArt" data-a="wohnung" aria-pressed="${f.art==="wohnung"}">Wohnungen</button><button data-act="archArt" data-a="alle" aria-pressed="${f.art==="alle"}">Alle Objekte</button></span>
+      <select id="aBez" aria-label="Bezirk"><option value="">Alle Bezirke</option>${bezOpt}</select>
+      <span class="hinweis">Vergleichswert ist der Schätzwert (Verkehrswert laut Gutachten), nicht der tatsächliche Marktpreis. „Zuschlag mit Überbot“ ist noch nicht endgültig.</span></div>
+    <div class="kpis">
+      ${kt("archiv","Ergebnisse",rows.length,mitSW.length+" mit bekanntem Schätzwert","hell")}
+      ${kt("chart","Ø Meistbot / Schätzwert",rs.length?PROZ(avg(rs)):"–",rs.length?"Median "+PROZ(med(rs)):"zu wenige Daten")}
+      ${kt("check","Über dem Schätzwert",rs.length?ueber+" von "+rs.length:"–",rs.length?PROZ(ueber/rs.length)+" der Fälle":"")}
+      ${kt("map","Ø Meistbot pro m²",mitM2.length?eur(avg(mitM2.map(r=>r.d.pm2))):"–",mitM2.length?mitM2.length+" Wohnungen":"")}
+    </div>
+    ${rows.length?`<div class="uebersicht" style="grid-template-columns:minmax(0,1fr) 340px;align-items:start"><div class="tabelle-box"><table><thead><tr><th>Datum</th><th>Objekt</th><th class="z">m²</th><th class="z">Schätzwert</th><th class="z">Meistbot</th><th class="z">vs. Schätzwert</th><th class="z">€/m²</th><th>Ergebnis</th><th>Mein Status</th></tr></thead><tbody>${zeilen}</tbody></table></div>
+      <aside><div class="panel"><h3>Meistbot im Vergleich zum Schätzwert</h3>${rs.length?`<div class="hist">${hist.map(h=>`<div class="hist-row"><span>${h.l}</span><div class="hist-bar"><i style="width:${Math.round(h.n/mx*100)}%"></i></div><b class="num">${h.n}</b></div>`).join("")}</div>`:`<div class="leer" style="padding:10px">Zu wenige Fälle mit bekanntem Schätzwert.</div>`}</div>
+        <div class="panel"><h3>Nach Bezirk</h3><div class="tabelle-box" style="box-shadow:none;border-radius:12px"><table><thead><tr><th>Bezirk</th><th class="z">Anz.</th><th class="z">Ø vs. SW</th><th class="z">Ø €/m²</th></tr></thead><tbody>${bzRows}</tbody></table></div></div></aside></div>`:
+    `<div class="panel leer"><b>Noch keine Ergebnisse im Archiv</b>Sag Claude Code „Aktualisiere die Edikte-Liste“, dann trägt er abgeschlossene Versteigerungen samt Meistbot ein.</div>`}`;
+}
 function ediktHtml(o){
   const e=o.edikt;
   if(!e)return `<div class="panel"><h3>Termine &amp; Fristen laut Edikt</h3><div class="leer" style="padding:12px"><b>Noch nicht aus der Ediktsdatei gelesen</b>Sag Claude Code: „Aktualisiere die Edikte-Liste“.</div></div>`;
@@ -912,7 +987,7 @@ function detailHtml(o){
   const tab=UI.offenTab;
   const kopf=`
   <div class="drawer-kopf"><div style="min-width:0;flex:1"><div class="d-key">IMM-${esc(o.nr)}${o.aktenzahl?" · "+esc(o.aktenzahl):""}</div><input class="titel-input" data-k="titel" value="${esc(o.titel||"")}" placeholder="Titel" aria-label="Titel"></div>
-    <div class="zeile-aktionen"><select id="dStatus" aria-label="Status" class="btn">${SPALTEN.map(x=>`<option value="${x.v}" ${(o.status||"beobachtet")===x.v?"selected":""}>${x.l}</option>`).join("")}</select><button class="btn" data-act="schliesse">Schließen</button></div></div>`;
+    <div class="zeile-aktionen"><select id="dStatus" aria-label="Status" class="btn">${SPALTEN.map(x=>`<option value="${x.v}" ${stat(o)===x.v?"selected":""}>${x.l}</option>`).join("")}</select><button class="btn" data-act="schliesse">Schließen</button></div></div>`;
   const tabs=`<div class="reiter2" role="tablist"><button role="tab" data-act="dtab" data-t="ticket" aria-selected="${tab==="ticket"}">Ticket</button><button role="tab" data-act="dtab" data-t="calc" aria-selected="${tab==="calc"}">Kalkulation</button><button role="tab" data-act="dtab" data-t="todo" aria-selected="${tab==="todo"}">To-Dos &amp; Termine (${aufg.length})</button></div>`;
   let body="";
   if(tab==="ticket"){
@@ -921,7 +996,7 @@ function detailHtml(o){
     const prio={wohnung:0,haus:1};const sf=(o.fotos||[]).map((x,i)=>({x,i})).filter(p=>/^\/_blob\/[0-9a-f]+$/.test(p.x.url||"")&&p.x.gruppe!=="ungeprueft").sort((a,b)=>(prio[a.x.gruppe]??2)-(prio[b.x.gruppe]??2)||a.i-b.i);
     const strip=sf.length?`<div class="strip">${sf.slice(0,10).map(p=>`<img src="${p.x.url}" alt="${esc(p.x.name||"Foto")}" title="${esc(p.x.name||"")}" loading="lazy" data-act="licht" data-i="${p.i}">`).join("")}</div>`:"";
     body=`${chips}${strip}<div class="ticket"><div style="display:grid;gap:14px;min-width:0">
-      ${einschHtml(o)}${ediktHtml(o)}
+      ${einschHtml(o)}${ergebnisHtml(o)}${ediktHtml(o)}
       <div class="panel"><h3>Beschreibung &amp; Notizen</h3><textarea class="beschr" data-k="notiz" aria-label="Beschreibung">${esc(o.notiz||"")}</textarea></div>
       ${eckHtml(o)}${grundHtml(o)}${dokHtml(o)}${fotoHtml(o)}${aktivHtml(o)}</div>
       <aside style="display:grid;gap:14px;min-width:0">
@@ -1010,7 +1085,7 @@ async function leserSeite(n){
   await p.render({canvasContext:c.getContext("2d"),viewport:hi}).promise;
   if(tok!==LS.tok)return;const fl=$("#leserFlaeche");fl.innerHTML="";fl.append(c);fl.scrollTop=0;
 }
-const SEITEN={uebersicht:["Übersicht","grid"],karte:["Karte","map"],kalender:["Kalender & To-Dos","cal"],kontakte:["Kontakte","users"],regionen:["Regionen","chart"]};
+const SEITEN={uebersicht:["Übersicht","grid"],karte:["Karte","map"],kalender:["Kalender & To-Dos","cal"],kontakte:["Kontakte","users"],regionen:["Regionen","chart"],archiv:["Archiv & Statistik","archiv"]};
 let PAL={sel:0,items:[]};
 function paletteItems(q){
   q=(q||"").toLowerCase().trim();const out=[];
@@ -1043,6 +1118,12 @@ function verdrahteDrawer(o){
     inp.addEventListener("change",()=>{setz();sichern("objekte",o,true);if(LOGK[k]&&inp.value!==inp._alt){logVerlauf(o,LOGK[k]+": "+(inp._alt||"leer")+" → "+(inp.value||"leer"));inp._alt=inp.value}if(["zustand","bezirk"].includes(k))renderDrawer()});
   });
   $("#dStatus").addEventListener("change",e=>{logVerlauf(o,"Status: "+stLabel(o.status)+" → "+stLabel(e.target.value));o.status=e.target.value;sichern("objekte",o,true);render()});
+  d.querySelectorAll("[data-ek]").forEach(inp=>{
+    const k=inp.dataset.ek,t=inp.dataset.t;
+    const setz=()=>{o.ergebnis=o.ergebnis||{};let v=inp.type==="checkbox"?inp.checked:inp.value;if(t==="n")v=v===""?null:num(v);o.ergebnis[k]=v;sichern("objekte",o);const r=$("#ergRech");if(r)r.innerHTML=ergRech(o)};
+    inp.addEventListener(inp.type==="checkbox"||inp.tagName==="SELECT"?"change":"input",setz);
+    inp.addEventListener("change",()=>{setz();sichern("objekte",o,true)});
+  });
   const fi=$("#fotoInput");if(fi)fi.addEventListener("change",()=>ladeFotos(o,fi.files));
   const gi=$("#grundInput");if(gi)gi.addEventListener("change",()=>ladeFotos(o,gi.files,"grundrisse"));
 }
@@ -1176,7 +1257,8 @@ document.addEventListener("click",ev=>{
     case"einst":einstDialog();break;
     case"dialogZu":dialogZu();break;
     case"gehe":location.hash=t.dataset.v;break;
-    case"abgelegtZeigen":UI.filter.abgelegt=true;render();break;
+    case"spZeigen":UI.offeneSp[t.dataset.sp]=true;render();break;
+    case"archArt":UI.arch.art=t.dataset.a;render();break;
     case"dtab":UI.offenTab=t.dataset.t;renderDrawer();break;
     case"preisSetzen":{const o=objekt(UI.offen),v=num(o[t.dataset.w]);if(v==null){toast("Dieser Wert ist nicht eingetragen");break}o.preis=t.dataset.w==="geringstesGebot"?v:v;sichern("objekte",o,true);renderDrawer();break}
     case"mieteSetzen":{const o=objekt(UI.offen);o.mieteM2=+(+t.dataset.v).toFixed(2);sichern("objekte",o,true);renderDrawer();break}
@@ -1235,6 +1317,7 @@ document.addEventListener("change",ev=>{
   const t=ev.target;
   if(t.id==="leserSeite"){leserSeite(+t.value)}
   if(t.id==="fBez"){UI.filter.bez=t.value;render()}
+  if(t.id==="aBez"){UI.arch.bez=t.value;render()}
   if(t.id==="fAlt"){UI.filter.alt=t.checked;render()}
 });
 
@@ -1244,11 +1327,11 @@ function render(){
   const st=$("#seitenTitel");if(st)st.textContent=(SEITEN[v]||[""])[0];
   document.querySelectorAll("#nav a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   document.querySelectorAll(".ansicht").forEach(s=>s.hidden=s.id!=="v-"+v);
-  ({uebersicht:renderUebersicht,karte:renderKarte,kalender:renderKalender,kontakte:renderKontakte,regionen:renderRegionen}[v])();
+  ({uebersicht:renderUebersicht,karte:renderKarte,kalender:renderKalender,kontakte:renderKontakte,regionen:renderRegionen,archiv:renderArchiv}[v])();
 }
 function route(){
   const h=(location.hash||"#uebersicht").slice(1);
-  UI.view=["uebersicht","karte","kalender","kontakte","regionen"].includes(h)?h:"uebersicht";
+  UI.view=["uebersicht","karte","kalender","kontakte","regionen","archiv"].includes(h)?h:"uebersicht";
   render();window.scrollTo(0,0);
   if(UI.setzen&&UI.view==="karte")render();
 }
