@@ -21,11 +21,10 @@ R['Zimmer 2']      =dict(p=PB([(611,158),(858,158),(858,445),(935,445),(935,690)
                          a=3.96,h=260,n=[B(604,690,905,725,True)],win=[(604,725+OFF,905,725+OFF)])
 R['Vorraum']       =dict(p=PB([(905,180),(1132,180),(1132,690),(951,690),(951,420),(905,420)]),a=3.81,h=260,n=[],win=[])
 R['WC']            =dict(p=B(1148,180,1307,425,True),a=1.44,h=269,n=[],win=[])
-R['Abstellraum']   =dict(p=PB([(1148,450),(1307,450),(1307,630),(1275,630),(1275,690),(1148,690)]),a=1.40,h=269,n=[],win=[])
 for k,v in R.items():
     v['g']=Polygon([c(p) for p in v['p']]).union(unary_union([Polygon([c(p) for p in n]) for n in v['n']]) if v['n'] else Polygon())
 fills={'Zimmer 1':'#eef1f4','Wohnen':'#f3efe6','Küche':'#f3efe6','Durchgang':'#fafafa','Bad':'#e6eef2','Zimmer 2':'#eef1f4',
-       'Vorraum':'#fafafa','WC':'#e6eef2','Abstellraum':'#eef1f4'}
+       'Vorraum':'#fafafa','WC':'#e6eef2'}
 walls=unary_union([v['g'] for v in R.values()]).buffer(14,join_style=2).buffer(-0.01)
 # Oeffnungen / Tueren (px, y roh) : (x0,y0,x1,y1) Wandausschnitt, Drehpunkt, Blattende
 doors=[ # hinge, leaf end, opening rect (px)
@@ -65,7 +64,6 @@ def door(x,y,orient,w=80,sw=1):
 op(975,944,1105,964)
 door(518,-458.5,'h',80,-1)      # Wohnen -> Küche
 door(695,-689,'v',70,1)         # Vorraum -> WC
-door(695,-878,'v',70,1)         # Vorraum -> Abstellraum
 door(357,-762,'v',80,-1)        # Zimmer 2 -> Bad
 door(575,-854,'v',80,-1)        # Vorraum -> Zimmer 2
 # Fenster
