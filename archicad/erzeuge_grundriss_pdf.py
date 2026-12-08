@@ -16,18 +16,16 @@ R['Wohnen']        =dict(p=[(749,180),(1453,172),(1453,952),(1148,952),(1148,745
                          n=[B(749,80,927,180),B(1126,75,1308,172)],win=[(749,80,927,80),(1126,75,1308,75)])
 R['Küche']         =dict(p=B(749,760,1130,952),a=2.82,h=260,n=[],win=[])
 R['Durchgang']     =dict(p=B(957,83,1120,180,True),a=None,h=None,n=[],win=[])
-R['Zimmer 2']      =dict(p=B(188,182,561,693,True),a=7.13,h=260,n=[],win=[])
-R['Zimmer 3']      =dict(p=PB([(611,158),(858,158),(858,445),(935,445),(935,690),(575,690),(575,545),(560,545),(560,520),(590,520),(590,490),(611,490)]),
+R['Bad']            =dict(p=B(188,182,561,693,True),a=7.13,h=260,n=[],win=[])
+R['Zimmer 2']      =dict(p=PB([(611,158),(858,158),(858,445),(935,445),(935,690),(575,690),(575,545),(560,545),(560,520),(590,520),(590,490),(611,490)]),
                          a=3.96,h=260,n=[B(604,690,905,725,True)],win=[(604,725+OFF,905,725+OFF)])
 R['Vorraum']       =dict(p=PB([(905,180),(1132,180),(1132,690),(951,690),(951,420),(905,420)]),a=3.81,h=260,n=[],win=[])
 R['WC']            =dict(p=B(1148,180,1307,425,True),a=1.44,h=269,n=[],win=[])
-R['Bad']           =dict(p=PB([(1148,450),(1307,450),(1307,630),(1275,630),(1275,690),(1148,690)]),a=1.40,h=269,n=[],win=[])
-R['Zimmer 4']      =dict(p=PB([(1333,178),(1520,158),(1650,320),(1333,312)]),a=1.95,h=269,n=[],win=[])
-R['Zimmer 5']      =dict(p=B(1390,330,1743,920,True),a=7.74,h=300,n=[],win=[])
+R['Abstellraum']   =dict(p=PB([(1148,450),(1307,450),(1307,630),(1275,630),(1275,690),(1148,690)]),a=1.40,h=269,n=[],win=[])
 for k,v in R.items():
     v['g']=Polygon([c(p) for p in v['p']]).union(unary_union([Polygon([c(p) for p in n]) for n in v['n']]) if v['n'] else Polygon())
-fills={'Zimmer 1':'#eef1f4','Wohnen':'#f3efe6','Küche':'#f3efe6','Durchgang':'#fafafa','Zimmer 2':'#eef1f4','Zimmer 3':'#eef1f4',
-       'Vorraum':'#fafafa','WC':'#e6eef2','Bad':'#e6eef2','Zimmer 4':'#eef1f4','Zimmer 5':'#eef1f4'}
+fills={'Zimmer 1':'#eef1f4','Wohnen':'#f3efe6','Küche':'#f3efe6','Durchgang':'#fafafa','Bad':'#e6eef2','Zimmer 2':'#eef1f4',
+       'Vorraum':'#fafafa','WC':'#e6eef2','Abstellraum':'#eef1f4'}
 walls=unary_union([v['g'] for v in R.values()]).buffer(14,join_style=2).buffer(-0.01)
 # Oeffnungen / Tueren (px, y roh) : (x0,y0,x1,y1) Wandausschnitt, Drehpunkt, Blattende
 doors=[ # hinge, leaf end, opening rect (px)
@@ -67,9 +65,9 @@ def door(x,y,orient,w=80,sw=1):
 op(975,944,1105,964)
 door(518,-458.5,'h',80,-1)      # Wohnen -> Küche
 door(695,-689,'v',70,1)         # Vorraum -> WC
-door(695,-878,'v',70,1)         # Vorraum -> Bad
-door(357,-762,'v',80,-1)        # Zimmer 3 -> Zimmer 2
-door(575,-854,'v',80,-1)        # Vorraum -> Zimmer 3
+door(695,-878,'v',70,1)         # Vorraum -> Abstellraum
+door(357,-762,'v',80,-1)        # Zimmer 2 -> Bad
+door(575,-854,'v',80,-1)        # Vorraum -> Zimmer 2
 # Fenster
 for k,v in R.items():
     for (x0,y0,x1,y1) in v['win']:
@@ -114,6 +112,6 @@ for i,(k,v) in enumerate(rows):
     y=(4.55-row*0.3)/16.54; x=(1.6+col*3.4)/11.69
     fig.text(x,y,k,fontsize=9,color='#222'); fig.text(x+1.9/11.69,y,f"{v['a']:.2f} m²",fontsize=9,color='#222',ha='left'); fig.text(x+2.7/11.69,y,f"RH {v['h']}",fontsize=7,color='#888')
 fig.text(1.6/11.69,2.5/16.54,f'Summe: {tot:.2f} m²',fontsize=10,weight='bold')
-fig.text(1.6/11.69,1.2/16.54,'Hinweis: Raumnamen und Türpositionen sind Annahmen (im Aufmaß nicht angegeben). Geometrie nach Aufmaß-Skizze,\nRaum „Zimmer 4/5“ am Rand der Vorlage abgeschnitten – dort ergänzt bzw. aus Fläche abgeleitet.',fontsize=7.5,color='#777')
+fig.text(1.6/11.69,1.2/16.54,'Hinweis: Raumnamen (außer Bad) und Türpositionen sind Annahmen (im Aufmaß nicht angegeben).\nGeometrie nach Aufmaß-Skizze, einzelne Kanten näherungsweise.',fontsize=7.5,color='#777')
 with PdfPages('/home/user/Programm/archicad/Wohnungsgrundriss_Top_31.pdf') as pdf: pdf.savefig(fig)
 fig.savefig('/tmp/claude-0/s/532832830042/scratchpad/p2.png',dpi=70)
