@@ -470,7 +470,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus,.beschr:focus,.k
     <a href="#kalender" data-v="kalender"><svg class="ic"><use href="#i-cal"/></svg><span>Termine</span></a>
     <a href="#kontakte" data-v="kontakte"><svg class="ic"><use href="#i-users"/></svg><span>Kontakte</span></a>
     <a href="#regionen" data-v="regionen"><svg class="ic"><use href="#i-chart"/></svg><span>Regionen</span></a>
-    <a href="#archiv" data-v="archiv"><svg class="ic"><use href="#i-archiv"/></svg><span>Archiv</span></a>
+    <a href="#archiv" data-v="archiv"><svg class="ic"><use href="#i-archiv"/></svg><span>Versteigert</span></a>
     <span class="seite-fuss"><button type="button" data-act="einst" title="Rechenannahmen"><svg class="ic"><use href="#i-gear"/></svg><span>Annahmen</span></button><button type="button" data-act="theme" title="Hell / Dunkel"><svg class="ic"><use href="#i-moon"/></svg><span>Design</span></button></span>
   </nav>
   <div class="inhalt">
@@ -689,7 +689,7 @@ function renderUebersicht(){
   const ueberf=offene.filter(a=>a.faellig&&a.faellig.slice(0,10)<h);
   const nx=kommende[0];
   const bezOpt=Object.keys(WIEN_GEO.bez).map(Number).sort((a,b)=>a-b).map(n=>`<option value="${n}" ${String(n)===UI.filter.bez?"selected":""}>${esc(bezName(n))}</option>`).join("");
-  const spalten=SPALTEN.map(sp=>{
+  const spalten=SPALTEN.filter(sp=>sp.v!=="abgelegt").map(sp=>{
     const liste=S.objekte.filter(o=>stat(o)===sp.v&&sichtbar(o)).sort((a,b)=>(a.versteigerung||"9").localeCompare(b.versteigerung||"9"));
     const zu=sp.zu&&!UI.offeneSp[sp.v];
     return `<div class="spalte" data-spalte="${sp.v}"><div class="spalte-kopf"><span>${sp.l}</span><span class="zaehler">${liste.length}</span></div>
@@ -712,7 +712,7 @@ function renderUebersicht(){
           <label class="schalter"><input type="checkbox" id="fAlt" ${UI.filter.alt?"checked":""}> Vergangene Termine zeigen</label>
           <span class="hinweis">Ampel bei ${pct(E().zins)} Zins und ${E().laufzeit} Jahren Laufzeit</span>
         </div>
-        ${S.objekte.length?`<div class="board" id="board">${spalten}</div>`:`<div class="panel leer"><b>Noch kein Objekt</b>Lege mit „+ Objekt“ das erste an oder lass Claude Akten aus der Ediktsdatei einfügen.</div>`}
+        ${S.objekte.length?`<div class="board" id="board">${spalten}</div>${abgeschlossenHtml()}`:`<div class="panel leer"><b>Noch kein Objekt</b>Lege mit „+ Objekt“ das erste an oder lass Claude Akten aus der Ediktsdatei einfügen.</div>`}
       </div>
       <aside>
         <div class="panel"><h3>Als Nächstes <button class="btn klein leise" data-act="gehe" data-v="kalender">Kalender</button></h3>
@@ -842,15 +842,16 @@ function renderKontakte(){
 }
 
 /* ---------- Rendern: Regionen ---------- */
+function urteilPille(t){const m=/^Urteil:\s*(gut|mittel|schwierig)/i.exec(t||"");if(!m)return"";const k=m[1].toLowerCase();return `<span class="pille ${k==="gut"?"gruen":k==="mittel"?"gelb":"rot"}">${k}</span> `}
 function renderRegionen(){
   const rows=Object.keys(WIEN_GEO.bez).map(Number).sort((a,b)=>a-b).map(n=>{
     const r=S.regionen["b"+n]||{},cnt=S.objekte.filter(o=>o.bezirk===n&&o.status!=="abgelegt").length;
     const m=v=>ok(num(v))?nf2.format(num(v)):"–";
-    return `<tr class="klick" data-act="editRegion" data-n="${n}" tabindex="0"><td><b>${esc(bezName(n))}</b></td><td class="z">${m(r.mieteSan)}</td><td class="z">${m(r.mieteGeb)}</td><td class="z">${m(r.mieteGut)}</td><td class="z">${ok(num(r.kaufM2))?nf0.format(num(r.kaufM2)):"–"}</td><td>${r.text?esc(r.text.slice(0,90))+(r.text.length>90?"…":""):`<span class="hinweis">noch nicht analysiert</span>`}</td><td class="z">${cnt||""}</td></tr>`;
+    return `<tr class="klick" data-act="editRegion" data-n="${n}" tabindex="0"><td><b>${esc(bezName(n))}</b></td><td class="z">${m(r.mieteSan)}</td><td class="z">${m(r.mieteGeb)}</td><td class="z">${m(r.mieteGut)}</td><td class="z">${ok(num(r.kaufM2))?nf0.format(num(r.kaufM2)):"–"}</td><td class="z">${ok(num(r.mieteGeb))&&ok(num(r.kaufM2))&&num(r.kaufM2)>0?nf2.format(num(r.mieteGeb)*12/num(r.kaufM2)*100)+" %":"–"}</td><td>${r.text?urteilPille(r.text)+esc(r.text.replace(/^Urteil:[^\n]*\n?/i,"").slice(0,90))+(r.text.length>90?"…":""):`<span class="hinweis">noch nicht analysiert</span>`}</td><td class="z">${cnt||""}</td></tr>`;
   }).join("");
   const fertig=Object.values(S.regionen).filter(r=>r&&(r.text||ok(num(r.mieteGeb)))).length;
   $("#v-regionen").innerHTML=`<div class="kalender-kopf"><h2>Regionsanalyse</h2><span class="hinweis">${fertig} von 23 Bezirken analysiert · Netto-Kaltmiete in €/m² und Monat</span></div>
-    <div class="tabelle-box"><table><thead><tr><th>Bezirk</th><th class="z">Miete sanierungsbed.</th><th class="z">Miete gebraucht</th><th class="z">Miete saniert</th><th class="z">Kauf €/m²</th><th>Einschätzung</th><th class="z">Objekte</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    <div class="tabelle-box"><table><thead><tr><th>Bezirk</th><th class="z">Miete sanierungsbed.</th><th class="z">Miete gebraucht</th><th class="z">Miete saniert</th><th class="z">Kauf €/m²</th><th class="z">Brutto-Rendite</th><th>Einschätzung</th><th class="z">Objekte</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /* ---------- Detail ---------- */
@@ -881,6 +882,32 @@ function grundHtml(o){
   return `<div class="panel"><h3>Grundriss <span class="zaehler">${g.length}</span><span><input type="file" id="grundInput" accept="image/*" multiple hidden><button class="btn klein" data-act="grundWahl" ${assets?"":"disabled"}>+ Hochladen</button></span></h3>
     ${g.length?`<div class="plaene">${g.map((x,i)=>`<figure class="plan" data-act="lichtG" data-i="${i}"><img src="${esc(x.url)}" alt="${esc(x.name||"Grundriss")}" loading="lazy"><figcaption class="hinweis">${esc(x.name||"")}</figcaption><button data-act="grundWeg" data-i="${i}" aria-label="Grundriss entfernen">×</button></figure>`).join("")}</div>`:`<div class="leer" style="padding:12px"><b>Kein Grundriss vorhanden</b>Im Gutachten war kein Plan der Wohnung. Du kannst einen hochladen.</div>`}</div>`;
 }
+
+/* ---------- Versteigert / abgeschlossen ---------- */
+const AUSGANG=[["alle","Alle"],["ersteigert","Ersteigert"],["nicht","Nicht ersteigert"],["offen","Ergebnis offen"]];
+function ausgangVon(o){
+  const e=o.ergebnis||{},m=ok(num(e.meistbot));
+  if(stat(o)==="ersteigert"||e.ausgang==="ersteigert")return{k:"ersteigert",l:"Ersteigert (von mir)",c:"gruen"};
+  if(e.ausgang==="eingestellt")return{k:"nicht",l:"Eingestellt / abgesetzt",c:""};
+  if(o.archiv||e.ausgang==="nicht_ersteigert"||(stat(o)==="abgelegt"&&m))return{k:"nicht",l:"Nicht ersteigert",c:"rot"};
+  return{k:"offen",l:"Ergebnis offen",c:"gelb"};
+}
+function istAbgeschlossen(o){return !!o.archiv||stat(o)==="abgelegt"||(stat(o)==="ersteigert"&&versteigerungVorbei(o))}
+function abgeschlossenHtml(){
+  const f=UI.filter,g=UI.abg=UI.abg||{f:"alle",art:"wohnung"},q=(f.q||"").toLowerCase();
+  let all=S.objekte.filter(o=>istAbgeschlossen(o)&&(g.art==="alle"||(o.art||"wohnung")==="wohnung")&&(!f.bez||String(o.bezirk)===f.bez)&&(!q||[o.titel,o.adresse,o.aktenzahl,o.notiz].join(" ").toLowerCase().includes(q)));
+  const zaehl=k=>all.filter(o=>ausgangVon(o).k===k).length;
+  let rows=all.filter(o=>g.f==="alle"||ausgangVon(o).k===g.f).sort((a,b)=>((b.ergebnis&&b.ergebnis.datum)||(b.versteigerung||"").slice(0,10)).localeCompare((a.ergebnis&&a.ergebnis.datum)||(a.versteigerung||"").slice(0,10)));
+  const rs=all.map(o=>ergDaten(o).rSW).filter(x=>x!=null),avg=rs.length?rs.reduce((x,y)=>x+y,0)/rs.length:null;
+  const zeilen=rows.map(o=>{const d=ergDaten(o),e=o.ergebnis||{},au=ausgangVon(o),kl=d.rSW==null?"":(d.rSW>=1?"gruen":d.rSW>=.75?"gelb":"rot"),dat=e.datum||(o.versteigerung||"").slice(0,10);
+    return `<tr class="klick" tabindex="0" data-act="oeffne" data-id="${esc(o.id)}"><td class="z">${dat?esc(datumLang(dat).slice(0,10)):"–"}</td><td><b>${esc(o.adresse||o.titel||"")}</b><div class="hinweis">${esc(o.bezirk?plzVon(o.bezirk)+" "+(WIEN_GEO.bez[o.bezirk]||{n:""}).n:"Wien")}${ok(d.fl)?" · "+nf0.format(d.fl)+" m²":""}</div></td><td class="z">${ok(d.gg)?eur(d.gg):"–"}</td><td class="z"><b>${ok(d.m)?eur(d.m):"–"}</b></td><td class="z">${d.rSW!=null?`<span class="pille ${kl}">${PROZ(d.rSW)}</span>`:"–"}</td><td class="z">${ok(d.sw)?eur(d.sw):"–"}</td><td><span class="pille ${au.c}">${esc(au.l)}</span>${e.art&&e.art.includes("mit Überbot")?` <span class="hinweis">Überbot möglich</span>`:""}</td></tr>`}).join("");
+  return `<section class="panel" id="abgeschlossen" style="margin-top:18px"><h3>Versteigert &amp; abgeschlossen <span class="zaehler">${all.length}</span>
+    <button class="btn klein leise" data-act="gehe" data-v="archiv">Statistik</button></h3>
+    <div class="werkzeug" style="margin-bottom:8px"><span class="segment" role="group" aria-label="Ausgang">${AUSGANG.map(([k,l])=>`<button data-act="abgF" data-k="${k}" aria-pressed="${g.f===k}">${l}${k==="alle"?"":" "+zaehl(k)}</button>`).join("")}</span>
+      <span class="segment" role="group" aria-label="Art"><button data-act="abgArt" data-a="wohnung" aria-pressed="${g.art==="wohnung"}">Wohnungen</button><button data-act="abgArt" data-a="alle" aria-pressed="${g.art==="alle"}">Alle</button></span>
+      <span class="hinweis">${rs.length?"Ø Meistbot = "+PROZ(avg)+" vom Schätzwert ("+rs.length+" Fälle). ":""}Rufpreis = geringstes Gebot.</span></div>
+    ${rows.length?`<div class="tabelle-box" style="max-height:520px;overflow:auto"><table><thead><tr><th>Datum</th><th>Objekt</th><th class="z">Rufpreis</th><th class="z">Meistbot</th><th class="z">% vom Schätzwert</th><th class="z">Schätzwert</th><th>Ausgang</th></tr></thead><tbody>${zeilen}</tbody></table></div>`:`<div class="leer" style="padding:12px">Keine Einträge in dieser Auswahl.</div>`}</section>`;
+}
 function ergDaten(o){
   const e=o.ergebnis||{},m=num(e.meistbot),sw=num(o.schaetzwert),gg=num(o.geringstesGebot),fl=num(o.flaeche);
   return {m,sw,gg,fl,rSW:ok(m)&&ok(sw)&&sw>0?m/sw:null,rGG:ok(m)&&ok(gg)&&gg>0?m/gg:null,pm2:ok(m)&&ok(fl)&&fl>0?m/fl:null};
@@ -899,6 +926,7 @@ function ergebnisHtml(o){
     <div id="ergRech">${ergRech(o)}</div>
     <div class="felder" style="margin-top:12px">
       <label class="f"><span>Meistbot <span class="einh">€</span></span><input data-ek="meistbot" data-t="n" inputmode="decimal" value="${esc(e.meistbot==null?"":e.meistbot)}"></label>
+      <label class="f"><span>Ausgang</span><select data-ek="ausgang"><option value=""></option>${[["ersteigert","Ersteigert (von mir)"],["nicht_ersteigert","Nicht ersteigert (anderer Bieter)"],["eingestellt","Eingestellt / abgesetzt"]].map(([v,l])=>`<option value="${v}" ${e.ausgang===v?"selected":""}>${l}</option>`).join("")}</select></label>
       <label class="f"><span>Art des Ergebnisses</span><select data-ek="art"><option value=""></option>${ERG_ARTEN.map(a=>`<option ${e.art===a?"selected":""}>${esc(a)}</option>`).join("")}</select></label>
       <label class="f"><span>Datum</span><input data-ek="datum" type="date" value="${esc(e.datum||"")}"></label>
       <label class="f"><span>Mein Gebot <span class="einh">€</span></span><input data-ek="meinGebot" data-t="n" inputmode="decimal" value="${esc(e.meinGebot==null?"":e.meinGebot)}"></label>
@@ -921,7 +949,7 @@ function renderArchiv(){
   const bzRows=Object.keys(bz).map(Number).sort((a,b)=>a-b).map(b=>{const l=bz[b],r1=l.filter(x=>x.d.rSW!=null).map(x=>x.d.rSW),r2=l.filter(x=>x.d.pm2!=null).map(x=>x.d.pm2);return `<tr><td>${esc(bezName(b))}</td><td class="z">${l.length}</td><td class="z">${r1.length?PROZ(avg(r1)):"–"}</td><td class="z">${r2.length?eur(avg(r2)):"–"}</td></tr>`}).join("");
   const kt=(ic,l,w,s2,kl)=>`<div class="kpi ${kl||""}"><span class="kpi-ic">${IC(ic)}</span><div class="eyebrow">${l}</div><div class="kpi-w">${w}</div><div class="kpi-s">${s2||""}</div></div>`;
   const zeilen=rows.map(r=>{const o=r.o,d=r.d,e=o.ergebnis,kl=d.rSW==null?"":(d.rSW>=1?"gruen":d.rSW>=.75?"gelb":"rot");
-    return `<tr class="klick" tabindex="0" data-act="oeffne" data-id="${esc(o.id)}"><td class="z">${esc(e.datum?datumLang(e.datum).slice(0,10):"–")}</td><td><b>${esc(o.adresse||o.titel||"")}</b><div class="hinweis">${esc(o.bezirk?plzVon(o.bezirk)+" "+(WIEN_GEO.bez[o.bezirk]||{n:""}).n:"Wien")} · ${esc(({wohnung:"Wohnung",haus:"Haus",lokal:"Lokal/Büro",stellplatz:"Stellplatz",bauland:"Bauland",zinshaus:"Zinshaus",sonstiges:"Sonstiges"})[o.art||"wohnung"]||o.art)}</div></td><td class="z">${ok(d.fl)?nf0.format(d.fl):"–"}</td><td class="z">${ok(d.sw)?eur(d.sw):"–"}</td><td class="z"><b>${eur(d.m)}</b></td><td class="z">${d.rSW!=null?`<span class="pille ${kl}">${PROZ(d.rSW)}</span>`:"–"}</td><td class="z">${ok(d.pm2)?eur(d.pm2):"–"}</td><td>${esc(e.art||"")}${e.dabei?` <span class="pille blau">dabei</span>`:""}${ok(num(e.meinGebot))?` <span class="pille gelb">mein Gebot ${eur(num(e.meinGebot))}</span>`:""}</td><td>${esc(stLabel(o.status))}</td></tr>`}).join("");
+    return `<tr class="klick" tabindex="0" data-act="oeffne" data-id="${esc(o.id)}"><td class="z">${esc(e.datum?datumLang(e.datum).slice(0,10):"–")}</td><td><b>${esc(o.adresse||o.titel||"")}</b><div class="hinweis">${esc(o.bezirk?plzVon(o.bezirk)+" "+(WIEN_GEO.bez[o.bezirk]||{n:""}).n:"Wien")} · ${esc(({wohnung:"Wohnung",haus:"Haus",lokal:"Lokal/Büro",stellplatz:"Stellplatz",bauland:"Bauland",zinshaus:"Zinshaus",sonstiges:"Sonstiges"})[o.art||"wohnung"]||o.art)}</div></td><td class="z">${ok(d.fl)?nf0.format(d.fl):"–"}</td><td class="z">${ok(d.gg)?eur(d.gg):"–"}</td><td class="z">${ok(d.sw)?eur(d.sw):"–"}</td><td class="z"><b>${eur(d.m)}</b></td><td class="z">${d.rSW!=null?`<span class="pille ${kl}">${PROZ(d.rSW)}</span>`:"–"}</td><td class="z">${ok(d.pm2)?eur(d.pm2):"–"}</td><td>${esc(ausgangVon(o).l)} ${esc(e.art||"")}${e.dabei?` <span class="pille blau">dabei</span>`:""}${ok(num(e.meinGebot))?` <span class="pille gelb">mein Gebot ${eur(num(e.meinGebot))}</span>`:""}</td></tr>`}).join("");
   $("#v-archiv").innerHTML=`
     <div class="werkzeug"><span class="segment" role="group" aria-label="Art"><button data-act="archArt" data-a="wohnung" aria-pressed="${f.art==="wohnung"}">Wohnungen</button><button data-act="archArt" data-a="alle" aria-pressed="${f.art==="alle"}">Alle Objekte</button></span>
       <select id="aBez" aria-label="Bezirk"><option value="">Alle Bezirke</option>${bezOpt}</select>
@@ -932,7 +960,7 @@ function renderArchiv(){
       ${kt("check","Über dem Schätzwert",rs.length?ueber+" von "+rs.length:"–",rs.length?PROZ(ueber/rs.length)+" der Fälle":"")}
       ${kt("map","Ø Meistbot pro m²",mitM2.length?eur(avg(mitM2.map(r=>r.d.pm2))):"–",mitM2.length?mitM2.length+" Wohnungen":"")}
     </div>
-    ${rows.length?`<div class="uebersicht" style="grid-template-columns:minmax(0,1fr) 340px;align-items:start"><div class="tabelle-box"><table><thead><tr><th>Datum</th><th>Objekt</th><th class="z">m²</th><th class="z">Schätzwert</th><th class="z">Meistbot</th><th class="z">vs. Schätzwert</th><th class="z">€/m²</th><th>Ergebnis</th><th>Mein Status</th></tr></thead><tbody>${zeilen}</tbody></table></div>
+    ${rows.length?`<div class="uebersicht" style="grid-template-columns:minmax(0,1fr) 340px;align-items:start"><div class="tabelle-box"><table><thead><tr><th>Datum</th><th>Objekt</th><th class="z">m²</th><th class="z">Rufpreis</th><th class="z">Schätzwert</th><th class="z">Meistbot</th><th class="z">vs. Schätzwert</th><th class="z">€/m²</th><th>Ausgang</th></tr></thead><tbody>${zeilen}</tbody></table></div>
       <aside><div class="panel"><h3>Meistbot im Vergleich zum Schätzwert</h3>${rs.length?`<div class="hist">${hist.map(h=>`<div class="hist-row"><span>${h.l}</span><div class="hist-bar"><i style="width:${Math.round(h.n/mx*100)}%"></i></div><b class="num">${h.n}</b></div>`).join("")}</div>`:`<div class="leer" style="padding:10px">Zu wenige Fälle mit bekanntem Schätzwert.</div>`}</div>
         <div class="panel"><h3>Nach Bezirk</h3><div class="tabelle-box" style="box-shadow:none;border-radius:12px"><table><thead><tr><th>Bezirk</th><th class="z">Anz.</th><th class="z">Ø vs. SW</th><th class="z">Ø €/m²</th></tr></thead><tbody>${bzRows}</tbody></table></div></div></aside></div>`:
     `<div class="panel leer"><b>Noch keine Ergebnisse im Archiv</b>Sag Claude Code „Aktualisiere die Edikte-Liste“, dann trägt er abgeschlossene Versteigerungen samt Meistbot ein.</div>`}`;
@@ -1101,7 +1129,7 @@ async function leserSeite(n){
   await p.render({canvasContext:c.getContext("2d"),viewport:hi}).promise;
   if(tok!==LS.tok)return;const fl=$("#leserFlaeche");fl.innerHTML="";fl.append(c);fl.scrollTop=0;
 }
-const SEITEN={uebersicht:["Übersicht","grid"],karte:["Karte","map"],kalender:["Kalender & To-Dos","cal"],kontakte:["Kontakte","users"],regionen:["Regionen","chart"],archiv:["Archiv & Statistik","archiv"]};
+const SEITEN={uebersicht:["Übersicht","grid"],karte:["Karte","map"],kalender:["Kalender & To-Dos","cal"],kontakte:["Kontakte","users"],regionen:["Regionen","chart"],archiv:["Versteigert & Statistik","archiv"]};
 let PAL={sel:0,items:[]};
 function paletteItems(q){
   q=(q||"").toLowerCase().trim();const out=[];
@@ -1181,7 +1209,7 @@ function verdrahteDrawer(o){
   $("#dStatus").addEventListener("change",e=>{logVerlauf(o,"Status: "+stLabel(o.status)+" → "+stLabel(e.target.value));o.status=e.target.value;sichern("objekte",o,true);render()});
   d.querySelectorAll("[data-ek]").forEach(inp=>{
     const k=inp.dataset.ek,t=inp.dataset.t;
-    const setz=()=>{o.ergebnis=o.ergebnis||{};let v=inp.type==="checkbox"?inp.checked:inp.value;if(t==="n")v=v===""?null:num(v);o.ergebnis[k]=v;sichern("objekte",o);const r=$("#ergRech");if(r)r.innerHTML=ergRech(o)};
+    const setz=()=>{o.ergebnis=o.ergebnis||{};let v=inp.type==="checkbox"?inp.checked:inp.value;if(t==="n")v=v===""?null:num(v);o.ergebnis[k]=v;if(k==="ausgang"){if(v==="ersteigert")o.status="ersteigert";else if(v&&stat(o)==="ersteigert")o.status="abgelegt";else if(v&&["beobachtet","interessiert","kalkuliert","besichtigt","geboten","nicht_geboten"].includes(stat(o)))o.status="abgelegt"}sichern("objekte",o);const r=$("#ergRech");if(r)r.innerHTML=ergRech(o)};
     inp.addEventListener(inp.type==="checkbox"||inp.tagName==="SELECT"?"change":"input",setz);
     inp.addEventListener("change",()=>{setz();sichern("objekte",o,true)});
   });
@@ -1319,6 +1347,8 @@ document.addEventListener("click",ev=>{
     case"dialogZu":dialogZu();break;
     case"gehe":location.hash=t.dataset.v;break;
     case"spZeigen":UI.offeneSp[t.dataset.sp]=true;render();break;
+    case"abgF":UI.abg=UI.abg||{f:"alle",art:"wohnung"};UI.abg.f=t.dataset.k;render();break;
+    case"abgArt":UI.abg=UI.abg||{f:"alle",art:"wohnung"};UI.abg.art=t.dataset.a;render();break;
     case"archArt":UI.arch.art=t.dataset.a;render();break;
     case"dtab":UI.offenTab=t.dataset.t;renderDrawer();break;
     case"preisSetzen":{const o=objekt(UI.offen),v=num(o[t.dataset.w]);if(v==null){toast("Dieser Wert ist nicht eingetragen");break}o.preis=t.dataset.w==="geringstesGebot"?v:v;sichern("objekte",o,true);renderDrawer();break}
