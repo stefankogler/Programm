@@ -54,7 +54,7 @@ svg{width:100%;height:auto;font:12px system-ui,sans-serif}
 
 <section id="statik"><h2>Statische Vorbemessung</h2><div id="statikOut"></div></section>
 <section id="material"><h2>Materialliste (Bestellmengen)</h2><div class="scroll" id="matOut"></div></section>
-<section id="eisen"><h2>Eisenliste B550B</h2><div class="scroll" id="steelOut"></div><div id="detailOut"></div></section>
+<section id="eisen"><h2>Eisenliste B550B</h2><p class="mut">Überschlag. Für die Bestellung gilt die Biegeliste im Plansatz (BEW-03, plaene.py).</p><div class="scroll" id="steelOut"></div><div id="detailOut"></div></section>
 <section id="kosten"><h2>Kostenschätzung netto</h2><div class="scroll" id="costOut"></div></section>
 <section id="zeit"><h2>Bauzeitenplan und Personal</h2><div class="scroll" id="timeOut"></div></section>
 
@@ -129,7 +129,7 @@ svg{width:100%;height:auto;font:12px system-ui,sans-serif}
 
 <script>
 const F=[ // key,label,default,step
-['L','Mauerlänge [m]',15.90,.01],['leg','Südschenkel [m]',1.00,.05],['hN','Höhe Nord [m]',2.00,.01],['hS','Höhe Süd [m]',2.21,.01],['t','Wanddicke [m]',0.25,.01],
+['L','Mauerlänge [m]',15.90,.01],['legx','Schenkel über Wandinnenseite [m]',0.75,.05],['hN','Höhe Nord [m]',2.00,.01],['hS','Höhe Süd [m]',2.21,.01],['t','Wanddicke [m]',0.25,.01],
 ['vb','Basiswind vb,0 [m/s]',20,.1],['ce','Geländefaktor qp/qb',1.8,.05],
 ['tf','Fundamenttiefe unter GOK [m]',1.00,.05],['bf','Fundamentbreite [m]',0.25,.01],['so','Sockel über GOK [m]',0.13,.01],['phi','Boden Reibungswinkel φ [°]',30,1],['gam','Boden Wichte [kN/m³]',19,.5],
 ['dv','Ø vertikal [mm]',8,1],['sv','Abstand vertikal [cm]',15,1],['dh','Ø horizontal [mm]',10,1],['sh','Abstand horizontal [cm]',15,1],['dd','Ø Anschlussdübel [mm]',10,1],['sd','Abstand Dübel [cm]',25,1],['c','Betondeckung [mm]',45,5],
@@ -150,7 +150,7 @@ const kgm=d=>d*d*0.006165;
 const as=(d,s)=>Math.PI*d*d/4/100*100/s; // cm²/m
 
 function calc(){
- const hm=(V.hN+V.hS)/2, t=V.t, Ltot=V.L+V.leg;
+ const hm=(V.hN+V.hS)/2, t=V.t, Ltot=V.L+V.legx;
  // --- Statik
  const qb=0.5*1.25*V.vb**2/1000, qp=qb*V.ce, h=V.hS;
  const cA=3.2,cEnd=2.1,cM=1.55;
@@ -185,8 +185,8 @@ function calc(){
  <li>Windwert vom Statiker aus ÖNORM B 1991-1-4 bestätigen lassen (ältere Ausgabe St. Veit/Glan: 17,6 m/s; hier sicherheitshalber höher).</li></ul>`;
 
  // --- Mengen
- const Vc=(V.L*hm+V.leg*V.hS)*t, Vo=Math.ceil(Vc*1.06*2)/2;
- const Af=2*V.L*hm+2*V.leg*V.hS+3*t*V.hS;
+ const Vc=(V.L*hm+V.legx*V.hS)*t, Vo=Math.ceil(Vc*1.06*2)/2;
+ const Af=2*V.L*hm+2*V.legx*V.hS+3*t*V.hS;
  const nV=Math.ceil(Ltot/(V.sv/100))+1, rows=Math.ceil((hm-0.1)/(V.sh/100))+1, nD=2*(Math.ceil(Ltot/(V.sd/100))+1);
  const stock=Math.ceil(Ltot/11.4), Lh=Ltot+(stock-1)*0.6+0.4;
  const steel=[
