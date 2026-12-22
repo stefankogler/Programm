@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bauleiter-Tool Ostmauer</title>
+<style>
+:root{--bg:#f5f4f1;--card:#fff;--ink:#1d1f21;--mut:#63676d;--line:#d9d6cf;--acc:#1f5f8b;--ok:#1d7a46;--no:#b3261e;--warn:#9a6200}
+@media (prefers-color-scheme:dark){:root{--bg:#141517;--card:#1e2023;--ink:#eceae6;--mut:#a3a7ad;--line:#35383d;--acc:#78b7e3;--ok:#5ec98a;--no:#ff8a80;--warn:#f0b64a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:16px}
+h1{font-size:1.45rem;margin:.2em 0}h2{font-size:1.1rem;margin:0 0 .6em;color:var(--acc)}h3{font-size:.95rem;margin:1em 0 .4em}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav a{color:var(--acc);border:1px solid var(--line);border-radius:20px;padding:3px 11px;text-decoration:none;background:var(--card)}
+.alert{border-left:5px solid var(--no)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+label{display:block;font-size:.8rem;color:var(--mut)}
+input{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--no);font-weight:700}.mut{color:var(--mut);font-size:.85rem}
+.gantt td.g{padding:0 1px;min-width:14px;text-align:center}.gantt td.on{background:var(--acc)}
+ul{padding-left:1.2em;margin:.3em 0}ul.check{list-style:none;padding:0}ul.check li{margin:5px 0}
+svg{width:100%;height:auto;font:12px system-ui,sans-serif}
+@media print{nav,#eingaben{display:none}body{background:#fff}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Bauleiter-Tool: Sichtbetonmauer Ostgrenze (Mauer 2)</h1>
+<p class="mut">Stahlbeton auf bestehendem Sockel mit Frostschürze, Liebenfels. Grundlage: Einreichplan-Vorabzug 2603-400.01. Vorbemessung, ersetzt keine unterschriebene Statik.</p>
+<nav><a href="#stopp">Vorab</a><a href="#eingaben">Eingaben</a><a href="#statik">Statik</a><a href="#material">Material</a><a href="#eisen">Eisenliste</a><a href="#kosten">Kosten</a><a href="#zeit">Bauzeitenplan</a><a href="#einrichtung">Einrichtung</a><a href="#ablauf">Arbeitsablauf</a><a href="#check">Checklisten</a></nav>
+
+<section id="stopp" class="alert">
+<h2>Vor dem ersten Spatenstich</h2>
+<ul>
+<li><b>Baubewilligung nötig.</b> Mitteilungspflichtig sind nur Leichtbau-Einfriedungen bis 2 m und Sockelmauern bis 0,50 m (§ 7 K-BO). Eine 2,0–2,2 m hohe STB-Mauer fällt unter § 6. Baubeginn erst nach Rechtskraft (§ 20).</li>
+<li><b>Ausführung nur durch befugte Unternehmer</b> (§ 29 Abs. 1). <b>Bauleiter</b> muss befugter Unternehmer oder Sachverständiger sein und schriftlich zustimmen (§ 30). Eigenleistung vorher mit Baumeister und Bauamt klären.</li>
+<li><b>Meldungen:</b> Baubeginn binnen 1 Woche samt Bauleiter (§ 31), Fertigstellung binnen 2 Wochen mit Unternehmerbestätigungen (§ 39).</li>
+<li><b>Plan ist nicht einreichfähig:</b> „Vorabzug – nicht gültig“, Planer, Datum und Unterschriften fehlen.</li>
+<li><b>Höhe widersprüchlich:</b> Ansicht OK +2,00 (Wandhöhe 2,00 bis 2,21 m), Schnitt A-A +2,12. Vom Planer festlegen lassen.</li>
+<li><b>Fremder Grund:</b> Die Mauer steht rund 15 cm neben der Straßengrundgrenze, der 1-m-Schenkel im Süden an der Nachbargrenze. Zum Schalen braucht es die Zustimmung von Gemeinde (Parkstreifen) und Nachbar.</li>
+</ul>
+</section>
+
+<section id="eingaben">
+<h2>Eingaben (alles rechnet sofort neu)</h2>
+<div class="grid" id="inputs"></div>
+</section>
+
+<section id="statik"><h2>Statische Vorbemessung</h2><div id="statikOut"></div></section>
+<section id="material"><h2>Materialliste (Bestellmengen)</h2><div class="scroll" id="matOut"></div></section>
+<section id="eisen"><h2>Eisenliste B550B</h2><div class="scroll" id="steelOut"></div><div id="detailOut"></div></section>
+<section id="kosten"><h2>Kostenschätzung netto</h2><div class="scroll" id="costOut"></div></section>
+<section id="zeit"><h2>Bauzeitenplan und Personal</h2><div class="scroll" id="timeOut"></div></section>
+
+<section id="einrichtung">
+<h2>Baustelleneinrichtung</h2>
+<svg viewBox="0 0 640 560" role="img" aria-label="Baustelleneinrichtungsplan">
+ <g fill="none" stroke="currentColor">
+  <rect x="20" y="20" width="410" height="500" stroke-dasharray="8 5"/>
+  <rect x="250" y="40" width="170" height="190"/>
+  <line x1="430" y1="20" x2="430" y2="540" stroke="#c33" stroke-dasharray="6 4"/>
+  <line x1="500" y1="20" x2="500" y2="540"/><line x1="610" y1="20" x2="610" y2="540"/>
+  <circle cx="368" cy="478" r="30"/>
+ </g>
+ <path d="M412 232 V515 H385" fill="none" stroke="#1d7a46" stroke-width="9"/>
+ <g stroke="currentColor" fill="#8884">
+  <rect x="250" y="250" width="110" height="60"/><rect x="250" y="320" width="110" height="80"/>
+  <rect x="130" y="250" width="100" height="60"/><rect x="130" y="320" width="100" height="50"/>
+  <rect x="130" y="40" width="100" height="55"/>
+ </g>
+ <rect x="370" y="240" width="33" height="200" fill="#1f5f8b22" stroke="#1f5f8b" stroke-dasharray="4"/>
+ <rect x="443" y="270" width="48" height="130" fill="#e8930044" stroke="#e89300"/>
+ <path d="M434 205 H496 V532 H434" fill="none" stroke="#e89300" stroke-width="4" stroke-dasharray="12 6"/>
+ <g fill="currentColor">
+  <text x="30" y="38">Eigengrund (Westseite der Mauer)</text>
+  <text x="300" y="135">Garagen (Bestand)</text>
+  <text x="262" y="275">Eisenlager</text><text x="262" y="291">auf Kanthölzern</text>
+  <text x="262" y="355">Schalungslager</text><text x="262" y="371">ca. 3 × 4 m</text>
+  <text x="140" y="275">Werkzeug,</text><text x="140" y="291">Strom mit FI</text>
+  <text x="140" y="350">Wasser</text>
+  <text x="140" y="62">WC, Erste Hilfe,</text><text x="140" y="78">Mulde</text>
+  <text x="345" y="482">Kompost</text>
+  <text transform="translate(391 430) rotate(-90)">Arbeitsstreifen 1,0 m</text>
+  <text transform="translate(424 200) rotate(90)" fill="#c33">Grundgrenze</text>
+  <text transform="translate(472 392) rotate(-90)">Pumpe / Fahrmischer</text>
+  <text transform="translate(560 420) rotate(-90)">Fahrbahn (ca. 4 m) – freihalten</text>
+  <text x="440" y="195">Absperrung</text>
+  <text x="255" y="545">Mauer 2 mit Südschenkel (grün) ▲ Nord oben</text>
+ </g>
+</svg>
+<p class="mut">Schema, nicht maßstäblich.</p>
+<ul>
+<li><b>Gegebenheiten:</b> Wohnstraße mit Parkstreifen (2,5 m), ebenes Gelände mit ca. 24 cm Gefälle nach Süden, Garagen am Nordende, Fichtenhecke, Zaun und Kompost im Südbereich. Bach (Feistritz) westlich im Ortsgebiet: Grundwasser und Hochwasserzone im KAGIS prüfen.</li>
+<li><b>Zufahrt:</b> Lieferung über die Sportplatzstraße. Vor Ort prüfen, ob Fahrmischer und Pumpe zufahren und Anrainer vorbeikommen.</li>
+<li><b>Bewilligung Straße:</b> Parkverbot und Nutzung des Parkstreifens bei der Gemeinde mindestens 2–3 Wochen vorher beantragen (§ 90 StVO).</li>
+<li><b>Ausstattung:</b> Bauzaun ca. 22 m, Baustellenschilder und Warnleuchten, Tafel mit ausführenden Firmen, Stromverteiler mit FI 30 mA, Wasserschlauch, Verbandkasten, Feuerlöscher.</li>
+<li><b>Leitungen:</b> Vor Schurf und Bohren Auskunft bei Netzbetreiber Strom, Telekom, Gemeinde (Wasser, Kanal, Beleuchtung). Trafostation liegt am Grundstück, Kabeltrassen können queren.</li>
+<li><b>Schutz (BauKG, BauV):</b> Helm, S3-Schuhe, Handschuhe, Brille. Kappen auf stehende Eisen. Betonierbühne mit Geländer (Arbeitshöhe über 2 m), nicht von der Leiter betonieren. Hautschutz wegen Zement. Bei mehreren Firmen Baustellenkoordinator.</li>
+</ul>
+</section>
+
+<section id="ablauf">
+<h2>Arbeitsablauf (Bauleiter-Anweisung)</h2>
+<ol>
+<li><b>Schurf (jetzt, vor der Statik):</b> an 3 Stellen (Nord, Mitte, Süd) bis Unterkante Frostschürze. Tiefe, Breite, Bewehrung, Risse, Fuge zwischen Sockel und Schürze, Boden, Wasser dokumentieren. Foto mit Maßstab. Kernprobe oder Rückprallhammer für die Betonfestigkeit.</li>
+<li><b>Freimachen:</b> Zaun und Hecke im Arbeitsbereich entfernen, Kompost versetzen. Hecke nicht in der Brutzeit roden, ohne vorher auf Nester zu prüfen.</li>
+<li><b>Vermessen:</b> Grenze vom Geometer anzeigen lassen. Höhen vom Höhenbezugspunkt (Kanaldeckel) nivellieren. Mauerflucht mit 15 cm Grenzabstand anreißen.</li>
+<li><b>Sockel vorbereiten:</b> reinigen, lose Teile und Schlämme abstemmen, aufrauen (≥ 3 mm), Fehlstellen reparieren.</li>
+<li><b>Dübeln:</b> Eisen orten, Loch Ø 14 bohren, ausblasen–bürsten–ausblasen (je 2×), Injektionsmörtel mit ETA für nachträgliche Bewehrungsanschlüsse, Aushärtezeit laut Datenblatt (temperaturabhängig). 3 Stück Auszugprobe empfohlen.</li>
+<li><b>Bewehren:</b> Anschlussstäbe, Vertikale, Horizontale, Steckbügel oben und an den Enden. Betondeckung 45 mm mit Abstandhaltern (4 Stk/m² je Seite). <b>Abnahme durch Statiker/Bauleiter vor dem Schließen.</b></li>
+<li><b>Schalen:</b> Rahmenschalung auf Bohlen neben dem Sockel, Sockel 5–10 cm übergreifen, Fuge mit Dichtband. Anker unten und oben, Schrägstützen alle 2 m beidseitig verankert. Dreikantleisten an Kanten und Scheinfugen. OK Beton mit Leiste waagrecht anreißen. Bestehende Fugen im Sockel in die Mauer übernehmen.</li>
+<li><b>Betonieren:</b> nur bei +5 bis +25 °C. Fuge vornässen (mattfeucht). Fallhöhe ≤ 1,5 m (Schlauch in die Schalung), Lagen ≤ 50 cm, Steiggeschwindigkeit ≤ 1 m/h, Rüttelflasche 10 cm in die untere Lage. Lieferschein prüfen, kein Wasser zugeben.</li>
+<li><b>Nachbehandeln:</b> Schalung mind. 3 Tage belassen, dann gegen Austrocknen und Frost schützen, mind. 7 Tage.</li>
+<li><b>Fertig:</b> Ankerlöcher mit Konen verschließen, Fugen ausbilden, hinterfüllen, räumen, Fotos, Fertigstellungsmeldung. Begrünung und Anprallschutz (Radstopper am Parkstreifen) setzen.</li>
+</ol>
+</section>
+
+<section id="check">
+<h2>Checklisten (Haken bleiben auf diesem Gerät gespeichert)</h2>
+<div id="checks"></div>
+</section>
+</main>
+
+<script>
+const F=[ // key,label,default,step
+['L','Mauerlänge [m]',15.90,.01],['leg','Südschenkel [m]',1.00,.05],['hN','Höhe Nord [m]',2.00,.01],['hS','Höhe Süd [m]',2.21,.01],['t','Wanddicke [m]',0.25,.01],
+['vb','Basiswind vb,0 [m/s]',20,.1],['ce','Geländefaktor qp/qb',1.8,.05],
+['tf','Fundamenttiefe unter GOK [m]',1.00,.05],['bf','Fundamentbreite [m]',0.25,.01],['so','Sockel über GOK [m]',0.13,.01],['phi','Boden Reibungswinkel φ [°]',30,1],['gam','Boden Wichte [kN/m³]',19,.5],
+['dv','Ø vertikal [mm]',8,1],['sv','Abstand vertikal [cm]',15,1],['dh','Ø horizontal [mm]',10,1],['sh','Abstand horizontal [cm]',15,1],['dd','Ø Anschlussdübel [mm]',10,1],['sd','Abstand Dübel [cm]',25,1],['c','Betondeckung [mm]',45,5],
+['pB','Beton [€/m³]',150,5],['pP','Pumpe pauschal [€]',500,50],['pS','Stahl geschnitten/gebogen [€/kg]',2.0,.1],['pF','Schalungsmiete [€/m²·Woche]',9,.5],['pL','Arbeitsstunde Firma [€]',65,1],['crew','Personen',3,1]];
+let V={};
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+const saved=store('mauer-in')||{};
+const box=document.getElementById('inputs');
+for(const[k,l,d,s]of F){V[k]=saved[k]??d;box.insertAdjacentHTML('beforeend',`<label>${l}<input type="number" id="i_${k}" step="${s}" value="${V[k]}"></label>`)}
+box.insertAdjacentHTML('beforeend','<label>Baubeginn<input type="date" id="start" value="'+(saved.start||'2027-04-19')+'"></label>');
+box.addEventListener('input',()=>{for(const[k]of F){const x=parseFloat(document.getElementById('i_'+k).value);if(x>0)V[k]=x}V.start=document.getElementById('start').value;store('mauer-in',V);calc()});
+V.start=document.getElementById('start').value;
+
+const f=(x,n=2)=>x.toLocaleString('de-AT',{minimumFractionDigits:n,maximumFractionDigits:n});
+const tbl=(head,rows)=>'<table><tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>`<td${/^[\d≥≤]/.test(c)?' class="n"':''}>${c}</td>`).join('')+'</tr>').join('')+'</table>';
+const badge=u=>u<=1?`<span class="ok">OK ${f(u*100,0)} %</span>`:`<span class="no">NICHT OK ${f(u*100,0)} %</span>`;
+const kgm=d=>d*d*0.006165;
+const as=(d,s)=>Math.PI*d*d/4/100*100/s; // cm²/m
+
+function calc(){
+ const hm=(V.hN+V.hS)/2, t=V.t, Ltot=V.L+V.leg;
+ // --- Statik
+ const qb=0.5*1.25*V.vb**2/1000, qp=qb*V.ce, h=V.hS;
+ const cA=3.2,cEnd=2.1,cM=1.55;
+ const Med=1.5*qp*cA*h*h/2, Ved=1.5*qp*cA*h;
+ const d=t*1000-V.c-V.dh-V.dv/2;
+ const mrd=(a,dd)=>{const Z=a*100*435/1000; return Z*(dd-Z/(2*14.2))/1000}; // kNm/m
+ const asV=as(V.dv,V.sv), asH=as(V.dh,V.sh), asD=as(V.dd,V.sd);
+ const MrdW=mrd(asV,d), MrdD=0.5*mrd(asD,t*1000-60); // 50 % Abminderung Altbeton
+ const asMin=0.001*t*1e4; // je Seite
+ const Kp=Math.tan((45+V.phi/2)*Math.PI/180)**2, tf=V.tf;
+ const G=25*t*h+25*V.bf*(tf+V.so), Mst=0.9*G*V.bf/2, Msoil=V.gam*Kp*tf**3/6/1.4;
+ const stab=c=>{const H=qp*c*hm, arm=V.so+hm/2+tf; return 1.5*H*arm/(Msoil+Mst)};
+ const uEnd=stab(cEnd), uMid=stab(cM);
+ const Mf=1.5*qp*cEnd*hm*(V.so+hm/2+0.3);
+ const MfRd=(0.59+0.9*G/V.bf/1000)*V.bf**2/6*1000;
+ let tMin=0.3;while(tMin<3){const H=qp*cEnd*hm;if(1.5*H*(V.so+hm/2+tMin)<=V.gam*Kp*tMin**3/6/1.4+Mst)break;tMin+=0.01}
+ document.getElementById('statikOut').innerHTML=
+ `<p>Wind nach EN 1991-1-4 (freistehende Wand): q<sub>b</sub> = ${f(qb,3)}, q<sub>p</sub> = ${f(qp,3)} kN/m². c<sub>p,net</sub> am Wandende 3,2 · erste 4,4 m im Mittel 2,1 · Gesamtwand 1,55. γ<sub>Q</sub> = 1,5. C25/30, B550B.</p><div class="scroll">`+
+ tbl(['Nachweis','Einwirkung','Widerstand','Ergebnis'],[
+ ['Wandbiegung am Fuß',`${f(Med)} kNm/m`,`${f(MrdW)} kNm/m`,badge(Med/MrdW)],
+ ['Anschlussdübel (50 % angesetzt)',`${f(Med)} kNm/m`,`${f(MrdD)} kNm/m`,badge(Med/MrdD)],
+ ['Mindestbewehrung vertikal je Seite',`≥ ${f(asMin)} cm²/m`,`${f(asV)} cm²/m`,badge(asMin/asV)],
+ ['Horizontal je Seite (Rissbreite, Zwang)',`≥ 4,50 cm²/m`,`${f(asH)} cm²/m`,badge(4.5/asH)],
+ ['<b>Kippen Fundament, Endbereich</b>','Erdwiderstand + Eigengewicht','',badge(uEnd)],
+ ['Kippen Fundament, Gesamtmittel','Erdwiderstand + Eigengewicht','',badge(uMid)],
+ ['Altes Fundament auf Biegung (unbewehrt, C12/15)',`${f(Mf)} kNm/m`,`${f(MfRd)} kNm/m`,badge(Mf/MfRd)]])+
+ `</div><p><b>Entscheidend ist das alte Fundament.</b> Erforderliche Einbindetiefe unter diesen Annahmen: <b>${f(tMin)} m</b>. Querkraft V<sub>Ed</sub> = ${f(Ved)} kN/m, unkritisch.</p>
+ <ul class="mut"><li>Annahmen, die der Schurf bestätigen muss: Tiefe ${f(tf)} m, Breite ${f(V.bf)} m, gesunder durchgehender Beton, gewachsener Boden.</li>
+ <li>Fuge zwischen Sockel und Frostschürze: Dübel dann durch die Fuge führen (Bohrtiefe ca. 50 cm statt 20 cm).</li>
+ <li>Passt das Fundament nicht: neues Streifen- oder L-Fundament, eigene Bemessung.</li>
+ <li>Nicht nachgewiesen: Fahrzeuganprall (Parkstreifen), Erddruck (kein Höhensprung laut Plan), Grundbruch, Erdbeben (gegenüber Wind voraussichtlich nicht maßgebend, vom Statiker bestätigen).</li>
+ <li>Windwert vom Statiker aus ÖNORM B 1991-1-4 bestätigen lassen (ältere Ausgabe St. Veit/Glan: 17,6 m/s; hier sicherheitshalber höher).</li></ul>`;
+
+ // --- Mengen
+ const Vc=(V.L*hm+V.leg*V.hS)*t, Vo=Math.ceil(Vc*1.06*2)/2;
+ const Af=2*V.L*hm+2*V.leg*V.hS+3*t*V.hS;
+ const nV=Math.ceil(Ltot/(V.sv/100))+1, rows=Math.ceil((hm-0.1)/(V.sh/100))+1, nD=2*(Math.ceil(Ltot/(V.sd/100))+1);
+ const stock=Math.ceil(Ltot/11.4), Lh=Ltot+(stock-1)*0.6+0.4;
+ const steel=[
+  ['1','Vertikalstäbe beide Seiten',V.dv,2*nV,hm-0.1,`gestaffelt ${f(V.hN-0.1)}–${f(V.hS-0.1)} m nach Gefälle (Mittel)`],
+  ['2','Horizontalstäbe beide Seiten, inkl. Stöße 60 cm',V.dh,2*rows,Lh,'gerade, in ≤ 12-m-Längen'],
+  ['3','Anschlussdübel (20 cm Bestand + 60 cm Stoß)',V.dd,nD,0.80,'gerade'],
+  ['4','Steckbügel oben (U)',8,nV,2*0.35+(t-2*V.c/1000),'U'],
+  ['5','Steckbügel Wandenden (U)',8,2*rows,2*0.45+(t-2*V.c/1000),'U'],
+  ['6','Eckwinkel Südecke, 2 Lagen',V.dh,2*rows,1.20,'L 60/60']];
+ let kg=0;const sr=steel.map(([p,n,dm,c,l,form])=>{const w=c*l*kgm(dm);kg+=w;return[p,n,'⌀ '+dm,String(c),f(l),f(w,0),form]});
+ const kgO=Math.ceil(kg*1.07/10)*10;
+ document.getElementById('steelOut').innerHTML=tbl(['Pos','Bauteil','Ø','Stk','Länge [m]','kg','Form'],sr)+`<p><b>Summe ${f(kg,0)} kg, bestellen ${f(kgO,0)} kg</b> (${f(kg/Vc,0)} kg/m³).</p>`;
+ document.getElementById('detailOut').innerHTML=`<h3>Regelquerschnitt</h3><ul><li>Vertikal ⌀${V.dv}/${V.sv} innen (Kern), horizontal ⌀${V.dh}/${V.sh} außen, beidseitig. Deckung ${V.c} mm (XD1/XF2, Streusalz).</li><li>Anschluss ⌀${V.dd}/${V.sd} zweireihig, Randabstand im Sockel ca. 6 cm.</li><li>2 Scheinfugen bei ca. ${f(V.L/3,1)} m und ${f(2*V.L/3,1)} m (Dreikantleiste beidseitig, jeden 2. Horizontalstab dort trennen, mit Statiker abstimmen).</li></ul>`;
+
+ const nCart=Math.ceil(nD*22/330)+1;
+ document.getElementById('matOut').innerHTML=tbl(['Material','Menge','Hinweis'],[
+ ['Transportbeton C25/30, XC4/XD1/XF2, GK 16, Konsistenz F45',`${f(Vo,1)} m³`,`rechnerisch ${f(Vc)} m³`],
+ ['Betonpumpe (Citypumpe)','1 Einsatz','Schlauch für beengte Lage'],
+ ['Betonstahl B550B',`${f(kgO,0)} kg`,'laut Eisenliste'],
+ ['Injektionsmörtel 330 ml mit ETA (Bewehrungsanschluss)',`${nCart} Kartuschen`,`${nD} Löcher ⌀14 × 200 mm; plus Mischer, Bürste, Ausblaspumpe`],
+ ['Rahmenschalung 2,70 m samt Ankern, Stützen, Konsolen',`${f(Af,0)} m²`,'Sichtbeton, Ankerbild vorher festlegen'],
+ ['Abstandhalter 45 mm',`${Math.ceil(Af*4*1.1)} Stk`,'faserzement'],
+ ['Bindedraht','5 kg',''],
+ ['Dreikantleisten',`${Math.ceil(2*Ltot+4*2*V.hS+5)} lfm`,'Kanten und Scheinfugen'],
+ ['Schalöl (Sichtbeton)','5 l',''],
+ ['Dichtband / Kompriband am Sockel',`${Math.ceil(2*Ltot+2)} lfm`,''],
+ ['Spannrohre + Konen + Verschlussstopfen','laut Schalungsplan','Verleiher'],
+ ['Kanthölzer, Bohlen, Keile','1 Paket','Auflager, Lager'],
+ ['Folie / Vlies zur Nachbehandlung',`${Math.ceil(Af+10)} m²`,'auch als Frostschutz'],
+ ['Leihgeräte: Bohrhammer mit Absaugung, Rüttler ⌀40, Winkelschleifer, Nivellier, Betonierbühne','je 1','']]);
+
+ // --- Zeit
+ const hrs={prep:16,bohr:nD*0.2+4,eisen:kg*0.025+6,schal:Af*0.55,beton:18,aus:Af*0.2+10,fin:12};
+ const k=V.crew, dur=x=>Math.max(1,Math.ceil(x/(k*8)));
+ const T=[
+  ['Baustelleneinrichtung, Absperrung, Freimachen',dur(hrs.prep),hrs.prep,k],
+  ['Vermessen, Sockel aufrauen',1,10,2],
+  ['Dübellöcher bohren, Stäbe setzen',dur(hrs.bohr),hrs.bohr,2],
+  ['Bewehrung flechten + Abnahme',dur(hrs.eisen),hrs.eisen,k],
+  ['Schalen (beide Seiten), stützen',dur(hrs.schal),hrs.schal,k],
+  ['Betonieren',1,hrs.beton,Math.max(3,k)],
+  ['Aushärten in der Schalung',3,0,0],
+  ['Ausschalen, Schalung retour',dur(hrs.aus),hrs.aus,k],
+  ['Fugen, Ankerlöcher, Hinterfüllen, Räumen, Abnahme',dur(hrs.fin),hrs.fin,2]];
+ const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,e=(32+2*(b%4)+2*(c/4|0)-d-(c%4))%7,m=(a+11*d+22*e)/451|0;return new Date(y,((d+e-7*m+114)/31|0)-1,(d+e-7*m+114)%31+1)};
+ const free=x=>{if(x.getDay()%6==0)return true;const md=(x.getMonth()+1)+'-'+x.getDate();if(['1-1','1-6','5-1','8-15','10-10','10-26','11-1','12-8','12-24','12-25','12-26','12-31'].includes(md))return true;const o=Math.round((x-easter(x.getFullYear()))/864e5);return[1,39,50,60].includes(o)};
+ const total=T.reduce((s,r)=>s+r[1],0), days=[];let x=new Date((V.start||'2027-04-19')+'T00:00:00');
+ while(days.length<total){if(!free(x))days.push(new Date(x));x.setDate(x.getDate()+1)}
+ const ds=d=>d.toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit'});
+ let pos=0,g='<table class="gantt"><tr><th>Vorgang</th><th>Pers.</th><th>Std.</th><th>von–bis</th>'+days.map((_,i)=>`<th>${i+1}</th>`).join('')+'</tr>';
+ for(const[n,du,hh,p]of T){g+=`<tr><td>${n}</td><td class="n">${p||'–'}</td><td class="n">${hh?f(hh,0):'–'}</td><td class="n">${ds(days[pos])}–${ds(days[pos+du-1])}</td>`+days.map((_,i)=>`<td class="g${i>=pos&&i<pos+du?' on':''}"></td>`).join('')+'</tr>';pos+=du}
+ const H=T.reduce((s,r)=>s+r[2],0);
+ document.getElementById('timeOut').innerHTML=
+ `<h3>Vorlauf</h3>`+tbl(['Zeitraum','Schritt'],[
+ ['Jän. 2027','Baumeister als Bauleiter/Ausführenden beauftragen, Bauamt kontaktieren'],
+ ['Feb.–März 2027 (frostfrei)','Schürfe, Grenzanzeige, Leitungsauskunft'],
+ ['März 2027','Statik fertig, Plan gültig stellen, Baugesuch mit Belegen'],
+ ['März–Mai 2027 (Behördendauer offen)','Verfahren, Bescheid, Rechtskraft'],
+ ['3 Wochen vor Start','Straßennutzung beantragen; Schalung, Stahl, Beton, Pumpe reservieren']])+
+ `<h3>Bauphase: ${total} Arbeitstage, ca. ${f(H,0)} Stunden</h3>`+g+'</table>'+
+ `<p><b>Personal:</b> ${k} Personen: 1 Polier/Schalungsmaurer, ${k-1} Helfer (einer mit Flechterfahrung); am Betoniertag mind. 3 plus Pumpenfahrer. Bauleiter und Statiker punktuell (Schurf, Bewehrungsabnahme). Der Starttermin setzt eine rechtskräftige Bewilligung voraus.</p>`;
+
+ // --- Kosten
+ const K=[['Beton',Vo*V.pB+80],['Betonpumpe',V.pP],['Betonstahl',kgO*V.pS],['Mörtel, Kleinmaterial, Abstandhalter',nCart*22+450],['Schalung 2 Wochen + Transport',Af*V.pF*2+300],['Bauzaun, Schilder, WC, Mulde, Geräte',900],[`Arbeit ${f(H,0)} h`,H*V.pL],['Statik, Bauleitung, Vermessung (Richtwert)',3000],['Einreichplanung fertigstellen, Gebühren (Richtwert)',900]];
+ const sum=K.reduce((s,r)=>s+r[1],0);
+ document.getElementById('costOut').innerHTML=tbl(['Position','€'],[...K.map(r=>[r[0],f(r[1],0)]),['Unvorhergesehenes 10 %',f(sum*.1,0)],['<b>Summe netto</b>',f(sum*1.1,0)],['<b>Summe inkl. 20 % USt</b>',f(sum*1.32,0)]])+'<p class="mut">Richtwerte, keine Angebote. Einheitspreise oben anpassen. Neues Fundament nicht enthalten.</p>';
+}
+
+const C={'Behörde und Planung':['Baumeister/Bauleiter beauftragt (schriftliche Zustimmung)','Höhe +2,00 / +2,12 geklärt','Statik unterschrieben','Plan gültig und unterschrieben, Baugesuch eingereicht','Baubescheid rechtskräftig','Baubeginnsmeldung'],
+'Vor Ort':['3 Schürfe dokumentiert','Grenzanzeige','Leitungsauskünfte','Zustimmung Nachbar (Südschenkel)','Zustimmung Gemeinde (Parkstreifen)','Anrainer informiert'],
+'Vor dem Betonieren':['Löcher gereinigt, Mörtel ausgehärtet','Bewehrung abgenommen und fotografiert','Deckung 45 mm kontrolliert','Anker und Stützen fest, Fugen dicht','Wetter +5 bis +25 °C, kein Frost angesagt','Pumpe und Beton bestätigt, Rüttler getestet (+ Ersatz)'],
+'Nach dem Betonieren':['Lieferscheine abgelegt','Nachbehandlung 7 Tage','Unternehmerbestätigungen gesammelt','Fertigstellungsmeldung (2 Wochen)']};
+const done=store('mauer-check')||{};
+document.getElementById('checks').innerHTML=Object.entries(C).map(([g,l])=>`<h3>${g}</h3><ul class="check">${l.map(x=>`<li><label><input type="checkbox" data-k="${x}" ${done[x]?'checked':''}>${x}</label></li>`).join('')}</ul>`).join('');
+document.getElementById('checks').addEventListener('change',e=>{done[e.target.dataset.k]=e.target.checked;store('mauer-check',done)});
+calc();
+</script>
+</body>
+</html>
