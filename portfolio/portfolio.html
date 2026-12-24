@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de-AT"><head><meta charset="utf-8"><title>Architekturportfolio</title>
+<style>
+@page { size: 297mm 210mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font: 9pt/1.55 "Inter", "Helvetica Neue", Arial, sans-serif; color: #111; background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.blatt { width: 297mm; height: 210mm; margin: 8mm auto; background: #fff; position: relative; overflow: hidden; break-after: page;
+  padding: 14mm 14mm 18mm; display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr); gap: 5mm }
+@media print { body { background: none } .blatt { margin: 0 } }
+h1 { font-size: 40pt; font-weight: 300; letter-spacing: -.02em; line-height: 1.05 }
+h2 { font-size: 22pt; font-weight: 300; line-height: 1.15 }
+h3 { font-size: 7pt; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; border-top: .25mm solid #111; padding-top: 2mm; margin-bottom: 2mm }
+figure { display: flex; flex-direction: column; min-height: 0; min-width: 0 }
+figure .bild { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center }
+figure img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.05) }
+figure.voll img { object-fit: cover }
+figure .leer { width: 100%; height: 100%; border: .2mm solid #bbb; display: flex; align-items: center; justify-content: center; color: #999;
+  background: linear-gradient(to top right, transparent calc(50% - .1mm), #ddd 50%, transparent calc(50% + .1mm)) }
+figure .leer span { background: #fff; padding: 1mm 3mm }
+figcaption { font-size: 7pt; padding-top: 1.5mm; color: #444 }
+.fuss { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase }
+dl { display: grid; grid-template-columns: 32mm 1fr; gap: 1mm 4mm }
+.zeile { display: flex; gap: 6mm; border-top: .2mm solid #ccc; padding: 3mm 0; font-size: 12pt }
+.zeile b { width: 14mm; font-weight: 300 }
+</style></head><body>
+<script src="projekte.js"></script>
+<script>
+const P = window.PORTFOLIO;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const platz = (c, r) => `style="grid-column:${c};grid-row:${r}"`;
+const bild = (src, label, c, r, cls = "") => `<figure class="${cls}" ${platz(c, r)}><div class="bild">` +
+  (src ? `<img src="${esc(src)}" alt="${label}">` : `<div class="leer"><span>${label}</span></div>`) +
+  `</div><figcaption>${label}</figcaption></figure>`;
+let nr = 0;
+const blatt = (inhalt, titel) => { nr++; document.body.insertAdjacentHTML("beforeend",
+  `<section class="blatt">${inhalt}` + (nr > 1 ? `<div class="fuss"><span>${esc(P.name)}</span><span>${esc(titel)}</span><span>${nr}</span></div>` : "") + `</section>`); };
+const liste = a => `<dl>${a.map(([z, t]) => `<dt>${esc(z)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`;
+
+blatt(`<div ${platz("1/8","1/4")}><h1>${esc(P.name)}</h1><p>${esc(P.untertitel)} ${esc(P.jahr)}</p></div>` +
+  bild(P.titelbild, "Titelbild", "1/13", "4/13", "voll"), "");
+blatt(`<div ${platz("1/5","1/13")}><h2>Profil</h2><p style="margin:6mm 0">${esc(P.profil || "Kurzprofil, 3–4 Sätze")}</p><h3>Kontakt</h3><p>${P.kontakt.map(esc).join("<br>")}</p></div>
+  <div ${platz("6/13","1/13")}><h3>Ausbildung</h3>${liste(P.ausbildung)}<h3 style="margin-top:8mm">Praxis</h3>${liste(P.praxis)}<h3 style="margin-top:8mm">Werkzeuge</h3><p>${P.werkzeuge.map(esc).join(" · ")}</p></div>`, "Profil");
+blatt(`<div ${platz("1/5","1/4")}><h2>Inhalt</h2></div><div ${platz("5/13","1/13")}>` +
+  P.projekte.map((p, i) => `<div class="zeile"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(p.titel)}</span><span style="margin-left:auto">${esc(p.semester)}</span></div>`).join("") + `</div>`, "Inhalt");
+P.projekte.forEach((p, i) => {
+  const n = String(i+1).padStart(2,"0"), t = `${n} ${p.titel}`;
+  blatt(`<div ${platz("1/5","1/7")}><h1>${n}</h1><h2>${esc(p.titel)}</h2></div>
+    <div ${platz("1/5","8/13")}><h3>${esc(p.lva)}</h3><p>${esc(p.semester)} · ${esc(p.ort)}<br>${esc(p.team)}</p><p style="margin-top:4mm">${esc(p.text || "Projekttext, 60–90 Wörter")}</p></div>` +
+    bild(p.hero, "Visualisierung", "5/13", "1/13", "voll"), t);
+  blatt(bild(p.lageplan, "Lageplan", "1/8", "1/13") + bild(p.konzept, "Konzept", "8/13", "1/13"), t);
+  blatt(bild(p.grundriss1, "Grundriss 1", "1/7", "1/13") + bild(p.grundriss2, "Grundriss 2", "7/13", "1/13"), t);
+  blatt(bild(p.schnitt, "Schnitt", "1/13", "1/7") + bild(p.ansicht, "Ansicht", "1/8", "7/13") + bild(p.detail, "Detail", "8/13", "7/13"), t);
+});
+</script></body></html>
