@@ -19,7 +19,6 @@ figure .leer { width: 100%; height: 100%; border: .2mm solid #bbb; display: flex
 figure .leer span { background: #fff; padding: 1mm 3mm }
 figcaption { font-size: 7pt; padding-top: 1.5mm; color: #444 }
 .fuss { position: absolute; left: 14mm; right: 14mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: .12em; text-transform: uppercase }
-dl { display: grid; grid-template-columns: 32mm 1fr; gap: 1mm 4mm }
 .zeile { display: flex; gap: 6mm; border-top: .2mm solid #ccc; padding: 3mm 0; font-size: 12pt }
 .zeile b { width: 14mm; font-weight: 300 }
 </style></head><body>
@@ -34,12 +33,9 @@ const bild = (src, label, c, r, cls = "") => `<figure class="${cls}" ${platz(c, 
 let nr = 0;
 const blatt = (inhalt, titel) => { nr++; document.body.insertAdjacentHTML("beforeend",
   `<section class="blatt">${inhalt}` + (nr > 1 ? `<div class="fuss"><span>${esc(P.name)}</span><span>${esc(titel)}</span><span>${nr}</span></div>` : "") + `</section>`); };
-const liste = a => `<dl>${a.map(([z, t]) => `<dt>${esc(z)}</dt><dd>${esc(t)}</dd>`).join("")}</dl>`;
 
 blatt(`<div ${platz("1/8","1/4")}><h1>${esc(P.name)}</h1><p>${esc(P.untertitel)} ${esc(P.jahr)}</p></div>` +
   bild(P.titelbild, "Titelbild", "1/13", "4/13", "voll"), "");
-blatt(`<div ${platz("1/5","1/13")}><h2>Profil</h2><p style="margin:6mm 0">${esc(P.profil || "Kurzprofil, 3–4 Sätze")}</p><h3>Kontakt</h3><p>${P.kontakt.map(esc).join("<br>")}</p></div>
-  <div ${platz("6/13","1/13")}><h3>Ausbildung</h3>${liste(P.ausbildung)}<h3 style="margin-top:8mm">Praxis</h3>${liste(P.praxis)}<h3 style="margin-top:8mm">Werkzeuge</h3><p>${P.werkzeuge.map(esc).join(" · ")}</p></div>`, "Profil");
 blatt(`<div ${platz("1/5","1/4")}><h2>Inhalt</h2></div><div ${platz("5/13","1/13")}>` +
   P.projekte.map((p, i) => `<div class="zeile"><b>${String(i+1).padStart(2,"0")}</b><span>${esc(p.titel)}</span><span style="margin-left:auto">${esc(p.semester)}</span></div>`).join("") + `</div>`, "Inhalt");
 P.projekte.forEach((p, i) => {

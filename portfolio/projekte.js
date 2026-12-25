@@ -4,12 +4,7 @@ window.PORTFOLIO = {
   name: "Vorname Nachname",
   untertitel: "Architekturportfolio · Ausgewählte Arbeiten",
   jahr: "2026",
-  kontakt: ["E-Mail", "Telefon", "Ort"],
   titelbild: "",
-  profil: "",                       // 3–4 Sätze
-  ausbildung: [["Zeitraum", "Ausbildung"]],
-  praxis: [["Zeitraum", "Tätigkeit"]],
-  werkzeuge: ["Software"],
   projekte: [
     { titel: "Projekttitel", lva: "Lehrveranstaltung / Betreuung", semester: "Semester", ort: "Ort", team: "Einzel- oder Gruppenarbeit, eigener Anteil",
       text: "",                     // 60–90 Wörter: Aufgabe, Idee, Lösung
