@@ -13,6 +13,7 @@ h3 { font-size: 7pt; font-weight: 600; letter-spacing: .18em; text-transform: up
 figure { display: flex; flex-direction: column; min-height: 0; min-width: 0 }
 figure .bild { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center }
 figure img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.05) }
+figure.farbe img { filter: none }
 figure.voll img { object-fit: cover }
 figure .leer { width: 100%; height: 100%; border: .2mm solid #bbb; display: flex; align-items: center; justify-content: center; color: #999;
   background: linear-gradient(to top right, transparent calc(50% - .1mm), #ddd 50%, transparent calc(50% + .1mm)) }
@@ -43,6 +44,11 @@ P.projekte.forEach((p, i) => {
   blatt(`<div ${platz("1/5","1/7")}><h1>${n}</h1><h2>${esc(p.titel)}</h2></div>
     <div ${platz("1/5","8/13")}><h3>${esc(p.lva)}</h3><p>${esc(p.semester)} · ${esc(p.ort)}<br>${esc(p.team)}</p><p style="margin-top:4mm">${esc(p.text || "Projekttext, 60–90 Wörter")}</p></div>` +
     bild(p.hero, "Visualisierung", "5/13", "1/13", "voll"), t);
+  if (p.genese) {
+    const s = ["Zonierung","Erschließung","Räume","Skizze","Grundriss","Bewohnt"];
+    blatt(p.genese.map((src, k) => bild(src, `${k+1} ${s[k]}`, `${k%3*4+1}/${k%3*4+5}`, k < 3 ? "1/7" : "7/13", "farbe")).join(""), t);
+    blatt(bild(p.genese[5], "Grundriss", "1/13", "1/13", "farbe"), t);
+  }
   blatt(bild(p.lageplan, "Lageplan", "1/8", "1/13") + bild(p.konzept, "Konzept", "8/13", "1/13"), t);
   blatt(bild(p.grundriss1, "Grundriss 1", "1/7", "1/13") + bild(p.grundriss2, "Grundriss 2", "7/13", "1/13"), t);
   blatt(bild(p.schnitt, "Schnitt", "1/13", "1/7") + bild(p.ansicht, "Ansicht", "1/8", "7/13") + bild(p.detail, "Detail", "8/13", "7/13"), t);
